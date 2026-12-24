@@ -435,15 +435,15 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
       </div>
 
       <div class="form">
-        <div class="field-mb"><label class="lbl" for="bkName">Traveller name</label><input class="in" id="bkName" placeholder="Marina & party"></div>
+        <div class="field-mb"><label class="lbl" for="bkName">Traveller name</label><input class="in" id="bkName" placeholder="Ana & party"></div>
         <div class="form-row">
           <div><label class="lbl" for="bkTitle">Journey title</label><input class="in" id="bkTitle" placeholder="Karibu Tanzania"></div>
           <div><label class="lbl" for="bkDepart">Departs</label><input class="in" id="bkDepart" type="date"></div>
           <div><label class="lbl" for="bkStatus">Status</label>
             <select class="in" id="bkStatus"><option value="planning">planning</option><option value="confirmed">confirmed</option><option value="travelling">travelling</option><option value="complete">complete</option></select></div>
         </div>
-        <div class="field-mb"><label class="lbl" for="bkParty">Party note</label><input class="in" id="bkParty" placeholder="Marina, Blanca, Patricia, Casilda & Sevi"></div>
-        <div class="field-mb"><label class="lbl" for="bkItin">Itinerary URL (optional)</label><input class="in" id="bkItin" placeholder="journeys/marina-2026-ea47e70a.html"></div>
+        <div class="field-mb"><label class="lbl" for="bkParty">Party note</label><input class="in" id="bkParty" placeholder="Four friends, first time in Tanzania"></div>
+        <div class="field-mb"><label class="lbl" for="bkItin">Itinerary URL (optional)</label><input class="in" id="bkItin" placeholder="https://…"></div>
         <div class="field-mb"><label class="lbl" for="bkWelcome">A welcome line</label><textarea class="in" id="bkWelcome" placeholder="We cannot wait to welcome you to Tanzania."></textarea></div>
         <button class="act go" id="bkSave">Create booking</button>
       </div>
@@ -563,6 +563,23 @@ document.addEventListener('click', e => {
 async function loadAll(){ await loadLogs(); await Promise.all([loadEnquiries(), loadLetters(), loadCompanions(), loadJourneys(), loadBookings()]); renderToday(); }
 
 const OPERATOR = () => (window.__enkOperator || 'operator');
+/* Run a write and only report success if a row really changed.
+   RLS can refuse an update without raising an error, so ask for the row back. */
+async function write(q){
+  const { data, error } = await q.select('id');
+  if(error || !data || !data.length){ toast('Not saved: ' + (error ? error.message : 'no permission, or already gone')); return false; }
+  return true;
+}
+/* Reply where the traveller asked to be reached: email or WhatsApp */
+function replyBtn(contact, subject){
+  const c=(contact||'').trim();
+  if(c.includes('@')) return `<a class="act go" href="mailto:${esc(c)}?subject=${encodeURIComponent(subject)}">Reply by email</a>`;
+  const n=c.replace(/\D/g,'').replace(/^00/,'');
+  const intl=/^\s*(\+|00)/.test(c);
+  if(n.length<8) return '';
+  return intl ? `<a class="act go" href="https://wa.me/${n}" target="_blank" rel="noopener">Reply on WhatsApp</a>`
+              : `<span class="card-meta">No country code: check the number before replying</span>`;
+}
 const daysSince = ts => (Date.now() - new Date(ts)) / 864e5;
 
 /* audit every consequential admin action (#10) */
@@ -611,7 +628,7 @@ function renderToday(){
         ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
         <div class="card-body">${esc(d.message)}</div>
         <div class="card-acts">
-          ${d.contact && d.contact.includes('@') ? `<a class="act go" href="mailto:${esc(d.contact)}?subject=${encodeURIComponent('A conversation with Enkiama')}">Reply by email</a>` : ''}
+          ${replyBtn(d.contact,'A conversation with Enkiama')}
           <button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>
         </div>
       </div>`).join('')}` : '';
@@ -687,7 +704,7 @@ function paintEnquiries(){
       <div class="card-body">${esc(d.message)}</div>
       ${d.composed_journey?`<div class="card-extra">Composed: ${esc(d.composed_journey)}</div>`:''}
       <div class="card-acts">
-        ${d.contact && d.contact.includes('@') ? `<a class="act go" href="mailto:${esc(d.contact)}?subject=${encodeURIComponent('A conversation with Enkiama')}">Reply by email</a>` : ''}
+        ${replyBtn(d.contact,'A conversation with Enkiama')}
         ${d.status!=='replied'?`<button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>`:''}
         ${d.status==='new'?`<button class="act" data-enq="${d.id}" data-to="read">Mark read</button>`:''}
         <button class="act" data-enq="${d.id}" data-to="archived">Archive</button>
@@ -765,7 +782,7 @@ function paintCompanions(){
         <button class="act" data-com="${d.id}" data-to="reviewing">Reviewing</button>
         <button class="act go" data-com="${d.id}" data-to="matched">Matched</button>
         <button class="act" data-com="${d.id}" data-to="closed">Close</button>
-        ${d.contact && d.contact.includes('@') ? `<a class="act go" href="mailto:${esc(d.contact)}?subject=${encodeURIComponent('Travelling with Enkiama')}">Reply by email</a>` : ''}
+        ${replyBtn(d.contact,'Travelling with Enkiama')}
       </div>
       <div class="note-wrap">
         <span class="note-lbl">Private note<span class="saved" id="s-${d.id}">saved</span></span>
@@ -834,20 +851,20 @@ async function loadBookings(){
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if(!b) return;
-  if(b.dataset.enq){ await sb.from('enquiries').update({status:b.dataset.to}).eq('id',b.dataset.enq); audit('enquiry→'+b.dataset.to,'enquiries',b.dataset.enq); toast('Updated'); await loadEnquiries(); renderToday(); }
-  if(b.dataset.let){ await sb.from('letters').update({status:b.dataset.to}).eq('id',b.dataset.let); audit('letter→'+b.dataset.to,'letters',b.dataset.let); toast(b.dataset.to==='approved'?'Letter approved — now public':'Updated'); await loadLetters(); renderToday(); }
-  if(b.dataset.com){ await sb.from('companions').update({status:b.dataset.to}).eq('id',b.dataset.com); audit('companion→'+b.dataset.to,'companions',b.dataset.com); toast('Updated'); await loadCompanions(); renderToday(); }
-  if(b.dataset.j)  { await sb.from('open_journeys').update({status:b.dataset.to}).eq('id',b.dataset.j); audit('journey→'+b.dataset.to,'open_journeys',b.dataset.j); toast('Updated'); loadJourneys(); }
+  if(b.dataset.enq){ if(!await write(sb.from('enquiries').update({status:b.dataset.to}).eq('id',b.dataset.enq))) return; audit('enquiry→'+b.dataset.to,'enquiries',b.dataset.enq); toast('Updated'); await loadEnquiries(); renderToday(); }
+  if(b.dataset.let){ if(!await write(sb.from('letters').update({status:b.dataset.to}).eq('id',b.dataset.let))) return; audit('letter→'+b.dataset.to,'letters',b.dataset.let); toast(b.dataset.to==='approved'?'Letter approved — now public':'Updated'); await loadLetters(); renderToday(); }
+  if(b.dataset.com){ if(!await write(sb.from('companions').update({status:b.dataset.to}).eq('id',b.dataset.com))) return; audit('companion→'+b.dataset.to,'companions',b.dataset.com); toast('Updated'); await loadCompanions(); renderToday(); }
+  if(b.dataset.j)  { if(!await write(sb.from('open_journeys').update({status:b.dataset.to}).eq('id',b.dataset.j))) return; audit('journey→'+b.dataset.to,'open_journeys',b.dataset.j); toast('Updated'); loadJourneys(); }
   if(b.dataset.jdel){
     if(!confirm('Delete this journey permanently?')) return;
-    await sb.from('open_journeys').delete().eq('id',b.dataset.jdel); audit('journey deleted','open_journeys',b.dataset.jdel); toast('Deleted'); loadJourneys();
+    if(!await write(sb.from('open_journeys').delete().eq('id',b.dataset.jdel))) return; audit('journey deleted','open_journeys',b.dataset.jdel); toast('Deleted'); loadJourneys();
   }
   if(b.dataset.logfor){
     const wrap = b.closest('.card');
     const gist = wrap.querySelector('.log-in').value.trim();
     const kind = wrap.querySelector('.log-sel').value;
     if(!gist){ toast('Add a word about the touch first'); return; }
-    await sb.from('contact_log').insert({ subject_table:b.dataset.logtable, subject_id:b.dataset.logfor, kind, gist });
+    if(!await write(sb.from('contact_log').insert({ subject_table:b.dataset.logtable, subject_id:b.dataset.logfor, kind, gist }))) return;
     audit('logged '+kind, b.dataset.logtable, b.dataset.logfor, gist);
     wrap.querySelector('.log-in').value='';
     toast('Noted in the thread');
@@ -856,15 +873,15 @@ document.addEventListener('click', async e => {
   }
   if(b.dataset.logdel){
     if(!confirm('Remove this history entry?')) return;
-    await sb.from('contact_log').delete().eq('id',b.dataset.logdel);
+    if(!await write(sb.from('contact_log').delete().eq('id',b.dataset.logdel))) return; 
     audit('log entry removed','contact_log',b.dataset.logdel);
     await loadLogs(); loadEnquiries(); loadCompanions();
     toast('Removed');
   }
-  if(b.dataset.bk){ await sb.from('bookings').update({status:b.dataset.bkto}).eq('id',b.dataset.bk); audit('booking→'+b.dataset.bkto,'bookings',b.dataset.bk); toast('Updated'); loadBookings(); }
+  if(b.dataset.bk){ if(!await write(sb.from('bookings').update({status:b.dataset.bkto}).eq('id',b.dataset.bk))) return; audit('booking→'+b.dataset.bkto,'bookings',b.dataset.bk); toast('Updated'); loadBookings(); }
   if(b.dataset.bkdel){
     if(!confirm('Delete this booking? The traveller\u2019s private link will stop working.')) return;
-    await sb.from('bookings').delete().eq('id',b.dataset.bkdel); audit('booking deleted','bookings',b.dataset.bkdel); toast('Deleted'); loadBookings();
+    if(!await write(sb.from('bookings').delete().eq('id',b.dataset.bkdel))) return; audit('booking deleted','bookings',b.dataset.bkdel); toast('Deleted'); loadBookings();
   }
   if(b.dataset.bkcopy){
     try { await navigator.clipboard.writeText(b.dataset.bkcopy); toast('Link copied'); }
@@ -916,7 +933,7 @@ document.addEventListener('input', e => {
   const table=t.dataset.note, id=t.dataset.id;
   clearTimeout(noteTimers[id]);
   noteTimers[id]=setTimeout(async ()=>{
-    await sb.from(table).update({notes:t.value}).eq('id',id);
+    if(!await write(sb.from(table).update({notes:t.value}).eq('id',id))) return;
     const s=$('s-'+id); if(s){ s.classList.add('on'); setTimeout(()=>s.classList.remove('on'),1600); }
   }, 800);
 });
@@ -924,7 +941,7 @@ document.addEventListener('input', e => {
 function toCSV(rows){
   if(!rows.length) return '';
   const cols=Object.keys(rows[0]);
-  const cell=v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const cell=v => { v=String(v==null?'':v); if(/^[=+\-@\t\r]/.test(v) && !/^\+[\d\s().-]+$/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
   return [cols.join(','), ...rows.map(r=>cols.map(c=>cell(r[c])).join(','))].join('\n');
 }
 function download(name, text){
@@ -941,17 +958,28 @@ exp('letExport',()=>LET,'enkiama-letters.csv');
 exp('comExport',()=>COM,'enkiama-companions.csv');
 
 /* ── #9 Backups: download a full copy of everything, anytime ── */
+async function allRows(query){
+  const rows=[];
+  for(let from=0;;from+=1000){
+    const { data, error } = await query().range(from, from+999);
+    if(error) return { data:null, error };
+    rows.push(...data);
+    if(data.length<1000) return { data:rows, error:null };
+  }
+}
 const backupBtn = $('backupBtn');
 if(backupBtn) backupBtn.addEventListener('click', async () => {
   backupBtn.disabled = true;
   const original = backupBtn.textContent;
   backupBtn.textContent = 'Gathering everything…';
   try {
-    const tables = ['enquiries','letters','companions','open_journeys','contact_log','admin_audit'];
+    const tables = ['enquiries','letters','companions','open_journeys','bookings','contact_log','admin_audit','page_views'];
+    const failed = [];
     const dump = { exported_at: new Date().toISOString(), by: OPERATOR(), data: {} };
     for (const t of tables) {
-      const { data, error } = await sb.from(t).select('*');
+      const { data, error } = await allRows(() => sb.from(t).select('*').order(t==='page_views'?'viewed_at':'created_at'));
       dump.data[t] = error ? { error: error.message } : data;
+      if(error) failed.push(t);
     }
     const stamp = new Date().toISOString().slice(0,10);
     const blob = new Blob([JSON.stringify(dump, null, 2)], { type:'application/json' });
@@ -960,7 +988,7 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
     a.download = 'enkiama-backup-' + stamp + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     audit('backup downloaded', null, null, stamp);
-    toast('A copy of everything is yours');
+    toast(failed.length ? 'Backup is incomplete, missing: '+failed.join(', ') : 'A copy of everything is yours');
   } catch(e) {
     toast('Backup failed: ' + (e.message||e));
   } finally {
@@ -971,7 +999,7 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
 
 async function loadAnalytics(){
   const since = new Date(Date.now()-30*864e5).toISOString();
-  const { data, error } = await sb.from('page_views').select('path,referrer_host,session_key,viewed_at,lang,country').gte('viewed_at',since);
+  const { data, error } = await allRows(() => sb.from('page_views').select('path,referrer_host,session_key,viewed_at,lang,country').gte('viewed_at',since).order('viewed_at'));
   if(error){ $('statCards').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
 
   const views=data.length;

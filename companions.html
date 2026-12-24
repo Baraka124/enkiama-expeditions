@@ -10,8 +10,6 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="alternate" hreflang="en" href="https://enkiama.com/companions.html">
-<link rel="alternate" hreflang="x-default" href="https://enkiama.com/companions.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -656,6 +654,7 @@ body.eh-locked{overflow:hidden;}
           <p class="sc-msg" id="scJourneyMsg" aria-live="polite"></p>
         </div>
         <button class="sc-send" id="scSend">Send to Baraka</button>
+        <p id="scFail" role="alert" hidden>Your note did not reach us, and it is still here. Try again, or <a id="scFailLink" href="https://wa.me/34659447627" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">send it on WhatsApp</a>.</p>
         <p class="sc-promise">Each enquiry is reviewed before any introduction is made. We speak with both sides first, and no traveller is listed publicly.</p>
       </div>
     </div>
@@ -709,6 +708,7 @@ var OPEN_JOURNEYS = [];
      illustrative examples as a fallback if none are published yet */
   var grid = document.getElementById('ojGrid');
 
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function paint(open){
   if (open.length === 0){
     grid.innerHTML = '<div class="oj-empty"><span class="oj-empty__status">Current status</span><strong>No shared departure is open today.</strong><p>We only publish a shared journey when there is a real route, real dates and confirmed space. You can still compose a private journey, or tell us you would be open to company if another enquiry aligns.</p><div class="oj-empty__actions"><a href="compose.html">Compose privately</a><a href="#scWriting">I would be open to sharing</a></div></div>';
@@ -716,12 +716,12 @@ var OPEN_JOURNEYS = [];
     grid.innerHTML = open.map(function(j){
       var fresh = j.updated && ((Date.now()-new Date(j.updated))/864e5 < 10);
       return '<article class="oj-card reveal">'
-        + '<div class="oj-top"><span class="oj-season">'+j.season+'</span><span class="oj-seats">'+j.seats+'</span></div>'
+        + '<div class="oj-top"><span class="oj-season">'+esc(j.season)+'</span><span class="oj-seats">'+esc(j.seats)+'</span></div>'
         + (fresh ? '<span class="oj-fresh">Newly opened</span>' : '')
-        + '<h3 class="oj-name">'+j.name+'</h3>'
-        + '<p class="oj-for">'+j.forWhom+'</p>'
-        + '<p class="oj-desc">'+j.desc+'</p>'
-        + '<div class="oj-route">'+j.route.map(function(s){return '<span class="oj-stop">'+s+'</span>';}).join('')+'</div>'
+        + '<h3 class="oj-name">'+esc(j.name)+'</h3>'
+        + '<p class="oj-for">'+esc(j.forWhom)+'</p>'
+        + '<p class="oj-desc">'+esc(j.desc)+'</p>'
+        + '<div class="oj-route">'+j.route.map(function(s){return '<span class="oj-stop">'+esc(s)+'</span>';}).join('')+'</div>'
         + '<a class="oj-ask" href="begin.html">Ask about this journey &rarr;</a>'
         + '</article>';
     }).join('');
@@ -771,7 +771,7 @@ var OPEN_JOURNEYS = [];
   var journey = document.getElementById('scJourney');
   function reachable(v){
     v=(v||'').trim();
-    if(!v) return true;              /* contact optional here; only check if given */
+    if(!v) return false;             /* we promise a reply, so we need a way to send one */
     if(v.indexOf('@')>-1) return /^[^\s@]+@[^\s@.]+\.[a-z]{2,}$/i.test(v);
     return v.replace(/\D/g,'').length >= 8;
   }
@@ -784,6 +784,7 @@ var OPEN_JOURNEYS = [];
     var cOk=reachable(cval);
     // gentle contact feedback only once they've typed something incomplete
     if(cval && !cOk){ contactMsg.textContent='That doesn\u2019t look quite complete \u2014 an email or a number we can reach you on.'; contactMsg.className='sc-msg show'; }
+    else if(!cval && jlen>=15){ contactMsg.textContent='We will need an email or number to reply to you.'; contactMsg.className='sc-msg show'; }
     else { contactMsg.textContent=''; contactMsg.className='sc-msg'; }
     if(jlen>0 && jlen<15){ journeyMsg.textContent='A sentence or two more, so Baraka can picture it.'; journeyMsg.className='sc-msg show'; }
     else { journeyMsg.textContent=''; journeyMsg.className='sc-msg'; }
@@ -804,6 +805,7 @@ var OPEN_JOURNEYS = [];
       journey: journey.value.trim()
     };
     send.disabled=true; send.textContent='Sending\u2026';
+    document.getElementById('scFail').hidden=true;
     window.Enkiama.insert('companions', {
       name: payload.name || null,
       contact: payload.contact || null,
@@ -819,9 +821,9 @@ var OPEN_JOURNEYS = [];
       var body=(payload.name||'Someone')+' is composing a journey and open to company.\n\n'
         +'Reach them at: '+(payload.contact||'(not given)')+'\n\n'
         +'The journey they imagine:\n'+(payload.journey||'(left open)');
-      window.location.href='https://wa.me/34659447627?text='+encodeURIComponent(subject+'\n\n'+body);
-      document.getElementById('scWriting').style.display='none';
-      document.getElementById('scThanks').classList.add('show');
+      var fail=document.getElementById('scFail');
+      document.getElementById('scFailLink').href='https://wa.me/34659447627?text='+encodeURIComponent((subject+'\n\n'+body).slice(0,1800));
+      fail.hidden=false;
     });
   });
 })();

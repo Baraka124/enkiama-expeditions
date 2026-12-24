@@ -237,6 +237,12 @@ def main() -> int:
                 errors.append(f"{page.name}: missing meta description.")
             if not parser.canonical:
                 errors.append(f"{page.name}: missing canonical URL.")
+            else:
+                own = {f"https://enkiama.com/{page.name}", f"https://enkiama.com/{page.stem}"}
+                if page.name == "index.html":
+                    own.add("https://enkiama.com/")
+                if parser.canonical not in own:
+                    errors.append(f"{page.name}: canonical points at another page ({parser.canonical}).")
 
         duplicates = sorted({x for x in parser.ids if parser.ids.count(x) > 1})
         if duplicates:

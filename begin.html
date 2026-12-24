@@ -737,9 +737,6 @@ nav.scrolled::before{ opacity:.035; }
   ]
 }
 </script>
-<link rel="alternate" hreflang="en" href="https://enkiama.com/begin.html">
-<link rel="alternate" hreflang="es" href="https://enkiama.com/begin.html">
-<link rel="alternate" hreflang="x-default" href="https://enkiama.com/begin.html">
 <!-- ── end structured data ── -->
 
 <style id="begin-conversion-v2">
@@ -1464,6 +1461,7 @@ body.eh-locked{overflow:hidden;}
         <div class="lf-field lf-area"><textarea class="lf-in" id="lfMsg" name="message" rows="6" maxlength="5000" placeholder=" " aria-describedby="lfReady"></textarea><label class="lf-lab" id="lfMsgLabel" for="lfMsg">Dates, travellers, and what is drawing you to Tanzania</label></div>
         <div class="lf-ready" id="lfReady"><span class="lf-ready-dot"></span><span id="lfReadyTxt">Ready when you are.</span></div>
         <button class="lf-send" id="lfSend" type="submit">Send to Enkiama <span aria-hidden="true">→</span></button>
+        <p class="lf-fail" id="lfFail" role="alert" hidden style="font-size:14px;line-height:1.7;margin:.9rem 0 0;">Your note did not reach us, and it is still here. Try again, or <a id="lfFailLink" href="https://wa.me/34659447627" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">send it on WhatsApp</a>.</p>
       </form>
       <div class="lf-thanks lf-thanks--editorial" id="lfThanks" role="status" aria-live="polite" style="display:none;">
         <span class="lf-thanks-eye">Message received</span>
@@ -1719,6 +1717,7 @@ textarea
     // and notify Baraka, instead of (or alongside) this mailto.
     // ── save the enquiry properly, so nothing is ever lost ──
     b.disabled=true; b.textContent='Sending\u2026';
+    var failBox=document.getElementById('lfFail'); if(failBox) failBox.hidden=true;
     var params=new URLSearchParams(window.location.search);
     var composed=params.get('composed')||'';
     var draftMode=params.get('draft')==='1';
@@ -1761,11 +1760,14 @@ textarea
       if(thanks){ thanks.style.display='block'; }
       window.scrollTo({top:document.getElementById('enquire').offsetTop-100,behavior:'smooth'});
     }).catch(function(){
-      // if the database cannot be reached, fall back to email so the person is never stranded
-      b.disabled=false; b.textContent='Send to Enkiama';
-      window.location.href='https://wa.me/34659447627?text='+encodeURIComponent(subject+'\n\n'+body);
-      var thanks=document.getElementById('lfThanks');
-      if(thanks){ thanks.style.display='block'; }
+      /* Nothing was saved: say so, keep their words on the page,
+         and offer the same note ready to send on WhatsApp. */
+      b.disabled=false; b.textContent='Try again';
+      var fail=document.getElementById('lfFail');
+      if(fail){
+        document.getElementById('lfFailLink').href='https://wa.me/34659447627?text='+encodeURIComponent((subject+'\n\n'+body).slice(0,1800));
+        fail.hidden=false;
+      }
     });
   });
 })();
