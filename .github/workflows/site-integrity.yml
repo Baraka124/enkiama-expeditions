@@ -36,7 +36,9 @@ jobs:
         run: npm run build:css
 
       - name: Public-site integrity
-        run: python3 scripts/site_integrity.py
+        run: |
+          python3 scripts/site_integrity.py
+          python3 scripts/build_menu.py --check
 
       - name: Report generated CSS drift
         shell: bash

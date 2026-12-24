@@ -1,0 +1,9 @@
+/* Journeys: the mountain chapter had a five-track grid that crushed its text and overlapped on phones. */
+@layer enk-premium{
+body .jr--editorial .jr-film.j3{background-image:url(../images/kilimanjaro.jpg)!important;background-size:cover!important;background-position:50% 62%!important;filter:none!important}
+body .jr--editorial .jr-body{display:block!important;position:relative!important;padding:clamp(2.4rem,5vw,5.5rem)!important}
+body .jr--editorial .jr-body>*{position:static!important;width:auto!important;max-width:36rem!important;margin:0 0 1.4rem!important;transform:none!important;writing-mode:horizontal-tb!important}
+body .jr--editorial .jr-meta{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:.4rem 1.6rem!important}
+body .jr--editorial .jr-title{font-size:clamp(38px,4.4vw,68px)!important;line-height:1.04!important}
+@media(max-width:860px){body .jr--editorial .jr-body{padding:2.4rem 1.5rem 3rem!important}}
+}

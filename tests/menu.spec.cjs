@@ -1,0 +1,35 @@
+const { test, expect } = require('@playwright/test');
+
+test('menu: choosing a place changes the view and stays there', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+  await page.click('#ehTrigger');
+  for (const [key, name] of [['tarangire', 'Tarangire'], ['mahale', 'Mahale'], ['zanzibar', 'Zanzibar']]) {
+    await page.hover(`.mn-places a[data-place="${key}"]`);
+    await page.waitForTimeout(150);
+    await expect(page.locator('#mnName')).toHaveText(name);
+    await expect(page.locator(`.mn-pin[data-place="${key}"]`)).toHaveClass(/on/);
+  }
+});
+
+test('menu: photographs are not fetched until the menu needs them', async ({ page }) => {
+  const asked = [];
+  page.on('request', r => asked.push(r.url()));
+  await page.goto('/faq.html', { waitUntil: 'load' });
+  expect(asked.filter(u => /images\/(ruaha|tarangire|manyara)/.test(u))).toEqual([]);
+});
+
+for (const width of [360, 390, 768, 1024, 1440]) {
+  test(`menu: every link is reachable without sideways scroll at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/serengeti.html', { waitUntil: 'domcontentloaded' });
+    await page.click('#ehTrigger');
+    const menu = page.locator('#ehOverlay');
+    expect(await menu.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    await expect(menu.locator('a[href="serengeti.html"]')).toHaveAttribute('aria-current', 'page');
+    const last = menu.locator('.mn-rest a').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport();
+    await expect(menu.locator('.mn-begin')).toHaveCSS('color', 'rgb(250, 248, 242)');
+  });
+}
