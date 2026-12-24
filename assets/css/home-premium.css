@@ -49,8 +49,8 @@ body[data-page="home"] .lp-people{background-color:var(--lp-paper)!important}
 
 /* ── Hero: the photograph leads, the words sit in its dark ground ── */
 body[data-page="home"] .hero{justify-content:flex-end!important}
-body[data-page="home"] .hero-film .hero-scrim{background:linear-gradient(0deg,rgba(9,14,11,.86) 0%,rgba(9,14,11,.58) 30%,rgba(9,14,11,.12) 62%,rgba(9,14,11,.22) 100%)!important}
-body[data-page="home"] .hero-content::before{background:radial-gradient(ellipse at 30% 60%,rgba(7,11,9,.5) 0%,rgba(7,11,9,.26) 48%,transparent 78%)!important}
+body[data-page="home"] .hero-film .hero-scrim{background:linear-gradient(78deg,rgba(9,14,11,.5) 0%,rgba(9,14,11,.26) 30%,transparent 56%),linear-gradient(0deg,rgba(9,14,11,.86) 0%,rgba(9,14,11,.58) 30%,rgba(9,14,11,.12) 62%,rgba(9,14,11,.22) 100%)!important}
+body[data-page="home"] .hero-content::before{display:none!important}
 body[data-page="home"] .hero-hed{letter-spacing:-.022em!important;line-height:.98!important;font-size:clamp(44px,5.4vw,88px)!important;font-weight:400!important}
 body[data-page="home"] .hero-eye{display:none!important}
 body[data-page="home"] .hero::before{display:none!important}
