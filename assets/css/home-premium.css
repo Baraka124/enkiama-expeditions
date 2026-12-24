@@ -106,4 +106,7 @@ body[data-page="home"] .ev-launch span{display:none!important}
 }
 body[data-page="home"] main .lp-season-now{font-weight:400!important;letter-spacing:-.015em!important}
 body[data-page="home"] main .rl-notes h3{font-weight:400!important}
+/* Reading shade for the hero: full-bleed, so it has no visible edge */
+body[data-page="home"] .hero-film::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:3!important;opacity:1!important;pointer-events:none!important;background:linear-gradient(70deg,rgba(9,14,11,.74) 0%,rgba(9,14,11,.5) 26%,rgba(9,14,11,.12) 50%,transparent 64%),linear-gradient(0deg,rgba(9,14,11,.6) 0%,rgba(9,14,11,.16) 38%,transparent 60%)!important}
+@media(max-width:860px){body[data-page="home"] .hero-film::after{background:linear-gradient(0deg,rgba(9,14,11,.88) 0%,rgba(9,14,11,.7) 42%,rgba(9,14,11,.22) 66%,transparent 84%)!important}}
 }
