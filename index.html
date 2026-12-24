@@ -40,10 +40,10 @@
 <meta name="geo.placename" content="Tanzania">
 <meta name="ICBM" content="-6.369028, 34.888822">
 <!-- ── end SEO signals ── -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,700;1,9..144,900&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/enkiama.css">
+<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+  <style>@layer enk-premium;</style>
+<link rel="stylesheet" href="assets/css/enkiama.css">
 <!-- ── structured data + hreflang ── -->
 <script type="application/ld+json">
 {
@@ -1620,6 +1620,7 @@ body[data-page="home"] .lp-welcome-photo img{
 }
 </style>
 
+<link rel="stylesheet" href="assets/css/home-premium.css">
 </head>
 <body data-page="home" class="tw:bg-enkiama-white tw:text-enkiama-ink tw:font-enkiama-sans">
 <!-- ENKIAMA_HEADER_START -->
@@ -1842,7 +1843,7 @@ body[data-page="home"] .lp-welcome-photo img{
 <main id="main">
 <!-- ── HERO ── -->
 <section class="hero tw:relative tw:flex tw:items-end tw:overflow-hidden" id="home">
-  <div class="hero-film tw:absolute tw:inset-0"><div class="ph-frame ph-graded" id="heroFrame" style="--crop:62% 56%;--crop-wide:62% 58%;--crop-tablet:60% 56%;--crop-mobile:56% 54%;--crop-scale-wide:1.035;--crop-scale-tablet:1.025;--crop-scale-mobile:1.015;"><img class="ph-loaded" src="assets/images/hero-dawn.webp" alt="Elephants beneath an acacia at golden hour in Tanzania" fetchpriority="high" loading="eager" decoding="async"><div class="ph-grade"></div><div class="hero-scrim"></div></div></div>
+  <div class="hero-film tw:absolute tw:inset-0"><div class="ph-frame ph-graded" id="heroFrame" style="--crop:62% 56%;--crop-wide:62% 58%;--crop-tablet:60% 56%;--crop-mobile:56% 54%;--crop-scale-wide:1.035;--crop-scale-tablet:1.025;--crop-scale-mobile:1.015;"><img class="ph-loaded" src="assets/images/hero-serengeti.webp" srcset="assets/images/hero-serengeti-1100.webp 1100w, assets/images/hero-serengeti.webp 1600w" sizes="(max-width:700px) 150vw, 100vw" alt="The sun setting behind an acacia on the Serengeti plain" fetchpriority="high" loading="eager" decoding="async"><div class="ph-grade"></div><div class="hero-scrim"></div></div></div>
 
   <div class="hero-content tw:relative tw:z-[3]">
     <p class="eye hero-eye" id="hEye">
@@ -1913,8 +1914,6 @@ body[data-page="home"] .lp-welcome-photo img{
       <div class="world-panel w1 tw:grid">
         <div class="wp-text">
           <div class="wp-inner tw:relative">
-            <div class="wp-world-meta"><span>01 / 06</span><span>Northern highlands</span></div>
-            <div class="wp-tag">Trekking &amp; highland culture</div>
             <div class="wp-name">The<br>mountains</div>
             <span class="wp-sw">Mlima: Kilimanjaro and the northern highlands</span>
             <p class="wp-desc">Kilimanjaro, Mount Meru and the highland country around them. Trekking routes, Chagga communities, coffee farms, volcanic soils and cooler mountain landscapes that can sit naturally before or after safari.</p><div class="wp-facts"><span><b>5,895 m</b>Kilimanjaro</span><span><b>Highlands</b>Chagga country</span><span><b>Best fit</b>Trek + safari</span></div>
@@ -1922,21 +1921,17 @@ body[data-page="home"] .lp-welcome-photo img{
         </div>
         <div class="wp-photo tw:relative tw:overflow-hidden">
           <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 46%;--crop-wide:50% 48%;--crop-tablet:50% 46%;--crop-mobile:52% 44%;--crop-scale-wide:1.015;"><img class="ph-loaded" src="assets/images/kilimanjaro.jpg" loading="lazy" decoding="async" alt="Kilimanjaro rising above the Tanzanian highlands"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-tag">5,895m</span>
           <span class="wp-photo-note">Kilimanjaro &middot; northern highlands</span>
         </div>
       </div>
 
       <div class="world-panel w2 tw:grid">
         <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 52%;--crop-wide:50% 56%;--crop-tablet:50% 54%;--crop-mobile:52% 50%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/serengeti.jpg" loading="lazy" decoding="async" alt="Serengeti landscape at golden hour"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-tag">The great migration</span>
-          <span class="wp-photo-note">Serengeti &middot; northern corridor</span>
+          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 52%;--crop-wide:50% 56%;--crop-tablet:50% 54%;--crop-mobile:52% 50%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/images/hero-dawn.webp" loading="lazy" decoding="async" alt="Elephants beneath an acacia"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
+          <span class="wp-photo-note">Elephants under an acacia</span>
         </div>
         <div class="wp-text">
           <div class="wp-inner tw:relative">
-            <div class="wp-world-meta"><span>02 / 06</span><span>Northern plains</span></div>
-            <div class="wp-tag">Wildlife &middot; Safari &middot; Open plain</div>
             <div class="wp-name">The<br>savannas</div>
             <span class="wp-sw">Nyika: Serengeti, Tarangire and the open plains</span>
             <p class="wp-desc">The Serengeti and Tarangire offer very different safari rhythms. One follows migration and huge open plains; the other is shaped by elephants, baobabs and seasonal water. The route changes with the month, wildlife movement and the pace your group wants.</p><div class="wp-facts"><span><b>Serengeti</b>Migration plains</span><span><b>Tarangire</b>Elephants + baobabs</span><span><b>Season-led</b>Route by month</span></div>
@@ -1947,8 +1942,6 @@ body[data-page="home"] .lp-welcome-photo img{
       <div class="world-panel w3 tw:grid">
         <div class="wp-text">
           <div class="wp-inner tw:relative">
-            <div class="wp-world-meta"><span>03 / 06</span><span>Crater highlands</span></div>
-            <div class="wp-tag">Wildlife &middot; Geology &middot; Ancient world</div>
             <div class="wp-name">The<br>craters</div>
             <span class="wp-sw">Bonde: Ngorongoro and volcanic country</span>
             <p class="wp-desc">A collapsed volcano with a dense concentration of wildlife, alkaline lakes and steep forested walls. The crater can be a focused day inside a longer northern route, timed around the descent, crowd levels and where you travel next.</p><div class="wp-facts"><span><b>600 m</b>Crater walls</span><span><b>Wildlife</b>Dense year-round</span><span><b>Timing</b>Early descent</span></div>
@@ -1956,21 +1949,17 @@ body[data-page="home"] .lp-welcome-photo img{
         </div>
         <div class="wp-photo tw:relative tw:overflow-hidden">
           <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 55%;--crop-wide:50% 58%;--crop-tablet:50% 56%;--crop-mobile:52% 52%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/images/ngorongoro.webp" loading="lazy" decoding="async" alt="Wildlife on the floor of the Ngorongoro Crater"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-tag">600m deep</span>
           <span class="wp-photo-note">Ngorongoro &middot; crater floor</span>
         </div>
       </div>
 
       <div class="world-panel w4 tw:grid">
         <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 91%;--crop-wide:50% 84%;--crop-tablet:50% 78%;--crop-mobile:50% 72%;--crop-scale-wide:1.025;"><img class="ph-loaded" src="assets/images/maasai.jpg" loading="lazy" decoding="async" alt="Maasai walking along the Ngorongoro highlands"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-tag">Ukarimu</span>
-          <span class="wp-photo-note">Maasai &middot; Chagga &middot; Swahili coast</span>
+          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 91%;--crop-wide:50% 84%;--crop-tablet:50% 78%;--crop-mobile:50% 72%;--crop-scale-wide:1.025;"><img class="ph-loaded" src="assets/images/maasai.jpg" loading="lazy" decoding="async" alt="Maasai men around an evening fire"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
+          <span class="wp-photo-note">Evening fire, Maasai country</span>
         </div>
         <div class="wp-text">
           <div class="wp-inner tw:relative">
-            <div class="wp-world-meta"><span>04 / 06</span><span>People &amp; place</span></div>
-            <div class="wp-tag">Culture &middot; Homestays &middot; Nightlife</div>
             <div class="wp-name">The<br>culture</div>
             <span class="wp-sw">Utamaduni: local life between the landmarks</span>
             <p class="wp-desc">Moshi and Arusha after dark. Chagga farms on Kilimanjaro&rsquo;s lower slopes. Maasai communities around the highlands. Local food, markets and everyday places between the headline destinations. These experiences are built through introductions and context, not staged as a separate &ldquo;cultural stop.&rdquo;</p><div class="wp-facts"><span><b>Arusha</b>City + gateway</span><span><b>Highlands</b>Chagga + Maasai</span><span><b>Approach</b>Introductions, not shows</span></div>
@@ -1982,8 +1971,6 @@ body[data-page="home"] .lp-welcome-photo img{
       <div class="world-panel w5 tw:grid">
         <div class="wp-text">
           <div class="wp-inner tw:relative">
-            <div class="wp-world-meta"><span>05 / 06</span><span>Volcanic north</span></div>
-            <div class="wp-tag">Rift Valley &middot; Volcano &middot; Soda lake</div>
             <div class="wp-name">The<br>Rift Valley</div>
             <span class="wp-sw">Bonde la Ufa: Natron and the volcanic north</span>
             <p class="wp-desc">North of Ngorongoro, the land opens into escarpments, alkaline lakes and volcanic country. Lake Natron sits beneath Ol Doinyo Lengai. It is a harder, quieter landscape and one of the strongest ways to extend the northern circuit beyond the familiar park sequence.</p>
@@ -1992,7 +1979,6 @@ body[data-page="home"] .lp-welcome-photo img{
         </div>
         <div class="wp-photo tw:relative tw:overflow-hidden">
           <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 55%;--crop-wide:50% 59%;--crop-tablet:50% 56%;--crop-mobile:50% 52%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/images/great-rift.jpg" loading="lazy" decoding="async" alt="Great Rift Valley landscape in northern Tanzania"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-tag">Volcanic north</span>
           <span class="wp-photo-note">Great Rift &middot; northern Tanzania</span>
         </div>
       </div>
@@ -2000,8 +1986,6 @@ body[data-page="home"] .lp-welcome-photo img{
 <div class="world-panel w6 tw:grid">
         <div class="wp-text">
           <div class="wp-inner tw:relative">
-            <div class="wp-world-meta"><span>06 / 06</span><span>Indian Ocean</span></div>
-            <div class="wp-tag">Coast &middot; Ocean &middot; Stone Town</div>
             <div class="wp-name">The<br>coast</div>
             <span class="wp-sw">Pwani: Zanzibar, Pemba and the Swahili coast</span>
             <p class="wp-desc">Zanzibar and Pemba add a different pace to a mainland journey: reef, warm water, Swahili food and Stone Town&rsquo;s layered history. The coast can be a few quiet days at the end, or a substantial part of the journey in its own right.</p><div class="wp-facts"><span><b>Zanzibar</b>Coast + Stone Town</span><span><b>Pemba</b>Quieter island</span><span><b>Rhythm</b>Slow finish or full stay</span></div>
@@ -2009,25 +1993,12 @@ body[data-page="home"] .lp-welcome-photo img{
         </div>
         <div class="wp-photo tw:relative tw:overflow-hidden">
           <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 58%;--crop-wide:50% 61%;--crop-tablet:50% 58%;--crop-mobile:50% 54%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/zanzibar.jpg" loading="lazy" decoding="async" alt="Sunset on the Zanzibar coast"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-tag">Indian Ocean</span>
           <span class="wp-photo-note">Zanzibar &middot; Pemba &middot; Stone Town</span>
         </div>
       </div>
 
     </div>
 
-    <div class="worlds-nav tw:grid">
-      <button class="wn-btn active" data-w="0" aria-label="Show Mountains"><span>01</span>Mountains</button>
-      <button class="wn-btn" data-w="1" aria-label="Show Savannas"><span>02</span>Savannas</button>
-      <button class="wn-btn" data-w="2" aria-label="Show Craters"><span>03</span>Craters</button>
-      <button class="wn-btn" data-w="3" aria-label="Show Culture"><span>04</span>Culture</button>
-      <button class="wn-btn" data-w="4" aria-label="Show Rift Valley"><span>05</span>Rift Valley</button>
-      <button class="wn-btn" data-w="5" aria-label="Show Coast"><span>06</span>Coast</button>
-      <div class="wn-arrows">
-        <button class="wn-arr" id="wPrev" aria-label="Previous world">&larr;</button>
-        <button class="wn-arr" id="wNext" aria-label="Next world">&rarr;</button>
-      </div>
-    </div>
   </div>
 
   <div class="worlds-note">
@@ -2045,71 +2016,42 @@ body[data-page="home"] .lp-welcome-photo img{
 
 <section class="lp-archive tw:relative tw:bg-enkiama-paper tw:text-enkiama-ink" id="archive">
   <div class="lp-section-head lp-section-head--route tw:grid">
-    <div>
-      <p class="lp-kicker">Illustrative northern route</p>
-      <h2 class="lp-section-title reveal">Kilimanjaro to Ngorongoro,<br>via Natron and the <em>Serengeti.</em></h2>
-    </div>
-    <p class="lp-section-copy reveal">This 12-day example shows how mountain country, Arusha, Tarangire, the volcanic Rift, Serengeti and Ngorongoro can connect without reducing the journey to a park-to-park circuit.</p>
+    <h2 class="lp-section-title">Kilimanjaro to Ngorongoro,<br>via Natron and the <em>Serengeti.</em></h2>
+    <p class="lp-section-copy">An example of how we compose a route: twelve days in July, by private vehicle. The land falls more than five kilometres and climbs again, and every stop earns its place in that line.</p>
   </div>
 
-  <div class="lp-journey-stack tw:grid reveal">
-    <figure class="lp-photo lp-journey-main" data-lp-media style="--lp-pos:50% 52%;--lp-pos-wide:50% 58%;--lp-pos-tablet:50% 56%;--lp-pos-mobile:52% 52%;--lp-scale-wide:1.02;--lp-mask:var(--lp-white);">
-      <img src="assets/serengeti.jpg" loading="lazy" decoding="async" alt="Serengeti landscape at sunset">
-      <figcaption>Serengeti · golden hour</figcaption>
-    </figure>
-
-    <div class="lp-journey-routeplate">
-      <div class="lp-route-head"><span>Northern Tanzania</span><strong>Illustrative route</strong></div>
-      <div class="lp-route-mini tw:grid" aria-label="Northern Tanzania route">
-        <div><i></i><span>Kilimanjaro</span></div>
-        <div><i></i><span>Arusha</span></div>
-        <div><i></i><span>Tarangire</span></div>
-        <div><i></i><span>Ol Doinyo Lengai<small>Lake Natron</small></span></div>
-        <div><i></i><span>Serengeti</span></div>
-        <div><i></i><span>Ngorongoro</span></div>
+  <div class="rl" id="routeLine">
+    <div class="rl-stage">
+      <div class="rl-photos">
+        <img src="assets/images/kilimanjaro.jpg" alt="Kilimanjaro above the cloud line" style="object-position:50% 60%" loading="lazy" decoding="async" class="on">
+        <img src="assets/images/arusha.jpg" alt="Arusha with Mount Meru behind the city" style="object-position:50% 40%" loading="lazy" decoding="async">
+        <img src="assets/images/tarangire.jpg" alt="Elephants in the shade of an acacia in Tarangire" style="object-position:50% 100%" loading="lazy" decoding="async">
+        <img src="assets/images/great-rift.jpg" alt="Flamingos on a soda lake beneath the Rift escarpment" style="object-position:50% 50%" loading="lazy" decoding="async">
+        <img src="assets/images/serengeti.jpg" alt="A leopard resting along a branch" style="object-position:60% 22%" loading="lazy" decoding="async">
+        <img src="assets/images/ngorongoro.webp" alt="Wildebeest on the floor of the Ngorongoro Crater" style="object-position:50% 88%" loading="lazy" decoding="async">
       </div>
-      <div class="lp-route-facts tw:grid">
-        <span><small>Month</small><b>July</b></span>
-        <span><small>Length</small><b>12 days</b></span>
-        <span><small>Ground</small><b>Private vehicle</b></span>
-        <span><small>Extension</small><b>Rift Valley</b></span>
+      <svg class="rl-land" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="rl-fill" d="M0.0,365.0L5.6,348.9L11.2,332.8L16.8,317.0L22.4,300.8L28.0,287.0L33.0,264.6L38.0,242.4L43.0,224.6L48.0,201.3L53.0,178.0L58.0,158.3L63.0,145.0L68.0,131.3L73.0,121.8L78.0,107.6L84.0,104.0L90.0,100.2L97.0,105.3L104.0,108.4L110.0,129.5L116.0,150.6L122.0,174.1L128.0,193.4L133.3,214.0L138.7,233.3L144.0,250.2L149.3,270.3L154.7,292.3L160.0,310.4L165.0,322.0L170.0,337.5L175.0,348.4L180.0,363.2L185.0,376.5L190.0,385.8L195.0,400.1L200.0,408.2L205.0,415.0L210.0,418.8L215.0,426.1L220.0,435.4L225.0,441.4L230.0,440.3L235.0,443.7L240.0,445.4L245.0,449.6L250.0,448.3L255.0,450.8L260.0,450.2L265.0,449.6L270.0,450.6L275.0,453.9L280.0,454.5L285.0,456.2L290.0,457.0L295.0,457.8L300.0,456.3L305.0,457.4L310.0,457.2L315.0,461.1L320.0,460.2L325.0,463.5L330.0,465.6L335.0,465.4L340.0,468.2L345.0,469.9L350.0,469.5L355.0,469.7L360.0,469.2L365.0,472.3L370.0,469.2L375.0,473.8L380.0,471.5L385.0,471.8L390.0,475.7L395.0,472.9L400.0,474.2L405.0,474.5L410.0,473.0L415.0,474.3L420.0,473.0L425.0,471.2L430.0,466.8L435.0,468.7L440.0,465.5L445.0,464.1L450.0,465.6L455.4,464.2L460.9,467.6L466.3,469.0L471.7,469.8L477.1,470.1L482.6,473.8L488.0,472.6L494.0,476.8L500.0,486.4L506.0,496.0L512.0,500.7L517.5,502.9L523.0,505.8L528.5,510.3L534.0,511.6L540.0,512.0L546.0,512.1L552.0,512.4L557.0,511.7L562.0,511.4L567.0,510.0L572.0,510.1L578.0,496.2L584.0,482.6L590.0,468.7L596.0,454.7L601.0,437.5L606.0,419.4L611.0,400.5L616.0,380.6L623.0,356.4L630.0,333.8L633.5,329.4L637.0,329.1L641.5,336.0L646.0,340.0L652.0,364.5L658.0,383.3L664.0,407.9L669.2,410.9L674.4,419.0L679.6,428.7L684.8,434.8L690.0,438.3L695.0,437.1L700.0,439.0L705.0,439.6L710.0,441.5L715.0,438.5L720.0,442.4L725.0,440.7L730.0,440.8L735.0,439.5L740.0,442.6L745.0,440.4L750.0,439.8L755.0,441.2L760.0,441.8L765.0,440.4L770.0,442.6L775.0,440.5L780.0,440.7L785.0,437.0L790.0,438.4L795.0,437.2L800.0,436.8L805.4,433.1L810.9,429.5L816.3,423.2L821.7,419.0L827.1,413.0L832.6,407.8L838.0,407.1L844.0,403.3L850.0,395.5L856.0,386.5L862.0,382.2L868.0,382.4L874.0,379.8L879.0,396.3L884.0,411.8L888.5,417.0L893.0,426.2L898.7,424.7L904.3,426.6L910.0,427.4L915.0,427.3L920.0,427.7L925.0,428.4L930.0,426.6L936.5,419.4L943.0,410.2L948.5,394.3L954.0,380.6L960.0,378.3L966.0,378.9L972.0,377.5L977.6,377.4L983.2,379.9L988.8,383.3L994.4,385.9L1000.0,387.6L1000,600L0,600Z"/>
+        <path class="rl-ridge" d="M0.0,365.0L5.6,348.9L11.2,332.8L16.8,317.0L22.4,300.8L28.0,287.0L33.0,264.6L38.0,242.4L43.0,224.6L48.0,201.3L53.0,178.0L58.0,158.3L63.0,145.0L68.0,131.3L73.0,121.8L78.0,107.6L84.0,104.0L90.0,100.2L97.0,105.3L104.0,108.4L110.0,129.5L116.0,150.6L122.0,174.1L128.0,193.4L133.3,214.0L138.7,233.3L144.0,250.2L149.3,270.3L154.7,292.3L160.0,310.4L165.0,322.0L170.0,337.5L175.0,348.4L180.0,363.2L185.0,376.5L190.0,385.8L195.0,400.1L200.0,408.2L205.0,415.0L210.0,418.8L215.0,426.1L220.0,435.4L225.0,441.4L230.0,440.3L235.0,443.7L240.0,445.4L245.0,449.6L250.0,448.3L255.0,450.8L260.0,450.2L265.0,449.6L270.0,450.6L275.0,453.9L280.0,454.5L285.0,456.2L290.0,457.0L295.0,457.8L300.0,456.3L305.0,457.4L310.0,457.2L315.0,461.1L320.0,460.2L325.0,463.5L330.0,465.6L335.0,465.4L340.0,468.2L345.0,469.9L350.0,469.5L355.0,469.7L360.0,469.2L365.0,472.3L370.0,469.2L375.0,473.8L380.0,471.5L385.0,471.8L390.0,475.7L395.0,472.9L400.0,474.2L405.0,474.5L410.0,473.0L415.0,474.3L420.0,473.0L425.0,471.2L430.0,466.8L435.0,468.7L440.0,465.5L445.0,464.1L450.0,465.6L455.4,464.2L460.9,467.6L466.3,469.0L471.7,469.8L477.1,470.1L482.6,473.8L488.0,472.6L494.0,476.8L500.0,486.4L506.0,496.0L512.0,500.7L517.5,502.9L523.0,505.8L528.5,510.3L534.0,511.6L540.0,512.0L546.0,512.1L552.0,512.4L557.0,511.7L562.0,511.4L567.0,510.0L572.0,510.1L578.0,496.2L584.0,482.6L590.0,468.7L596.0,454.7L601.0,437.5L606.0,419.4L611.0,400.5L616.0,380.6L623.0,356.4L630.0,333.8L633.5,329.4L637.0,329.1L641.5,336.0L646.0,340.0L652.0,364.5L658.0,383.3L664.0,407.9L669.2,410.9L674.4,419.0L679.6,428.7L684.8,434.8L690.0,438.3L695.0,437.1L700.0,439.0L705.0,439.6L710.0,441.5L715.0,438.5L720.0,442.4L725.0,440.7L730.0,440.8L735.0,439.5L740.0,442.6L745.0,440.4L750.0,439.8L755.0,441.2L760.0,441.8L765.0,440.4L770.0,442.6L775.0,440.5L780.0,440.7L785.0,437.0L790.0,438.4L795.0,437.2L800.0,436.8L805.4,433.1L810.9,429.5L816.3,423.2L821.7,419.0L827.1,413.0L832.6,407.8L838.0,407.1L844.0,403.3L850.0,395.5L856.0,386.5L862.0,382.2L868.0,382.4L874.0,379.8L879.0,396.3L884.0,411.8L888.5,417.0L893.0,426.2L898.7,424.7L904.3,426.6L910.0,427.4L915.0,427.3L920.0,427.7L925.0,428.4L930.0,426.6L936.5,419.4L943.0,410.2L948.5,394.3L954.0,380.6L960.0,378.3L966.0,378.9L972.0,377.5L977.6,377.4L983.2,379.9L988.8,383.3L994.4,385.9L1000.0,387.6" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="rl-stops" role="group" aria-label="Stops on the route">
+        <button type="button" class="rl-stop on" style="left:9.0%;--ridge:16.70%" aria-pressed="true" aria-controls="rl-note-0"><span class="rl-pin" aria-hidden="true"></span><span class="rl-label">Kilimanjaro</span></button>
+        <button type="button" class="rl-stop" style="left:25.5%;--ridge:75.13%" aria-pressed="false" aria-controls="rl-note-1"><span class="rl-pin" aria-hidden="true"></span><span class="rl-label">Arusha</span></button>
+        <button type="button" class="rl-stop" style="left:40.0%;--ridge:79.03%" aria-pressed="false" aria-controls="rl-note-2"><span class="rl-pin" aria-hidden="true"></span><span class="rl-label">Tarangire</span></button>
+        <button type="button" class="rl-stop" style="left:55.2%;--ridge:85.40%" aria-pressed="false" aria-controls="rl-note-3"><span class="rl-pin" aria-hidden="true"></span><span class="rl-label">Lake Natron</span></button>
+        <button type="button" class="rl-stop" style="left:76.0%;--ridge:73.64%" aria-pressed="false" aria-controls="rl-note-4"><span class="rl-pin" aria-hidden="true"></span><span class="rl-label">Serengeti</span></button>
+        <button type="button" class="rl-stop" style="left:91.0%;--ridge:71.23%" aria-pressed="false" aria-controls="rl-note-5"><span class="rl-pin" aria-hidden="true"></span><span class="rl-label">Ngorongoro</span></button>
       </div>
     </div>
-
-    <figure class="lp-photo lp-journey-inset" data-lp-media style="--lp-pos:50% 55%;--lp-pos-wide:50% 59%;--lp-pos-tablet:50% 56%;--lp-pos-mobile:52% 52%;--lp-scale-wide:1.02;--lp-mask:var(--lp-bone);">
-      <img src="assets/images/great-rift.jpg" loading="lazy" decoding="async" alt="Great Rift Valley landscape in northern Tanzania">
-      <figcaption>Rift Valley · northern Tanzania</figcaption>
-    </figure>
-
-    <figure class="lp-photo lp-journey-detail" data-lp-media style="--lp-pos:50% 55%;--lp-mask:var(--lp-bone);">
-      <img src="assets/images/ngorongoro.webp" loading="lazy" decoding="async" alt="Wildlife across the Ngorongoro crater floor">
-      <figcaption>Ngorongoro · crater floor</figcaption>
-    </figure>
-  </div>
-
-  <div class="lp-journey-decisions reveal">
-    <div class="lp-decision-head">
-      <span>Why this sequence</span>
-      <strong>Route logic</strong>
-    </div>
-    <div class="lp-decision-row tw:grid">
-      <span class="lp-decision-no">01</span>
-      <span class="lp-decision-leg">Kilimanjaro → Arusha</span>
-      <strong>Open in the highlands.</strong>
-      <p>Kilimanjaro country and Arusha create a softer arrival before the longer wildlife section begins.</p>
-    </div>
-    <div class="lp-decision-row tw:grid">
-      <span class="lp-decision-no">02</span>
-      <span class="lp-decision-leg">Tarangire → Natron</span>
-      <strong>Break the park sequence.</strong>
-      <p>Natron and Lengai change both terrain and pace before the route enters the Serengeti.</p>
-    </div>
-    <div class="lp-decision-row tw:grid">
-      <span class="lp-decision-no">03</span>
-      <span class="lp-decision-leg">Serengeti → Ngorongoro</span>
-      <strong>End in the crater highlands.</strong>
-      <p>Serengeti comes first; Ngorongoro closes the wildlife section in a completely different landscape.</p>
-    </div>
+    <ol class="rl-notes" aria-live="polite">
+      <li id="rl-note-0" class="on"><h3>Kilimanjaro</h3><p class="rl-alt"><b>5,895 m</b> summit</p><p class="rl-why">Begin in the highlands. Cooler air and coffee country make a softer arrival before the long wildlife days.</p></li>
+      <li id="rl-note-1"><h3>Arusha</h3><p class="rl-alt"><b>1,400 m</b> city</p><p class="rl-why">A working city under Mount Meru, and the practical start of the road west.</p></li>
+      <li id="rl-note-2"><h3>Tarangire</h3><p class="rl-alt"><b>1,100 m</b> park</p><p class="rl-why">Elephants and baobabs. The first full wildlife day belongs here, while everything is still new.</p></li>
+      <li id="rl-note-3"><h3>Lake Natron</h3><p class="rl-alt"><b>610 m</b> lake shore</p><p class="rl-why">The lowest point of the route, beneath the volcano Ol Doinyo Lengai. It breaks the park-to-park sequence with a different country altogether.</p></li>
+      <li id="rl-note-4"><h3>Serengeti</h3><p class="rl-alt"><b>1,500 m</b> central plains</p><p class="rl-why">Back up onto the open plain. Here the route stops moving, because time matters more than distance.</p></li>
+      <li id="rl-note-5"><h3>Ngorongoro</h3><p class="rl-alt"><b>1,700 m</b> crater floor</p><p class="rl-why">The road climbs to the rim, then drops about 600 metres to the floor. It closes the journey in a landscape unlike the rest.</p></li>
+    </ol>
+    <p class="rl-scale">Choose a point on the line. Heights are to scale; distances are not.</p>
   </div>
 </section>
 
@@ -2134,7 +2076,7 @@ body[data-page="home"] .lp-welcome-photo img{
         <div class="lp-ledger-row tw:grid"><span>01</span><strong>The route</strong><em>Sequence, pace, transfers and private vehicle where relevant</em></div>
         <div class="lp-ledger-row tw:grid"><span>02</span><strong>The people</strong><em>Guides, hosts and specialists relevant to the route</em></div>
         <div class="lp-ledger-row tw:grid"><span>03</span><strong>The stays</strong><em>Accommodation chosen for place, rhythm and budget</em></div>
-        <div class="lp-ledger-row tw:grid"><span>04</span><strong>The cost</strong><em>Inclusions and total price before you commit</em></div>
+        <div class="lp-ledger-row tw:grid"><span>04</span><strong>The cost</strong><em>Everything included, and the total, before you commit. Accommodation, flights and length move it most.</em></div>
       </aside>
     </div>
   </div>
@@ -2157,13 +2099,13 @@ body[data-page="home"] .lp-welcome-photo img{
       </figure>
 
       <figure class="lp-photo lp-stay-context lp-stay-plain" data-lp-media style="--lp-pos:50% 54%;--lp-pos-wide:50% 58%;--lp-pos-tablet:50% 55%;--lp-pos-mobile:52% 52%;--lp-scale-wide:1.02;--lp-mask:var(--lp-bone);">
-        <img src="assets/serengeti.jpg" loading="lazy" decoding="async" alt="Serengeti landscape at sunset">
-        <figcaption>Setting · the plain</figcaption>
+        <img src="assets/images/night-sky.jpg" loading="lazy" decoding="async" alt="Tented camp beneath the Milky Way">
+        <figcaption>Night, far from any town</figcaption>
       </figure>
 
       <figure class="lp-photo lp-stay-context lp-stay-coast" data-lp-media style="--lp-pos:50% 54%;--lp-pos-wide:50% 58%;--lp-pos-tablet:50% 55%;--lp-pos-mobile:50% 52%;--lp-scale-wide:1.02;--lp-mask:var(--lp-paper);">
-        <img src="assets/zanzibar.jpg" loading="lazy" decoding="async" alt="Sunset on the Zanzibar coast">
-        <figcaption>Setting · the coast</figcaption>
+        <img src="assets/images/camp-arrival.jpg" loading="lazy" decoding="async" alt="Guests arriving at a camp at sunset">
+        <figcaption>Arriving at the end of the road</figcaption>
       </figure>
 
       <div class="lp-stay-criteria tw:grid">
@@ -2193,13 +2135,13 @@ body[data-page="home"] .lp-welcome-photo img{
 
     <div class="lp-network-stage tw:grid reveal">
       <figure class="lp-photo lp-network-main" data-lp-media style="--lp-pos:50% 50%;--lp-pos-wide:50% 52%;--lp-pos-tablet:50% 50%;--lp-pos-mobile:50% 48%;--lp-mask:var(--lp-paper);">
-        <img src="assets/images/kibosho-family.jpg" loading="lazy" decoding="async" alt="A gathering in the Kilimanjaro foothills">
-        <figcaption>Kilimanjaro foothills · local hospitality</figcaption>
+        <img src="assets/images/culture-table.jpg" loading="lazy" decoding="async" alt="A host serving lunch to guests in the Kilimanjaro foothills">
+        <figcaption>Lunch in the Kilimanjaro foothills</figcaption>
       </figure>
 
       <figure class="lp-photo lp-network-inset" data-lp-media style="--lp-pos:50% 100%;--lp-pos-wide:50% 84%;--lp-pos-tablet:50% 78%;--lp-pos-mobile:50% 70%;--lp-scale-wide:1.025;--lp-mask:var(--lp-bone);">
-        <img src="assets/images/maasai.jpg" loading="lazy" decoding="async" alt="Maasai walking along the Ngorongoro highlands">
-        <figcaption>Ngorongoro highlands</figcaption>
+        <img src="assets/images/stonetown.jpg" loading="lazy" decoding="async" alt="A narrow street of carved doors in Stone Town">
+        <figcaption>Stone Town, Zanzibar</figcaption>
       </figure>
 
       <div class="lp-network-notes tw:grid">
@@ -2252,32 +2194,6 @@ body[data-page="home"] .lp-welcome-photo img{
   </div>
 </section>
 
-<section class="lp-practical tw:relative tw:bg-enkiama-white tw:text-enkiama-ink">
-  <div class="lp-practical-inner">
-    <div class="lp-practical-head tw:grid">
-      <h2 class="reveal">Before you commit,<br>the plan is <em>clear.</em></h2>
-      <p class="reveal">Timing, budget and the shape of the journey are discussed before the proposal is finalised.</p>
-    </div>
-    <div class="lp-practical-grid tw:grid">
-      <div class="lp-practical-item reveal">
-        <div class="ey">Timing</div>
-        <h3>Your best travel window.</h3>
-        <p>Wildlife, weather, availability and route pace change with the month.</p>
-      </div>
-      <div class="lp-practical-item reveal">
-        <div class="ey">Budget</div>
-        <h3>What changes the cost.</h3>
-        <p>Accommodation, flights, private vehicles and duration move the total most.</p>
-      </div>
-      <div class="lp-practical-item reveal">
-        <div class="ey">Inclusions</div>
-        <h3>What is covered.</h3>
-        <p>The proposal states the stays, transport, guiding, activities and exclusions before you commit.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ── CTA ── -->
 <!-- THE SEASON — what is happening in Tanzania today -->
 <section class="lp-season-note tw:grid tw:bg-enkiama-bone tw:text-enkiama-ink" id="season">
@@ -2300,49 +2216,13 @@ body[data-page="home"] .lp-welcome-photo img{
   </div>
 </section>
 
-<!-- EXPLORE FURTHER -->
-<section class="lp-more tw:relative tw:bg-enkiama-paper tw:text-enkiama-ink">
-  <div class="lp-more-head tw:grid reveal">
-    <p class="lp-kicker">Continue exploring</p>
-    <h2>Continue from here.<br><em>Choose a direction.</em></h2>
-  </div>
-  <div class="lp-more-index">
-    <a href="kilimanjaro.html" class="lp-more-item reveal">
-      <div><small>Mountain</small><strong>Kilimanjaro on foot</strong><p>Routes, pace and acclimatisation.</p></div>
-      <span class="lp-more-arrow">&rarr;</span>
-    </a>
-    <a href="companions.html" class="lp-more-item reveal">
-      <div><small>Shared journeys</small><strong>Companions</strong><p>Small-group departures.</p></div>
-      <span class="lp-more-arrow">&rarr;</span>
-    </a>
-    <a href="why.html" class="lp-more-item reveal">
-      <div><small>Enkiama</small><strong>Who we are</strong><p>Our roots and approach.</p></div>
-      <span class="lp-more-arrow">&rarr;</span>
-    </a>
-  </div>
-</section>
-
-<section class="lp-final-photo tw:bg-enkiama-paper" aria-label="Southern Tanzania">
-  <a href="nyerere.html" class="lp-final-photo-link em-media em-veil em-safe-left tw:relative tw:block tw:overflow-hidden">
-    <figure class="lp-photo" data-lp-media style="--lp-pos:50% 56%;--lp-pos-wide:50% 61%;--lp-pos-tablet:50% 58%;--lp-pos-mobile:50% 54%;--lp-scale-wide:1.02;--lp-mask:var(--lp-paper);">
-      <img src="assets/images/nyerere.jpg" loading="lazy" decoding="async" alt="Boat safari on the Rufiji River in Nyerere National Park">
-      <figcaption>Nyerere · Rufiji River · Southern Tanzania</figcaption>
-    </figure>
-    <div class="lp-final-photo-copy em-copy">
-      <span>South</span>
-      <strong>Nyerere</strong>
-      <small>Rufiji River · wildlife by boat and road</small>
-    </div>
-  </a>
-</section>
-
 <section class="cta-wrap tw:bg-enkiama-bone-deep tw:text-enkiama-ink" id="contact">
   <div class="cta-main tw:grid">
     <div class="cta-l">
       <div class="cta-l-in">
         <p class="eye">Karibu</p>
         <div class="rafiki-hed">Begin a<br><em>conversation.</em></div>
-        <p class="dim">WhatsApp or email is enough. A rough month and a little context are all we need to start.</p>
+        <p class="dim">A rough month and a little context are all we need to start.</p>
       </div>
     </div>
 
@@ -2356,10 +2236,10 @@ body[data-page="home"] .lp-welcome-photo img{
         <span class="cta-method-arrow">&rarr;</span>
       </a>
 
-      <a href="https://wa.me/34659447627" target="_blank" rel="noopener" class="cta-method">
-        <span class="cta-lbl">WhatsApp</span>
-        <span class="cta-method-main">+34 659 447 627</span>
-        <span class="cta-method-note">For dates, context or a longer introduction.</span>
+      <a href="begin.html" class="cta-method">
+        <span class="cta-lbl">Write</span>
+        <span class="cta-method-main">Send us a note</span>
+        <span class="cta-method-note">For dates, context or a longer introduction. We reply by email or WhatsApp.</span>
         <span class="cta-method-arrow">&rarr;</span>
       </a>
 
@@ -2622,6 +2502,7 @@ body[data-page="home"] .lp-welcome-photo img{
 })();
 </script>
 <script src="assets/js/enkiama.js" defer></script>
+<script src="assets/js/route-line.js" defer></script>
 <script>
 /* ── what is actually happening in Tanzania this month ── */
 (function(){

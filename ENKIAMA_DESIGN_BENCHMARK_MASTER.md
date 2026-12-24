@@ -529,7 +529,7 @@ Future threads must update this table when a substantial design milestone is com
 
 | Area | Current direction | Next quality gate |
 |---|---|---|
-| Home | Immersive vertical narrative | Live visual + performance audit |
+| Home | Altitude route line as the one signature; quiet type, 13px text floor, one photograph per idea (`assets/css/home-premium.css`) | Replace placeholder and generic imagery with original Enkiama photography |
 | Journeys | Strong editorial architecture | Image/crop consistency |
 | Journey detail | Field-dossier direction | Live responsive review |
 | Why / How | Credible institutional copy | Visual restraint review |
