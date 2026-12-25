@@ -27,9 +27,9 @@ const pages = {
     headline: '.c-title',
   },
   'compose.html': {
-    hero: '.compose-cover',
-    copy: '.compose-cover__copy',
-    headline: '.compose-cover__title',
+    hero: '.tc-stage',
+    copy: '.tc-copy',
+    headline: '.tc-title',
   },
   'society-and-culture.html': {
     hero: '.culture-hero',

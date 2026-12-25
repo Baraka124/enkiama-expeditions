@@ -75,7 +75,7 @@ REQUIRED_DESIGN_MARKERS = {
 
     # Conversion and Phase 8 utility treatments.
     "begin.html": ('id="begin-conversion-v2"', 'class="lf-thanks lf-thanks--editorial"'),
-    "compose.html": ('id="compose-conversion-v2"', 'id="compose-conversion-v3"'),
+    "compose.html": ('id="tcLetter"', 'assets/js/trip-engine.js'),
     "privacy.html": ('id="phase8-pv-document"',),
     "terms.html": ('id="phase8-tm-document"', 'id="phase8-terms-process"'),
     "barua.html": ('id="phase8-barua"',),
