@@ -72,6 +72,6 @@
   html.gz-printing .gz-page{box-shadow:none;margin:0;padding:0;font-size:11pt}
   html.gz-printing .gz-head{font-size:40pt;min-height:0}html.gz-printing .gz-mast strong{font-size:88pt}
   html.gz-printing .gz-small{grid-template-columns:repeat(4,1fr)}html.gz-printing .gz-foot{grid-template-columns:repeat(2,1fr)}
-  html.gz-printing .gz-page{font-size:9.6pt}html.gz-printing .gz-film video{aspect-ratio:16/9}html.gz-printing .gz-fig{margin:.5rem 0;padding:.3rem 0}html.gz-printing .gz-fig svg{height:3.9cm}html.gz-printing .gz-small svg{max-width:2.6cm;margin-bottom:.2rem}html.gz-printing .gz-foot{margin-top:.5rem;padding-top:.4rem}html.gz-printing .gz-mast strong{font-size:70pt}html.gz-printing .gz-spread{grid-template-columns:1.72fr 1fr}
-  @page{size:A4;margin:14mm}
+  html.gz-printing .gz-page{font-size:9.6pt}html.gz-printing .gz-film video{aspect-ratio:16/9}html.gz-printing .gz-fig{margin:.5rem 0;padding:.3rem 0}html.gz-printing .gz-fig svg{height:2.9cm}html.gz-printing .gz-film figcaption{display:none}html.gz-printing .gz-small h4,html.gz-printing .gz-foot h4{font-size:12.5pt}html.gz-printing .gz-small svg{max-width:2.6cm;margin-bottom:.2rem}html.gz-printing .gz-foot{margin-top:.5rem;padding-top:.4rem}html.gz-printing .gz-mast strong{font-size:70pt}html.gz-printing .gz-spread{grid-template-columns:1.72fr 1fr}
+  @page{size:A4;margin:11mm}
 }
