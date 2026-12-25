@@ -33,3 +33,15 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await expect(menu.locator('.mn-begin')).toHaveCSS('color', 'rgb(250, 248, 242)');
   });
 }
+
+test('keyboard focus reaches the menu even when it is slow to appear', async ({ page }) => {
+  await page.goto('/begin.html');
+  await page.addStyleTag({ content: '#ehOverlay{transition:none!important}#ehOverlay.late{visibility:hidden!important}' });
+  await page.evaluate(() => {
+    const ov = document.getElementById('ehOverlay');
+    ov.classList.add('late');
+    document.getElementById('ehTrigger').addEventListener('click', () => setTimeout(() => ov.classList.remove('late'), 450));
+  });
+  await page.locator('#ehTrigger').click();
+  await expect(page.locator('#ehClose')).toBeFocused();
+});
