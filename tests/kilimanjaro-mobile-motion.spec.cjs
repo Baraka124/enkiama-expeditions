@@ -4,7 +4,12 @@ test.describe('Phase 29B · Kilimanjaro mobile and motion stability', () => {
   test('small scroll jitter does not oscillate the reading header', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/kilimanjaro.html?route=machame#routes', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(180);
+    // The page jumps to #routes once fonts and layout settle; measure only after it has landed.
+    await page.waitForLoadState('load');
+    await expect.poll(async () => {
+      const a = await page.evaluate(() => scrollY); await page.waitForTimeout(250);
+      return a > 400 && a === await page.evaluate(() => scrollY);
+    }).toBe(true);
 
     // Direct hash landings intentionally keep the reading header visible until
     // real user intent is detected. Release that landing lock before testing
