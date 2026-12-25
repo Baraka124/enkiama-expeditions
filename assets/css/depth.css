@@ -9,7 +9,7 @@
   [class$="__top"]>span:last-child:not(:first-child){max-width:9.5em}
   .ar-stay{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0 2.5rem!important}
 }
-section article>[class$="-kicker"],.ar-links a>span{display:block!important;margin-bottom:.35rem}
+section :is([id$="Activities"],[id$="Access"],[id$="Modes"]) article>[class$="-kicker"],.ar-links a>span{display:block!important;margin-bottom:.35rem}
 .ar-stay .ar-card{display:block!important}.ar-stay .ar-card h3{margin:.5rem 0!important}
 }
 @layer enk-premium{
