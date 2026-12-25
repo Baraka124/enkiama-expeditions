@@ -1,0 +1,85 @@
+/* Homepage first screen: Kilimanjaro at first light, with the country's name
+   rising behind it. Three layers share one measure (--w, the photograph's width):
+   sky, word, mountain. --sy is where the summit sits on the screen. */
+.hk{--w:max(100vw,90svh);--sy:40svh;--fs:min(26.4vw,50svh);--pad:clamp(1.35rem,5vw,5rem);
+  position:relative;height:100svh;min-height:600px;max-height:1500px;overflow:hidden;background:#1a3a33;color:#f4eddf;isolation:isolate}
+.hk-sky,.hk-rock{position:absolute;left:calc(50% - var(--w)*.5);width:var(--w);max-width:none;height:auto;display:block}
+.hk-sky{z-index:0;top:calc(var(--sy) - var(--w)*.537)}
+.hk-dusk{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#1c3325 0%,rgba(36,60,50,.84) 13%,rgba(112,88,62,.46) 31%,rgba(214,150,84,.3) 46%,rgba(232,170,104,.24) 62%,transparent 80%)}
+.hk-h{margin:0;font:400 1em/1 'Fraunces',serif;color:inherit}
+.hk-word{position:absolute;z-index:2;left:0;right:0;top:calc(var(--sy) + var(--fs)*.2 - var(--fs)*.97);text-align:center;font:400 var(--fs)/1.2 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.045em;margin:0;white-space:nowrap;color:#fbf3e2;user-select:none}
+.hk-word>span{display:inline-block;animation:hk-rise 1.9s cubic-bezier(.16,.8,.24,1) .1s both}
+.hk-rock{filter:contrast(1.1) brightness(1.07);z-index:3;top:calc(var(--sy) - var(--w)*.0026)}
+.hk-ground{position:absolute;inset:auto 0 0;height:44%;z-index:4;background:linear-gradient(0deg,rgba(17,34,27,.95) 0%,rgba(18,38,31,.82) 38%,rgba(20,44,37,.3) 70%,transparent 100%)}
+.hk-foot{position:absolute;z-index:5;inset:auto 0 0;padding:0 var(--pad) clamp(1.6rem,4.4svh,3.2rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,6vw,7rem);align-items:end;pointer-events:none}
+.hk-foot>*{pointer-events:auto}
+.hk-line{display:block;font:400 clamp(32px,3.9vw,66px)/1.04 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.02em;max-width:11em;text-wrap:balance}
+.hk-letter{margin:0;font:400 clamp(19px,1.62vw,27px)/1.55 'Instrument Sans',sans-serif}
+.hk-letter p{margin:0;max-width:29em;text-wrap:balance}
+.hk-pick{position:relative;display:inline-block;white-space:nowrap;color:#e6cf9f;border-bottom:1.5px solid rgba(230,207,159,.55);line-height:1.3;transition:border-color .2s}
+.hk-hold{white-space:nowrap}
+.hk-pick:hover{border-color:#e6cf9f}
+.hk-pick select{position:absolute;inset:-.35em 0;width:100%;height:calc(100% + .7em);opacity:0;cursor:pointer;font-size:16px;appearance:none;border:0}
+.hk-pick select option{color:#0f1712;background:#fffdf8}
+.hk-pick:focus-within{outline:2px solid #f4eddf;outline-offset:4px}
+.hk-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.9rem;margin-top:clamp(1rem,2.2svh,1.6rem)}
+.hk-go{min-height:54px;padding:0 1.7rem;border:0;background:#f4eddf;color:#14261c;font:500 17px/1 'Instrument Sans',sans-serif;cursor:pointer;transition:background .2s}
+.hk-go:hover{background:#fffdf8}
+.hk-alt{display:inline-flex;align-items:center;min-height:44px;font:400 16px/1.3 'Instrument Sans',sans-serif;color:#f4eddf;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.hk :is(.hk-go,.hk-alt):focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+@keyframes hk-rise{from{transform:translateY(62%)}to{transform:none}}
+/* Scrolling sets the word behind the mountain again */
+@supports(animation-timeline:scroll()){
+  .hk-word{animation:hk-set linear both;animation-timeline:scroll(root);animation-range:0 90svh}
+  .hk-sky{animation:hk-lag linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+}
+@keyframes hk-set{to{transform:translateY(calc(var(--fs)*1.05))}}
+@keyframes hk-lag{to{transform:translateY(14svh)}}
+@media(max-width:860px){
+  .hk{--sy:30svh;--w:max(150vw,92svh);--fs:min(27.5vw,30svh)}
+  .hk-sky,.hk-rock{left:calc(50% - var(--w)*.56)}
+  .hk-ground{height:60%}
+  .hk-foot{grid-template-columns:1fr;gap:clamp(1rem,2.6svh,1.7rem)}
+  .hk-line{font-size:clamp(34px,10vw,60px)}
+  .hk-letter{font-size:clamp(18px,4.9vw,24px)}
+  .hk-go{width:100%}
+}
+@media(max-height:620px) and (min-width:861px){.hk{--sy:36svh;--fs:min(20vw,42svh)}}
+@media(prefers-reduced-motion:reduce){.hk-word,.hk-word>span,.hk-sky{animation:none}}
+
+/* ── Five worlds: full-screen scenes that slide over one another ── */
+body[data-page="home"] #worlds.wd-chapter{background:#12211a!important;color:#f4eddf!important;overflow:visible!important;padding:0!important}
+.wd-intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.6rem clamp(2rem,6vw,7rem);align-items:end;padding:clamp(5rem,10vw,9.5rem) clamp(1.35rem,5vw,5rem) clamp(3rem,5vw,5rem)}
+body[data-page="home"] #worlds .wd-intro h2{margin:0;max-width:13em;font:400 clamp(36px,5vw,80px)/1.04 'Fraunces',serif!important;letter-spacing:-.022em!important;color:#f4eddf!important;text-wrap:balance}
+.wd-intro p{margin:0;font:400 17px/1.65 'Instrument Sans',sans-serif;color:rgba(244,237,223,.84)}
+.wd-chapter a{color:inherit}
+.wd-intro a{white-space:nowrap;text-underline-offset:.3em;text-decoration-thickness:1px}
+.wd{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;background:#12211a}
+.wd>img{position:absolute;top:0;left:0;width:100%;height:var(--h,100%);object-fit:cover;object-position:var(--crop)}
+.wd::after{content:"";position:absolute;inset:0;--b:calc(100% - var(--h,100%));background:linear-gradient(0deg,#12211a var(--b),rgba(14,26,20,.72) calc(var(--b) + 13%),rgba(12,22,17,.2) calc(var(--b) + 34%),transparent calc(var(--b) + 50%))}
+.wd-text{position:absolute;z-index:1;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1rem clamp(2rem,6vw,7rem);align-items:end;padding:0 clamp(1.35rem,5vw,5rem) clamp(2rem,5svh,3.6rem)}
+.wd h3{margin:0;font:400 clamp(54px,9.4vw,168px)/.92 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.035em;color:#fbf3e2}
+.wd h3 span{display:block;margin-bottom:.5em;font:400 clamp(20px,1.9vw,32px)/1.2 'Fraunces',serif;letter-spacing:-.005em;color:#e6cf9f;text-shadow:0 1px 14px rgba(8,16,12,.7)}
+.wd h3{display:flex;flex-direction:column-reverse}
+.wd-text p{margin:0;font:400 clamp(17px,1.25vw,20px)/1.55 'Instrument Sans',sans-serif;color:#f4eddf;max-width:34em}
+.wd-text .wd-go{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin-top:.5rem}
+.wd-go a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.wd-go a:hover,.wd-intro a:hover{color:#e6cf9f}
+.wd-chapter a:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+.wd-chapter .lp-country-index{position:relative;z-index:1;background:#12211a}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .wd>img{animation:wd-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}}
+@keyframes wd-in{from{transform:translateY(-16%) scale(1.08)}to{transform:none}}
+@media(max-width:860px){
+  .wd-intro,.wd-text{grid-template-columns:1fr}
+  .wd{--h:74%!important}
+  .wd>img{object-position:var(--crop-m)}
+  .wd h3{font-size:clamp(52px,16.5vw,110px)}
+}
+@media(max-height:560px){.wd{position:relative}}
+/* first cascade layer: outranks the older measure and spacing rules */
+@layer enk-premium{
+body[data-page="home"] #worlds .wd-intro{max-width:none!important;width:auto!important}
+body[data-page="home"] #worlds .wd-intro p{max-width:34em!important}
+}

@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 const pages = {
   'index.html': {
-    hero: '.hero',
-    copy: '.hero-content',
-    headline: '.hero-hed',
+    hero: '#home',
+    copy: '.hk-letter',
+    headline: '.hk-line',
   },
   'journeys.html': {
     hero: '.ph',
@@ -102,8 +102,7 @@ for (const viewport of viewports) {
           };
 
           const masthead = document.querySelector('#ehBar');
-          const heroImage = document.querySelector('#heroFrame img');
-          const worldImages = [...document.querySelectorAll('#worlds .wp-photo-film img')];
+          const worldImages = [...document.querySelectorAll('#worlds .wd > img')];
 
           return {
             innerWidth: window.innerWidth,
@@ -114,7 +113,6 @@ for (const viewport of viewports) {
             headline: rect(headlineEl),
             headlineFontSize: headlineEl ? parseFloat(getComputedStyle(headlineEl).fontSize) : 0,
             masthead: rect(masthead),
-            heroObjectPosition: heroImage ? getComputedStyle(heroImage).objectPosition : null,
             worldObjectPositions: worldImages.map(img => getComputedStyle(img).objectPosition),
           };
         }, selectors);
@@ -177,19 +175,14 @@ for (const viewport of viewports) {
           expect(
             metrics.copy.width,
             `Home hero reading field becomes too wide at ${viewport.name}`
-          ).toBeLessThanOrEqual(620);
-
-          expect(
-            metrics.heroObjectPosition,
-            `Home hero should resolve the wide editorial focal crop at ${viewport.name}`
-          ).toBe('62% 58%');
+          ).toBeLessThanOrEqual(1000);
 
           expect(
             metrics.worldObjectPositions,
-            `All Six Worlds images should resolve at ${viewport.name}`
-          ).toHaveLength(6);
+            `All five world scenes should resolve at ${viewport.name}`
+          ).toHaveLength(5);
           for (const position of metrics.worldObjectPositions) {
-            expect(position, `Six Worlds image fell back to an undefined crop at ${viewport.name}`).not.toBe('');
+            expect(position, `World scene fell back to an undefined crop at ${viewport.name}`).not.toBe('');
           }
 
           const masthead = page.locator('#ehBar');

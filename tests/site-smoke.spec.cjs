@@ -181,7 +181,8 @@ for (const viewport of viewports) {
           ).toBeGreaterThanOrEqual(-4);
         }
 
-        if (viewport.width <= 640 && metrics.h1FontSize) {
+        // Home is the exception: its H1 is the country's name set as an image, checked in home-hero.spec.cjs.
+        if (path !== 'index.html' && viewport.width <= 640 && metrics.h1FontSize) {
           expect(
             metrics.h1FontSize,
             `${path} mobile H1 exceeds the Enkiama typography ceiling`
@@ -375,71 +376,15 @@ for (const viewport of viewports) {
 
         if (path === 'index.html') {
           const hero = await page.evaluate(() => {
-            const content = document.querySelector('.hero-content');
-            const headline = document.querySelector('.hero-hed');
-            const actions = document.querySelector('.hero-acts');
-            const primary = document.querySelector('.hero-acts .btn-primary');
-            const secondary = document.querySelector('.hero-acts .btn-ghost');
-            if (!content || !headline || !actions || !primary || !secondary) return null;
-            const cr = content.getBoundingClientRect();
-            const hr = headline.getBoundingClientRect();
-            return {
-              contentWidth: cr.width,
-              contentLeft: cr.left,
-              contentRight: cr.right,
-              headlineWidth: hr.width,
-              headlineFontSize: parseFloat(getComputedStyle(headline).fontSize),
-              primaryText: primary.textContent.trim(),
-              primaryHref: primary.getAttribute('href'),
-              secondaryText: secondary.textContent.trim(),
-              secondaryHref: secondary.getAttribute('href'),
-            };
+            const box = q => { const r = document.querySelector(q).getBoundingClientRect(); return { left:r.left, right:r.right, top:r.top, bottom:r.bottom }; };
+            return { word:box('.hk-word > span'), line:box('.hk-line'), letter:box('.hk-letter'), go:box('.hk-go'), hero:box('#home'), bar:box('#ehBar') };
           });
-          expect(hero, 'Homepage editorial hero should exist').not.toBeNull();
-          expect(hero.contentRight, 'Hero reading field should remain inside the viewport').toBeLessThanOrEqual(metrics.innerWidth + 4);
-          expect(hero.contentLeft, 'Hero reading field should remain inside the viewport').toBeGreaterThanOrEqual(-4);
-          expect(hero.headlineWidth, 'Hero headline should not occupy the full viewport').toBeLessThanOrEqual(metrics.innerWidth * 0.72);
-          expect(hero.primaryText, 'Hero primary action should lead to journey planning').toBe('Begin a journey');
-          expect(hero.primaryHref, 'Hero primary action should point to begin.html').toBe('begin.html');
-          expect(hero.secondaryHref, 'Hero secondary action should remain the Tanzania exploration route').toBe('#worlds');
-
-          const heroReadability = await page.evaluate(() => {
-            const heroEl = document.querySelector('.hero');
-            const content = document.querySelector('.hero-content');
-            const eye = document.querySelector('.hero-eye');
-            const heading = document.querySelector('.hero-hed');
-            const sub = document.querySelector('.hero-sub');
-            const secondary = document.querySelector('.hero-acts .btn-ghost');
-            if (!heroEl || !content || !eye || !heading || !sub || !secondary) return null;
-            const style = el => getComputedStyle(el);
-            const rect = el => {
-              const r = el.getBoundingClientRect();
-              return { left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, height:r.height };
-            };
-            const pseudo = getComputedStyle(content, '::before');
-            return {
-              heroAlignItems: style(heroEl).alignItems,
-              content: rect(content),
-              eyeColor: style(eye).color,
-              headingColor: style(heading).color,
-              subColor: style(sub).color,
-              secondaryColor: style(secondary).color,
-              veilBackground: pseudo.backgroundImage,
-              veilContent: pseudo.content,
-            };
-          });
-          expect(heroReadability, 'Homepage hero readability system should exist').not.toBeNull();
-          expect(heroReadability.heroAlignItems, 'Hero reading field must stay anchored to the editorial gutter').toBe('flex-start');
-          expect(heroReadability.veilContent, 'Hero should keep a local reading veil behind copy').not.toBe('none');
-          expect(heroReadability.veilBackground, 'Hero reading veil should remain present').not.toBe('none');
-
-          if (viewport.width >= 1000) {
-            expect(hero.contentWidth, 'Desktop hero reading field should remain editorially narrow').toBeLessThanOrEqual(620);
-            expect(hero.headlineFontSize, 'Desktop hero headline should respect the restrained type ceiling').toBeLessThanOrEqual(108);
+          for (const key of ['word', 'line', 'letter', 'go']) {
+            expect(hero[key].left, `Hero ${key} should stay inside the viewport`).toBeGreaterThanOrEqual(-4);
+            expect(hero[key].right, `Hero ${key} should stay inside the viewport`).toBeLessThanOrEqual(metrics.innerWidth + 4);
           }
-          if (viewport.width <= 520) {
-            expect(hero.headlineFontSize, 'Small-screen hero headline should remain compact').toBeLessThanOrEqual(58);
-          }
+          expect(hero.go.bottom, 'The first action should be reachable inside the hero').toBeLessThanOrEqual(hero.hero.bottom);
+          await expect(page.locator('.hk-alt')).toHaveAttribute('href', 'begin.html');
 
           // Home masthead should remain visually integrated with the hero until
           // the hero has actually left the active scene.
@@ -453,12 +398,12 @@ for (const viewport of viewports) {
           await expect(masthead, 'Home masthead should stay transparent during early hero scroll').not.toHaveClass(/scrolled/);
 
           await page.evaluate(() => {
-            const hero = document.querySelector('.hero');
+            const hero = document.querySelector('#home');
             const target = Math.max(0, (hero?.offsetTop || 0) + (hero?.offsetHeight || window.innerHeight) + 80);
             window.scrollTo(0, target);
           });
           await page.waitForFunction(() => {
-            const hero = document.querySelector('.hero');
+            const hero = document.querySelector('#home');
             return !!hero && window.scrollY > hero.offsetTop + hero.offsetHeight;
           });
           await page.waitForTimeout(80);
@@ -479,10 +424,10 @@ for (const viewport of viewports) {
           });
 
           const cropState = await page.evaluate(() => {
-            const heroImg = document.querySelector('#heroFrame img');
-            const worldImgs = [...document.querySelectorAll('#worlds .wp-photo-film img')];
+            const heroImg = document.querySelector('.hk-rock');
+            const worldImgs = [...document.querySelectorAll('#worlds .wd > img')];
             const editorialImg = document.querySelector('.lp-photo img');
-            if (!heroImg || worldImgs.length < 6 || !editorialImg) return null;
+            if (!heroImg || worldImgs.length < 5 || !editorialImg) return null;
             const read = el => {
               const s = getComputedStyle(el);
               return { position:s.objectPosition, scale:s.scale || 'none' };
@@ -494,10 +439,9 @@ for (const viewport of viewports) {
             };
           });
           expect(cropState, 'Responsive editorial crop system should resolve on Home imagery').not.toBeNull();
-          expect(cropState.hero.position, 'Hero must resolve an explicit focal crop').not.toBe('50% 50%');
-          expect(cropState.worlds, 'All Six Worlds images should resolve responsive focal crops').toHaveLength(6);
+          expect(cropState.worlds, 'All five world scenes should resolve responsive focal crops').toHaveLength(5);
           for (const crop of cropState.worlds) {
-            expect(crop.position, 'Each Six Worlds image should resolve an explicit focal crop').not.toBe('');
+            expect(crop.position, 'Each world scene should resolve an explicit focal crop').not.toBe('');
           }
           expect(cropState.editorial.position, 'Editorial photography must resolve an explicit focal crop').not.toBe('');
 

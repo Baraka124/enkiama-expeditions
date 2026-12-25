@@ -1622,6 +1622,7 @@ body[data-page="home"] .lp-welcome-photo img{
 </style>
 
 <link rel="stylesheet" href="assets/css/home-premium.css">
+<link rel="stylesheet" href="assets/css/hero.css">
 </head>
 <body data-page="home" class="tw:bg-enkiama-white tw:text-enkiama-ink tw:font-enkiama-sans">
 <!-- ENKIAMA_HEADER_START -->
@@ -1764,25 +1765,18 @@ body[data-page="home"] .lp-welcome-photo img{
 <a href="#main" class="skip-link">Skip to content</a>
 <main id="main">
 <!-- ── HERO ── -->
-<section class="hero tw:relative tw:flex tw:items-end tw:overflow-hidden" id="home">
-  <div class="hero-film tw:absolute tw:inset-0"><div class="ph-frame ph-graded" id="heroFrame" style="--crop:62% 56%;--crop-wide:62% 58%;--crop-tablet:60% 56%;--crop-mobile:56% 54%;--crop-scale-wide:1.035;--crop-scale-tablet:1.025;--crop-scale-mobile:1.015;"><img class="ph-loaded" src="assets/images/hero-serengeti.webp" srcset="assets/images/hero-serengeti-1100.webp 1100w, assets/images/hero-serengeti.webp 1600w" sizes="(max-width:700px) 150vw, 100vw" alt="The sun setting behind an acacia on the Serengeti plain" fetchpriority="high" loading="eager" decoding="async"><div class="ph-grade"></div><div class="hero-scrim"></div></div></div>
-
-  <div class="hero-content tw:relative tw:z-[3]">
-    <p class="eye hero-eye" id="hEye">
-      Tanzania &nbsp;&middot;&nbsp; Private journeys shaped here
-    </p>
-    <h1 class="hero-hed" id="hHed">
-      <span class="hero-line">Tanzania already</span>
-      <span class="hero-line">knows how to</span>
-      <span class="hero-line">receive <em>you.</em></span>
-    </h1>
-    <p class="dim hero-sub" id="hSub">
-      Private journeys through Tanzania &mdash; shaped around season, distance, pace and the people travelling.
-    </p>
-    <div class="hero-acts tw:flex tw:flex-wrap tw:items-center" id="hActs">
-      <a href="begin.html" class="btn-primary">Begin a journey</a>
-      <a href="#worlds" class="btn-ghost">Explore Tanzania &rarr;</a>
-    </div>
+<section class="hk" id="home">
+  <img class="hk-sky" src="assets/images/hero-kilimanjaro-sky.webp" width="900" height="1190" alt="" decoding="async">
+  <div class="hk-dusk"></div>
+  <img class="hk-rock" src="assets/images/hero-kilimanjaro-2000.webp" srcset="assets/images/hero-kilimanjaro-1200.webp 1200w, assets/images/hero-kilimanjaro-2000.webp 2000w" sizes="(max-width:860px) 200vw, 100vw" width="2000" height="1575" alt="The snow summit of Kilimanjaro above a band of cloud at first light" fetchpriority="high" decoding="async">
+  <div class="hk-ground"></div>
+  <h1 class="hk-word" aria-label="Tanzania already knows how to receive you."><span>Tanzania</span></h1>
+  <div class="hk-foot">
+    <p class="hk-h hk-line" aria-hidden="true">already knows how to receive you.</p>
+    <form class="hk-letter" id="hkLetter" action="compose.html" aria-label="Start your journey">
+      <p>We are coming for <span class="hk-hold"><span class="hk-pick"><span>the wildlife</span><select id="hkPull" aria-label="What draws you"><option value="1" selected>the wildlife</option><option value="0">space and quiet</option><option value="2">the people</option><option value="3">a bit of everything</option></select></span>.</span> We have <span class="hk-hold"><span class="hk-pick"><span>two weeks</span><select id="hkTime" aria-label="How long"><option value="0">a week</option><option value="1">ten days</option><option value="2" selected>two weeks</option></select></span> in <span class="hk-pick"><span>September</span><select id="hkMonth" aria-label="Which month"><option value="0">any month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9" selected>September</option><option value="a">October</option><option value="b">November</option><option value="c">December</option></select></span>.</span></p>
+      <div class="hk-acts"><button class="hk-go" type="submit">Draw our journey</button><a class="hk-alt" href="begin.html">Or write to us</a></div>
+    </form>
   </div>
 </section>
 
@@ -1822,109 +1816,32 @@ body[data-page="home"] .lp-welcome-photo img{
 </section>
 
 <!-- ── SIX WORLDS ── -->
-<section id="worlds" class="tw:relative tw:overflow-hidden" role="region" aria-label="Six worlds of Tanzania">
-  <div class="worlds-intro">
-    <div class="worlds-intro-grid tw:grid">
-      <h2 class="worlds-hl reveal">One country.<br><em>Six ways into it.</em></h2>
-      <p class="worlds-intro-body reveal">Altitude, season, distance and landscape change Tanzania quickly. These six worlds are not a checklist; they are the building blocks of a route. Move through them to see what belongs together.</p>
-    </div>
+<section id="worlds" class="wd-chapter" aria-label="Beyond the mountain: five more worlds of Tanzania">
+  <div class="wd-intro">
+    <h2>The mountain, you have met.<br>Five more ways in.</h2>
+    <p>Altitude, season and distance change Tanzania quickly. Most private journeys join two or three of these. <a href="kilimanjaro.html">Stay with Kilimanjaro</a></p>
   </div>
-
-  <div class="worlds-track-wrap tw:relative">
-    <div class="worlds-track tw:flex" id="wTrack" tabindex="0" aria-label="Mountains, savannas, craters, culture, Rift Valley and coast">
-
-      <div class="world-panel w1 tw:grid">
-        <div class="wp-text">
-          <div class="wp-inner tw:relative">
-            <div class="wp-name">The<br>mountains</div>
-            <span class="wp-sw">Mlima: Kilimanjaro and the northern highlands</span>
-            <p class="wp-desc">Kilimanjaro, Mount Meru and the highland country around them. Trekking routes, Chagga communities, coffee farms, volcanic soils and cooler mountain landscapes that can sit naturally before or after safari.</p><div class="wp-facts"><span><b>5,895 m</b>Kilimanjaro</span><span><b>Highlands</b>Chagga country</span><span><b>Best fit</b>Trek + safari</span></div>
-          </div>
-        </div>
-        <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 46%;--crop-wide:50% 48%;--crop-tablet:50% 46%;--crop-mobile:52% 44%;--crop-scale-wide:1.015;"><img class="ph-loaded" src="assets/images/kilimanjaro.jpg" loading="lazy" decoding="async" alt="Kilimanjaro rising above the Tanzanian highlands"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-note">Kilimanjaro &middot; northern highlands</span>
-        </div>
-      </div>
-
-      <div class="world-panel w2 tw:grid">
-        <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 52%;--crop-wide:50% 56%;--crop-tablet:50% 54%;--crop-mobile:52% 50%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/images/hero-dawn.webp" loading="lazy" decoding="async" alt="Elephants beneath an acacia"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-note">Elephants under an acacia</span>
-        </div>
-        <div class="wp-text">
-          <div class="wp-inner tw:relative">
-            <div class="wp-name">The<br>savannas</div>
-            <span class="wp-sw">Nyika: Serengeti, Tarangire and the open plains</span>
-            <p class="wp-desc">The Serengeti and Tarangire offer very different safari rhythms. One follows migration and huge open plains; the other is shaped by elephants, baobabs and seasonal water. The route changes with the month, wildlife movement and the pace your group wants.</p><div class="wp-facts"><span><b>Serengeti</b>Migration plains</span><span><b>Tarangire</b>Elephants + baobabs</span><span><b>Season-led</b>Route by month</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="world-panel w3 tw:grid">
-        <div class="wp-text">
-          <div class="wp-inner tw:relative">
-            <div class="wp-name">The<br>craters</div>
-            <span class="wp-sw">Bonde: Ngorongoro and volcanic country</span>
-            <p class="wp-desc">A collapsed volcano with a dense concentration of wildlife, alkaline lakes and steep forested walls. The crater can be a focused day inside a longer northern route, timed around the descent, crowd levels and where you travel next.</p><div class="wp-facts"><span><b>600 m</b>Crater walls</span><span><b>Wildlife</b>Dense year-round</span><span><b>Timing</b>Early descent</span></div>
-          </div>
-        </div>
-        <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 55%;--crop-wide:50% 58%;--crop-tablet:50% 56%;--crop-mobile:52% 52%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/images/ngorongoro.webp" loading="lazy" decoding="async" alt="Wildlife on the floor of the Ngorongoro Crater"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-note">Ngorongoro &middot; crater floor</span>
-        </div>
-      </div>
-
-      <div class="world-panel w4 tw:grid">
-        <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 91%;--crop-wide:50% 84%;--crop-tablet:50% 78%;--crop-mobile:50% 72%;--crop-scale-wide:1.025;"><img class="ph-loaded" src="assets/images/maasai.jpg" loading="lazy" decoding="async" alt="Maasai men around an evening fire"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-note">Evening fire, Maasai country</span>
-        </div>
-        <div class="wp-text">
-          <div class="wp-inner tw:relative">
-            <div class="wp-name">The<br>culture</div>
-            <span class="wp-sw">Utamaduni: local life between the landmarks</span>
-            <p class="wp-desc">Moshi and Arusha after dark. Chagga farms on Kilimanjaro&rsquo;s lower slopes. Maasai communities around the highlands. Local food, markets and everyday places between the headline destinations. These experiences are built through introductions and context, not staged as a separate &ldquo;cultural stop.&rdquo;</p><div class="wp-facts"><span><b>Arusha</b>City + gateway</span><span><b>Highlands</b>Chagga + Maasai</span><span><b>Approach</b>Introductions, not shows</span></div>
-          </div>
-        </div>
-      </div>
-
-      
-      <div class="world-panel w5 tw:grid">
-        <div class="wp-text">
-          <div class="wp-inner tw:relative">
-            <div class="wp-name">The<br>Rift Valley</div>
-            <span class="wp-sw">Bonde la Ufa: Natron and the volcanic north</span>
-            <p class="wp-desc">North of Ngorongoro, the land opens into escarpments, alkaline lakes and volcanic country. Lake Natron sits beneath Ol Doinyo Lengai. It is a harder, quieter landscape and one of the strongest ways to extend the northern circuit beyond the familiar park sequence.</p>
-            <div class="wp-facts"><span><b>Natron</b>Soda lake</span><span><b>Lengai</b>Active volcano</span><span><b>Character</b>Remote + austere</span></div>
-          </div>
-        </div>
-        <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 55%;--crop-wide:50% 59%;--crop-tablet:50% 56%;--crop-mobile:50% 52%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/images/great-rift.jpg" loading="lazy" decoding="async" alt="Great Rift Valley landscape in northern Tanzania"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-note">Great Rift &middot; northern Tanzania</span>
-        </div>
-      </div>
-
-<div class="world-panel w6 tw:grid">
-        <div class="wp-text">
-          <div class="wp-inner tw:relative">
-            <div class="wp-name">The<br>coast</div>
-            <span class="wp-sw">Pwani: Zanzibar, Pemba and the Swahili coast</span>
-            <p class="wp-desc">Zanzibar and Pemba add a different pace to a mainland journey: reef, warm water, Swahili food and Stone Town&rsquo;s layered history. The coast can be a few quiet days at the end, or a substantial part of the journey in its own right.</p><div class="wp-facts"><span><b>Zanzibar</b>Coast + Stone Town</span><span><b>Pemba</b>Quieter island</span><span><b>Rhythm</b>Slow finish or full stay</span></div>
-          </div>
-        </div>
-        <div class="wp-photo tw:relative tw:overflow-hidden">
-          <div class="wp-photo-film"><div class="ph-frame ph-graded ph-reveal" style="--crop:50% 58%;--crop-wide:50% 61%;--crop-tablet:50% 58%;--crop-mobile:50% 54%;--crop-scale-wide:1.02;"><img class="ph-loaded" src="assets/zanzibar.jpg" loading="lazy" decoding="async" alt="Sunset on the Zanzibar coast"><div class="ph-grade"></div><div class="ph-scrim"></div></div><span class="wp-ph-hint"></span></div>
-          <span class="wp-photo-note">Zanzibar &middot; Pemba &middot; Stone Town</span>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="worlds-note">
-    <p>Most private journeys combine two or three of these worlds. Season, driving time, internal flights, group pace and budget decide what belongs together.</p>
+  <div class="wd-stack">
+    <article class="wd" id="world-savannas" style="--h:86%;--crop:50% 100%;--crop-m:62% 100%">
+      <img src="assets/images/worlds/savannas.webp" srcset="assets/images/worlds/savannas-1100.webp 1100w, assets/images/worlds/savannas.webp 2200w" sizes="(max-width:860px) 160vw, 100vw" width="2200" height="1469" loading="lazy" decoding="async" alt="Elephants in the shade of an acacia on the plains">
+      <div class="wd-text"><h3>The savannas <span lang="sw">Nyika</span></h3><div><p>The Serengeti follows the migration across open plains. Tarangire belongs to elephants, baobabs and one river.</p><p class="wd-go"><a href="serengeti.html">Serengeti</a> <a href="tarangire.html">Tarangire</a></p></div></div>
+    </article>
+    <article class="wd" id="world-craters" style="--h:90%;--crop:50% 78%;--crop-m:40% 100%">
+      <img src="assets/images/worlds/craters.webp" srcset="assets/images/worlds/craters-1100.webp 1100w, assets/images/worlds/craters.webp 1500w" sizes="(max-width:860px) 160vw, 100vw" width="1500" height="835" loading="lazy" decoding="async" alt="Wildebeest on the floor of the Ngorongoro Crater">
+      <div class="wd-text"><h3>The craters <span lang="sw">Bonde</span></h3><div><p>A collapsed volcano, six hundred metres deep, with wildlife on its floor all year.</p><p class="wd-go"><a href="ngorongoro.html">Ngorongoro</a></p></div></div>
+    </article>
+    <article class="wd" id="world-rift" style="--crop:50% 60%;--crop-m:50% 60%">
+      <img src="assets/images/worlds/rift.webp" srcset="assets/images/worlds/rift-1100.webp 1100w, assets/images/worlds/rift.webp 1476w" sizes="(max-width:860px) 160vw, 100vw" width="1476" height="828" loading="lazy" decoding="async" alt="Flamingos along a Rift Valley lake">
+      <div class="wd-text"><h3>The Rift Valley <span lang="sw">Bonde la Ufa</span></h3><div><p>Soda lakes, escarpments and an active volcano. A harder, quieter country north of Ngorongoro.</p><p class="wd-go"><a href="great-rift.html">The Great Rift</a></p></div></div>
+    </article>
+    <article class="wd" id="world-culture" style="--h:92%;--crop:50% 78%;--crop-m:44% 70%">
+      <img src="assets/images/worlds/culture.webp" srcset="assets/images/worlds/culture-1100.webp 1100w, assets/images/worlds/culture.webp 1672w" sizes="(max-width:860px) 160vw, 100vw" width="1672" height="941" loading="lazy" decoding="async" alt="Maasai men around an evening fire">
+      <div class="wd-text"><h3>The culture <span lang="sw">Utamaduni</span></h3><div><p>Chagga farms, Maasai country, Arusha after dark. You arrive by introduction, and nothing is staged for you.</p><p class="wd-go"><a href="society-and-culture.html">Society and culture</a></p></div></div>
+    </article>
+    <article class="wd" id="world-coast" style="--crop:50% 56%;--crop-m:62% 56%">
+      <img src="assets/images/worlds/coast.webp" srcset="assets/images/worlds/coast-1100.webp 1100w, assets/images/worlds/coast.webp 2200w" sizes="(max-width:860px) 160vw, 100vw" width="2200" height="1650" loading="lazy" decoding="async" alt="Boats at anchor off Zanzibar as the sun goes down">
+      <div class="wd-text"><h3>The coast <span lang="sw">Pwani</span></h3><div><p>Reef, warm water, Swahili food and Stone Town. A few slow days at the end, or a journey of its own.</p><p class="wd-go"><a href="zanzibar.html">Zanzibar</a> <a href="stonetown.html">Stone Town</a></p></div></div>
+    </article>
   </div>
 
   <div class="lp-country-index" aria-label="Tanzania by region">
@@ -2235,16 +2152,18 @@ body[data-page="home"] .lp-welcome-photo img{
 </footer>
 
 <script>
-/* ── HERO ASSEMBLY ── */
+/* ── HERO LETTER: three answers open a finished first journey ── */
 (function(){
-  const eye=document.getElementById('hEye');
-  const hed=document.getElementById('hHed');
-  const sub=document.getElementById('hSub');
-  const acts=document.getElementById('hActs');
-  setTimeout(()=>eye.classList.add('in'),20);
-  setTimeout(()=>hed.classList.add('in'),70);
-  setTimeout(()=>sub.classList.add('in'),130);
-  setTimeout(()=>acts.classList.add('in'),190);
+  const form=document.getElementById('hkLetter');
+  const picks=[...form.querySelectorAll('select')];
+  const show=p=>{p.previousElementSibling.textContent=p.options[p.selectedIndex].text;};
+  picks.forEach(p=>{p.addEventListener('change',()=>show(p));show(p);});
+  addEventListener('pageshow',()=>picks.forEach(show));
+  /* same code trip-engine.js reads: version, pull, time, month, then easy pace, ocean, two of us */
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    location.href='your-journey.html#1'+picks.map(p=>p.value).join('')+'100';
+  });
 })();
 
 /* ── SCROLL REVEALS ── */
