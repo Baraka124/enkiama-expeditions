@@ -529,7 +529,7 @@ Future threads must update this table when a substantial design milestone is com
 
 | Area | Current direction | Next quality gate |
 |---|---|---|
-| Home | Altitude route line as the one signature; quiet type, 13px text floor, one photograph per idea (`assets/css/home-premium.css`) | Replace placeholder and generic imagery with original Enkiama photography |
+| Home | Country name behind Kilimanjaro, five full-screen worlds, altitude route line, one day under a true sun, the year by month; quiet type, 13px text floor, one photograph per idea (`assets/css/hero.css`, `assets/js/home-chapters.js`) | Replace placeholder and generic imagery with original Enkiama photography |
 | Compose + Your journey | A letter written in six taps; the route draws itself; one private link holds the whole trip (`assets/js/trip-engine.js`, `trip-map.js`, `trip-journey.js`) | Real photographs for Lake Natron, Arusha and the Chagga slopes |
 | Journeys | Strong editorial architecture | Image/crop consistency |
 | Journey detail | Field-dossier direction | Live responsive review |

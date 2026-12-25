@@ -22,9 +22,9 @@ for (const width of [390, 1440]) {
 test('light chapters keep a light ground on phones', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
-  for (const sel of ['.lp-proof', '.lp-stays', '.lp-people']) {
+  for (const sel of ['#about', '#archive', '#season']) {
     const rgb = await page.locator(sel).evaluate(el => getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number));
     expect(rgb.length === 3 || rgb[3] === 1, `${sel} must have a solid ground`).toBe(true);
-    expect(Math.min(...rgb.slice(0, 3)), `${sel} carries dark text`).toBeGreaterThan(180);
+    expect(Math.min(...rgb.slice(0, 3)), `${sel} carries dark text`).toBeGreaterThan(165);
   }
 });

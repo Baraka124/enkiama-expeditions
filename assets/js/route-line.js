@@ -19,6 +19,21 @@
       e.preventDefault(); go((i+d+stops.length)%stops.length,true);
     });
   });
+  /* the line travels by itself once, until someone takes over */
+  var timer=0,touched=false;
+  function stop(){touched=true;clearInterval(timer);}
+  ['pointerdown','keydown'].forEach(function(t){root.addEventListener(t,stop);});
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var at=0,play=new IntersectionObserver(function(en){
+      clearInterval(timer);
+      if(touched||!en[0].isIntersecting) return;
+      timer=setInterval(function(){
+        if(at>=stops.length-1){stop();play.disconnect();return;}
+        go(++at);
+      },2600);
+    },{threshold:.55});
+    play.observe(root.querySelector('.rl-stage'));
+  }
   /* fetch the other photographs only once the section is near */
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){

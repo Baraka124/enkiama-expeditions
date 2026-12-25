@@ -4,9 +4,9 @@ const surfaces = [
   {
     path: 'index.html',
     headings: [
-      '.lp-proof h2',
-      '.lp-people h2',
-      '.lp-compose h2',
+      '#about h2',
+      '#archive h2',
+      '#season h2',
     ],
   },
   {
@@ -76,7 +76,7 @@ test('home anchor targets retain a safe landing offset', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
 
-  for (const id of ['archive', 'people', 'compose-preview']) {
+  for (const id of ['archive', 'season', 'contact']) {
     await page.evaluate(targetId => {
       document.getElementById(targetId).scrollIntoView({ block: 'start' });
     }, id);
@@ -87,18 +87,8 @@ test('home anchor targets retain a safe landing offset', async ({ page }) => {
   }
 });
 
-test('Experience View yields to reading and footer content', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
+test('Experience View stays reachable from the homepage without covering it', async ({ page }) => {
   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
-
-  const launcher = page.locator('.ev-launch');
-  await expect(launcher).toBeVisible();
-
-  await page.evaluate(() => window.scrollTo(0, 1100));
-  await page.waitForTimeout(100);
-  await expect(launcher).toHaveClass(/ev-quiet/);
-
-  await page.locator('footer').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(100);
-  await expect(launcher).toHaveClass(/ev-hidden/);
+  await expect(page.locator('.ev-launch')).toHaveCount(0);
+  await expect(page.locator('footer a[href="experience-view.html"]')).toBeVisible();
 });

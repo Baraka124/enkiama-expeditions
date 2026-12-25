@@ -426,16 +426,14 @@ for (const viewport of viewports) {
           const cropState = await page.evaluate(() => {
             const heroImg = document.querySelector('.hk-rock');
             const worldImgs = [...document.querySelectorAll('#worlds .wd > img')];
-            const editorialImg = document.querySelector('.lp-photo img');
-            if (!heroImg || worldImgs.length < 5 || !editorialImg) return null;
+            if (!heroImg || worldImgs.length < 5) return null;
             const read = el => {
               const s = getComputedStyle(el);
               return { position:s.objectPosition, scale:s.scale || 'none' };
             };
             return {
               hero:read(heroImg),
-              worlds:worldImgs.map(read),
-              editorial:read(editorialImg)
+              worlds:worldImgs.map(read)
             };
           });
           expect(cropState, 'Responsive editorial crop system should resolve on Home imagery').not.toBeNull();
@@ -443,24 +441,8 @@ for (const viewport of viewports) {
           for (const crop of cropState.worlds) {
             expect(crop.position, 'Each world scene should resolve an explicit focal crop').not.toBe('');
           }
-          expect(cropState.editorial.position, 'Editorial photography must resolve an explicit focal crop').not.toBe('');
 
-          const karibu = await page.evaluate(() => {
-            const stack = document.querySelector('.lp-welcome-stack');
-            const photo = document.querySelector('.lp-welcome-photo');
-            const plate = document.querySelector('.lp-welcome-plate');
-            if (!stack || !photo || !plate) return null;
-            return {
-              stackDisplay: getComputedStyle(stack).display,
-              photoPosition: getComputedStyle(photo).position,
-              platePosition: getComputedStyle(plate).position,
-            };
-          });
-          expect(karibu, 'Homepage Karibu composition should exist').not.toBeNull();
-
-          expect(karibu.stackDisplay, 'Karibu should use the protected reading-field grid').toBe('grid');
-          expect(karibu.photoPosition, 'Karibu media should remain in document flow').toBe('relative');
-          expect(karibu.platePosition, 'Karibu copy should remain in its protected editorial field').toBe('relative');
+          await expect(page.locator('#about h2')).toContainText('Karibu');
         }
 
         if (path === 'family.html') {
