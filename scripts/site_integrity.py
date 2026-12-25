@@ -39,7 +39,7 @@ SHARED_CHROME_EXEMPT = {
 # (style IDs / section classes), not editorial copy, so wording can evolve.
 REQUIRED_DESIGN_MARKERS = {
     # Phase 1/2 — homepage media hierarchy.
-    "index.html": ('id="phase1-media-karibu"', 'id="phase2-home-media-hierarchy"'),
+    "index.html": ('id="paper"', 'id="phase1-media-karibu"', 'id="phase2-home-media-hierarchy"'),
     "parks.html": ('id="phase1-parks-editorial"',),
     "companions.html": ('id="companions-editorial-recomposition"',),
 
@@ -62,11 +62,11 @@ REQUIRED_DESIGN_MARKERS = {
     "zanzibar.html": ('id="phase5-zanzibar"',),
 
     # Phase 6 — people, trust and editorial continuity.
-    "family.html": ('id="phase6-family"', 'class="family-continuity"'),
-    "how.html": ('id="phase6-how"', 'class="how-continuity"'),
-    "partners.html": ('id="phase6-partners"', 'class="partner-continuity"'),
+    "family.html": ('class="hs"', 'assets/css/house.css'),
+    "how.html": ('class="hs"', 'assets/css/house.css'),
+    "partners.html": ('class="hs"', 'assets/css/house.css'),
     "society-and-culture.html": ('id="phase6-culture"', 'class="culture-continuity"'),
-    "why.html": ('id="phase6-why"', 'class="w-continuity"'),
+    "why.html": ('class="hs"', 'assets/css/house.css'),
 
     # Phase 7 — client-facing dossier interfaces.
     "experience-view.html": ('id="phase7-experience-view"',),
@@ -83,12 +83,12 @@ REQUIRED_DESIGN_MARKERS = {
     "404.html": ('id="phase8-404"',),
 
     # Phase 15 — previously untouched public surfaces.
-    "stories.html": ('id="phase15-stories-editorial"',),
-    "reflections.html": ('id="phase15-reflections-editorial"',),
+    "stories.html": ('class="hs"', 'assets/css/house.css'),
+    "reflections.html": ('class="hs"', 'noindex'),
     "practical.html": ('id="phase15-practical-dossier"',),
     "faq.html": ('id="phase15-faq-index"',),
     "trip.html": ('id="phase15-trip-reader"',),
-    "notes.html": ('id="phase15-field-notes"',),
+    "notes.html": ('class="hs"', 'assets/css/house.css'),
 }
 
 class PageParser(HTMLParser):

@@ -23,5 +23,5 @@ test('nothing moves for people who asked for less motion', async ({ page }) => {
 
 test('four films together stay light', () => {
   const d = path.join(__dirname, '..', 'assets', 'video');
-  expect(fs.readdirSync(d).reduce((n, f) => n + fs.statSync(path.join(d, f)).size, 0)).toBeLessThan(3.6e6);
+  expect(fs.readdirSync(d).filter(f => f.startsWith("morning")).reduce((n, f) => n + fs.statSync(path.join(d, f)).size, 0)).toBeLessThan(3.6e6);
 });

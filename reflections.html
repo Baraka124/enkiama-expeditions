@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barua — Letters from those who went — Enkiama Tanzania</title>
-<meta name="description" content="Letters from travellers who have been to Tanzania with Enkiama — written the way you'd write to a friend who asked how it was.">
+<title>Letters from travellers — Enkiama</title>
+<meta name="description" content="Letters from travellers appear here only when they have really been written, with permission.">
 <link rel="stylesheet" href="assets/css/voice.css">
 <style>@layer enk-premium;</style>
 <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -186,7 +186,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:title" content="Letters from Those Who Went — Enkiama Tanzania">
-<meta property="og:description" content="Letters from travellers who have been to Tanzania with Enkiama — written the way you'd write to a friend who asked how it was.">
+<meta property="og:description" content="Letters from travellers appear here only when they have really been written, with permission.">
 <meta property="og:url" content="https://enkiama.com/reflections.html">
 <meta property="og:image" content="https://enkiama.com/assets/enkiama-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -194,7 +194,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <meta property="og:image:alt" content="Enkiama — Tanzania, curated">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Letters from Those Who Went — Enkiama Tanzania">
-<meta name="twitter:description" content="Letters from travellers who have been to Tanzania with Enkiama — written the way you'd write to a friend who asked how it was.">
+<meta name="twitter:description" content="Letters from travellers appear here only when they have really been written, with permission.">
 <meta name="twitter:image" content="https://enkiama.com/assets/enkiama-share.jpg">
 <script type="application/ld+json">
 {
@@ -315,6 +315,8 @@ body[data-page="reflections"] .r-modal-body{font-size:clamp(20px,2.1vw,29px);lin
 </style>
 <link rel="stylesheet" href="assets/css/talk.css">
 <script src="assets/js/talk.js" defer></script>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="assets/css/house.css">
 </head>
 <body data-page="reflections">
 <!-- ENKIAMA_HEADER_START -->
@@ -533,7 +535,7 @@ body.eh-locked{overflow:hidden;}
     </div>
   </div>
   <nav class="mn-rest" aria-label="More">
-    <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="reflections.html">Letters</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a>
+    <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a>
   </nav>
 </div>
 <script>
@@ -570,290 +572,11 @@ body.eh-locked{overflow:hidden;}
 
 <script src="assets/js/menu.js" defer></script>
 <!-- ENKIAMA_HEADER_END -->
-
-<div class="grain-layer"></div>
-<header class="r-head">
-  <p class="r-eyebrow">Barua &nbsp;&middot;&nbsp; traveller letters</p>
-  <h1 class="r-title">Letters from<br><em>those who went.</em></h1>
-  <p class="r-lede">First-person letters, kept close to the words in which they were written. Not journey analysis and not a ratings page.</p>
-  <div class="r-toggle">
-    <button id="tabLetters" class="active">Read the letters</button>
-    <button id="tabMap">Place them on the map</button>
-  </div>
-</header>
-
-<!-- ═══ MAP VIEW ═══ -->
-<div class="r-map-view hide" id="mapView">
-  <div class="r-map-wrap" id="rMapWrap">
-    <svg class="r-map" viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg">
-      <path class="r-country" d="M 140 190 L 420 150 L 700 140 L 830 220 L 870 360 L 780 500 L 600 570 L 400 590 L 240 550 L 150 420 L 120 300 Z"/>
-      <path class="r-route" id="rRoute" d="M 720 210 C 600 235, 500 215, 440 255 S 350 340, 320 380 S 400 470, 540 490 S 780 460, 810 400"/>
-      <!-- anchors: place + fragment; data-id maps to full letter -->
-      <g class="r-anchor" data-id="serengeti">
-        <circle class="r-anchor-ring" cx="440" cy="255" r="12"/>
-        <circle class="r-anchor-dot" cx="440" cy="255" r="4"/>
-        <text class="r-anchor-place" x="440" y="233" text-anchor="middle">Serengeti</text>
-        <text class="r-fragment" x="440" y="290" text-anchor="middle">&ldquo;no one said a word for an hour&rdquo;</text>
-      </g>
-      <g class="r-anchor" data-id="ngorongoro">
-        <circle class="r-anchor-ring" cx="320" cy="380" r="12"/>
-        <circle class="r-anchor-dot" cx="320" cy="380" r="4"/>
-        <text class="r-anchor-place" x="320" y="358" text-anchor="middle">Ngorongoro</text>
-        <text class="r-fragment" x="320" y="415" text-anchor="middle">&ldquo;the whole world, in one bowl&rdquo;</text>
-      </g>
-      <g class="r-anchor" data-id="kilimanjaro">
-        <circle class="r-anchor-ring" cx="720" cy="210" r="12"/>
-        <circle class="r-anchor-dot" cx="720" cy="210" r="4"/>
-        <text class="r-anchor-place" x="720" y="188" text-anchor="middle">Kilimanjaro</text>
-        <text class="r-fragment" x="720" y="245" text-anchor="middle">&ldquo;coffee, mist, and no hurry&rdquo;</text>
-      </g>
-      <g class="r-anchor" data-id="zanzibar">
-        <circle class="r-anchor-ring" cx="810" cy="400" r="12"/>
-        <circle class="r-anchor-dot" cx="810" cy="400" r="4"/>
-        <text class="r-anchor-place" x="810" y="378" text-anchor="middle">Zanzibar</text>
-        <text class="r-fragment" x="810" y="435" text-anchor="middle">&ldquo;the call to prayer, through stone&rdquo;</text>
-      </g>
-    </svg>
-    <p class="r-map-hint">Each place holds a letter. Touch one to read what someone carried home.</p>
-  </div>
-</div>
-
-<!-- ═══ LETTERS VIEW ═══ -->
-<div id="letterMapWrap" style="display:none"></div>
-<div class="r-letters show" id="lettersView">
-  <!-- rendered from the same data -->
-</div>
-
-<!-- invitation -->
-<div class="r-invite">
-  <p class="r-invite-txt">Every letter here began as a journey we were trusted to compose. If yours is still ahead of you, that is where we&rsquo;d begin.</p>
-  <p class="r-invite-note">These letters are shared with each traveller&rsquo;s blessing. We keep the collection small &mdash; a few, chosen with care, rather than many.</p>
-  <a class="r-back" href="index.html">&larr; Return to Enkiama</a>
-</div>
-
-<!-- modal -->
-<div class="r-modal" id="rModal" role="dialog" aria-modal="true">
-  <button class="r-modal-close" id="rModalClose"><span>Close</span><span class="x"></span></button>
-  <div class="r-modal-inner">
-    <p class="r-modal-kicker">A letter from</p>
-    <p class="r-modal-place" id="rModalPlace"></p>
-    <div class="r-modal-body" id="rModalBody"></div>
-    <p class="r-modal-attr" id="rModalAttr"></p>
-  </div>
-</div>
-
-<script>
-/* ─────────────────────────────────────────────
-   REFLECTIONS DATA
-   When Supabase is connected: replace this array with a fetch of
-   `approved` rows. Shape: {id, place, fragment, body:[paragraphs], attr}
-   ───────────────────────────────────────────── */
-var REFLECTIONS = [
-  {
-    id:'serengeti', place:'The northern Serengeti',
-    fragment:'no one said a word for an hour',
-    body:[
-      "I thought I was going to see animals. I came back having been somewhere quieter than I knew existed.",
-      "The morning the migration crossed the river, no one in our vehicle said a word for an hour. Our guide didn\u2019t narrate it. He just let it happen to us. I understood, watching him, that he had seen it five hundred times and it had never once become ordinary to him. That was the thing I brought home \u2014 not the crossing, but the way he still felt it."
-    ],
-    attr:'Marina \u00b7 Madrid \u00b7 after twelve days'
-  },
-  {
-    id:'ngorongoro', place:'Ngorongoro',
-    fragment:'the whole world, in one bowl',
-    body:[
-      "You descend through cloud and then the whole world is just\u2026 there. In one bowl. Lions, flamingos, an elephant older than any of us, all of it held inside the walls of a volcano that fell in on itself two million years ago.",
-      "I am not a person who cries at scenery. I cried at Ngorongoro. Quietly, so no one would see. I think our guide saw anyway, and had the grace to look the other way."
-    ],
-    attr:'A traveller \u00b7 after the crater'
-  },
-  {
-    id:'kilimanjaro', place:'The Kilimanjaro foothills',
-    fragment:'coffee, mist, and no hurry',
-    body:[
-      "We didn\u2019t climb it. We sat at its feet, on a coffee farm in the mist at 1,700 metres, and a family showed us how the beans they grow become the cup you drink.",
-      "There was no hurry to any of it. Pole pole, they kept saying \u2014 slowly, slowly. By the third day I had stopped reaching for my phone to photograph everything. I just drank the coffee. That, it turned out, was the whole point."
-    ],
-    attr:'Two travellers \u00b7 Kibosho'
-  },
-  {
-    id:'zanzibar', place:'Stone Town, Zanzibar',
-    fragment:'the call to prayer, through stone',
-    body:[
-      "Our guide stopped walking mid-sentence when the call to prayer began. We stood in a narrow alley in the old quarter while the sound moved through the stone and the last light fell across a carved wooden door she had just been telling us about.",
-      "She grew up on that street. Stone Town with someone who belongs to it is a completely different place. I have been a tourist in many cities. In Zanzibar, for a week, I was something closer to a guest."
-    ],
-    attr:'Patricia \u00b7 after the coast'
-  }
-];
-
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  /* draw route on view */
-  var route=document.getElementById('rRoute');
-  if(route){route.style.setProperty('--len', route.getTotalLength());}
-  var mapWrap=document.getElementById('rMapWrap');
-  if('IntersectionObserver' in window){
-    var mo=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){mapWrap.classList.add('drawn');mo.unobserve(mapWrap);}});},{threshold:0.3});
-    mo.observe(mapWrap);
-  } else { mapWrap.classList.add('drawn'); }
-
-  /* build a lookup */
-  var byId={};
-  function indexAll(){ byId={}; REFLECTIONS.forEach(function(r){byId[r.id]=r;}); }
-  indexAll();
-
-  /* ── real letters Baraka has approved join the anthology ──
-     Examples remain beneath them, so the page is never empty. */
-  if (window.Enkiama) {
-    window.Enkiama.select('letters','?status=eq.approved&consent_to_publish=eq.true&order=created_at.desc')
-      .then(function(rows){
-        if (!rows || !rows.length) return;
-        var pts=[];
-        var real = rows.map(function(r,i){
-          var text=(r.published_excerpt&&r.published_excerpt.trim())?r.published_excerpt:(r.letter||'');
-          var paras=text.split(/\n{2,}/).map(function(s){return s.trim();}).filter(Boolean);
-          var first=(paras[0]||'').replace(/^[\s"']+/,'');
-          if (r.lat!=null && r.lng!=null) pts.push({lat:+r.lat,lng:+r.lng,place:r.place||'A journey',name:r.name||'a traveller'});
-          return {
-            id:'letter-'+(r.id||i),
-            place: r.place || r.journey || 'A journey with Enkiama',
-            fragment: first.length>62 ? first.slice(0,62).replace(/\s+\S*$/,'')+'\u2026' : first,
-            body: paras.length?paras:[text],
-            attr: r.name ? ('\u2014 '+r.name) : '\u2014 a traveller'
-          };
-        });
-        REFLECTIONS = real.concat(REFLECTIONS);
-        if (typeof indexAll === 'function') indexAll();
-        // Defer to the next tick so renderLetters/renderLetterMap (defined in a
-        // later block) are guaranteed to exist regardless of network timing.
-        setTimeout(function(){
-          if (typeof window.renderLetters === 'function') window.renderLetters();
-          if (pts.length && typeof window.renderLetterMap === 'function') window.renderLetterMap(pts);
-        }, 0);
-      })
-      .catch(function(){});
-  }
-
-  /* modal open/close */
-  var modal=document.getElementById('rModal');
-  function openLetter(r){
-    document.getElementById('rModalPlace').textContent=r.place;
-    document.getElementById('rModalBody').innerHTML=r.body.map(function(p){return '<p>'+p+'</p>';}).join('');
-    document.getElementById('rModalAttr').textContent=r.attr;
-    modal.classList.add('open');
-    document.body.style.overflow='hidden';
-  }
-  function closeLetter(){modal.classList.remove('open');document.body.style.overflow='';}
-  document.getElementById('rModalClose').addEventListener('click',closeLetter);
-  modal.addEventListener('click',function(e){if(e.target===modal)closeLetter();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLetter();});
-
-  /* map anchors open letters */
-  document.querySelectorAll('.r-anchor').forEach(function(a){
-    a.addEventListener('click',function(){var r=byId[a.getAttribute('data-id')];if(r)openLetter(r);});
-  });
-
-  /* render the letters view */
-  var lv=document.getElementById('lettersView');
-  function renderLetters(){
-    lv.innerHTML=REFLECTIONS.map(function(r){
-      return '<article class="r-letter">'+
-        '<div class="r-letter-head"><span class="r-letter-quote">&ldquo;</span><p class="r-letter-place">'+r.place+'</p></div>'+
-        '<div class="r-letter-body">'+r.body.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>'+
-        '<div class="r-letter-foot"><span class="r-letter-rule"></span><p class="r-letter-attr">'+r.attr+'</p></div>'+
-        '</article>';
-    }).join('');
-    revealLetters();
-  }
-  function revealLetters(){
-    var els=lv.querySelectorAll('.r-letter');
-    if(reduce || !('IntersectionObserver' in window)){
-      els.forEach(function(el){el.classList.add('in');});
-      return;
-    }
-    var lo=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');lo.unobserve(e.target);}});
-    },{threshold:0.15});
-    els.forEach(function(el){
-      // if already in view on load (e.g. first letters), reveal promptly
-      lo.observe(el);
-    });
-    // safety: never leave a letter stuck invisible
-    setTimeout(function(){els.forEach(function(el){
-      var rect=el.getBoundingClientRect();
-      if(rect.top < window.innerHeight){el.classList.add('in');}
-    });},400);
-  }
-  window.renderLetters = renderLetters;
-
-  /* ── the letters map (#6): where travellers wrote from.
-        A stylised Tanzania — no external tiles, no tracking, on brand.
-        lat/lng projected onto a simple bounding box of the country. ── */
-  window.renderLetterMap = function(points){
-    if(!points || !points.length) return;
-    // Tanzania bounding box (approx): lat -1.0..-11.8, lng 29.3..40.5
-    var LAT0=-1.0, LAT1=-11.8, LNG0=29.3, LNG1=40.5, W=620, H=600;
-    var proj=function(lat,lng){
-      return { x:((lng-LNG0)/(LNG1-LNG0))*W, y:((lat-LAT0)/(LAT1-LAT0))*H };
-    };
-    // cluster points sharing a place so repeat letters stack into one pin with a count
-    var clusters={};
-    points.forEach(function(p){
-      var key=(p.place||'').toLowerCase().trim();
-      if(!clusters[key]) clusters[key]={lat:p.lat,lng:p.lng,place:p.place,n:0};
-      clusters[key].n++;
-    });
-    var pins=Object.keys(clusters).map(function(k){
-      var p=clusters[k], c=proj(p.lat,p.lng);
-      if(c.x<0||c.x>W||c.y<0||c.y>H) return '';
-      var label=(p.place||'').replace(/[<&>]/g,'');
-      var count=p.n>1?'<text y="1" text-anchor="middle" class="lm-count">'+p.n+'</text>':'';
-      return '<g class="lm-pin" transform="translate('+c.x.toFixed(1)+','+c.y.toFixed(1)+')">'+
-        '<circle r="18" class="lm-halo"/>'+
-        '<circle r="'+(p.n>1?8:5.5)+'" class="lm-dot"/>'+
-        count+
-        '<text y="-16" text-anchor="middle" class="lm-lbl">'+label+'</text>'+
-        '</g>';
-    }).join('');
-    var wrap=document.getElementById('letterMapWrap');
-    wrap.style.display='block';
-    // a more considered Tanzania silhouette + the great lakes as negative space
-    var LAND='M126,74 C170,60 250,58 340,54 C420,52 505,60 548,92 '+
-             'C556,150 552,210 560,270 C566,330 560,392 548,452 '+
-             'C520,510 470,548 430,566 C360,588 300,576 250,560 '+
-             'C190,542 140,548 108,512 C80,470 92,410 84,352 '+
-             'C76,290 70,220 82,160 C92,120 100,90 126,74 Z';
-    wrap.innerHTML=
-      '<div class="lm-head"><span class="lm-eye">Where these letters were written</span>'+
-      '<p class="lm-sub">Each mark, a traveller who wrote home.</p></div>'+
-      '<div class="lm-frame"><svg viewBox="0 0 '+W+' '+H+'" class="lm-svg" role="img" aria-label="Map of Tanzania showing where travellers wrote from">'+
-        '<path class="lm-land" d="'+LAND+'"/>'+
-        // Lake Victoria (north), Tanganyika (west edge), Nyasa (south) as faint water
-        '<ellipse class="lm-water" cx="150" cy="90" rx="46" ry="34"/>'+
-        '<path class="lm-water-line" d="M92,150 C86,230 96,320 108,400"/>'+
-        '<path class="lm-water-line" d="M470,470 C486,510 496,540 500,566"/>'+
-        pins+
-      '</svg></div>';
-  };
-
-  renderLetters();
-
-  /* view toggle */
-  var tabMap=document.getElementById('tabMap'), tabLetters=document.getElementById('tabLetters');
-  var mapView=document.getElementById('mapView');
-  tabMap.addEventListener('click',function(){
-    tabMap.classList.add('active');tabLetters.classList.remove('active');
-    mapView.classList.remove('hide');lv.classList.remove('show');
-  });
-  tabLetters.addEventListener('click',function(){
-    tabLetters.classList.add('active');tabMap.classList.remove('active');
-    mapView.classList.add('hide');lv.classList.add('show');
-    lv.querySelectorAll('.r-letter').forEach(function(el){el.classList.add('in');});
-  });
-})();
-</script>
+<main id="main" class="hs" tabindex="-1">
+<section class="hs-hero"><h1>No letters here yet.</h1><p>This page is for letters that travellers have really written, printed with their permission and in their own words. We would rather leave it empty than fill it ourselves.</p></section>
+<section class="hs-dark"><div class="hs-ask"><h2>Until then, read what happened.</h2><a class="hs-btn" href="stories.html">Journeys that happened</a></div></section>
+<section class="hs-sand"><div class="hs-ask"><h2>Have you travelled with us?</h2><a class="hs-btn" href="begin.html" data-talk data-talk-topic="I have travelled with you, and I would like to send a letter.">Send a letter</a></div></section>
+</main>
 <footer>
   <div class="f-brand">
     <div class="f-logo"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" class="f-logo-img"></div>
@@ -893,7 +616,6 @@ var REFLECTIONS = [
       <a href="society-and-culture.html">Society &amp; culture</a>
       <a href="notes.html">Field notes</a>
       <a href="stories.html">Stories</a>
-      <a href="reflections.html">Letters</a>
     </div>
     <div class="f-col">
       <p class="f-col-h">Practical</p>

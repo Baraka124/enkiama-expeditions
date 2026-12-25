@@ -1624,6 +1624,7 @@ body[data-page="home"] .lp-welcome-photo img{
 
 <link rel="stylesheet" href="assets/css/home-premium.css">
 <link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/paper.css">
 <link rel="stylesheet" href="assets/css/talk.css">
 <script src="assets/js/talk.js" defer></script>
 </head>
@@ -1704,7 +1705,7 @@ body[data-page="home"] .lp-welcome-photo img{
     </div>
   </div>
   <nav class="mn-rest" aria-label="More">
-    <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="reflections.html">Letters</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a>
+    <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a>
   </nav>
 </div>
 <script>
@@ -1792,6 +1793,36 @@ body[data-page="home"] .lp-welcome-photo img{
 </section>
 
 <!-- ── SIX WORLDS ── -->
+<section class="gz" id="paper" aria-labelledby="gzTitle">
+  <div class="gz-side">
+    <h2 id="gzTitle">Read about your journey before you take it.</h2>
+    <p>This paper comes from the day you leave. Change anything and it is printed again, with the real sun, moon and season for that week.</p>
+    <form autocomplete="off">
+      <p class="gz-f" style="margin:0"><label for="gzName">For</label><input type="text" id="gzName" name="name" maxlength="28" placeholder="your name"></p>
+      <p class="gz-f" style="margin:0"><label for="gzWhen">You land on</label><input type="date" id="gzWhen" name="when"></p>
+      <p class="gz-f" style="margin:0"><label for="gzNights">Nights</label><input type="range" id="gzNights" name="nights" min="7" max="24" value="17"><output for="gzNights">17</output></p>
+      <p class="gz-f" style="margin:0"><label for="gzPeople">People</label><input type="range" id="gzPeople" name="people" min="1" max="8" value="5"><output for="gzPeople">5</output></p>
+      <fieldset class="gz-pick"><legend class="gz-say">What should be in it?</legend>
+        <label><input type="checkbox" name="climb" checked><span>Some of us climb</span></label>
+        <label><input type="checkbox" name="late" checked><span>Some arrive later</span></label>
+        <label><input type="checkbox" name="early"><span>One leaves early</span></label>
+        <label><input type="checkbox" name="sea" checked><span>End by the sea</span></label>
+        <label><input type="checkbox" name="cake"><span>There is a birthday</span></label>
+      </fieldset>
+    </form>
+    <div class="gz-do"><a class="gz-send" href="begin.html" data-talk data-talk-topic="We are thinking of Tanzania.">Send it to Baraka</a><button type="button" class="gz-print">Print your copy</button></div>
+    <p class="gz-say" role="status"></p>
+  </div>
+  <article class="gz-page" aria-label="Your front page">
+    <header class="gz-mast"><strong lang="sw" title="Newspaper, in Swahili">Gazeti</strong><p class="gz-ears"><span>Tomorrow’s news, today</span><span class="gz-early"></span></p><p><span class="gz-for">One copy, for you</span><span class="gz-date"></span><span class="gz-n"></span></p></header>
+    <div class="gz-lead"><h3 class="gz-head">Your journey, in print.</h3><p class="gz-deck">Turn on JavaScript to have it set for you.</p>
+      <div class="gz-spread"><figure class="gz-film"><button type="button" aria-label="Pause or play the picture"><video muted loop playsinline preload="none" width="1024" height="576" poster="assets/images/elephants-walking.webp" data-src="assets/video/elephants-walking.mp4" aria-hidden="true"></video></button><figcaption>Filmed by one of our travellers. Hold the picture and the ink gives way.</figcaption></figure><div class="gz-cols"><p class="gz-a"></p><p class="gz-b"></p><p class="gz-c"></p></div></div></div>
+    <figure class="gz-fig"><svg viewBox="0 0 640 190" role="img"><text x="120" y="22" text-anchor="middle" class="gz-t-up">Kilimanjaro, 5,895 m</text><text x="120" y="172" text-anchor="middle" class="gz-t-low">Coffee and warm springs</text><text x="350" y="172" text-anchor="middle">The parks</text><text x="630" y="172" text-anchor="end" class="gz-t-sea">The sea</text></svg><figcaption>Who goes where. One line for each of you.</figcaption></figure>
+    <div class="gz-small"><div class="gz-sun"><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M4 46H116" class="k"/><path class="arc"/><circle r="6" class="ink"/></svg><h4></h4><p></p></div><div class="gz-moon"><svg viewBox="0 0 120 56" aria-hidden="true"><circle cx="30" cy="28" r="24" class="ink"/><path class="lit"/><text x="62" y="32"></text></svg><h4></h4><p></p></div><div class="gz-herd"><svg viewBox="0 0 120 56" aria-hidden="true"><g></g><text x="118" y="12" text-anchor="end">north</text><text x="118" y="54" text-anchor="end">south</text></svg><h4></h4><p></p></div><div class="gz-rain"><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M2 54H118" class="k"/></svg><h4></h4><p></p></div></div>
+    <div class="gz-foot"><div class="gz-fix"><h4>Corrections</h4><p></p></div><div><h4>Small notices</h4><p>Wanted: people who can sit still. Found, on the crater rim: one more person who did not bring the jacket.</p></div></div>
+  </article>
+</section>
+
 <section id="worlds" class="wd-chapter" aria-label="Beyond the mountain: five more worlds of Tanzania">
   <div class="wd-intro">
     <h2>The mountain, you have met.<br>Five more ways in.</h2>
@@ -1884,7 +1915,7 @@ body[data-page="home"] .lp-welcome-photo img{
 </section>
 
 <section class="fr" id="morning">
-  <div class="fr-head"><h2>This one happened.</h2><p>Friday 10 July 2026, filmed on a phone from the car. The times are the real ones.</p><button type="button" class="fr-stop" hidden>Pause</button></div>
+  <div class="fr-head"><h2>This one happened.</h2><p>The Serengeti, Friday 10 July 2026, filmed on a phone from the car. The times are the real ones.</p><button type="button" class="fr-stop" hidden>Pause</button></div>
   <ol class="fr-row" tabindex="0" aria-label="Four short films from one morning">
     <li><video muted loop playsinline preload="none" width="540" height="960" poster="assets/images/morning-0640.webp" data-src="assets/video/morning-0640.mp4" aria-label="Elephants and a calf feeding on a fallen tree before sunrise"></video><p><time datetime="06:40">06:40</time><span>An elephant family at breakfast. The sun is not up yet.</span></p></li>
     <li><video muted loop playsinline preload="none" width="540" height="960" poster="assets/images/morning-0647.webp" data-src="assets/video/morning-0647.mp4" aria-label="Orange sky over a dark hillside at dawn, seen from a moving car"></video><p><time datetime="06:47">06:47</time><span>Seven minutes later, this.</span></p></li>
@@ -1958,7 +1989,6 @@ body[data-page="home"] .lp-welcome-photo img{
       <a href="society-and-culture.html">Society &amp; culture</a>
       <a href="notes.html">Field notes</a>
       <a href="stories.html">Stories</a>
-      <a href="reflections.html">Letters</a>
     </div>
     <div class="f-col">
       <p class="f-col-h">Practical</p>
@@ -2171,6 +2201,7 @@ body[data-page="home"] .lp-welcome-photo img{
 <script src="assets/js/route-line.js" defer></script>
 <script src="assets/js/home-chapters.js" defer></script>
 <script src="assets/js/home-play.js" defer></script>
+<script src="assets/js/paper.js" defer></script>
 
 <script id="phase22a-scroll-behavior">
 (function(){

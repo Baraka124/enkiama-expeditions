@@ -445,26 +445,6 @@ for (const viewport of viewports) {
           await expect(page.locator('#about h2')).toContainText('Karibu');
         }
 
-        if (path === 'family.html') {
-          const familyContinuity = await page.evaluate(() => {
-            const section = document.querySelector('.family-continuity');
-            const copy = document.querySelector('.family-continuity__copy');
-            if (!section || !copy) return null;
-            const copyStyle = getComputedStyle(copy);
-            return {
-              display: getComputedStyle(section).display,
-              transform: copyStyle.transform,
-              top: copyStyle.top,
-              bottom: copyStyle.bottom,
-            };
-          });
-          expect(familyContinuity, 'Family continuity signature should exist').not.toBeNull();
-          if (viewport.width <= 820) {
-            expect(familyContinuity.transform, 'Family continuity copy should stop vertical centering below 820px').toBe('none');
-            expect(familyContinuity.bottom, 'Family continuity copy should use its mobile/tablet bottom anchor').not.toBe('auto');
-          }
-        }
-
         if (path === 'companions.html') {
           const heroDisplay = await page.evaluate(() => {
             const hero = document.querySelector('.c-hero');

@@ -17,9 +17,9 @@ const pages = {
     headline: '.tz-hero__copy h1',
   },
   'family.html': {
-    hero: '.ph',
-    copy: '.ph-inner',
-    headline: '.ph-hed',
+    hero: '.hs-hero',
+    copy: '.hs-hero p',
+    headline: '.hs-hero h1',
   },
   'companions.html': {
     hero: '.c-hero',
