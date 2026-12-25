@@ -61,7 +61,7 @@ test('Ngorongoro: sunrise is right and the shadow is geometry', async ({ page })
   expect(noon).toBeGreaterThan(95);
 });
 
-for (const [p, v] of [['kilimanjaro', 5895], ['ngorongoro', 430], ['serengeti', 7], ['zanzibar', 660]]) {
+for (const [p, v] of [['kilimanjaro', 5895], ['ngorongoro', 430], ['serengeti', 7], ['zanzibar', 660], ['tarangire', 8], ['ruaha', 20], ['great-rift', 4]]) {
   test(`${p}: the scene fits, answers the keyboard and leads to a letter`, async ({ page }) => {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     for (const [width, height] of [[360, 640], [390, 844], [1366, 768], [1920, 1080]]) {
@@ -79,3 +79,45 @@ for (const [p, v] of [['kilimanjaro', 5895], ['ngorongoro', 430], ['serengeti', 
     expect(errors).toEqual([]);
   });
 }
+
+test('visitors never read our working language', async ({ page }) => {
+  for (const p of [...PLACES, 'tanzania']) {
+    await page.goto(`/${p}.html`); await page.waitForTimeout(250);
+    const text = await page.evaluate(() => [...document.querySelectorAll('main, section')].map(e => e.innerText).join('\n'));
+    expect(text.match(/phase \d|\bintelligence\b|\bcomposer\b|operated evidence|\bstance\b|traveller fit|product decision|strategically|(?:year-round-anchor|seasonal-priority|good-minimum|multi-region|zone-dependent|camp-dependent|community-context)/gi) || [], p).toEqual([]);
+  }
+});
+
+test('Tarangire, Ruaha and the Rift use the published figures', async ({ page }) => {
+  await page.goto('/tarangire.html');
+  expect(await page.evaluate(() => EnkiamaSim.rain.reduce((a, b) => a + b))).toBe(714);
+  const full = await page.evaluate(() => EnkiamaSim.full);
+  expect(full[3]).toBeGreaterThan(.9); expect(full[8]).toBe(0);
+  await page.goto('/ruaha.html');
+  await set(page, 20); await expect(page.locator('.sm-big')).toHaveText('2010'); await expect(page.locator('.sm-facts')).toContainText('169');
+  await set(page, 19); await expect(page.locator('.sm-facts')).toContainText('none');
+  expect(await page.evaluate(() => EnkiamaSim.dry.length)).toBe(36);
+  await page.goto('/great-rift.html');
+  expect(await page.evaluate(() => EnkiamaSim.opened(1200))).toBeCloseTo(2.4, 5);
+  await set(page, 4); await expect(page.locator('.sm-facts')).toContainText('20 m');
+});
+
+test('every line on the place pages can be read against its ground', async ({ page }) => {
+  for (const p of [...PLACES, 'tanzania']) {
+    await page.goto(`/${p}.html`); await page.waitForTimeout(250);
+    const bad = await page.evaluate(() => {
+      const lum = c => { const m = c.match(/[\d.]+/g).map(Number), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return [.2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]), m[3] ?? 1]; }, out = [];
+      for (const e of document.querySelectorAll('section *')) {
+        if (e.closest('.sm,.sm-after,.pl,.pl-intro,#ehOverlay,footer') || !e.getBoundingClientRect().width) continue;
+        const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join(''); if (!t) continue;
+        let a = e, bg = null;
+        while (a) { const c = getComputedStyle(a); if (c.backgroundImage !== 'none') break; const l = lum(c.backgroundColor); if (l[1] > .5) { bg = l[0]; break; } a = a.parentElement; }
+        if (bg === null) continue;
+        const f = lum(getComputedStyle(e).color), fg = f[0] * f[1] + bg * (1 - f[1]);
+        if ((Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05) < 4.5) out.push(t.slice(0, 40));
+      }
+      return out;
+    });
+    expect(bad, p).toEqual([]);
+  }
+});

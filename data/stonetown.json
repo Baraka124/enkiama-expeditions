@@ -17,9 +17,9 @@
       "name": "Lanes, courtyards & urban fabric",
       "role": "how the city is read",
       "strongest_use": "Guided orientation + later wandering",
-      "summary": "Narrow lanes, small squares, courtyards, barazas and sudden openings to the sea make Stone Town legible through movement rather than from a checklist of monuments.",
+      "summary": "Narrow lanes, small squares, courtyards, stone benches, and suddenly the sea. You learn it by walking.",
       "what_to_notice": "Street width, shade, thresholds, domestic-to-commercial transitions, public seating and how buildings meet the lane.",
-      "experience": "The city makes more sense after one guided walk; independent wandering becomes richer once the spatial logic has been explained.",
+      "experience": "Confusing for an hour. After a walk with a guide it starts to make sense.",
       "best_for": [
         "first visit",
         "architecture",
@@ -58,13 +58,13 @@
         "markets",
         "social context"
       ],
-      "tradeoff": "Busy market areas can be hot and crowded; meaningful interpretation matters more than collecting photos."
+      "tradeoff": "The market is hot, loud and full. Go early, and ask before you take a picture."
     },
     {
       "slug": "slavery-memory",
       "name": "Slavery, abolition & memory",
       "role": "hard history",
-      "strongest_use": "Deliberate guided context",
+      "strongest_use": "Going with a guide",
       "summary": "Stone Town was one of the major East African slave-trading centres and later became symbolically important to abolition. The former slave-market area and related sites require careful historical interpretation.",
       "what_to_notice": "How trade, power, religion and abolition are represented in the urban landscape and in present-day memorialisation.",
       "experience": "This should be approached as historical memory, not as a dramatic attraction.",
@@ -74,7 +74,7 @@
         "context",
         "responsible travel"
       ],
-      "tradeoff": "The subject is complex and emotionally difficult; it should never be sensationalised or compressed into a token stop."
+      "tradeoff": "It is hard to hear. It should be. Do not squeeze it in before lunch."
     },
     {
       "slug": "seafront-evening",
@@ -96,44 +96,44 @@
   "time_shapes": [
     {
       "shape": "3–4 hours",
-      "stance": "orientation only",
+      "stance": "A first look",
       "note": "Enough for a focused guided walk or one historical theme. Do not describe this as having 'done Stone Town'."
     },
     {
       "shape": "1 night",
-      "stance": "strong minimum",
+      "stance": "Good",
       "note": "Allows a guided afternoon or morning plus an evening and independent wandering. This is the best default before moving to the beach."
     },
     {
       "shape": "2 nights",
-      "stance": "preferred for depth",
+      "stance": "What we would do",
       "note": "Separates history/architecture from food, markets and unstructured city time without turning the stay into a checklist."
     },
     {
       "shape": "3+ nights",
-      "stance": "selective",
+      "stance": "For some",
       "note": "Best for architecture, photography, food or cultural-interest travellers; not automatically necessary for safari-recovery trips."
     }
   ],
   "visit_modes": [
     {
       "name": "Guide-led orientation",
-      "status": "recommended",
-      "note": "Use a knowledgeable local guide for architecture, trade history, slavery/abolition context and the city's spatial logic."
+      "status": "Start here",
+      "note": "Someone from here, for the buildings, the trade, the slave market and the way the lanes work."
     },
     {
       "name": "Independent wandering",
-      "status": "core",
-      "note": "Best after orientation, when lanes and buildings have context and there is no pressure to keep moving."
+      "status": "Everyone does this",
+      "note": "Best after a guided walk, with nowhere to be."
     },
     {
       "name": "Food / evening",
-      "status": "core",
+      "status": "Everyone does this",
       "note": "Give the city an evening rather than treating it only as a daylight heritage visit."
     },
     {
       "name": "Monument interiors",
-      "status": "conditional",
+      "status": "If conditions allow",
       "note": "Access, conservation work and opening conditions change. Confirm major-site availability close to travel."
     }
   ],
@@ -151,7 +151,7 @@
         "history + easy swimming",
         "couples"
       ],
-      "note": "A strong first-island sequence: urban context first, then the easiest-swimming coast."
+      "note": "The town first, then the coast where swimming is easiest."
     },
     {
       "slug": "stone-town-east",
@@ -187,9 +187,9 @@
   "operated_evidence": [
     {
       "journey_slug": "couple-northern-tanzania-zanzibar",
-      "label": "Operated · couple",
+      "label": "Our journey · a couple",
       "title": "History before the beach",
-      "insight": "Stone Town gave the Zanzibar chapter an urban and historical beginning before the route moved north to Nungwi for quieter, easier-swimming final days.",
+      "insight": "The town first, with its history. Then Nungwi, for quiet days and easy swimming.",
       "href": "trip.html?slug=couple-northern-tanzania-zanzibar"
     }
   ],

@@ -22,15 +22,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="zz-zone-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="zz-zone-stats">'+
-        '<div class="zz-zone-stat"><span>Strongest use</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
+        '<div class="zz-zone-stat"><span>Come for</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
         '<div class="zz-zone-stat"><span>Swimming</span><strong>'+esc(x.swimming)+'</strong></div>'+
         '<div class="zz-zone-stat"><span>Tides</span><strong>'+esc(x.tides)+'</strong></div>'+
       '</div>'+
       '<div class="zz-zone-grid">'+
         '<div><h4>Atmosphere</h4><p>'+esc(x.atmosphere)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Enkiama stance</h4><p>Choose the coast around the day you want to have, then choose the property. The hotel should not decide the coastline for you.</p></div>'+
+        '<div><h4>What we would do</h4><p>Choose the coast around the day you want to have, then choose the property. The hotel should not decide the coastline for you.</p></div>'+
       '</div>';
   }
 
@@ -66,7 +66,7 @@
 
   function renderFit(){
     fit.innerHTML=data.traveller_fit.map(function(f){
-      return '<article class="zz-fit-card"><span class="zz-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p><small>'+esc(f.fit)+'</small></article>';
+      return '<article class="zz-fit-card"><span class="zz-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p></article>';
     }).join('');
   }
 
@@ -98,38 +98,38 @@
     var top=getZone(ranked[0].slug);
     var alt=getZone(ranked[1].slug);
     var title=top.name;
-    var copy='Your answers point first toward '+top.name+'. '+top.summary+' ';
+    var copy='We would start with '+top.name+'. '+top.summary+' ';
     if(nights<=2){
       if(answers.vibe==='culture'){
-        copy+='With only two nights, keep Zanzibar focused on Stone Town or one single beach base rather than splitting the island.';
+        copy+='With two nights choose the town or one beach, not both.';
       }else{
-        copy+='With only two nights, choose one coast and avoid using precious recovery time on hotel changes.';
+        copy+='With two nights choose one coast and unpack once.';
       }
     }else if(nights===3){
-      copy+='Three nights works best as one beach base, or a very short Stone Town + beach split if the urban chapter matters strongly.';
+      copy+='With three nights, one beach. Or one night in the town and two by the sea, if the town matters to you.';
     }else if(nights===4){
-      copy+='Four nights is enough for a deliberate Stone Town + beach sequence or a slower single-coast stay.';
+      copy+='Four nights are enough for the town and then the beach, or for one beach and no plan.';
     }else{
-      copy+='Five or more nights gives enough room for two genuinely different island contexts without turning the stay into transfers.';
+      copy+='With five nights or more you can have two different Zanzibars.';
     }
 
     var routeHref='#zones',routeLabel='Review '+top.name+' →';
     if(answers.vibe==='culture'&&nights>=3){
       title='Stone Town first, then '+(top.slug==='stone-town-west'?alt.name:top.name)+'.';
-      copy+=' Culture is central for you, so Stone Town should be a proper chapter rather than a day trip.';
+      copy+=' You care about the culture, so sleep in Stone Town. A day trip misses the evening.';
       routeHref='stonetown.html';routeLabel='Open Stone Town →';
     } else if(top.slug==='north'){
-      copy+=' This is the strongest fit if easy swimming matters more than maximum quiet.';
+      copy+=' Best if you want to swim whenever you like and do not mind some company.';
     } else if(top.slug==='east-southeast'){
-      copy+=' Your answers suggest you will enjoy the tide as part of the beach rhythm rather than experience it as a limitation.';
+      copy+=' The sea will leave for a few hours each day. We think you will enjoy following it.';
     } else if(top.slug==='north-east'){
-      copy+=' This is a strong compromise between marine access, quieter atmosphere and beach time.';
+      copy+=' Close to the reef, quieter than the north, and still a beach.';
     } else if(top.slug==='south-southwest'){
-      copy+=' The quieter coast fits your priorities, but exact swimming conditions should be checked property by property.';
+      copy+=' It is the quiet side. Swimming differs from one hotel to the next, so we check yours.';
     }
 
     result.innerHTML=
-      '<span class="zz-kicker">First direction</span>'+
+      '<span class="zz-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p><strong>Compare with '+esc(alt.name)+':</strong> '+esc(alt.tradeoff)+'</p>'+
@@ -153,5 +153,5 @@
   fetch('data/zanzibar.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Zanzibar data unavailable');return r.json();})
     .then(function(d){data=d;renderNav();renderSeasons();renderDepth();renderFit();renderRoutes();})
-    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem;font-size:12px">Zanzibar content could not be loaded.</p>';});
+    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

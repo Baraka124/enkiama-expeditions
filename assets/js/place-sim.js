@@ -1,8 +1,11 @@
-/* Four places, four true things to move with your hand.
+/* Seven places, seven true things to move with your hand.
      air    Kilimanjaro   air pressure with height (West 1996, for high mountains near the tropics)
      light  Ngorongoro    where the rim's shadow falls, from the sun's position today and a 610 m wall
      herds  Serengeti     1,300 dots, each a thousand wildebeest, in the places they usually are that month
      tide   Zanzibar      seven tides driven by the moon and the sun, checked against published tables
+     pools  Tarangire     usual monthly rain fills 130 pools; each animal goes to the nearest water left
+     river  Ruaha         days without flow in the Great Ruaha, as counted at Msembe, 1990 to 2025
+     rift   Great Rift    a valley opening 2 mm a year (GPS), with you standing in it at true size
    Every scene has a normal slider, so keyboard, touch and screen readers get the same answers. */
 (function(){
   'use strict';
@@ -182,6 +185,122 @@
         tell(z>.7?'Swim now. This is when the brochure was photographed.':z<-.7?'The sea has gone out. Walk where it was, with shoes on.':up?'Coming back, quietly and faster than you think.':'Leaving. If you want to swim, go now.');
         return clock(m)+', sea '+z.toFixed(1)+' metres from average';
       }};
+    }    ,
+
+    /* Tarangire: rain by month, the pools it fills, and animals that each walk to the nearest water */
+    pools:function(){
+      var RAIN=[85,97,130,166,46,5,0,0,1,14,71,99],r=seeded(31),P=[],A=[],grass=[],i;
+      scenes.rain=RAIN;
+      /* how full the pools of the wider country are at the end of each month: rain in, a dry month's loss out */
+      var full=[],w=60;for(i=0;i<24;i++){w=clamp(w+RAIN[i%12]-85,0,120);full[i%12]=w/120;}
+      scenes.full=full;
+      /* the river, in a square 0..1 of country about 145 km across */
+      var RV=[[.47,1.02],[.45,.9],[.47,.8],[.43,.71],[.45,.62],[.4,.54],[.41,.46],[.35,.4],[.27,.38]];
+      function river(k){var q=clamp(k,0,.9999)*(RV.length-1),a=Math.floor(q),t=q-a;return [mix(RV[a][0],RV[a+1][0],t),mix(RV[a][1],RV[a+1][1],t)];}
+      for(i=0;i<130;i++)P.push([.06+r()*.9,.04+r()*.92,.04+r()*.9]);
+      for(i=0;i<353;i++){var h=[r(),r()],a=r()*6.283,q=Math.sqrt(r());A.push({home:[clamp(.55+Math.cos(a)*q*.44,.03,.97),clamp(.5+Math.sin(a)*q*.47,.03,.97)],riv:.12+r()*.86,off:[(r()+r()-1)*.075,(r()+r()-1)*.055],late:h[0],ph:h[1]*6.283});}
+      for(i=0;i<2200;i++)grass.push([r(),r(),r()]);
+      A.forEach(function(a){a.at=[];for(var m=0;m<12;m++){
+        var best=null,b=9,rv=river(a.riv);P.forEach(function(p){if(p[2]<full[m]){var d=Math.hypot(p[0]-a.home[0],p[1]-a.home[1]);if(d<b){b=d;best=p;}}});
+        var stay=best&&b<.13;a.at.push(stay?[mix(a.home[0],best[0],.45)+a.off[0]*.6,mix(a.home[1],best[1],.45)+a.off[1]*.6]:[rv[0]+a.off[0],rv[1]+a.off[1]]);}
+      });
+      var T=['Rain, then sun, then rain. The pools are filling and nobody needs the river.','Green, warm and quiet. Animals everywhere, and therefore nowhere in particular.','The big rains arrive. The herds are far to the east and north, having their young.','The wettest month. If you like birds and mud, you will be very happy.','The rain is ending. The first pools go. The first animals look west.','Dry. The far pools fail one by one, and the walk to the river begins.','No rain at all. The river is thin, and it is now the most important place for a very long way.','Everyone is here. Sit still by the water. They will come to you.','One of the best months for elephants. Hot, dusty and full.','The end of the dry months. Tempers are short, theirs more than yours.','Rain. Within days they begin to leave, and nobody says goodbye.','Pools again, grass again. The river has the park to itself.'];
+      return {live:true,draw:function(v,now){
+        var m=Math.floor(v)%12,n=(m+1)%12,k=v-Math.floor(v),f=mix(full[m],full[n],k),j=mix(RAIN[m],RAIN[n],k),near=Math.round(v)%12;
+        g.fillStyle=rgb([146,112,66],[70,92,50],Math.pow(f,.7));g.fillRect(0,0,W,H);
+        g.fillStyle='rgba(20,30,16,.12)';grass.forEach(function(a){g.fillRect(a[0]*W,a[1]*H,1.4,2+a[2]*5);});
+        var S=phone?Math.min(W*.96,H*.5):Math.min(H*.96,W*.6),x0=phone?(W-S)/2:W-S-W*.025,y0=phone?H*.035:H*.02,X=function(p){return x0+p[0]*S;},Y=function(p){return y0+p[1]*S;};
+        /* pools: each dries at its own time */
+        P.forEach(function(p){var q=clamp((f-p[2])*5,0,1);g.beginPath();g.ellipse(X(p),Y(p),S*.0105,S*.0068,p[0]*3,0,7);g.fillStyle='rgba(70,48,24,.3)';g.fill();if(q>0){g.beginPath();g.ellipse(X(p),Y(p),S*.0105*q,S*.0068*q,p[0]*3,0,7);g.fillStyle='#a9d3d4';g.fill();}});
+        /* the river never quite goes */
+        var path=function(){g.beginPath();for(var q=0;q<=60;q++){var z=river(q/60),c=[z[0]+Math.sin(q*.9)*.006,z[1]];g.lineTo(X(c),Y(c));}};
+        g.lineCap=g.lineJoin='round';path();g.strokeStyle='rgba(214,186,134,.85)';g.lineWidth=S*.017;g.stroke();path();g.strokeStyle='#a9d3d4';g.lineWidth=S*mix(.0036,.0135,Math.pow(f,.8));g.stroke();
+        var t=calm?0:now/1000,s=phone?2.3:3.2;g.fillStyle='#fbf3e2';
+        A.forEach(function(a){var p=a.at[m],q=a.at[n],e=clamp(k*1.6-a.late*.6,0,1);e=e*e*(3-2*e);var c=[mix(p[0],q[0],e),mix(p[1],q[1],e)];g.beginPath();g.arc(X(c)+Math.sin(t*.5+a.ph)*2,Y(c)+Math.cos(t*.4+a.ph*2)*2,s*.62,0,7);g.fill();});
+        g.font='400 '+(phone?14:16)+'px "Instrument Sans"';g.lineJoin='round';g.lineWidth=4;g.strokeStyle=rgb([92,68,36],[38,54,30],f);
+        [['Tarangire River',.44,.99,'right',-.03],['Simanjiro plains',.95,.6,'right',0],['Northern plains',.62,.06,'left',0]].forEach(function(l){g.textAlign=l[3];var x=X([l[1]+l[4],0]),y=Math.min(Y([0,l[2]]),phone?H*.5:H-24);g.strokeText(l[0],x,y);g.fillText(l[0],x,y);});
+        show(MON[near],[['Usual rain',RAIN[near]+' mm'],['One dot','100 zebra or wildebeest']]);tell(T[near]);
+        return MON[near]+', usual rain '+RAIN[near]+' millimetres. '+T[near];
+      }};
+    },
+
+    /* Ruaha: days without flow each dry season, as counted at Msembe in the park */
+    river:function(){
+      var Y0=1990,DRY=[17,21,12,28,28,65,60,63,87,90,66,41,52,104,31,98,12,50,7,0,169,48,19,25,0,0,100,127,12,12,0,67,124,46,15,100],ODD={2005:1,2010:1,2015:1},r=seeded(19),i;
+      scenes.dry=DRY;
+      var pools=[],trees=[],stone=[];
+      for(i=0;i<9;i++)pools.push([.1+i*.1,(r()-.5)*.55,.25+r()*.75]);
+      for(i=0;i<15;i++)trees.push([(i*.38197)%1,Math.pow(r(),1.3),i%2?.9:.1]);for(i=0;i<130;i++)stone.push([r(),(r()-.5)*1.7,r()]);
+      function tree(x,y,s,c){g.fillStyle=c;g.strokeStyle=c;g.lineCap='round';g.beginPath();g.moveTo(x-s*.13,y);g.quadraticCurveTo(x-s*.07,y-s*.4,x-s*.1,y-s*.62);g.lineTo(x+s*.1,y-s*.62);g.quadraticCurveTo(x+s*.07,y-s*.4,x+s*.14,y);g.fill();
+        [[-.42,-.95],[-.22,-1.06],[.03,-1.1],[.27,-1.02],[.44,-.88],[-.5,-.74],[.52,-.7]].forEach(function(b,n){g.lineWidth=s*(n<5?.05:.035);g.beginPath();g.moveTo(x+(b[0]>0?.05:-.05)*s,y-s*.58);g.quadraticCurveTo(x+b[0]*s*.6,y-s*.72,x+b[0]*s,y+b[1]*s);g.stroke();for(var e=-1;e<2;e+=2){g.lineWidth=s*.018;g.beginPath();g.moveTo(x+b[0]*s*.8,y+b[1]*s*.9);g.lineTo(x+(b[0]*1.05+e*.09)*s,y+(b[1]-.07)*s);g.stroke();}});}
+      return {live:true,draw:function(v,now){
+        var a=Math.floor(v),b=Math.min(DRY.length-1,a+1),d=mix(DRY[a],DRY[b],v-a),n=Math.round(v),k=clamp(d/125,0,1);
+        var hz=H*(phone?.2:.27),bot=H*(phone?.44:.62),gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,rgb([70,112,122],[128,98,82],k));gr.addColorStop(1,rgb([226,216,180],[240,194,136],k));g.fillStyle=gr;g.fillRect(0,0,W,hz+2);
+        [[.0,.16,rgb([112,134,124],[176,136,106],k),.0045],[2,.08,rgb([86,112,86],[146,110,74],k),.008]].forEach(function(h){g.fillStyle=h[2];g.beginPath();g.moveTo(0,hz+4);for(var x=0;x<=W+10;x+=10)g.lineTo(x,hz-H*h[1]*(.35+.3*Math.sin(x*h[3]+h[0])+.12*Math.sin(x*h[3]*2.7)));g.lineTo(W,hz+4);g.fill();});
+        gr=g.createLinearGradient(0,hz,0,bot);gr.addColorStop(0,rgb([104,124,70],[176,136,80],k));gr.addColorStop(1,rgb([66,90,48],[126,88,48],k));g.fillStyle=gr;g.fillRect(0,hz,W,H);
+        /* the river bed comes towards you */
+        var mid=function(q){return W*(phone?.5:.64)+Math.sin(q*4.2+.6)*W*(phone?.13:.1)*(1.1-q*.55);},wide=function(q){return mix(W*.012,W*(phone?.34:.2),Math.pow(q,1.35));},yy=function(q){return hz+(bot-hz)*Math.pow(q,1.5)*1.02;};
+        var bed=function(f,s){g.beginPath();for(var q=0;q<=1.02;q+=.02)g.lineTo(mid(q)-wide(q)*f+s*wide(q),yy(q));for(q=1.02;q>=0;q-=.02)g.lineTo(mid(q)+wide(q)*f+s*wide(q),yy(q));g.closePath();};
+        bed(1,0);g.fillStyle=rgb([206,186,140],[232,206,158],k);g.fill();
+        stone.forEach(function(s){var q=.1+s[0]*.9;g.fillStyle='rgba(120,88,50,.22)';g.beginPath();g.ellipse(mid(q)+s[1]*.5*wide(q),yy(q),(3+s[2]*26)*q,(1+s[2]*2.4)*q,0,0,7);g.fill();});
+        var water=rgb([120,166,168],[132,168,164],k),flow=clamp(1-d/22,0,1);
+        /* flowing: one ribbon. Not flowing: what the sand keeps */
+        if(flow>0){bed(.18+.52*flow,.05);g.globalAlpha=clamp(flow*2.2,0,1);g.fillStyle=water;g.fill();g.globalAlpha=1;
+          g.save();bed(.18+.52*flow,.05);g.clip();for(i=0;i<34;i++){var q=((i/34)+(calm?0:now/26000))%1;g.fillStyle='rgba(255,250,232,'+(.34*flow)+')';g.fillRect(mid(q)+(((i*37)%60)/60-.5)*wide(q),yy(q),(10+i%5*7)*q,1.6*q);}g.restore();}
+        pools.forEach(function(p){var left=clamp(1.15-d/(60+p[2]*150),0,1)*clamp(d/14,0,1);if(left<=.03)return;var q=p[0],x=mid(q)+p[1]*wide(q),w=wide(q)*(.2+.4*p[2])*left,h=w*.17;
+          g.beginPath();g.ellipse(x,yy(q),w*1.22,h*1.5,0,0,7);g.fillStyle='rgba(120,84,48,.5)';g.fill();g.beginPath();g.ellipse(x,yy(q),w,h,0,0,7);g.fillStyle=water;g.fill();g.beginPath();g.ellipse(x-w*.2,yy(q)-h*.2,w*.4,h*.16,0,0,7);g.fillStyle='rgba(255,250,232,.55)';g.fill();});
+        var bark=rgb([52,58,40],[70,50,34],k);trees.slice().sort(function(a,b){return a[1]-b[1];}).forEach(function(t){var q=.05+t[1]*.5,side=t[2]>.5?1:-1,x=mid(q)+side*(wide(q)*1.6+t[0]*W*.62);if(x>-60&&x<W+60)tree(x,yy(q),mix(H*.03,H*(phone?.1:.21),q*1.6),bark);});
+        /* every year, side by side */
+        g.fillStyle='#22241a';g.fillRect(0,bot,W,H-bot);var pad=phone?20:W*.4,room=W-pad-(phone?20:W*.045),st=room/DRY.length,hh=phone?H*.07:H*.16,base=bot+hh+(phone?16:46);
+        DRY.forEach(function(q,i){var x=pad+i*st,h=q/169*hh;g.fillStyle=i===n?'#e6cf9f':'rgba(251,243,226,.36)';if(q)g.fillRect(x,base-h,Math.max(2,st-(phone?2:4)),h);else{g.beginPath();g.arc(x+st/2-1.5,base-3,phone?2:3,0,7);g.fillStyle=i===n?'#e6cf9f':'#a9d3d4';g.fill();}});
+        g.fillStyle='rgba(251,243,226,.85)';g.font='400 14px "Instrument Sans"';g.textAlign='left';if(!phone)g.fillText('Days without flow, each year',pad,bot+28);
+        var D=DRY[n],Y=Y0+n;
+        show(''+Y,[['Days without flow',D?''+D:'none'],['Longest since 1990','169, in 2010']]);
+        tell(ODD[Y]?'The river stopped, and the people counting do not agree for how long. We show one count and tell you so.':D===0?'It never stopped. The animals could drink anywhere, and so they did.':D<30?'A short stop. The pools held, and most visitors never knew.':D<70?'Weeks of sand. Animals learn which pools last. So does a good guide.':D<100?'Two or three months without a river. Elephants dig for water, and others wait their turn.':'More than three months of sand. Hard for them, and very easy to find them.');
+        return Y+', '+D+' days without flow';
+      }};
+    },
+
+    /* Great Rift: two walls moving apart at 2 mm a year. The gap stays the same size on screen; you change size */
+    rift:function(){
+      var RATE=.002,r=seeded(7),lines=[],spots=[],i;scenes.opened=function(y){return y*RATE;};
+      for(i=0;i<70;i++)lines.push([r(),r(),r()]);for(i=0;i<60;i++)spots.push([r(),r(),r()]);
+      function years(v){return Math.pow(10,v);}
+      function nice(y){var p=Math.pow(10,Math.max(0,Math.floor(Math.log(y)/Math.LN10+1e-9)-1));return Math.round(y/p)*p;}
+      function size(m){return m<.1?(m*100).toFixed(m<.0995?0:1).replace(/^0$/,'1')+' cm':m<1?Math.round(m*100)+' cm':m<10?m.toFixed(1)+' m':m<1000?(m<100?Math.round(m):Math.round(m/10)*10)+' m':(m/1000).toFixed(1)+' km';}
+      function beetle(x,y,s){g.beginPath();g.ellipse(x,y-s*.34,s*.42,s*.27,-.12,0,7);g.fill();g.beginPath();g.ellipse(x+s*.44,y-s*.27,s*.15,s*.14,0,0,7);g.fill();g.lineWidth=Math.max(1,s*.05);[-.25,0,.26].forEach(function(q){g.beginPath();g.moveTo(x+q*s,y-s*.24);g.lineTo(x+(q*1.5-.06)*s,y-s*.12);g.lineTo(x+(q*1.65)*s,y);g.stroke();});g.beginPath();g.arc(x-s*.98,y-s*.5,s*.5,0,7);g.fill();}
+      function person(x,y,s){g.beginPath();g.arc(x,y-s*.925,s*.068,0,7);g.fill();g.beginPath();g.moveTo(x-s*.1,y-s*.8);g.quadraticCurveTo(x,y-s*.87,x+s*.1,y-s*.8);g.lineTo(x+s*.15,y-s*.3);g.lineTo(x-s*.15,y-s*.3);g.fill();g.fillRect(x-s*.075,y-s*.32,s*.052,s*.32);g.fillRect(x+s*.03,y-s*.32,s*.052,s*.32);g.lineWidth=Math.max(1,s*.016);g.beginPath();g.moveTo(x+s*.2,y);g.lineTo(x+s*.2,y-s*1.12);g.stroke();g.lineWidth=Math.max(1,s*.04);g.beginPath();g.moveTo(x+s*.08,y-s*.77);g.lineTo(x+s*.2,y-s*.6);g.stroke();}
+      function car(x,y,s){/* s = length, 5 m */g.beginPath();g.moveTo(x-s*.5,y-s*.1);g.lineTo(x-s*.5,y-s*.39);g.lineTo(x+s*.14,y-s*.39);g.lineTo(x+s*.23,y-s*.24);g.lineTo(x+s*.48,y-s*.21);g.lineTo(x+s*.5,y-s*.1);g.fill();g.fillRect(x-s*.46,y-s*.46,s*.55,s*.022);[-.44,-.18,.07].forEach(function(q){g.fillRect(x+q*s,y-s*.45,s*.014,s*.08);});[-.3,.31].forEach(function(q){g.beginPath();g.arc(x+q*s,y-s*.082,s*.083,0,7);g.fill();});}
+      function acacia(x,y,s){g.lineWidth=Math.max(1,s*.045);g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+s*.02,y-s*.4,x-s*.02,y-s*.55);g.moveTo(x,y-s*.45);g.lineTo(x-s*.34,y-s*.84);g.moveTo(x,y-s*.5);g.lineTo(x+s*.32,y-s*.86);g.moveTo(x-s*.01,y-s*.5);g.lineTo(x+s*.05,y-s*.88);g.stroke();[[-.4,-.86,.36],[.05,-.95,.46],[.42,-.87,.34]].forEach(function(b){g.beginPath();g.ellipse(x+b[0]*s,y+b[1]*s,b[2]*s,s*.085,0,0,7);g.fill();});}
+      function lengai(x,y,s){/* s = 2,200 m above the plain */g.beginPath();g.moveTo(x-s*1.75,y);g.bezierCurveTo(x-s*.95,y-s*.16,x-s*.42,y-s*.72,x-s*.11,y-s);g.lineTo(x+s*.08,y-s*.985);g.bezierCurveTo(x+s*.4,y-s*.7,x+s*.95,y-s*.18,x+s*1.8,y);g.fill();}
+      function boot(x,y,s){g.beginPath();g.moveTo(x-s*.46,y-s*.72);g.lineTo(x-s*.02,y-s*.72);g.quadraticCurveTo(x+s*.02,y-s*.4,x+s*.2,y-s*.35);g.quadraticCurveTo(x+s*.52,y-s*.28,x+s*.5,y);g.lineTo(x-s*.46,y);g.fill();}
+      function tower(x,y,s){g.beginPath();g.moveTo(x-s*.19,y);g.quadraticCurveTo(x-s*.045,y-s*.36,x-s*.012,y-s*.92);g.lineTo(x,y-s);g.lineTo(x+s*.012,y-s*.92);g.quadraticCurveTo(x+s*.045,y-s*.36,x+s*.19,y);g.lineTo(x+s*.12,y);g.quadraticCurveTo(x,y-s*.24,x-s*.12,y);g.fill();g.fillRect(x-s*.135,y-s*.195,s*.27,s*.022);g.fillRect(x-s*.075,y-s*.37,s*.15,s*.018);}
+      /* name, true height in metres, half-width against height, place in the gap */
+      var THINGS=[['A dung beetle',.018,1.1,.3,beetle,.02],['You',1.75,.25,-.22,person,1.75],['Our car',5,.5,.2,car,2.2],['Your boot',.3,.6,.12,boot,.2],['An acacia',12,.8,-.08,acacia,11.5],['The Eiffel Tower, visiting',330,.22,-.1,tower,330],['Ol Doinyo Lengai',2200,.9,0,lengai,2200]];
+      return {draw:function(v){
+        var y=years(v),gap=y*RATE,cx=W*(phone?.5:.68),half=W*(phone?.33:.215),px=2*half/gap,ground=H*(phone?.47:.8);
+        var gr=g.createLinearGradient(0,0,0,ground);gr.addColorStop(0,'#5d8790');gr.addColorStop(.62,'#dfd1a6');gr.addColorStop(1,'#efc48d');g.fillStyle=gr;g.fillRect(0,0,W,ground);
+        g.fillStyle='#8a6a3e';g.fillRect(0,ground,W,H);
+        /* everything that fits stands on the same floor, at true size */
+        var tags=[];
+        THINGS.slice().reverse().forEach(function(t){var s=t[1]*px,hgt=t[5]*px,room=ground*(phone?.8:.82);var a=clamp((room-hgt)/(room*.07)+.05,0,1)*clamp((half*.98-s*t[2])/(half*.05)+.1,0,1)*clamp((hgt-3)/7,0,1);if(a<=.02)return;
+          g.globalAlpha=a;var far=t[0]==='Ol Doinyo Lengai';g.fillStyle=g.strokeStyle=far?'#6d6a55':'#2a2b1e';var x=cx+t[3]*half*1.5;
+          if(t[0]==='An acacia'&&s<half*.34){for(var i=0;i<26;i++){var q=(spots[i][0]-.5)*1.9;t[4](cx+q*half,ground,s*(.6+spots[i][1]*.5));}}
+          if(far){g.save();g.beginPath();g.rect(cx-half,0,half*2,ground);g.clip();}t[4](x,ground,s);if(far)g.restore();g.globalAlpha=1;if(a>.6&&hgt>(phone?14:26))tags.push([t[0],x,ground-hgt-(phone?9:14),hgt]);});
+        /* the two walls */
+        [-1,1].forEach(function(d){var e=cx+d*half,o=d<0?0:W,far=Math.abs(o-e);g.save();g.beginPath();g.moveTo(o,0);g.lineTo(e+d*14,0);for(var q=0;q<=20;q++)g.lineTo(e+d*(6+6*Math.sin(q*1.9+v*3)+4*Math.sin(q*4.1)),ground*q/20);g.lineTo(e,H);g.lineTo(o,H);g.closePath();
+          var c=g.createLinearGradient(e,0,o,0);c.addColorStop(0,d<0?'#8d5f3c':'#6f4a30');c.addColorStop(Math.min(1,(phone?90:260)/Math.max(1,far)),'#4b3524');c.addColorStop(1,'#33261b');g.fillStyle=c;g.fill();g.clip();
+          lines.forEach(function(l,n){var z=((l[0]+v*.17)%1),yy=z*ground*1.05;g.fillStyle=n%2?'rgba(240,200,140,.09)':'rgba(20,14,8,.17)';g.beginPath();g.moveTo(o,yy);g.lineTo(e,yy+(l[1]-.5)*22);g.lineTo(e,yy+(l[1]-.5)*22+3+l[2]*11);g.lineTo(o,yy+4+l[2]*8);g.fill();});g.restore();});
+        g.fillStyle='#4a3522';g.fillRect(0,ground+(phone?0:0),W,H-ground);g.fillStyle='rgba(240,200,140,.28)';g.fillRect(cx-half,ground,half*2,2);
+        /* the measure */
+        var my=ground+(phone?16:26);g.strokeStyle='#fbf3e2';g.lineWidth=1.4;g.beginPath();g.moveTo(cx-half,my);g.lineTo(cx+half,my);g.moveTo(cx-half,my-6);g.lineTo(cx-half,my+6);g.moveTo(cx+half,my-6);g.lineTo(cx+half,my+6);g.stroke();
+        g.fillStyle='#fbf3e2';g.textAlign='center';g.font='400 '+(phone?15:17)+'px "Instrument Sans"';g.fillText(size(gap),cx,my+24);
+        var used=[];g.lineWidth=4;g.strokeStyle='rgba(60,48,30,.62)';g.lineJoin='round';g.font='400 '+(phone?14:16)+'px "Instrument Sans"';tags.sort(function(a,b){return b[3]-a[3];}).slice(0,3).forEach(function(t){var w=g.measureText(t[0]).width/2,x=clamp(t[1],cx-half+w+8,cx+half-w-8),yy=t[2];used.forEach(function(u){if(Math.abs(u[0]-x)<u[2]+w+10&&Math.abs(u[1]-yy)<20)yy=u[1]+22;});if(yy>ground-6)return;used.push([x,yy,w]);g.fillStyle='#1d2016';g.fillText(t[0],x,yy);});
+        var Y=nice(y),txt=Y>=1e6?(Y/1e6).toFixed(1).replace(/\.0$/,'')+' million years':Y.toLocaleString('en-GB')+' years';
+        show(txt,[['The valley has opened by',size(gap)],['Speed','2 mm a year']]);
+        tell(y<40?'About as long as you have kept that jacket.':y<110?'One life. The two sides of the valley have moved apart by the width of a hand, more or less.':y<900?'Around the time people were farming at Engaruka. A long step, no more.':y<3000?'In the summer of 2007 a crack beside Gelai did this much in a few weeks, underground.':y<3e4?'People crossed the mud at Engare Sero, near the lake. More than 400 of their footprints are still there.':y<9e5?'Still narrow enough to shout across, if you have the voice for it.':y<3e6?'Gelai was not there yet. The mountains here are younger than the ground they stand on.':y<4.3e6?'At Laetoli, a few of our ancestors walked through wet ash. We do not know where they were going either.':'Before this, no valley. If you want to see it finished, book late.');
+        return txt+', opened by '+size(gap);
+      }};
     }
   };
   var scene=scenes[root.dataset.sim](),raf=0,seen=false,auto=0,touched=false;
@@ -208,5 +327,5 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){paint();});
   range.value=calm||!('IntersectionObserver' in window)?range.dataset.to:range.dataset.from;
   size();paint();root.classList.add('sm-on');
-  window.EnkiamaSim={level:scenes.level,sun:sun,today:today};
+  window.EnkiamaSim={level:scenes.level,rain:scenes.rain,full:scenes.full,dry:scenes.dry,opened:scenes.opened,sun:sun,today:today};
 })();

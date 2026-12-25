@@ -22,15 +22,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="rh-system-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="rh-system-stats">'+
-        '<div class="rh-system-stat"><span>Strongest window</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
+        '<div class="rh-system-stat"><span>Best time</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
         '<div class="rh-system-stat"><span>Wildlife</span><strong>'+esc(x.wildlife)+'</strong></div>'+
-        '<div class="rh-system-stat"><span>Crowd profile</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
+        '<div class="rh-system-stat"><span>How busy</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
       '</div>'+
       '<div class="rh-system-grid">'+
         '<div><h4>How it feels</h4><p>'+esc(x.experience)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Enkiama stance</h4><p>Use this landscape only when stay length and camp position make it meaningful; Ruaha should not be reduced to one generic game-drive circuit.</p></div>'+
+        '<div><h4>What we would do</h4><p>Choose the camp for this, and stay long enough to go back to the same place twice.</p></div>'+
       '</div>';
   }
 
@@ -66,7 +66,7 @@
 
   function renderFit(){
     fit.innerHTML=data.traveller_fit.map(function(f){
-      return '<article class="rh-fit-card"><span class="rh-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p><small>'+esc(f.fit)+'</small></article>';
+      return '<article class="rh-fit-card"><span class="rh-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p></article>';
     }).join('');
   }
 
@@ -78,45 +78,45 @@
 
   function recommendation(){
     if(!answers.nights||!answers.experience||!answers.period||!answers.priority)return;
-    var nights=Number(answers.nights),title='',copy='',href='#systems',label='Review the Ruaha systems →';
+    var nights=Number(answers.nights),title='',copy='',href='#systems',label='See the four Ruahas →';
 
     if(nights===2){
-      title='Ruaha is probably not worth the travel effort.';
-      copy='Two nights can work operationally, but it gives too little time for a park this large and remote. Unless Ruaha is the entire point of the trip, we would usually spend those nights somewhere that does not consume as much transfer effort.';
-      href='compose.html';label='Rebuild the route in Compose →';
+      title='Not for two nights.';
+      copy='You can do it. You will spend as long getting there as being there. We would give those nights to somewhere closer.';
+      href='compose.html';label='Look at the whole country →';
     }else if(nights===3){
-      title='Three nights is the minimum we would take seriously.';
-      copy='Keep the safari in one well-positioned area and resist the temptation to split camps. Let guiding depth compensate for limited time.';
+      title='Three nights, one camp.';
+      copy='It is the least we would do. Stay in one place and choose the best guide you can.';
     }else if(nights===4){
-      title='Four nights is the strongest first Ruaha shape.';
-      copy='Four nights gives enough time for game drives, slower river reading and at least one alternative activity where the chosen camp and season allow it.';
+      title='Four nights.';
+      copy='Time to drive, time to sit by the river, and one morning on foot if the camp and the season allow it.';
     }else{
-      title='Now Ruaha can become the safari.';
-      copy='Five or more nights makes walking, two camp areas or a deeper south/west composition credible without turning the trip into a chain of transfers.';
+      title='Now it is the whole safari.';
+      copy='Five nights or more: two camps, real walking, and days that repeat themselves in the best way.';
     }
 
     if(answers.experience==='repeat'){
-      copy+=' Your repeat-safari profile is especially well matched to Ruaha because the value lies in habitat, guiding and space rather than iconic-name collecting.';
+      copy+=' You have seen the famous places, so you will know what is different here.';
     }else if(answers.experience==='first'){
-      copy+=' For a first safari, Ruaha is excellent only if you genuinely prefer wilderness depth over a classic northern-circuit introduction.';
+      copy+=' For a first safari we would usually go north. Come here first only if quiet matters to you more than the famous names.';
     }
 
     if(answers.priority==='walking'){
-      copy+=' Walking can be one of Ruaha’s strongest reasons to travel, but only where camp, guide and season support it.';
+      copy+=' Walking here is reason enough to come, but not every camp does it, and not in every month.';
     }else if(answers.priority==='predators'){
-      copy+=' Predator country is a major strength, but exact lion, leopard or wild-dog sightings remain unpredictable.';
+      copy+=' It is very good country for lion, leopard and wild dog. No one can tell you which day.';
     }else if(answers.priority==='quiet'){
-      copy+=' Lower vehicle density is part of the appeal, but the page deliberately avoids promising “nobody else around”.';
+      copy+=' There are fewer cars. We will not promise you none.';
     }else if(answers.priority==='species'){
-      copy+=' Kudu, sable, roan and miombo habitat make Ruaha especially rewarding for travellers interested in species mix rather than only headline mammals.';
+      copy+=' Kudu, sable and roan are here, and most safaris never see one of them.';
     }
 
     if(answers.period==='nov-jan'||answers.period==='feb-early-mar'){
-      copy+=' Your greener-season dates mean less dry-season concentration and more value from landscape, birding and lower traffic.';
+      copy+=' You are coming in the greener months: fewer animals in one place, more birds, more colour, fewer people.';
     }
 
     result.innerHTML=
-      '<span class="rh-kicker">First direction</span>'+
+      '<span class="rh-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p>Flight schedules, camp openings and activity availability remain season-dependent.</p>'+
@@ -137,5 +137,5 @@
   fetch('data/ruaha.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Ruaha data unavailable');return r.json();})
     .then(function(d){data=d;renderNav();renderSeasons();renderDepth();renderFit();renderRoutes();})
-    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem;font-size:12px">Ruaha content could not be loaded.</p>';});
+    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

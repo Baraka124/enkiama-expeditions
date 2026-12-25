@@ -19,7 +19,7 @@
       "role": "primary expedition objective",
       "strongest_window": "June–October generally easiest",
       "summary": "Ranger-led trekking through forest to locate habituated wild chimpanzees. Trek difficulty varies with where the animals are ranging that day.",
-      "wildlife": "Chimpanzees are the headline species, with other primates and forest wildlife adding context rather than replacing the trek.",
+      "wildlife": "Chimpanzees first. Other monkeys and forest animals keep you company while you look.",
       "experience": "The value is behavioural observation in a wild forest, not a guaranteed close encounter.",
       "planning": "Fitness, humidity, forest terrain, health screening and current ranger guidance all matter.",
       "best_for": [
@@ -33,7 +33,7 @@
     {
       "slug": "forest",
       "name": "Montane forest",
-      "role": "ecological context",
+      "role": "The wider lake",
       "strongest_window": "Year-round · access and trail conditions seasonal",
       "summary": "Steep forested ridges, valleys, streams and sub-montane habitats form the chimpanzees' home range and make Mahale fundamentally different from savanna safari.",
       "wildlife": "Red colobus, red-tailed monkeys, vervets, bushbuck, bushpig, forest birds and other species occupy different forest layers.",
@@ -53,7 +53,7 @@
       "role": "recovery / aquatic landscape",
       "strongest_window": "June–October for classic dry-season conditions",
       "summary": "The lake is not a backdrop. Boat transfers, kayaking, snorkeling, swimming in designated areas and shoreline time create a second expedition rhythm after forest trekking.",
-      "wildlife": "Cichlids, fish eagles, kingfishers and other aquatic or shoreline life add a completely different biological system.",
+      "wildlife": "Cichlids, fish eagles, kingfishers. Bring a mask.",
       "experience": "Mahale works best when the lake has real time, not when every day is organised only around chimpanzees.",
       "planning": "Wind, lake safety, skipper guidance and local activity conditions should be checked daily.",
       "best_for": [
@@ -71,7 +71,7 @@
       "strongest_window": "Drier months generally easier",
       "summary": "The mountains rise directly behind the lakeshore and extend Mahale from low forest into higher ridges and Mount Nkungwe.",
       "wildlife": "Forest and highland species shift with elevation, but the main value is topography, exertion and perspective over the lake.",
-      "experience": "For fit travellers, hiking can turn Mahale from primate trip into a genuine mountain-and-lake expedition.",
+      "experience": "If you are fit, the mountain is worth days of its own.",
       "planning": "Longer hikes require appropriate fitness, time, ranger/guide planning and current trail assessment.",
       "best_for": [
         "hiking",
@@ -117,39 +117,39 @@
   "stay_logic": [
     {
       "nights": "2 nights",
-      "stance": "too short",
+      "stance": "Too short",
       "note": "The access effort is too high for most travellers, and a missed or difficult chimp day leaves almost no recovery margin."
     },
     {
       "nights": "3 nights",
-      "stance": "minimum",
-      "note": "A credible first Mahale stay if logistics are efficient and chimp trekking is the clear priority."
+      "stance": "The least",
+      "note": "Enough if the flights fit and you are here for the chimpanzees only."
     },
     {
       "nights": "4 nights",
-      "stance": "preferred",
+      "stance": "What we would do",
       "note": "The strongest default: enough room for multiple trekking opportunities and real lake time."
     },
     {
       "nights": "5–7 nights",
-      "stance": "expedition depth",
+      "stance": "Unhurried",
       "note": "Allows chimp trekking, lake life, hiking and slower recovery without making every day dependent on one activity."
     }
   ],
   "access_logic": [
     {
       "mode": "Light aircraft + boat",
-      "stance": "default",
+      "stance": "Usual way in",
       "note": "The standard high-end access pattern: fly into western Tanzania / Mahale airstrip logistics, then continue by boat to camp."
     },
     {
       "mode": "Via Kigoma + boat",
-      "stance": "selective",
+      "stance": "For some",
       "note": "Can work when Kigoma itself matters to the journey or when flight routing makes it sensible."
     },
     {
       "mode": "Remote 4x4 access",
-      "stance": "specialist",
+      "stance": "Rarely",
       "note": "TANAPA notes limited dry-season road access, but this should not be treated as the normal international-traveller route."
     }
   ],
@@ -177,35 +177,35 @@
   ],
   "traveller_fit": [
     {
-      "type": "First Tanzania safari",
-      "fit": "selective",
-      "note": "Best when the traveller deliberately prioritises primates and remoteness over a classic northern-circuit introduction."
+      "type": "First time in Tanzania",
+      "fit": "For some",
+      "note": "Only if the chimpanzees matter more to you than lions."
     },
     {
-      "type": "Repeat Tanzania traveller",
-      "fit": "excellent",
-      "note": "One of the strongest options for someone who already knows savanna safari and wants a completely different ecosystem."
+      "type": "You know Tanzania",
+      "fit": "Yes",
+      "note": "You know the plains. This is the opposite."
     },
     {
-      "type": "Honeymoon / couple",
-      "fit": "strong",
+      "type": "Two of you",
+      "fit": "Good",
       "note": "The forest-and-lake combination can work exceptionally well if both travellers are comfortable with trekking and remote logistics."
     },
     {
-      "type": "Active traveller",
-      "fit": "excellent",
+      "type": "You like a hard walk",
+      "fit": "Yes",
       "note": "Mahale rewards fitness through trekking, hiking, kayaking and walking."
     },
     {
-      "type": "Short 7–8 day trip",
-      "fit": "poor unless Mahale is the trip",
+      "type": "Only 7 or 8 days",
+      "fit": "No, unless Mahale is the trip",
       "note": "Remote access makes Mahale a weak add-on to a short multi-region itinerary."
     }
   ],
   "route_shapes": [
     {
       "slug": "mahale-only",
-      "label": "Mahale as the expedition",
+      "label": "Only Mahale",
       "sequence": [
         "Air / Kigoma access",
         "Boat to camp",
@@ -250,7 +250,7 @@
         "predators + primates",
         "remote Tanzania"
       ],
-      "note": "A high-complexity route that rewards travellers willing to spend more time and budget on access for ecological contrast."
+      "note": "Two of the hardest places to reach, in one journey. It takes time and it is not cheap."
     }
   ],
   "operated_evidence": [],
@@ -259,7 +259,7 @@
     "Do not guarantee chimpanzee sightings or trekking duration.",
     "Do not state that Mahale has no road access; limited dry-season 4x4 access exists, though air + boat is the normal traveller route.",
     "Do not publish exact chimp viewing-time or group-size limits without current TANAPA verification.",
-    "Treat lake and hiking activities as weather-, guide- and camp-dependent.",
+    "Lake and mountain days depend on the weather, the guide and the camp.",
     "Do not promise solitude or exclusive chimp encounters.",
     "Do not create an operated Enkiama case study until a verified trip record exists."
   ]

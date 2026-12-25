@@ -90,4 +90,17 @@
       if(b&&b.getAttribute('aria-pressed')!=='true')b.click();
     },{passive:true});
   }
+
+  /* one real morning: films load only when you reach them, and one button stops them all */
+  var films=[].slice.call(document.querySelectorAll('.fr video')),stop=document.querySelector('.fr-stop');
+  if(films.length&&stop){
+    var play=!calm&&!(navigator.connection&&navigator.connection.saveData),near=[];
+    var run=function(){films.forEach(function(v){
+      if(play&&near.indexOf(v)>-1){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});
+      stop.textContent=play?'Pause':'Play the films';};
+    stop.hidden=false;stop.addEventListener('click',function(){play=!play;run();});
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(e){var k=near.indexOf(e.target);if(e.isIntersecting&&k<0)near.push(e.target);else if(!e.isIntersecting&&k>-1)near.splice(k,1);});run();},{threshold:.2});films.forEach(function(v){io.observe(v);});}
+    else{near=films;run();}
+    run();
+  }
 })();

@@ -15,12 +15,12 @@
   "systems": [
     {
       "slug": "great-ruaha",
-      "name": "Great Ruaha River system",
+      "name": "The Great Ruaha River",
       "role": "dry-season lifeline",
       "strongest_window": "June–October",
       "summary": "Permanent pools, sand-river seeps and riverine habitat organise wildlife movement as the dry season deepens.",
       "wildlife": "Elephants, buffalo, antelope, crocodiles, hippos and predators concentrate around remaining water.",
-      "experience": "The strongest Ruaha days often come from reading one river system slowly rather than covering maximum distance.",
+      "experience": "The best days here cover very few kilometres.",
       "crowd_profile": "Lower overall vehicle density than the northern circuit, though prime river locations can still attract vehicles.",
       "best_for": [
         "predators",
@@ -52,7 +52,7 @@
       "name": "Miombo & special-antelope country",
       "role": "east / southern species overlap",
       "strongest_window": "Dry season visibility strongest",
-      "summary": "Ruaha sits near an ecological transition where miombo woodland and more open savanna support species combinations unusual in northern Tanzania.",
+      "summary": "Miombo woodland meets open savanna here, so you find animals together that never meet in the north.",
       "wildlife": "Greater kudu, lesser kudu, sable, roan and varied birdlife can occur alongside more familiar East African species.",
       "experience": "Best for travellers interested in habitat and species range rather than only headline predators.",
       "crowd_profile": "Often quiet because these habitats are less suited to high-speed game-viewing circuits.",
@@ -69,7 +69,7 @@
       "name": "Usangu & wider south-west",
       "role": "wetland / expedition edge",
       "strongest_window": "Highly seasonal",
-      "summary": "The south-western Ruaha landscape extends into floodplain and wetland systems that behave very differently from the central river valleys.",
+      "summary": "To the south-west the land turns to floodplain and wetland, nothing like the valleys in the middle.",
       "wildlife": "Seasonal water, birdlife and wide-ranging mammals define this broader landscape.",
       "experience": "This is specialist Ruaha: more expeditionary, more dependent on camp location and current water conditions.",
       "crowd_profile": "Very low relative to the main tourism zones.",
@@ -92,7 +92,7 @@
     {
       "key": "aug-oct",
       "months": "Aug–Oct",
-      "ecology": "The driest and most concentrated wildlife period, with river systems, pools and sand-river seeps becoming increasingly important.",
+      "ecology": "The driest months. Everything gathers at the last pools and at the holes dug in the sand.",
       "planning_note": "Prime game-viewing and walking period, but expect heat, dust and a visibly dry landscape."
     },
     {
@@ -111,79 +111,79 @@
       "key": "mid-mar-may",
       "months": "Mid-Mar–May",
       "ecology": "Long rains can disrupt roads, air access and camp operations.",
-      "planning_note": "Many specialist camps close for part of this period. Do not design a Ruaha trip here without confirming actual operating status."
+      "planning_note": "Many camps close for part of this time. We check which are open before anything else."
     }
   ],
   "stay_logic": [
     {
       "nights": "2 nights",
-      "stance": "too compressed",
+      "stance": "Rushed",
       "note": "Possible, but travel effort is high relative to time on safari. Usually not how Enkiama should introduce Ruaha."
     },
     {
       "nights": "3 nights",
-      "stance": "good minimum",
+      "stance": "Good",
       "note": "Enough for a first read of one Ruaha area, especially if flights and camp position are efficient."
     },
     {
       "nights": "4 nights",
-      "stance": "preferred",
+      "stance": "What we would do",
       "note": "A strong default for game drives, slower guiding and at least one alternative activity where available."
     },
     {
       "nights": "5–7 nights",
-      "stance": "deep safari",
-      "note": "Makes walking, two camp areas or a genuinely slower Ruaha journey credible without turning every day into transfer."
+      "stance": "Unhurried",
+      "note": "Two camps, or proper walking, and still time to do nothing."
     }
   ],
   "access_logic": [
     {
       "mode": "Light aircraft",
-      "stance": "default for most itineraries",
+      "stance": "Usual way in",
       "note": "Usually the cleanest way to connect Ruaha with Dar es Salaam, Zanzibar or another southern/western safari area. Exact routes and frequencies are seasonal."
     },
     {
       "mode": "Road via Iringa",
-      "stance": "selective",
-      "note": "Useful when Iringa and the southern highlands are deliberately part of the journey; not simply a cheaper substitute for flying."
+      "stance": "For some",
+      "note": "Good if you want to see Iringa and the southern highlands on the way. Not good as a way to save on the flight."
     },
     {
       "mode": "Fly + onward southern circuit",
-      "stance": "strong composition",
-      "note": "Ruaha combines naturally with Nyerere or, on a longer trip, western Tanzania and the coast without forcing a return to the northern circuit."
+      "stance": "We like this one",
+      "note": "Ruaha goes well with Nyerere, or on a longer trip with the west and the coast. No need to go back north."
     }
   ],
   "traveller_fit": [
     {
-      "type": "First Tanzania safari",
-      "fit": "conditional",
+      "type": "First time in Tanzania",
+      "fit": "If conditions allow",
       "note": "Excellent if the traveller values wilderness, predators and guiding depth more than iconic northern-circuit names."
     },
     {
-      "type": "Second / repeat safari",
-      "fit": "excellent",
-      "note": "One of the strongest Enkiama recommendations for travellers who already know Serengeti-style safari and want a different ecological rhythm."
+      "type": "You have been on safari",
+      "fit": "Yes",
+      "note": "If you already know the Serengeti, this is where we would send you next."
     },
     {
-      "type": "Walking-focused traveller",
-      "fit": "excellent in season",
-      "note": "Ruaha is one of Tanzania's strongest walking contexts when dry-season conditions and the chosen camp support it."
+      "type": "You want to walk",
+      "fit": "Yes, in season",
+      "note": "One of the best places in Tanzania to walk, in the dry months and with the right camp."
     },
     {
-      "type": "Short 7–8 day Tanzania trip",
-      "fit": "selective",
+      "type": "Only 7 or 8 days in Tanzania",
+      "fit": "For some",
       "note": "Works best if the trip is intentionally southern. It is usually a poor add-on to a short northern circuit."
     },
     {
-      "type": "Photography / predator focus",
-      "fit": "strong",
-      "note": "Dry-season river systems, open woodland and predator-rich country are especially compelling with enough time."
+      "type": "Cats and cameras",
+      "fit": "Good",
+      "note": "Dry rivers, open woods and many cats. Bring time as well as the lens."
     }
   ],
   "route_shapes": [
     {
       "slug": "ruaha-only",
-      "label": "Ruaha as the safari",
+      "label": "Only Ruaha",
       "sequence": [
         "Arrival / airstrip",
         "4–6 nights Ruaha",
@@ -211,7 +211,7 @@
         "walking + boating",
         "first southern safari"
       ],
-      "note": "Combines Ruaha's dry-country predator landscape with Nyerere's river and boating dimension."
+      "note": "Dry country and cats, then the river and the boat."
     },
     {
       "slug": "ruaha-mahale",
@@ -226,7 +226,7 @@
         "repeat Tanzania",
         "wildlife contrast"
       ],
-      "note": "A high-complexity, high-reward composition for travellers prioritising contrast and remoteness over itinerary simplicity."
+      "note": "More flights, more patience, and two places almost nobody combines."
     }
   ],
   "operated_evidence": [],

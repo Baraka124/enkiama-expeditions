@@ -56,7 +56,7 @@
     {
       "id": "sanitation",
       "label": "Sanitation & privacy",
-      "question": "What toilet and washing provision is actually available?",
+      "question": "Which toilet, and how do you wash?",
       "verify": [
         "toilet arrangement",
         "cleaning responsibility",

@@ -8,38 +8,38 @@
     {
       "slug": "engaruka",
       "name": "Engaruka",
-      "type": "archaeology",
+      "type": "Old city",
       "role": "historic landscape",
-      "summary": "An extensive abandoned irrigated and terraced agricultural landscape on the Rift floor, with field systems that developed over centuries.",
-      "fit": "Adds historical depth to a route that might otherwise be read only as geology or wildlife.",
+      "summary": "A large abandoned farming city on the valley floor: terraces, channels and fields built up over centuries.",
+      "fit": "Proof that people farmed this dry valley, and farmed it well.",
       "public": true
     },
     {
       "slug": "lake-natron",
       "name": "Lake Natron",
-      "type": "wetland",
+      "type": "Lake",
       "role": "ecology",
       "summary": "A highly alkaline Rift Valley soda lake and Ramsar wetland, especially important as East Africa’s only regular breeding area for Lesser Flamingos.",
-      "fit": "Best when the journey has enough time to treat Natron as a destination rather than a difficult transfer.",
+      "fit": "Give it a night at least. Two are better.",
       "public": true
     },
     {
       "slug": "oldoinyo-lengai",
       "name": "Ol Doinyo Lengai",
-      "type": "active-volcano",
+      "type": "Active volcano",
       "role": "geology / conditional climb",
       "summary": "An active stratovolcano south of Lake Natron, known for its unusual carbonatite lavas and for its significance in Maasai culture.",
-      "fit": "The mountain itself belongs in the landscape story; any ascent must remain conditional on current volcanic, route and local safety conditions.",
+      "fit": "You will see it whatever happens. Climbing it depends on the volcano, the path and the guides that week.",
       "public": true,
       "activity_status": "conditional"
     },
     {
       "slug": "engaruka-natron-communities",
       "name": "Rift floor communities",
-      "type": "community-context",
+      "type": "People",
       "role": "human landscape",
       "summary": "Pastoral and agricultural communities are part of the corridor itself, not an attraction added to it.",
-      "fit": "Best approached through local guides and host-led encounters that make geographic and social sense.",
+      "fit": "With a guide from here and with people who have agreed to receive you.",
       "public": true
     }
   ],
@@ -47,7 +47,7 @@
     {
       "slug": "kilimanjaro-to-natron",
       "label": "Kilimanjaro → Natron",
-      "days": "2–4 corridor days before onward safari",
+      "days": "2 to 4 days, before the parks",
       "sequence": [
         "Kilimanjaro / Moshi",
         "Mto wa Mbu or Engaruka",
@@ -67,7 +67,7 @@
     {
       "slug": "ngorongoro-to-natron",
       "label": "Ngorongoro → Natron",
-      "days": "2–3 corridor days",
+      "days": "2 or 3 days",
       "sequence": [
         "Ngorongoro highlands",
         "Engaruka",
@@ -89,7 +89,7 @@
       "days": "Transfer-dependent",
       "sequence": [
         "Lake Natron",
-        "northern Rift / Loliondo corridor",
+        "the northern Rift, by Loliondo",
         "Serengeti"
       ],
       "best_for": [
@@ -120,7 +120,7 @@
     {
       "key": "flamingos",
       "label": "Flamingos",
-      "note": "Breeding and concentrations depend on ecological conditions; sightings are never guaranteed."
+      "note": "They come and breed when the lake suits them. Nobody can promise you flamingos."
     },
     {
       "key": "lengai",

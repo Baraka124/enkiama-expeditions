@@ -1574,6 +1574,7 @@ html{
 <link rel="stylesheet" href="assets/css/place-sim.css">
 <script src="assets/js/place-sim.js" defer></script>
 <script src="assets/js/talk.js" defer></script>
+<link rel="stylesheet" href="assets/css/depth.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -1836,19 +1837,19 @@ body.eh-locked{overflow:hidden;}
   <h1><span class="pl-name">Kilimanjaro</span> <span class="pl-line">Choose the mountain, not only the summit.</span></h1>
 </section>
 <section class="pl-intro">
-  <p class="pl-lede">A Kilimanjaro expedition is shaped by route geometry, acclimatisation time, guide attention, camp provision, group format and individual decision-making. Summit day is one part of that system, not the whole product.</p>
-  <div class="pl-note"><h2>There is no single “best route”.</h2><p>There are better and worse fits for a particular climber. We make that distinction visible before discussing price or departure dates.</p></div>
+  <p class="pl-lede">Anyone can sell you a summit. What gets people there is time: which route, how many days, who watches over you, and who is allowed to turn you round.</p>
+  <div class="pl-note"><h2>There is no best route.</h2><p>There is a better and a worse one for you. We tell you which, before we talk about price or dates.</p></div>
 </section>
 
 <section class="km-strip">
-  <div class="km-strip__item"><span class="km-strip__label">Route catalogue</span><strong>7 established ascent lines</strong></div>
-  <div class="km-strip__item"><span class="km-strip__label">Preferred pacing</span><strong>7–9 mountain days</strong></div>
-  <div class="km-strip__item"><span class="km-strip__label">Operating formats</span><strong>Private · couple · family · small group</strong></div>
-  <div class="km-strip__item"><span class="km-strip__label">After the mountain</span><strong>Safari · Rift · coast</strong></div>
+  <div class="km-strip__item"><span class="km-strip__label">Ways up</span><strong>7 routes</strong></div>
+  <div class="km-strip__item"><span class="km-strip__label">Our pace</span><strong>7–9 mountain days</strong></div>
+  <div class="km-strip__item"><span class="km-strip__label">Who climbs</span><strong>Private · couple · family · small group</strong></div>
+  <div class="km-strip__item"><span class="km-strip__label">Afterwards</span><strong>Safari · Rift · coast</strong></div>
 </section>
 
 <nav class="km-dossier-index" aria-label="Kilimanjaro expedition dossier">
-  <span>Mountain dossier</span>
+  <span>On this page</span>
   <a href="#altitude"><b>01</b> Altitude</a>
   <a href="#routes"><b>02</b> Routes</a>
   <a href="#formats"><b>03</b> Formats</a>
@@ -1872,22 +1873,21 @@ body.eh-locked{overflow:hidden;}
 </section>
 
 <section class="km-intro">
-  <div class="km-intro__left"><p class="km-eye">How Enkiama thinks about the climb</p><h2>Route is only one decision.</h2><p>The public route system explains time, route geometry, overnight format and trade-offs. Guide credentials, monitoring, oxygen, medical equipment, communications and evacuation procedures are published only after the actual operating protocol has been verified.</p></div>
+  <div class="km-intro__left"><p class="km-eye">How Enkiama thinks about the climb</p><h2>The route is only the first decision.</h2><p>Here you can compare time, routes, tents or huts, and what each one costs you. Guides, oxygen, medical kit and rescue are not listed yet, because we publish them only once we have checked them with the team that will take you.</p></div>
   <div class="km-intro__right">
-    <div class="km-intro__point"><span>01</span><strong>Acclimatisation first</strong><p>We favour itineraries that give the body more time rather than treating fewer days as an automatic advantage. More days can support acclimatisation, but no route guarantees how an individual will respond to altitude.</p></div>
-    <div class="km-intro__point"><span>02</span><strong>Symptoms change the plan</strong><p>High-altitude guidance is simple on one critical point: a climber with symptoms of altitude illness should not continue upward to a higher sleeping altitude.</p></div>
-    <div class="km-intro__point"><span>03</span><strong>Descent is a safety decision</strong><p>If symptoms worsen despite rest or treatment at the same elevation, descent takes priority over the summit objective.</p></div>
-    <div class="km-intro__point"><span>04</span><strong>Medical boundary</strong><p>This route system does not assess fitness, diagnose altitude illness or replace advice from a clinician familiar with high-altitude travel.</p></div>
+    <div class="km-intro__point"><span>01</span><strong>Acclimatisation first</strong><p>We would rather sell you one more day than one less. More days help the body adjust. No route can promise how yours will.</p></div>
+    <div class="km-intro__point"><span>02</span><strong>Symptoms change the plan</strong><p>One rule is simple: a climber with symptoms of altitude illness should not go up to sleep higher.</p></div>
+    <div class="km-intro__point"><span>03</span><strong>Descent is a safety decision</strong><p>If symptoms get worse despite rest or treatment at the same height, going down comes before the summit.</p></div>
+    <div class="km-intro__point"><span>04</span><strong>Medical boundary</strong><p>Nothing on this page judges your fitness, diagnoses altitude illness or replaces a doctor who knows high places.</p></div>
   </div>
 </section>
 
 <section class="km-atlas" id="routes">
   <div class="km-atlas__inner">
-    <div class="km-atlas__head"><div><p class="km-compare__eyebrow">Route intelligence</p><h2>Seven routes. Different reasons to choose them.</h2></div><p>The atlas is intentionally selective. “Available” does not mean “recommended”. Route choice should make the acclimatisation profile, crowd pattern, overnight format and operational trade-off visible before a departure is discussed.</p></div>
+    <div class="km-atlas__head"><div><h2>Seven ways up. We would start with two of them.</h2></div><p>All seven are open. That does not mean we recommend all seven. Look at how each one climbs, how busy it gets, where you sleep and what you give up.</p></div>
     <section class="km-decision-ledger" aria-labelledby="kmDecisionTitle">
       <div class="km-decision-ledger__head">
-        <p class="km-compare__eyebrow">Decision shortcuts</p>
-        <h3 id="kmDecisionTitle">Start with the constraint that actually changes the route.</h3>
+        <h3 id="kmDecisionTitle">Start with what you cannot change.</h3>
       </div>
       <div class="km-decision-ledger__rows">
         <button type="button" data-route-focus="machame"><span>7 mountain days</span><strong>Machame</strong><small>Classic southern route · busier trail</small></button>
@@ -1897,7 +1897,7 @@ body.eh-locked{overflow:hidden;}
         <button type="button" data-route-focus="rongai"><span>Quieter at 7 days</span><strong>Rongai</strong><small>Northern approach · lower early traffic</small></button>
         <button type="button" data-route-focus="umbwe"><span>Specialist profile</span><strong>Umbwe</strong><small>Steeper opening · less acclimatisation margin</small></button>
       </div>
-      <p class="km-decision-ledger__note">Shira remains a conditional western alternative where the high starting point is understood and justified. The atlas below keeps all seven routes available for direct comparison.</p>
+      <p class="km-decision-ledger__note">Shira starts high, so it suits few people. All seven are below, side by side.</p>
     </section>
     <div class="km-atlas__register" id="kmRouteNav" aria-label="Kilimanjaro route register"></div>
     <article class="km-route__panel" id="kmRoutePanel" aria-live="polite" aria-atomic="true" aria-label="Selected Kilimanjaro route"></article>
@@ -1907,60 +1907,58 @@ body.eh-locked{overflow:hidden;}
 <section class="km-mountain-scenes" aria-label="Kilimanjaro mountain context">
   <figure class="km-mountain-scene km-mountain-scene--highland">
     <div class="km-mountain-scene__media" aria-hidden="true"></div>
-    <figcaption><span class="km-eye">Before the upper mountain</span><strong>The expedition begins below the summit narrative.</strong><p>Foothills, farming country, briefing, recovery and local context are part of the mountain experience—not dead time around the climb.</p></figcaption>
+    <figcaption><span class="km-eye">Before the upper mountain</span><strong>The mountain starts long before the snow.</strong><p>Villages, coffee, a good night, a proper briefing. The days around the climb are part of it.</p></figcaption>
   </figure>
   <figure class="km-mountain-scene km-mountain-scene--coffee">
     <div class="km-mountain-scene__media" aria-hidden="true"></div>
-    <figcaption><span class="km-eye">Kilimanjaro highlands</span><strong>Altitude has a landscape before it has a number.</strong><p>The lower mountain is inhabited, cultivated and ecological. The visual language should move through those layers rather than repeating one summit image.</p></figcaption>
+    <figcaption><span class="km-eye">Kilimanjaro highlands</span><strong>People live here.</strong><p>The lower mountain is farmed, planted and lived in. Most photographs forget to mention it.</p></figcaption>
   </figure>
 </section>
 
 <section class="km-products" id="formats">
-  <div class="km-products__head"><div><p class="km-eye">Expedition format</p><h2>The same route can be a different expedition.</h2></div><p>Group composition changes guide attention, pacing and decision-making. Format is therefore an operating decision, not a package label.</p></div>
+  <div class="km-products__head"><div><p class="km-eye">Expedition format</p><h2>Who you climb with changes the climb.</h2></div><p>It changes the pace, the guide’s attention and who decides what. So we ask about people before we talk about routes.</p></div>
   <div class="km-products__grid">
-    <div class="km-product"><span class="km-eye">Private</span><strong>Private ascent</strong><p>One party, one climbing plan. Useful when route choice, pace, camp provision or pre/post mountain travel needs to be specified around one party.</p><small>Party-specific route · agreed dates</small></div>
-    <div class="km-product"><span class="km-eye">Two travellers</span><strong>Couple expedition</strong><p>Private enough to preserve two individual paces while keeping the climb shared. Particularly useful when one person has more altitude experience than the other.</p><small>Shared objective · individual monitoring</small></div>
-    <div class="km-product"><span class="km-eye">Family</span><strong>Family / adult family</strong><p>Pacing, age, prior altitude exposure and the possibility of different summit decisions are designed into the plan from the start.</p><small>Suitability before itinerary</small></div>
-    <div class="km-product"><span class="km-eye">Scheduled</span><strong>Small-group departure</strong><p>A defined route and date with a deliberately limited group. This format trades date flexibility for a shared departure structure and a known group-size boundary.</p><small>Fixed date · stated group limit</small></div>
+    <div class="km-product"><span class="km-eye">Private</span><strong>Private ascent</strong><p>Your group and nobody else. The route, the pace and the days before and after are set around you.</p><small>Your route · your dates</small></div>
+    <div class="km-product"><span class="km-eye">Two travellers</span><strong>Couple expedition</strong><p>Two people rarely walk at one speed. This keeps the climb shared and lets both paces live, above all when one of you knows altitude and the other does not.</p><small>One mountain · two paces</small></div>
+    <div class="km-product"><span class="km-eye">Family</span><strong>Family / adult family</strong><p>Ages, pace, who has been high before, and what happens if one goes on and one goes down. We settle it at home, not at 4,700 metres.</p><small>Is it right for you, before which route</small></div>
+    <div class="km-product"><span class="km-eye">Scheduled</span><strong>Small-group departure</strong><p>One route, one date, a small group with a stated limit. You give up choosing the date. You gain company.</p><small>Fixed date · known group size</small></div>
   </div>
 </section>
 
 <section class="km-standards" id="standard">
-  <div class="km-standards__copy"><p class="km-eye">Verification standard</p><h2>On Kilimanjaro, claims must be inspectable.</h2><p>Enkiama will publish guide qualifications, monitoring cadence, oxygen provision, medical equipment, communications and evacuation procedures only when they are documented for the actual operating partner. Until then, those details remain verification requirements rather than promises.</p></div>
+  <div class="km-standards__copy"><p class="km-eye">Verification standard</p><h2>What we will not claim yet.</h2><p>Many companies print “expert guides” and “full safety equipment”. Ask for the list. Ours goes here when every line has been checked with the team on the mountain, and not a day sooner.</p></div>
   <div class="km-standards__grid">
-    <div class="km-standard"><span class="km-standard__label">Safety</span><strong>Protocol before promise</strong><p>Guide qualification, monitoring, oxygen, medical equipment, communications, descent and evacuation are all required fields in the operating record. They are not published until verified.</p></div>
-    <div class="km-standard"><span class="km-standard__label">Crew</span><strong>Crew welfare is inspectable</strong><p>Load limits, wages, meals, equipment, tipping and welfare standards belong in the operating record, not in vague ethical language.</p></div>
-    <div class="km-standard"><span class="km-standard__label">Camp</span><strong>Provision is described concretely</strong><p>Tent, sleep system, toilet arrangements, dining setup, meals and water are specified as actual provision. Adjectives are not a substitute for detail.</p></div>
-    <div class="km-standard"><span class="km-standard__label">Decision</span><strong>Descent outranks the summit</strong><p>The operating protocol must define who can stop an ascent, how a descent is staffed and how the remaining party is managed. The summit objective never outranks the descent decision.</p></div>
+    <div class="km-standard"><span class="km-standard__label">Safety</span><strong>Protocol before promise</strong><p>Guides, health checks, oxygen, medical kit, radios, the way down and the way out. We check each one before it appears here.</p></div>
+    <div class="km-standard"><span class="km-standard__label">Crew</span><strong>The crew, in numbers</strong><p>How much a porter carries, what he earns, what he eats, where he sleeps. Kind words are not an answer to any of these.</p></div>
+    <div class="km-standard"><span class="km-standard__label">Camp</span><strong>The camp, without adjectives</strong><p>Which tent, which mattress, which toilet, what food, what water. If we cannot name it, we do not sell it.</p></div>
+    <div class="km-standard"><span class="km-standard__label">Decision</span><strong>Descent outranks the summit</strong><p>Before you start, you should know who can stop the climb, who walks down with whom and what the others do. The summit never outranks that.</p></div>
   </div>
 </section>
 
 <section class="km-operations" id="operations">
   <div class="km-operations__head">
     <div>
-      <p class="km-eye">Documented mountain operations</p>
-      <h2>Provision should be inspectable.</h2>
+      <h2>Six questions to ask anyone.</h2>
     </div>
-    <p>On Kilimanjaro, the operating standard should be visible in provision, staffing and decision control—not implied by adjectives. These are the six dimensions Enkiama expects to document before publishing them as part of an expedition offer.</p>
+    <p>Ask us, and ask the others you are talking to. If an answer is an adjective, ask again.</p>
   </div>
 
   <div class="km-operations__register">
-    <article class="km-operation"><span>01</span><div><small>Sleep system</small><strong>What does the climber actually sleep in and on?</strong></div><p>Tent, occupancy, sleep platform and weather protection should be specified as equipment. Until the operating partner confirms them, no comfort category is published as fact.</p></article>
-    <article class="km-operation"><span>02</span><div><small>Dining system</small><strong>Where and how are meals served?</strong></div><p>Dining shelter, seating, lighting and meal service belong in the operating record. Comfort should be described as a working camp system rather than atmosphere alone.</p></article>
-    <article class="km-operation"><span>03</span><div><small>Sanitation &amp; privacy</small><strong>What toilet and washing provision is actually available?</strong></div><p>Toilet, cleaning, hand-washing and any wash or shower provision are verified separately. No sanitation amenity is implied before confirmation.</p></article>
-    <article class="km-operation"><span>04</span><div><small>Water system</small><strong>How is drinking water collected, treated and issued?</strong></div><p>Source, treatment, refill process and hot-water provision should be explicit before departure. The system matters more than the adjective attached to it.</p></article>
-    <article class="km-operation"><span>05</span><div><small>Food system</small><strong>What is the mountain meal pattern?</strong></div><p>Meal rhythm, dietary handling, resupply and summit-night nutrition should be documented as part of expedition preparation rather than left to generic “good food” language.</p></article>
-    <article class="km-operation"><span>06</span><div><small>Party-specific support</small><strong>What actually changes when the climb is private?</strong></div><p>A private format should be described through the operating differences it creates: briefing, departure rhythm, guide allocation, transfers and party decisions.</p></article>
+    <article class="km-operation"><span>01</span><div><small>Sleeping</small><strong>What does the climber actually sleep in and on?</strong></div><p>The tent, how many share it, the mattress, and what happens when it storms.</p></article>
+    <article class="km-operation"><span>02</span><div><small>Eating</small><strong>Where and how are meals served?</strong></div><p>A table and a chair at 4,000 metres matter more than you think.</p></article>
+    <article class="km-operation"><span>03</span><div><small>Toilets</small><strong>Which toilet, and how do you wash?</strong></div><p>Nobody asks until day two. Ask now.</p></article>
+    <article class="km-operation"><span>04</span><div><small>Water</small><strong>How is drinking water collected, treated and issued?</strong></div><p>Where it comes from, how it is made safe, and how often your bottle is filled.</p></article>
+    <article class="km-operation"><span>05</span><div><small>Food</small><strong>What will you eat, and when?</strong></div><p>What you eat, when fresh food comes up, and what they give you on summit night, when nobody wants to eat.</p></article>
+    <article class="km-operation"><span>06</span><div><small>Private climbs</small><strong>What actually changes when the climb is private?</strong></div><p>Your own briefing, your own start times, your own guides, your own decisions. If none of that changes, it is not private.</p></article>
   </div>
 
   <div class="km-operations__boundary">
-    <span class="km-eye">Verification boundary</span>
-    <p>Exact tents, mattresses, toilets, water treatment, menus, guide allocation and private-transfer scope remain unpublished until documented for the actual operating partner.</p>
+    <span class="km-eye">Not yet answered</span>
+    <p>We have not published these answers yet. We are still checking them with the team who will take you up.</p>
   </div>
 </section>
 
 <section class="km-expeditions" id="expeditions">
-  <div class="km-expeditions__head"><div><p class="km-eye">Expedition record</p><h2>Publish the state of the evidence.</h2></div><p>Public material distinguishes verified facts, preparation records and evidence that does not yet exist. Unverified past climbs stay off the public page; upcoming climbs remain visibly in preparation and are never written as completed experience.</p></div>
   <a class="km-expedition-feature" href="kilimanjaro-expedition.html?expedition=kilele-2027-machame">
     <div class="km-expedition-feature__media" aria-hidden="true"></div>
     <div class="km-expedition-feature__copy">
@@ -1973,19 +1971,19 @@ body.eh-locked{overflow:hidden;}
         <span><b>Format</b> Private family expedition</span>
         <span><b>Context</b> Wider Tanzania journey</span>
       </div>
-      <span class="km-expedition-feature__cta">Open the preparation dossier →</span>
+      <span class="km-expedition-feature__cta">See how it is being prepared →</span>
     </div>
   </a>
 </section>
 
 <section class="km-composer" id="mountain-composer">
-  <div class="km-composer__copy"><p class="km-eye">Route direction</p><h2>Start with the mountain, then the route.</h2><p>This does not assess fitness or provide medical clearance. It turns available mountain days, prior altitude experience and stated priorities into a first comparison worth discussing with the climbing team.</p></div>
+  <div class="km-composer__copy"><p class="km-eye">Route direction</p><h2>Four questions, one honest answer.</h2><p>It does not judge your fitness and it is not medical advice. It gives you two routes worth talking about.</p></div>
   <div class="km-composer__panel">
     <div class="km-question" data-key="days"><label>How many mountain days can you give it?</label><div class="km-options"><button data-v="7">7 days</button><button data-v="8">8 days</button><button data-v="9">9+ days</button></div></div>
     <div class="km-question" data-key="priority"><label>What matters most?</label><div class="km-options"><button data-v="acclimatisation">Acclimatisation</button><button data-v="scenery">Scenery</button><button data-v="quiet">Quieter trail</button><button data-v="classic">Classic route</button></div></div>
     <div class="km-question" data-key="experience"><label>Previous high-altitude trekking?</label><div class="km-options"><button data-v="first">First time</button><button data-v="some">Some experience</button><button data-v="experienced">Experienced</button></div></div>
     <div class="km-question" data-key="camp"><label>Camping or huts?</label><div class="km-options"><button data-v="camping">Camping</button><button data-v="huts">Prefer huts</button><button data-v="either">Either</button></div></div>
-    <div class="km-result" id="kmResult"><span class="km-eye">First direction</span><h3>Answer the four questions.</h3><p>The route comparison will appear here.</p></div>
+    <div class="km-result" id="kmResult"><span class="km-eye">Our first answer</span><h3>Answer the four questions.</h3><p>The route comparison will appear here.</p></div>
   </div>
 </section>
 </main>

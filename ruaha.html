@@ -338,6 +338,9 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/place.css">
 <script src="assets/js/talk.js" defer></script>
+<link rel="stylesheet" href="assets/css/place-sim.css">
+<script src="assets/js/place-sim.js" defer></script>
+<link rel="stylesheet" href="assets/css/depth.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -600,80 +603,82 @@ body.eh-locked{overflow:hidden;}
   <h1><span class="pl-name">Ruaha</span> <span class="pl-line">Distance is part of the experience.</span></h1>
 </section>
 <section class="pl-intro">
-  <p class="pl-lede">Ruaha rewards travellers who are willing to give a large park enough time. River systems, seasonal sand rivers, miombo woodland and predator-rich valleys create a safari that is less about moving between famous names and more about staying long enough for guide knowledge and landscape to compound.</p>
-  <div class="pl-note"><h2>Do not add Ruaha. Build around it.</h2><p>The travel effort only makes sense when the park receives enough nights to become the safari rather than another pin on a Tanzania map.</p></div>
+  <p class="pl-lede">One of the largest parks in Tanzania, with a small part of the visitors the north gets. Rivers of sand, lions, wild dogs if you are lucky, and hours when nothing happens. If those hours worry you, go north.</p>
+  <div class="pl-note"><h2>Do not add Ruaha. Build around it.</h2><p>It takes effort to reach. Give it enough nights to be the journey, not one more pin on the map.</p></div>
 </section>
 
 <section class="rh-strip">
   <div class="rh-strip__item"><span>Park area</span><strong>20,226 km²</strong></div>
-  <div class="rh-strip__item"><span>Ecological spine</span><strong>Great Ruaha River</strong></div>
+  <div class="rh-strip__item"><span>Water</span><strong>Great Ruaha River</strong></div>
   <div class="rh-strip__item"><span>Birdlife</span><strong>574 recorded species</strong></div>
-  <div class="rh-strip__item"><span>Strong stay</span><strong>4–6 nights for depth</strong></div>
+  <div class="rh-strip__item"><span>Stay</span><strong>4 to 6 nights</strong></div>
 </section>
 
-<section class="rh-distance-field" aria-label="Ruaha distance and river system">
-  <div class="rh-distance-field__image" aria-hidden="true"></div>
-  <div class="rh-distance-field__veil"></div>
-  <div class="rh-distance-field__copy">
-    <span class="rh-kicker">The organising idea</span>
-    <h2>Stay long<br><em>enough.</em></h2>
-    <p>Ruaha rewards accumulation: tracks, river pools, shade, guide memory and repeated movement through the same landscape. Distance is not friction to hide; it is part of why the park feels different.</p>
+<section class="sm sm--river" data-sim="river">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sm-body">
+    <h2>The river that stops.</h2>
+    <div class="sm-now"><p class="sm-big"></p><p class="sm-say"></p><dl class="sm-facts"></dl></div>
+    <div class="sm-hand"><input type="range" min="0" max="35" step="0.01" value="0" data-from="0" data-to="35" aria-label="Year"><div class="sm-ends" aria-hidden="true"><span>1990</span><span>2025</span></div></div>
   </div>
-  <div class="rh-distance-field__line"><span>Arrival</span><i></i><span>Read</span><i></i><span>Return</span><i></i><span>Understand</span></div>
+</section>
+<section class="sm-after">
+  <p class="sm-line">The river used to run all year. Now, most years, it stops, and the animals tell you where the last water is.</p>
+  <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We are thinking of Ruaha in">Ask when to go</a><details><summary>How this is worked out</summary><p>Days without flow in the Great Ruaha at Msembe, inside the park, each dry season from 1990 to 2025, from the <a href="https://usangu.majiyetu.org/table-zero-flow-periods-msembe-bridge-ruaha-park-1990-2025/">table kept by the Usangu water project</a>. Where there are several counts we use the park’s own, then the ministry’s, then the satellites’. They do not always agree: for 2005 one says 46 days and another 98. The reason is upstream. <a href="https://assets.publishing.service.gov.uk/media/57a08c0de5274a31e0000f7a/R8064-IWMI-RR116.pdf">Researchers link it</a> to the growing use of water on the Usangu plains, where the wetland that feeds the river falls too low to pass it on. The landscape is a drawing. The numbers are not ours.</p></details></div>
 </section>
 
 <section class="rh-thesis">
-  <div class="rh-thesis__copy"><p class="rh-kicker">What makes Ruaha different</p><h2>A park that rewards staying.</h2><p>Wildlife is not packed into one iconic plain. Ruaha asks the guide to read water, tracks, shade, riverbeds and woodland over time. That makes the quality of the stay more dependent on patience and fieldcraft.</p></div>
+  <div class="rh-thesis__copy"><h2>Nothing here is waiting for you.</h2><p>There is no famous plain to park beside. Your guide reads sand, shade and silence. The better the guide, the better the park, more than anywhere else in Tanzania.</p></div>
   <div class="rh-thesis__grid">
-    <div class="rh-thesis__item"><span class="rh-kicker">01 · Water</span><strong>Dry-season ecology is legible.</strong><p>River pools and sand-river seeps organise wildlife as the landscape dries.</p></div>
-    <div class="rh-thesis__item"><span class="rh-kicker">02 · Predators</span><strong>Strong, but never guaranteed.</strong><p>Lion, leopard and wild dog are major reasons to travel, but the park is too large to behave like a checklist.</p></div>
-    <div class="rh-thesis__item"><span class="rh-kicker">03 · Species mix</span><strong>North meets south.</strong><p>Kudu, sable, roan and miombo habitats add a very different species vocabulary from the northern circuit.</p></div>
-    <div class="rh-thesis__item"><span class="rh-kicker">04 · Method</span><strong>Walking changes the reading.</strong><p>Where authorised and seasonally appropriate, walking turns Ruaha from vehicle safari into a much more detailed landscape experience.</p></div>
+    <div class="rh-thesis__item"><span class="rh-kicker">Water</span><strong>Follow the last pools.</strong><p>When the river stops, elephants dig for water in the sand. Others drink after them.</p></div>
+    <div class="rh-thesis__item"><span class="rh-kicker">Predators</span><strong>Big cats, no promises.</strong><p>Lion, leopard, wild dog. The park is enormous and they have not been told you are coming.</p></div>
+    <div class="rh-thesis__item"><span class="rh-kicker">Species mix</span><strong>North meets south.</strong><p>Kudu, sable and roan: antelope you will not meet on the northern road.</p></div>
+    <div class="rh-thesis__item"><span class="rh-kicker">Method</span><strong>Walk.</strong><p>In season, where it is allowed, with an authorised guide. You will see less and notice more.</p></div>
   </div>
 </section>
 
 <section class="rh-systems" id="systems">
-  <div class="rh-systems__head"><div><p class="rh-kicker">Landscape intelligence</p><h2>Four Ruaha systems worth understanding.</h2></div><p>Select a landscape system to see what it contributes, what wildlife pattern it supports and why some Ruaha trips feel completely different from others.</p></div>
+  <div class="rh-systems__head"><div><h2>Four Ruahas.</h2></div><p>Choose one. Where you sleep decides which one you get.</p></div>
   <div class="rh-system-layout"><div class="rh-system-nav" id="rhSystemNav"></div><article class="rh-system-panel" id="rhSystemPanel" aria-live="polite"></article></div>
 </section>
 
 <section class="rh-seasons" id="season">
-  <div class="rh-seasons__head"><div><p class="rh-kicker">Seasonal system</p><h2>Dry season is not the only Ruaha.</h2></div><p>Late dry season gives the most obvious wildlife concentration, but green-season Ruaha replaces density with colour, birds, low traffic and different animal distribution. Camp operation itself also becomes part of seasonality.</p></div>
+  <div class="rh-seasons__head"><div><h2>Dry season is not the only Ruaha.</h2></div><p>Late in the dry months the animals come to you. In the green months it is colour, birds and an empty road, and some camps close.</p></div>
   <div class="rh-season-tabs" id="rhSeasonTabs"></div>
   <div class="rh-season-panel" id="rhSeasonPanel"></div>
 </section>
 
 <section class="rh-depth">
-  <div class="rh-depth__copy"><p class="rh-kicker">Stay & access</p><h2>Travel effort has to earn itself.</h2><p>Ruaha is usually a light-aircraft destination for international itineraries. That means two nights can be technically possible and strategically poor.</p></div>
+  <div class="rh-depth__copy"><h2>It is far. Make it worth it.</h2><p>You will probably fly in on a small plane. Two nights is possible, and a waste of the plane.</p></div>
   <div class="rh-depth__body"><div class="rh-stay-grid" id="rhStayGrid"></div><div class="rh-access" id="rhAccess"></div></div>
 </section>
 
 <section class="rh-fit">
-  <div class="rh-fit__head"><div><p class="rh-kicker">Traveller fit</p><h2>Ruaha is not automatically the answer to “fewer people”.</h2></div><p>It works best when the traveller also wants the consequences of remoteness: longer stays, slower wildlife searching, less itinerary convenience and a stronger dependence on guide quality.</p></div>
+  <div class="rh-fit__head"><div><h2>“Fewer people” is not a good enough reason.</h2></div><p>Come if you also want what goes with it: longer stays, slower days, and nobody to ask when it goes quiet.</p></div>
   <div class="rh-fit-grid" id="rhFitGrid"></div>
 </section>
 
 <section class="rh-routes">
-  <div class="rh-routes__head"><div><p class="rh-kicker">Southern composition</p><h2>Three ways Ruaha can anchor a journey.</h2></div><p>There is deliberately no “operated Enkiama Ruaha story” here yet. We do not have a verified Ruaha case in the public journey dataset, so the site stays factual until one exists.</p></div>
+  <div class="rh-routes__head"><div><h2>Three journeys we would build around it.</h2></div><p>We have not taken guests to Ruaha yet, so there is no story here. When we have one, it will be true.</p></div>
   <div class="rh-route-grid" id="rhRoutes"></div>
 </section>
 
 <section class="rh-compose" id="ruaha-composer">
-  <div class="rh-compose__copy"><p class="rh-kicker">Ruaha composer</p><h2>Is Ruaha actually the right safari for you?</h2><p>The result combines available nights, safari experience, travel period and priority. It can tell you Ruaha is the wrong fit rather than romanticising remoteness.</p></div>
+  <div class="rh-compose__copy"><h2>Is it for you?</h2><p>Four questions. For many people the honest answer is “not on your first trip”.</p></div>
   <div class="rh-compose__panel">
     <div class="rh-q" data-k="nights"><label>How many Ruaha nights?</label><div class="rh-opts"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5+</button></div></div>
     <div class="rh-q" data-k="experience"><label>Your safari experience?</label><div class="rh-opts"><button data-v="first">First safari</button><button data-v="some">Some safari experience</button><button data-v="repeat">Repeat safari traveller</button></div></div>
     <div class="rh-q" data-k="period"><label>When?</label><div class="rh-opts"><button data-v="jun-jul">Jun–Jul</button><button data-v="aug-oct">Aug–Oct</button><button data-v="nov-jan">Nov–Jan</button><button data-v="feb-early-mar">Feb–early Mar</button></div></div>
     <div class="rh-q" data-k="priority"><label>What matters most?</label><div class="rh-opts"><button data-v="predators">Predators</button><button data-v="walking">Walking</button><button data-v="quiet">Space</button><button data-v="species">Special species / habitat</button></div></div>
-    <div class="rh-result" id="rhResult"><span class="rh-kicker">First direction</span><h3>Answer the four questions.</h3><p>We will tell you whether Ruaha should anchor the journey or stay off the route.</p></div>
+    <div class="rh-result" id="rhResult"><span class="rh-kicker">Our first answer</span><h3>Answer the four questions.</h3><p>We will tell you: go, or not yet.</p></div>
   </div>
 </section>
 
 <section class="rh-explore">
   <a href="nyerere.html"><span>Southern circuit</span><strong>Nyerere →</strong></a>
   <a href="mahale.html"><span>Western Tanzania</span><strong>Mahale →</strong></a>
-  <a href="serengeti.html"><span>Compare ecosystems</span><strong>Serengeti →</strong></a>
-  <a href="compose.html"><span>Start from your priorities</span><strong>Compose →</strong></a>
+  <a href="serengeti.html"><span>Compare the parks</span><strong>Serengeti →</strong></a>
+  <a href="compose.html"><span>Start from what you want</span><strong>Compose →</strong></a>
 </section>
 </main>
 <script src="assets/js/ruaha-system.js" defer></script>

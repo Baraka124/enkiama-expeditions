@@ -21,14 +21,14 @@
       '<h3>'+esc(r.name)+'</h3>'+
       '<p class="sg-region-panel__geo">'+esc(r.geography)+'</p>'+
       '<div class="sg-region-stats">'+
-        '<div class="sg-region-stat"><span>Strongest window</span><strong>'+esc(r.strongest_window)+'</strong></div>'+
-        '<div class="sg-region-stat"><span>Migration role</span><strong>'+esc(r.migration_role)+'</strong></div>'+
-        '<div class="sg-region-stat"><span>Crowd profile</span><strong>'+esc(r.crowd_profile)+'</strong></div>'+
+        '<div class="sg-region-stat"><span>Best time</span><strong>'+esc(r.strongest_window)+'</strong></div>'+
+        '<div class="sg-region-stat"><span>The herds</span><strong>'+esc(r.migration_role)+'</strong></div>'+
+        '<div class="sg-region-stat"><span>How busy</span><strong>'+esc(r.crowd_profile)+'</strong></div>'+
       '</div>'+
       '<div class="sg-region-grid">'+
         '<div><h4>Why it works</h4><p>'+esc(r.resident_strength)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(r.tradeoff)+'</p></div>'+
-        '<div><h4>Stay strategy</h4><p>'+esc(r.stay_strategy)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(r.tradeoff)+'</p></div>'+
+        '<div><h4>Where to sleep</h4><p>'+esc(r.stay_strategy)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(r.best_for.join(' · '))+'</p></div>'+
       '</div>'+
       '<div class="sg-region-link"><a href="#season">Check the seasonal window →</a></div>';
@@ -48,7 +48,7 @@
     document.querySelectorAll('.sg-season-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.key===s.key);});
     seasonPanel.innerHTML=
       '<div class="sg-season-panel__left"><span class="sg-season__label">'+esc(s.months)+'</span><h3>'+esc(s.likely_focus)+'</h3><p>'+esc(s.ecological_story)+'</p></div>'+
-      '<div class="sg-season-panel__right"><span class="sg-season__label">Planning note</span><p>'+esc(s.planning_note)+'</p><p class="sg-season-note">Use this as ecological guidance, not a timetable. Rainfall can move the herds earlier, later or more widely than a calendar suggests.</p></div>';
+      '<div class="sg-season-panel__right"><span class="sg-season__label">Planning note</span><p>'+esc(s.planning_note)+'</p><p class="sg-season-note">This is what usually happens. Rain can bring the herds early, late or not at all.</p></div>';
   }
 
   function renderSeasons(){
@@ -70,7 +70,7 @@
 
   function renderJourneys(){
     journeys.innerHTML=data.operated_evidence.map(function(j){
-      return '<a class="sg-journey" href="'+esc(j.href)+'"><span class="sg-journey__label">'+esc(j.label)+'</span><h3>'+esc(j.title)+'</h3><p>'+esc(j.insight)+'</p><small>Open operated journey →</small></a>';
+      return '<a class="sg-journey" href="'+esc(j.href)+'"><span class="sg-journey__label">'+esc(j.label)+'</span><h3>'+esc(j.title)+'</h3><p>'+esc(j.insight)+'</p><small>See that journey →</small></a>';
     }).join('');
   }
 
@@ -115,12 +115,12 @@
         ? 'Three nights works best as one regional base with two full wildlife days.'
         : nights===4
           ? 'Four nights gives you room to slow down; split regions only if the transfer genuinely adds ecological value.'
-          : 'Five or more nights can support a two-region Serengeti without turning the safari into a sequence of transfers.';
+          : 'With five nights or more you can sleep in two parts of the park and still have your mornings.';
     var caution=answers.priority==='migration'
-      ? 'Migration positioning improves probability, not certainty. The journey should remain worthwhile if the herds shift or no crossing happens.'
-      : 'This recommendation prioritises the wildlife experience you chose rather than forcing the migration into the centre of the trip.';
+      ? 'Being where the herds are improves probability, not certainty. The journey should remain worthwhile if the herds shift or no crossing happens.'
+      : 'We went by what you said you want to watch, not by the migration.';
     result.innerHTML=
-      '<span class="sg-kicker">First direction</span>'+
+      '<span class="sg-kicker">Our first answer</span>'+
       '<h3>'+esc(top.name)+'</h3>'+
       '<p><strong>Why:</strong> '+esc(top.best_for.join(' · '))+'. '+esc(strategy)+'</p>'+
       '<p><strong>Compare with '+esc(alt.name)+':</strong> '+esc(alt.tradeoff)+'</p>'+
@@ -144,5 +144,5 @@
   fetch('data/serengeti.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Serengeti data unavailable');return r.json();})
     .then(function(d){data=d;renderRegionNav();renderSeasons();renderPlanning();renderJourneys();})
-    .catch(function(){if(regionNav)regionNav.innerHTML='<p style="padding:1rem;font-size:12px">Serengeti content could not be loaded.</p>';});
+    .catch(function(){if(regionNav)regionNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

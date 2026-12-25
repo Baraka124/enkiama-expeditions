@@ -239,6 +239,9 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/place.css">
 <script src="assets/js/talk.js" defer></script>
+<link rel="stylesheet" href="assets/css/place-sim.css">
+<script src="assets/js/place-sim.js" defer></script>
+<link rel="stylesheet" href="assets/css/depth.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -498,60 +501,62 @@ body.eh-locked{overflow:hidden;}
 <main class="rg-page" id="main-content">
 <section class="pl pl--top" style="--em:4.772;--crop:50% 60%;--crop-m:40% 60%;">
   <img class="pl-photo" src="assets/images/worlds/rift.webp" srcset="assets/images/worlds/rift-1100.webp 1100w, assets/images/worlds/rift.webp 1920w" sizes="(max-width:860px) 170vw, 100vw" width="1920" height="1080" alt="Flamingos on a soda lake beneath the Rift escarpment" fetchpriority="high" decoding="async">
-  <h1><span class="pl-name">The Great Rift</span> <span class="pl-line">A corridor through another Tanzania.</span></h1>
+  <h1><span class="pl-name">The Great Rift</span> <span class="pl-line">The road through another Tanzania.</span></h1>
 </section>
 <section class="pl-intro pl-intro--one">
-  <p class="pl-lede">The route north through the Rift Valley connects archaeological landscapes, pastoral country, an active volcano and Lake Natron before the journey turns toward the Serengeti or back toward the highlands. It works when those places are given time of their own—not when Natron is treated as a difficult shortcut between famous parks.</p>
+  <p class="pl-lede">North of the crater the tarmac gives up. An old farming city, a live volcano, a lake too harsh for almost everything except flamingos. It takes time, and it does not care whether you have it.</p>
 </section>
 
-<section class="rg-line-field" aria-label="Great Rift corridor">
-  <div class="rg-line-field__image" aria-hidden="true"></div>
-  <div class="rg-line-field__veil"></div>
-  <div class="rg-line-field__copy">
-    <span class="rg-kicker">The organising idea</span>
-    <h2>The road is<br><em>the chapter.</em></h2>
-    <p>Engaruka, Natron, Lengai and pastoral country are not empty distance between better-known places. The corridor becomes meaningful when the landscape itself is allowed to carry the journey.</p>
+<section class="sm sm--rift" data-sim="rift">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sm-body">
+    <h2>Stand in the gap.</h2>
+    <div class="sm-now"><p class="sm-big"></p><p class="sm-say"></p><dl class="sm-facts"></dl></div>
+    <div class="sm-hand"><input type="range" min="1.4" max="6.7" step="0.005" value="1.4" data-from="1.4" data-to="4.05" aria-label="Years, from twenty-five to five million"><div class="sm-ends" aria-hidden="true"><span>25 years</span><span>5 million years</span></div></div>
   </div>
-  <div class="rg-line-field__axis"><span>Engaruka</span><i></i><span>Natron</span><i></i><span>Lengai</span><i></i><span>Onward</span></div>
+</section>
+<section class="sm-after">
+  <p class="sm-line">It opens two millimetres a year. It will wait for you, but we would not leave it too long.</p>
+  <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We are thinking of Lake Natron and the Rift in">Ask about the road north</a><details><summary>How this is worked out</summary><p>GPS stations around Lake Natron show the land pulling apart by <a href="https://ui.adsabs.harvard.edu/abs/2017AGUFM.T51B0451C/abstract">about 2 mm a year</a>. Other studies say anything from 1 to 4. We multiply by the years and draw you, the car, the tree and the volcano at their true size in the gap. The real valley does not open so evenly: it does nothing for a long time, and then, in 2007, <a href="https://www1.gly.bris.ac.uk/~glcjb/papers/gji09_tanzania.pdf">a crack beside Gelai opened by about 2.4 metres</a> in a few weeks, underground. The footprints at Engare Sero are <a href="https://www.sciencenews.org/article/africa-biggest-collection-ancient-human-footprints-found">between about 19,000 and 5,800 years old</a>. The valley here is less than five million years old, and wider than this sum, because the land also sank.</p></details></div>
 </section>
 
 <section class="rg-thesis">
-  <div class="rg-thesis__copy"><p class="rg-kicker">Why this corridor matters</p><h2>Landscape, history and ecology occupy the same road.</h2><p>Engaruka changes the historical reading of the valley. Natron changes the ecological one. Ol Doinyo Lengai changes the geological one. The communities living between them make clear that this is not empty space between safari destinations.</p></div>
+  <div class="rg-thesis__copy"><h2>One road, three stories.</h2><p>Engaruka is about people who farmed here for centuries. Natron is about birds. Lengai is about fire. And between them, people live. This was never empty space between two parks.</p></div>
   <div class="rg-thesis__facts">
     <div class="rg-fact"><span class="rg-fact__label">Lake Natron</span><strong>Ramsar wetland</strong><p>A highly alkaline soda lake with major importance for waterbirds and the only regular Lesser Flamingo breeding area in East Africa.</p></div>
-    <div class="rg-fact"><span class="rg-fact__label">Engaruka</span><strong>Historic agricultural landscape</strong><p>Terracing, irrigation channels and cultivated fields reveal centuries of intensive land and water management on the Rift floor.</p></div>
-    <div class="rg-fact"><span class="rg-fact__label">Ol Doinyo Lengai</span><strong>Active volcano</strong><p>The only volcano known for historical eruption of carbonatite lavas. It belongs in the landscape story even when climbing is not appropriate.</p></div>
-    <div class="rg-fact"><span class="rg-fact__label">Route logic</span><strong>Destination, not shortcut</strong><p>Natron is strongest when the journey allows time for the Rift itself rather than using the road only to connect larger names.</p></div>
+    <div class="rg-fact"><span class="rg-fact__label">Engaruka</span><strong>Historic agricultural landscape</strong><p>Terraces, channels and fields. For centuries people moved water across this dry floor, and it worked.</p></div>
+    <div class="rg-fact"><span class="rg-fact__label">Ol Doinyo Lengai</span><strong>Active volcano</strong><p>The only volcano known to have erupted this strange, thin, black lava in recorded history. Some days it can be climbed. Some days it says no.</p></div>
+    <div class="rg-fact"><strong>Not a shortcut</strong><p>If someone offers you Natron to “save time”, look at the road first.</p></div>
   </div>
 </section>
 
 <section class="rg-corridor" id="corridor">
-  <div class="rg-corridor__head"><div><p class="rg-kicker">Phase 2 · Corridor intelligence</p><h2>Four contexts along one landscape.</h2></div><p>Select a node to see what it contributes to the journey. The system separates archaeology, ecology, geology and human landscape rather than compressing everything into “remote Tanzania”.</p></div>
+  <div class="rg-corridor__head"><div><h2>Four stops on the road north.</h2></div><p>Choose one, and see what it gives you and what it asks.</p></div>
   <div class="rg-corridor__layout"><div class="rg-nodes" id="rgNodes"></div><article class="rg-panel" id="rgPanel" aria-live="polite"></article></div>
 </section>
 
 <section class="rg-routes">
-  <div class="rg-routes__head"><div><p class="rg-kicker">How it enters a journey</p><h2>The corridor can face three directions.</h2></div><p>The exact road, transfer time and seasonal feasibility must be checked close to travel. These are journey shapes, not promises that every road link operates identically year-round.</p></div>
+  <div class="rg-routes__head"><div><h2>Three ways to go through it.</h2></div><p>We check the road again just before you travel. Rain changes it, and maps do not mention that.</p></div>
   <div class="rg-route-grid" id="rgRoutes"></div>
 </section>
 
 <section class="rg-operational">
-  <div class="rg-operational__copy"><p class="rg-kicker">Operational reality</p><h2>What should be decided before the route is sold.</h2><p>The Rift asks for more honesty than a standard park-to-park itinerary. Heat, road conditions, flamingo ecology and volcanic activity can all materially change what makes sense.</p></div>
+  <div class="rg-operational__copy"><h2>What to know before you say yes.</h2><p>Heat, rough road, birds that come and go, a volcano with opinions. Any of them can change the plan.</p></div>
   <div class="rg-operational__grid" id="rgFactors"></div>
 </section>
 
 <section class="rg-journey">
   <div class="rg-journey__media" aria-hidden="true"></div>
-  <div class="rg-journey__copy"><span class="rg-journey__label">Operated · July 2026 · five travellers</span><h2>Natron was not supposed to be the headline.</h2><p>After Kilimanjaro country, Kibosho, Tarangire, Ngorongoro, two nights in the Serengeti and time in Maasai country, Lake Natron became one of the strongest memories of the journey. That is useful evidence for how the Rift works: not as a replacement for the northern circuit, but as a completely different final rhythm.</p><a href="trip.html?slug=july-five-travellers-2026">Open the operated journey →</a></div>
+  <div class="rg-journey__copy"><span class="rg-journey__label">Our journey · July 2026 · five travellers</span><h2>Nobody expected Natron to win.</h2><p>Five travellers, July 2026. They had already seen Kibosho, Tarangire, Ngorongoro, two nights of Serengeti and Maasai country. Then came the lake, and it became one of the things they remember most.</p><a href="trip.html?slug=july-five-travellers-2026">See that journey</a></div>
 </section>
 
 <section class="rg-compose" id="rift-composer">
-  <div class="rg-compose__copy"><p class="rg-kicker">Phase 4 · Rift composer</p><h2>Should the Rift be part of your route?</h2><p>This does not promise road conditions or wildlife. It simply tests whether your available time and priorities make Natron a sensible destination or an unnecessary detour.</p></div>
+  <div class="rg-compose__copy"><h2>Is the Rift for you?</h2><p>Three questions. If the answer is no, we will say no.</p></div>
   <div class="rg-compose__panel">
     <div class="rg-q" data-k="time"><label>How much time can the Rift have?</label><div class="rg-opts"><button data-v="one">One transfer day</button><button data-v="two">2–3 days</button><button data-v="four">4+ days</button></div></div>
     <div class="rg-q" data-k="pull"><label>What draws you here?</label><div class="rg-opts"><button data-v="landscape">Landscape</button><button data-v="people">People &amp; culture</button><button data-v="ecology">Natron ecology</button><button data-v="lengai">Lengai / geology</button></div></div>
     <div class="rg-q" data-k="comfort"><label>How do you feel about rougher road days?</label><div class="rg-opts"><button data-v="fine">Part of the journey</button><button data-v="some">Some is fine</button><button data-v="avoid">Prefer smoother routing</button></div></div>
-    <div class="rg-result" id="rgResult"><span class="rg-kicker">First direction</span><h3>Answer the three questions.</h3><p>We will tell you whether the corridor earns its place.</p></div>
+    <div class="rg-result" id="rgResult"><span class="rg-kicker">Our first answer</span><h3>Answer the three questions.</h3><p>We will tell you whether to go.</p></div>
   </div>
 </section>
 

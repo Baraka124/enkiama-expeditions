@@ -98,7 +98,7 @@ test('Kilimanjaro flagship renders six inspectable operating dimensions', async 
 
   await expect(page.locator('#operations')).toBeVisible();
   await expect(page.locator('#operations .km-operation')).toHaveCount(6);
-  await expect(page.getByText('Provision should be inspectable.')).toBeVisible();
+  await expect(page.getByText('Six questions to ask anyone.')).toBeVisible();
   await expect(page.getByText('What does the climber actually sleep in and on?')).toBeVisible();
   await expect(page.getByText('What actually changes when the climb is private?')).toBeVisible();
 

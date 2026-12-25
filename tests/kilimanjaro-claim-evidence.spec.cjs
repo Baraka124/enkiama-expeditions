@@ -3,11 +3,11 @@ const { test, expect } = require('@playwright/test');
 test.describe('Phase 28D · Kilimanjaro claim and evidence discipline', () => {
   test('public Kilimanjaro language describes inspectable provision', async ({ page }) => {
     await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#operations')).toContainText('Documented mountain operations');
-    await expect(page.locator('#operations')).toContainText('Provision should be inspectable');
+    await expect(page.locator('#operations')).toContainText('We have not published these answers yet');
+    await expect(page.locator('#operations')).toContainText('Six questions to ask anyone');
     await expect(page.locator('#operations')).not.toContainText('Premium mountain operations');
     await expect(page.locator('#formats')).not.toContainText('Best when');
-    await expect(page.locator('#expeditions')).toContainText('Publish the state of the evidence');
+    await expect(page.locator('#expeditions')).toContainText('What has happened, and what has not');
   });
 
   test('preparation dossier separates known, preparing and not-yet-evidenced states', async ({ page }) => {

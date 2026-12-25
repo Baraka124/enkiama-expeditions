@@ -21,15 +21,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="tg-land-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="tg-land-stats">'+
-        '<div class="tg-land-stat"><span>Strongest window</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
-        '<div class="tg-land-stat"><span>Wildlife pattern</span><strong>'+esc(x.wildlife)+'</strong></div>'+
-        '<div class="tg-land-stat"><span>Crowd profile</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
+        '<div class="tg-land-stat"><span>Best time</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
+        '<div class="tg-land-stat"><span>Animals</span><strong>'+esc(x.wildlife)+'</strong></div>'+
+        '<div class="tg-land-stat"><span>How busy</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
       '</div>'+
       '<div class="tg-land-grid">'+
         '<div><h4>How it feels</h4><p>'+esc(x.experience)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Planning stance</h4><p>Use this landscape when route time and camp position make it practical, rather than forcing every Tarangire visit to cover the same loops.</p></div>'+
+        '<div><h4>What we would do</h4><p>Choose it if your camp is close to it. A long drive to reach it costs you the good hours.</p></div>'+
       '</div>';
   }
 
@@ -69,46 +69,46 @@
 
   function renderJourneys(){
     journeys.innerHTML=data.operated_evidence.map(function(j){
-      return '<a class="tg-journey" href="'+esc(j.href)+'"><span class="tg-journey__label">'+esc(j.label)+'</span><h3>'+esc(j.title)+'</h3><p>'+esc(j.insight)+'</p><small>Open operated journey →</small></a>';
+      return '<a class="tg-journey" href="'+esc(j.href)+'"><span class="tg-journey__label">'+esc(j.label)+'</span><h3>'+esc(j.title)+'</h3><p>'+esc(j.insight)+'</p><small>See that journey →</small></a>';
     }).join('');
   }
 
   function recommendation(){
     if(!answers.period||!answers.time||!answers.priority)return;
-    var title,copy,href='#landscapes',label='Review the Tarangire landscapes →';
+    var title,copy,href='#landscapes',label='See the four Tarangires →';
     var dry=answers.period==='jun-jul'||answers.period==='aug-oct';
     var green=answers.period==='mar-may'||answers.period==='nov-dec';
 
     if(answers.time==='day'){
-      title='Keep Tarangire focused.';
-      copy='A day trip can work, especially as part of a short northern circuit, but keep expectations to the northern park and river/baobab country rather than trying to represent all of Tarangire.';
+      title='A day, and only the north.';
+      copy='A day trip is fine. You will see the river, the baobabs and probably elephants. You will not see Tarangire at six in the morning.';
     }else if(answers.time==='1'){
-      title='One night materially improves the park.';
-      copy='An evening and early morning already changes Tarangire from a transfer stop into a wildlife chapter. Stay close enough to use those hours rather than spending them on the road.';
+      title='Stay one night. It changes everything.';
+      copy='One evening and one dawn are worth more than two middays. Sleep close, or you will spend them on the road.';
     }else if(answers.time==='2'){
-      title='Two nights is the strongest default.';
-      copy='Two nights gives enough time for repeated river or swamp periods and makes Silale or quieter loops more realistic without overloading the itinerary.';
+      title='Two nights.';
+      copy='Time to go back to the river, and time to reach Silale. This is what we would choose for most people.';
     }else{
-      title='Tarangire can become a destination in its own right.';
-      copy='Three or more nights makes deeper southern areas, birding, slower wildlife watching and authorised walking or night-drive options more practical.';
+      title='Then do not leave.';
+      copy='Three nights or more open the quiet south, the birds, and walks or night drives where they are allowed.';
     }
 
     if(dry&&answers.priority==='elephants'){
-      title='Build around the dry-season river system.';
-      copy+=' Your dates and elephant priority align strongly with the classic dry-season Tarangire pattern around the river, pools and swamps.';
+      title='Go to the river and wait.';
+      copy+=' You want elephants and you are coming in the dry months. That is the best match this park has.';
     }
     if(answers.priority==='birding'){
-      copy+=' Birding remains a serious reason to visit outside peak dry-season mammal concentration, particularly around wetland habitats and greener months.';
+      copy+=' For birds, the green months are better than the famous ones, above all near the swamps.';
     }
     if(answers.priority==='quiet'&&answers.time==='3'){
-      copy+=' With enough time, look beyond the busiest northern river loops toward Silale or the south, subject to road and camp position.';
+      copy+=' You want quiet, so go past the northern loops, to Silale or the south, if the road is good.';
     }
     if(green&&answers.priority==='elephants'){
-      copy+=' Wildlife can be more dispersed in greener months, so do not expect the same elephant concentration pattern as August–October.';
+      copy+=' In the green months the elephants spread out. Do not expect the crowds of them you would see from August to October.';
     }
 
     result.innerHTML=
-      '<span class="tg-kicker">First direction</span>'+
+      '<span class="tg-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p>This is route guidance, not a wildlife guarantee. Exact conditions still depend on rainfall, water and current road access.</p>'+
@@ -129,5 +129,5 @@
   fetch('data/tarangire.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Tarangire data unavailable');return r.json();})
     .then(function(d){data=d;renderLandNav();renderSeasons();renderStayActivities();renderJourneys();})
-    .catch(function(){if(landNav)landNav.innerHTML='<p style="padding:1rem;font-size:12px">Tarangire content could not be loaded.</p>';});
+    .catch(function(){if(landNav)landNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

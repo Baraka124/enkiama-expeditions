@@ -9,7 +9,7 @@
       "label": "Mountain",
       "headline": "Kilimanjaro & Meru",
       "href": "kilimanjaro.html",
-      "months": "Year-round with seasonal trade-offs",
+      "months": "All year. Rain in April and May",
       "best_for": [
         "summit",
         "active travel",
@@ -21,7 +21,7 @@
       "label": "Northern wildlife",
       "headline": "Serengeti · Ngorongoro · Tarangire · Manyara",
       "href": "serengeti.html",
-      "months": "Year-round; ecology changes by month",
+      "months": "All year. The animals move by month",
       "best_for": [
         "first safari",
         "migration",
@@ -30,10 +30,10 @@
     },
     {
       "slug": "rift",
-      "label": "Rift corridor",
+      "label": "The Rift road",
       "headline": "Natron · Engaruka · volcanic highlands",
       "href": "great-rift.html",
-      "months": "Route-dependent",
+      "months": "Depends on the road",
       "best_for": [
         "geology",
         "road journey",
@@ -46,7 +46,7 @@
       "label": "Southern safari",
       "headline": "Ruaha · Nyerere",
       "href": "ruaha.html",
-      "months": "Dry season strongest for access/wildlife concentration",
+      "months": "Best in the dry months",
       "best_for": [
         "repeat safari",
         "walking",
@@ -59,7 +59,7 @@
       "label": "Western expedition",
       "headline": "Mahale · Lake Tanganyika",
       "href": "mahale.html",
-      "months": "Access and trekking strongly seasonal",
+      "months": "Best in the dry months",
       "best_for": [
         "chimpanzees",
         "remote travel",
@@ -72,7 +72,7 @@
       "label": "Coast & island",
       "headline": "Zanzibar · Stone Town",
       "href": "zanzibar.html",
-      "months": "Year-round with rain/wind/tide trade-offs",
+      "months": "All year. Rain, wind and tide decide the day",
       "best_for": [
         "recovery",
         "Indian Ocean",
@@ -83,14 +83,14 @@
     {
       "slug": "people",
       "label": "People & society",
-      "headline": "Culture as context, not attraction",
+      "headline": "The people, not a show",
       "href": "society-and-culture.html",
       "months": "Part of the whole route",
       "best_for": [
         "history",
         "language",
-        "local context",
-        "slower travel"
+        "food",
+        "slow days"
       ]
     }
   ],

@@ -23,15 +23,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="mh-system-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="mh-system-stats">'+
-        '<div class="mh-system-stat"><span>Strongest window</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
-        '<div class="mh-system-stat"><span>Wildlife / ecology</span><strong>'+esc(x.wildlife)+'</strong></div>'+
-        '<div class="mh-system-stat"><span>Planning</span><strong>'+esc(x.planning)+'</strong></div>'+
+        '<div class="mh-system-stat"><span>Best time</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
+        '<div class="mh-system-stat"><span>What lives here</span><strong>'+esc(x.wildlife)+'</strong></div>'+
+        '<div class="mh-system-stat"><span>Good to know</span><strong>'+esc(x.planning)+'</strong></div>'+
       '</div>'+
       '<div class="mh-system-grid">'+
         '<div><h4>How it feels</h4><p>'+esc(x.experience)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Enkiama stance</h4><p>Use this element only when the stay has enough time to let it matter; Mahale should not be reduced to one chimp trek and a departure.</p></div>'+
+        '<div><h4>What we would do</h4><p>Stay long enough for more than one morning in the forest and one afternoon in the water.</p></div>'+
       '</div>';
   }
 
@@ -73,7 +73,7 @@
 
   function renderFit(){
     fit.innerHTML=data.traveller_fit.map(function(f){
-      return '<article class="mh-fit-card"><span class="mh-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p><small>'+esc(f.fit)+'</small></article>';
+      return '<article class="mh-fit-card"><span class="mh-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p></article>';
     }).join('');
   }
 
@@ -85,49 +85,49 @@
 
   function recommendation(){
     if(!answers.nights||!answers.fitness||!answers.priority||!answers.experience)return;
-    var nights=Number(answers.nights),title='',copy='',href='#systems',label='Review the Mahale systems →';
+    var nights=Number(answers.nights),title='',copy='',href='#systems',label='See the four Mahales →';
 
     if(nights===2){
-      title='Mahale does not belong in this itinerary.';
-      copy='Two nights leaves too little margin for remote access, chimpanzee variability and lake time. The expedition effort is too high for the time available.';
-      href='compose.html';label='Rebuild the journey in Compose →';
+      title='Next time.';
+      copy='With two nights, one bad morning is the whole trip. It is too far to come for that.';
+      href='compose.html';label='Look at the whole country →';
     }else if(nights===3){
-      title='Three nights is the minimum credible Mahale stay.';
-      copy='Keep chimp trekking as the clear priority and avoid trying to add every mountain or lake activity.';
+      title='Three nights, for the chimpanzees.';
+      copy='Go up every morning you can and leave the rest for another life.';
     }else if(nights===4){
-      title='Four nights is the strongest first Mahale shape.';
-      copy='Four nights gives enough margin for more than one trekking opportunity and lets Lake Tanganyika become a real part of the expedition.';
+      title='Four nights.';
+      copy='More than one chance to find them, and time to be in the lake, not only cross it.';
     }else{
-      title='Now Mahale can become a full expedition chapter.';
-      copy='Five or more nights creates room for chimp trekking, lake time, hiking and recovery without every day depending on one objective.';
+      title='Five nights. Now it is an expedition.';
+      copy='Forest, lake, a longer walk, a day of nothing. No single morning has to be perfect.';
     }
 
     if(answers.fitness==='avoid'){
-      title='Mahale may be the wrong fit.';
-      copy='Steep, humid forest trekking is central to the chimpanzee experience. If that is something you actively want to avoid, the access effort is difficult to justify.';
-      href='compose.html';label='Compare another Tanzania route →';
+      title='We would send you somewhere else.';
+      copy='To see the chimpanzees you must climb, in heat, on steep paths. If you do not want that, there is no other way to do it.';
+      href='compose.html';label='See other journeys →';
     }else if(answers.fitness==='moderate'){
-      copy+=' Trek difficulty changes daily, so the itinerary should keep expectations realistic rather than promising an easy track.';
+      copy+=' Some days the walk is short. Some days it is not. Nobody knows at breakfast.';
     }
 
     if(answers.priority==='chimps'){
-      copy+=' Chimpanzees should drive the planning, but sightings and trekking duration remain uncertain.';
+      copy+=' You are coming for the chimpanzees. We plan everything around them, and they are free to ignore it.';
     }else if(answers.priority==='lake'){
-      copy+=' Your priority fits Mahale particularly well because the lake is one of the few places where a primate expedition can genuinely slow down after trekking.';
+      copy+=' You want the lake as well, and after the forest there is no better place to end up.';
     }else if(answers.priority==='hiking'){
-      copy+=' Longer mountain hikes need additional time beyond standard chimp trekking and should be planned with current trail conditions.';
+      copy+=' The longer mountain walks need extra days, and we check the paths first.';
     }else{
-      copy+=' Mahale’s strongest value is the total contrast between savanna safari, forest primates and Lake Tanganyika.';
+      copy+=' Nothing here looks like the safari you had in mind. That is the reason to come.';
     }
 
     if(answers.experience==='repeat'){
-      copy+=' As a repeat Tanzania traveller, the ecological contrast is likely to be more valuable than another conventional wildlife circuit.';
+      copy+=' You know Tanzania already. This will feel like another country.';
     }else if(answers.experience==='first'){
-      copy+=' For a first Tanzania journey, Mahale works only if primates and remoteness are genuine priorities—not as an add-on to every major northern destination.';
+      copy+=' For a first journey, come only if the chimpanzees are the dream. It does not fit at the end of a northern safari.';
     }
 
     result.innerHTML=
-      '<span class="mh-kicker">First direction</span>'+
+      '<span class="mh-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p>If you develop cold or flu symptoms, chimp trekking should be skipped. Current ranger, viewing, access and lodge rules must be checked close to travel.</p>'+
@@ -148,5 +148,5 @@
   fetch('data/mahale.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Mahale data unavailable');return r.json();})
     .then(function(d){data=d;renderNav();renderSeasons();renderDepth();renderHealth();renderFit();renderRoutes();})
-    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem;font-size:12px">Mahale content could not be loaded.</p>';});
+    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

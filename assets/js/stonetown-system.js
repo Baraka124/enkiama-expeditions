@@ -19,15 +19,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="st-layer-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="st-layer-stats">'+
-        '<div class="st-layer-stat"><span>Strongest use</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
+        '<div class="st-layer-stat"><span>Come for</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
         '<div class="st-layer-stat"><span>What to notice</span><strong>'+esc(x.what_to_notice)+'</strong></div>'+
         '<div class="st-layer-stat"><span>Experience</span><strong>'+esc(x.experience)+'</strong></div>'+
       '</div>'+
       '<div class="st-layer-grid">'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
-        '<div><h4>Guide value</h4><p>Use local interpretation when history, architecture or memory needs context. Then leave enough unstructured time for the city to become more than a guided route.</p></div>'+
-        '<div><h4>Enkiama stance</h4><p>Do not turn this layer into a checklist of monuments. Its value comes from how it changes the reading of the whole city.</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>Take a guide</h4><p>For the history, yes. Then say goodbye and get lost by yourself.</p></div>'+
+        '<div><h4>What we would do</h4><p>Do not collect monuments. Choose one thing and follow it down the lanes.</p></div>'+
       '</div>';
   }
 
@@ -56,52 +56,52 @@
 
   function recommendation(){
     if(!answers.time||!answers.interest||!answers.guide||!answers.onward)return;
-    var title='',copy='',href='#layers',label='Review the Stone Town layers →';
+    var title='',copy='',href='#layers',label='See the five Stone Towns →';
 
     if(answers.time==='hours'){
-      title='Keep it focused.';
-      copy='Three to four hours can support one strong guided theme, but not the whole city. Choose either history/architecture or a lighter orientation and avoid pretending the visit is complete.';
+      title='A few hours, one story.';
+      copy='Three or four hours are enough for one good walk with a guide. You will not have seen the town, and that is fine.';
     }else if(answers.time==='1'){
-      title='One night is the strongest default.';
-      copy='One overnight creates room for a guided walk plus evening public life and independent wandering. This is the best general shape before moving to the coast.';
+      title='One night.';
+      copy='A walk with a guide, an evening by the sea, a morning on your own. Then the beach.';
     }else if(answers.time==='2'){
-      title='Two nights gives Stone Town real depth.';
-      copy='Two nights lets you separate architecture/history from food, markets and unstructured city time instead of compressing everything into one long guided day.';
+      title='Two nights.';
+      copy='One day for the history. One for food, markets and wrong turns.';
     }else{
-      title='Three or more nights only if the city itself matters.';
-      copy='Additional time should be earned by genuine interests in architecture, food, photography, urban history or research rather than treated as an automatic upgrade.';
+      title='Three nights, if you love cities.';
+      copy='Stay longer for the buildings, the food, the photography or the archives. Not just to fill the week.';
     }
 
     if(answers.interest==='history'){
-      copy+=' Historical interpretation should include Indian Ocean trade, slavery and abolition with factual restraint and local guidance.';
+      copy+=' You asked for the history, so the guide will speak plainly about the slave trade as well as the cloves.';
     }else if(answers.interest==='architecture'){
-      copy+=' Architecture is strongest when doors, houses, shopfronts and materials are read as evidence of exchange and urban life rather than decorative folklore.';
+      copy+=' Look at the doors, then ask who paid for them.';
     }else if(answers.interest==='food'){
-      copy+=' Give the evening real space; Stone Town becomes noticeably different after the heat drops and public life moves toward the seafront.';
+      copy+=' Keep the evenings free. When the heat drops, everyone goes down to the sea.';
     }else{
-      copy+=' A lighter orientation is valid if Stone Town is only meant to give context before the beach.';
+      copy+=' An easy walk is enough if you mainly want the beach.';
     }
 
     if(answers.guide==='guided'){
-      copy+=' Use a knowledgeable local guide first, but keep at least some unstructured time afterwards so the city does not become only a narrated route.';
+      copy+=' Start with a guide, and keep a few hours with nobody talking.';
     }else if(answers.guide==='mix'){
-      copy+=' Guide + wander is the strongest default: interpretation first, then independent time once the city has context.';
+      copy+=' Guide first, then alone. It is the right order.';
     }else{
-      copy+=' Independent wandering can be rewarding, but the historical and architectural layers will be much thinner without local interpretation.';
+      copy+=' Alone is lovely. You will walk past half of it without knowing.';
     }
 
     if(answers.onward==='north'){
-      copy+=' Moving next to the north creates a clean urban-to-easy-swimming contrast.';
+      copy+=' Then north, where the tide troubles you least.';
       href='zanzibar.html#zones';label='Compare the north coast →';
     }else if(answers.onward==='east'){
-      copy+=' Moving next to the east/south-east creates a sharper contrast between dense city fabric and open, tide-led beach.';
+      copy+=' Then east, from narrow lanes to a beach that goes on and on at low tide.';
       href='zanzibar.html#zones';label='Compare the east coast →';
     }else if(answers.onward==='depart'||answers.onward==='none'){
-      copy+=' Because there is no beach transition to absorb the city, protect enough time for Stone Town to stand on its own rather than become a transfer stop.';
+      copy+=' You have no beach after it, so give the town the time you would have given the sea.';
     }
 
     result.innerHTML=
-      '<span class="st-kicker">First direction</span>'+
+      '<span class="st-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p>Major-site access and conservation work can change, so specific interiors should be checked close to travel rather than hard-coded into the itinerary.</p>'+
@@ -122,5 +122,5 @@
   fetch('data/stonetown.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Stone Town data unavailable');return r.json();})
     .then(function(d){data=d;renderNav();renderTimeModes();renderRoutes();})
-    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem;font-size:12px">Stone Town content could not be loaded.</p>';});
+    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

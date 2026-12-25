@@ -14,13 +14,13 @@
     document.querySelectorAll('.rg-node').forEach(function(b){b.classList.toggle('active',b.dataset.slug===x.slug);});
     var status=x.activity_status==='conditional'
       ? '<div><h4>Availability</h4><p>Conditional. Current volcanic, route and local safety conditions must be checked close to travel.</p></div>'
-      : '<div><h4>Why it belongs</h4><p>'+esc(x.fit)+'</p></div>';
+      : '<div><h4>Why stop</h4><p>'+esc(x.fit)+'</p></div>';
     panel.innerHTML=
       '<span class="rg-node__type">'+esc(x.role)+'</span>'+
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="rg-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="rg-panel__grid">'+
-        '<div><h4>Journey value</h4><p>'+esc(x.fit)+'</p></div>'+
+        '<div><h4>What it gives you</h4><p>'+esc(x.fit)+'</p></div>'+
         status+
       '</div>';
   }
@@ -51,27 +51,27 @@
     if(!answers.time||!answers.pull||!answers.comfort)return;
     var title,copy,href,label;
     if(answers.time==='one'){
-      title='Do not force Natron into this route.';
-      copy='With only one transfer day, the Rift is more likely to become a long road segment than a destination. Keep the journey cleaner unless Natron itself is the priority.';
-      href='compose.html';label='Return to the wider composer →';
+      title='Not this time.';
+      copy='With one day you would see the inside of a car. Leave Natron for a journey that has room for it.';
+      href='compose.html';label='Look at the whole country →';
     }else if(answers.comfort==='avoid'&&answers.time!=='four'){
-      title='Consider a softer Rift edge.';
-      copy='Your interest fits the region, but limited tolerance for rougher road time makes a full Natron corridor less convincing. Ngorongoro, Manyara or the Kilimanjaro foothills may preserve the context with easier logistics.';
+      title='Stay on the edge of it.';
+      copy='You would like the place and hate the road. Ngorongoro, Manyara or the foothills of Kilimanjaro are kinder to your back.';
       href='ngorongoro.html';label='Explore the highlands instead →';
     }else if(answers.pull==='lengai'){
       title='Build around Natron, not only the climb.';
-      copy='Lengai is an active volcano, so any ascent remains conditional. A stronger plan gives Lake Natron and the Rift their own time even if climbing is ruled out close to travel.';
-      href='#corridor';label='Review the Lengai context →';
+      copy='Lengai is an active volcano and may be closed to climbers when you arrive. Come for the lake and the valley, and take the climb as a gift if it is open.';
+      href='#corridor';label='Read about Lengai →';
     }else if(answers.time==='four'){
-      title='The Rift earns a real chapter.';
-      copy='Four or more days allows Engaruka, Natron and the human landscape to work as destinations rather than transfer stops. This is where the corridor becomes one of the journey’s defining changes of rhythm.';
+      title='Yes. Give it four days.';
+      copy='Time for Engaruka, for Natron and for the people who live between them, with the slow afternoons the heat asks for.';
       href='trip.html?slug=july-five-travellers-2026';label='See how Natron worked in July 2026 →';
     }else{
-      title='A 2–3 day Natron chapter can make sense.';
-      copy='Your available time is enough if the route is built deliberately and current road conditions support it. Keep the itinerary selective rather than trying to add every Rift stop.';
-      href='#corridor';label='Compare the corridor nodes →';
+      title='Two or three days can work.';
+      copy='Enough for the lake and one other stop, if the road is good that week. Do not try to see everything.';
+      href='#corridor';label='See the four stops →';
     }
-    result.innerHTML='<span class="rg-kicker">First direction</span><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p><a href="'+href+'">'+esc(label)+'</a>';
+    result.innerHTML='<span class="rg-kicker">Our first answer</span><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p><a href="'+href+'">'+esc(label)+'</a>';
   }
 
   document.querySelectorAll('.rg-q').forEach(function(q){
@@ -89,6 +89,6 @@
     .then(function(r){if(!r.ok)throw new Error('Great Rift data unavailable');return r.json();})
     .then(function(d){data=d;renderNodes();renderRoutes();renderFactors();})
     .catch(function(){
-      if(nodes)nodes.innerHTML='<p style="padding:1rem;font-size:12px">Great Rift content could not be loaded.</p>';
+      if(nodes)nodes.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';
     });
 })();

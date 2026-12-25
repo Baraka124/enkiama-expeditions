@@ -22,15 +22,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="ny-system-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="ny-system-stats">'+
-        '<div class="ny-system-stat"><span>Strongest window</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
+        '<div class="ny-system-stat"><span>Best time</span><strong>'+esc(x.strongest_window)+'</strong></div>'+
         '<div class="ny-system-stat"><span>Wildlife</span><strong>'+esc(x.wildlife)+'</strong></div>'+
-        '<div class="ny-system-stat"><span>Crowd profile</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
+        '<div class="ny-system-stat"><span>How busy</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
       '</div>'+
       '<div class="ny-system-grid">'+
         '<div><h4>How it feels</h4><p>'+esc(x.experience)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Enkiama stance</h4><p>Use this system when it changes how the safari is experienced, not as an activity checkbox.</p></div>'+
+        '<div><h4>What we would do</h4><p>Ask your camp which of these it does well, and choose the camp by the answer.</p></div>'+
       '</div>';
   }
 
@@ -66,7 +66,7 @@
 
   function renderFit(){
     fit.innerHTML=data.traveller_fit.map(function(f){
-      return '<article class="ny-fit-card"><span class="ny-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p><small>'+esc(f.fit)+'</small></article>';
+      return '<article class="ny-fit-card"><span class="ny-fit__label">'+esc(f.fit)+'</span><strong>'+esc(f.type)+'</strong><p>'+esc(f.note)+'</p></article>';
     }).join('');
   }
 
@@ -78,50 +78,50 @@
 
   function recommendation(){
     if(!answers.nights||!answers.priority||!answers.experience||!answers.onward)return;
-    var nights=Number(answers.nights),title='',copy='',href='#systems',label='Review the Nyerere systems →';
+    var nights=Number(answers.nights),title='',copy='',href='#systems',label='See the four Nyereres →';
 
     if(nights===2){
-      title='Two nights is compressed.';
-      copy='You can technically fit a boat trip and one full wildlife day, but Nyerere’s activity diversity will be underused. Unless access is unusually efficient, three nights is the stronger minimum.';
+      title='Two nights is short.';
+      copy='One boat trip, one day of driving, and you leave. Try for three.';
     }else if(nights===3){
-      title='Three nights is the practical minimum.';
-      copy='You can combine game drives with a meaningful river or walking component without turning the entire stay into logistics.';
+      title='Three nights.';
+      copy='Enough to drive and to go out on the river, or on foot, without packing every morning.';
     }else if(nights===4){
-      title='Four nights is the strongest first Nyerere shape.';
-      copy='Four nights lets boating, driving and walking coexist as equal parts of the safari rather than one activity becoming a token extra.';
+      title='Four nights.';
+      copy='Boat, boots and car, one good day for each, and one to do again the thing you liked best.';
     }else{
-      title='Nyerere can become the core safari.';
-      copy='Five or more nights supports multiple activity types, different ecological zones or a camp split without rushing.';
+      title='Stay. This is your safari.';
+      copy='Five nights or more give you two camps, the river and the woods, and no hurry.';
     }
 
     if(answers.priority==='boat'){
-      copy+=' Your strongest reason to choose Nyerere is the Rufiji system itself; camp and river access should therefore drive accommodation choice.';
+      copy+=' You are coming for the river, so choose the camp by how close it is to the water.';
     }else if(answers.priority==='walking'){
-      copy+=' Walking can justify Nyerere strongly, but exact programmes remain camp-, guide-, age- and season-dependent.';
+      copy+=' Walking depends on the camp, the guide, your age and the month. We ask before you book.';
     }else if(answers.priority==='wildlife'){
-      copy+=' If your priority is purely wildlife density rather than activity diversity, compare Nyerere carefully with Ruaha or the northern circuit.';
+      copy+=' If what you want is as many animals as possible, look at Ruaha or the north first.';
     }else{
-      copy+=' Mixed activity is where Nyerere is most distinct from Tanzania’s vehicle-dominated safari routes.';
+      copy+=' A bit of everything is exactly what this park does better than the others.';
     }
 
     if(answers.experience==='repeat'){
-      copy+=' Repeat-safari travellers are especially well matched because boats and walking change the grammar of the safari.';
+      copy+=' You have done the car. This is the other half.';
     }else if(answers.experience==='first'){
-      copy+=' For a first safari, this works best when you actively prefer variety of movement over migration-focused iconography.';
+      copy+=' For a first safari, come if you would rather do things than follow the herds.';
     }
 
     if(answers.onward==='ruaha'){
-      copy+=' Pairing with Ruaha creates the strongest southern contrast: river and activity diversity here, dry-country predator systems there.';
+      copy+=' With Ruaha it makes the best pair in the south: water here, dry country and big cats there.';
       href='ruaha.html';label='Continue into Ruaha →';
     }else if(answers.onward==='zanzibar'){
-      copy+=' Nyerere + Zanzibar is one of the cleanest safari-to-coast compositions in southern Tanzania.';
+      copy+=' From here to Zanzibar is one of the easiest ways to go from bush to beach.';
       href='zanzibar.html';label='Continue to Zanzibar →';
     }else if(answers.onward==='depart'){
-      copy+=' If you depart through Dar, Nyerere can function as the complete safari rather than a component of a longer circuit.';
+      copy+=' If you fly home from Dar es Salaam, this can be the whole safari.';
     }
 
     result.innerHTML=
-      '<span class="ny-kicker">First direction</span>'+
+      '<span class="ny-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p>Boat routes, walking availability, camp operation and flight schedules must still be checked close to travel.</p>'+
@@ -142,5 +142,5 @@
   fetch('data/nyerere.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Nyerere data unavailable');return r.json();})
     .then(function(d){data=d;renderNav();renderSeasons();renderDepth();renderFit();renderRoutes();})
-    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem;font-size:12px">Nyerere content could not be loaded.</p>';});
+    .catch(function(){if(nav)nav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

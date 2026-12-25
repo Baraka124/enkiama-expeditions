@@ -13,7 +13,7 @@
   "landscapes": [
     {
       "slug": "river-corridor",
-      "name": "Tarangire River corridor",
+      "name": "The Tarangire River",
       "role": "dry-season lifeline",
       "strongest_window": "June–October",
       "summary": "The river and its remaining pools become the organising feature of the park as surrounding seasonal water sources diminish.",
@@ -26,7 +26,7 @@
         "first Tarangire",
         "photography"
       ],
-      "tradeoff": "Concentration is seasonal; green-season wildlife is more dispersed across the wider ecosystem."
+      "tradeoff": "It is seasonal. In the green months the animals spread far beyond the park."
     },
     {
       "slug": "silale",
@@ -36,7 +36,7 @@
       "summary": "Silale Swamp creates a different Tarangire: broad wetland edges, open views, water-dependent wildlife and exceptional birdlife.",
       "wildlife": "Elephants, buffalo and water-associated birdlife are especially important here; predators use the surrounding plains and woodland.",
       "experience": "A slower, more open landscape than the tighter riverine loops and an important counterpoint to baobab country.",
-      "crowd_profile": "Can feel less compressed than the main river corridor, though access and seasonal road conditions matter.",
+      "crowd_profile": "Quieter than the river. The road decides whether you get there.",
       "best_for": [
         "birding",
         "elephants",
@@ -60,7 +60,7 @@
         "baobabs",
         "photography"
       ],
-      "tradeoff": "The strongest imagery can tempt itineraries to reduce the park to a scenic drive rather than a full wildlife chapter."
+      "tradeoff": "It is so photogenic that people forget to look for animals."
     },
     {
       "slug": "south",
@@ -77,7 +77,7 @@
         "longer stays",
         "slow travel"
       ],
-      "tradeoff": "Distance is the point and the cost: it needs time, appropriate camp positioning and current road knowledge."
+      "tradeoff": "It is far. You need time, the right camp and someone who knows the road this month."
     }
   ],
   "seasonal_calendar": [
@@ -93,7 +93,7 @@
       "months": "Mar–May",
       "wildlife_pattern": "Long rains spread water and forage through the wider ecosystem, so many animals disperse beyond the park's dry-season concentration points.",
       "landscape": "Lush, green and strong for birdlife; roads can be slower or more difficult.",
-      "planning_note": "Best for travellers who value atmosphere, birding and lower visitor density more than peak large-mammal concentration."
+      "planning_note": "For birds, green light and an empty road, more than for big herds."
     },
     {
       "key": "jun-jul",
@@ -107,7 +107,7 @@
       "months": "Aug–Oct",
       "wildlife_pattern": "The classic dry-season Tarangire period, with high concentrations of elephants and other large mammals around permanent water.",
       "landscape": "Dry, open and strongly structured by the river and swamps.",
-      "planning_note": "Excellent wildlife, but the best-known northern circuits can be busy. Overnight positioning matters."
+      "planning_note": "Very good, and busy in the north. Where you sleep makes the difference."
     },
     {
       "key": "nov-dec",
@@ -120,44 +120,44 @@
   "stay_logic": [
     {
       "nights": "Day trip",
-      "stance": "selective",
+      "stance": "For some",
       "note": "Works when Tarangire is one element of a short northern circuit and expectations are modest. Best kept to the northern park rather than pretending to cover Tarangire."
     },
     {
       "nights": "1 night",
-      "stance": "good",
+      "stance": "Good",
       "note": "Adds an evening and early morning, already making the park materially stronger than a transit stop."
     },
     {
       "nights": "2 nights",
-      "stance": "preferred",
+      "stance": "What we would do",
       "note": "Allows proper early and late wildlife periods and enough time to reach beyond the nearest river loops."
     },
     {
       "nights": "3+ nights",
-      "stance": "deep",
+      "stance": "Unhurried",
       "note": "Makes Silale, quieter southern areas, walking or other permitted activities more realistic without turning each day into transfer time."
     }
   ],
   "activities": [
     {
       "name": "Game drives",
-      "status": "core",
+      "status": "Everyone does this",
       "note": "The primary way to read the river, woodland, swamp and seasonal concentration patterns."
     },
     {
       "name": "Guided walking",
-      "status": "conditional",
-      "note": "Available in designated contexts with authorised guides; exact availability should be confirmed for the chosen camp/area."
+      "status": "If conditions allow",
+      "note": "Only in certain areas, with authorised guides. We confirm it with your camp."
     },
     {
       "name": "Night drives",
-      "status": "conditional",
-      "note": "Possible in authorised contexts; not every accommodation or itinerary can offer them."
+      "status": "If conditions allow",
+      "note": "Allowed in some areas only, so not every camp can offer it."
     },
     {
       "name": "Birding",
-      "status": "core",
+      "status": "Everyone does this",
       "note": "Strong year-round, with particularly rich wetland and green-season interest."
     }
   ],
@@ -166,21 +166,21 @@
       "journey_slug": "july-five-travellers-2026",
       "label": "July 2026 · five travellers",
       "title": "The first full wildlife day",
-      "insight": "Tarangire opened the safari chapter with baobabs, elephants and enough time to watch rather than collect sightings.",
+      "insight": "The first park: baobabs, elephants, and time to watch them.",
       "href": "trip.html?slug=july-five-travellers-2026"
     },
     {
       "journey_slug": "couple-northern-tanzania-zanzibar",
-      "label": "Operated · couple",
+      "label": "Our journey · a couple",
       "title": "River country before the crater",
-      "insight": "Tarangire's open river-and-baobab landscape created a deliberate contrast before Ngorongoro's enclosed caldera.",
+      "insight": "Open river country first, then the closed bowl of the crater.",
       "href": "trip.html?slug=couple-northern-tanzania-zanzibar"
     },
     {
       "journey_slug": "hakuna-matata-three-travellers",
-      "label": "Operated · three travellers",
-      "title": "The wildlife chapter begins here",
-      "insight": "Tarangire worked as the first protected-landscape chapter before the scale changed again in Serengeti.",
+      "label": "Our journey · three travellers",
+      "title": "The animals begin here",
+      "insight": "The first park of the journey, before the size of the Serengeti.",
       "href": "trip.html?slug=hakuna-matata-three-travellers"
     }
   ],

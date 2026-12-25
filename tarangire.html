@@ -261,6 +261,9 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/place.css">
 <script src="assets/js/talk.js" defer></script>
+<link rel="stylesheet" href="assets/css/place-sim.css">
+<script src="assets/js/place-sim.js" defer></script>
+<link rel="stylesheet" href="assets/css/depth.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -523,66 +526,68 @@ body.eh-locked{overflow:hidden;}
   <h1><span class="pl-name">Tarangire</span> <span class="pl-line">The river decides.</span></h1>
 </section>
 <section class="pl-intro">
-  <p class="pl-lede">Tarangire changes with water. In the dry season the river, permanent pools and swamps pull wildlife inward. In wetter months the wider ecosystem opens again and animals disperse. Understanding that movement is more useful than reducing the park to baobabs, elephants and a stop on the way to Serengeti.</p>
-  <div class="pl-note"><h2>One day can show Tarangire. Two nights can reveal it.</h2><p>The difference is not only time. Staying inside or near the right part of the park changes access to early and late wildlife periods and makes Silale or quieter southern areas more realistic.</p></div>
+  <p class="pl-lede">In September the river is almost the only water for a very long way, and everything that drinks has to come to it. In April there is water everywhere, and the elephants could be anywhere. It is the same park.</p>
+  <div class="pl-note"><h2>Sleep there.</h2><p>Day visitors arrive after breakfast and leave before the light turns gold. With two nights you get both ends of the day, and time to reach Silale.</p></div>
 </section>
 
 <section class="tg-strip">
   <div class="tg-strip__item"><span>Park area</span><strong>2,850 km²</strong></div>
-  <div class="tg-strip__item"><span>Dry-season structure</span><strong>River · pools · swamps</strong></div>
-  <div class="tg-strip__item"><span>Signature</span><strong>Elephants + baobab country</strong></div>
+  <div class="tg-strip__item"><span>Water</span><strong>River · pools · swamps</strong></div>
+  <div class="tg-strip__item"><span>You come for</span><strong>Elephants and baobabs</strong></div>
   <div class="tg-strip__item"><span>Birdlife</span><strong>550+ species listed by TANAPA</strong></div>
 </section>
 
-<section class="tg-river-field" aria-label="Tarangire river system">
-  <div class="tg-river-field__image" aria-hidden="true"></div>
-  <div class="tg-river-field__veil"></div>
-  <div class="tg-river-field__copy">
-    <span class="tg-kicker">The organising feature</span>
-    <h2>Follow<br>the <em>water.</em></h2>
-    <p>Tarangire is read from the river outward. Dry-season concentration, elephant movement, swamps and the quieter south all make more sense once water becomes the map.</p>
+<section class="sm sm--pools" data-sim="pools">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sm-body">
+    <h2>Follow the water.</h2>
+    <div class="sm-now"><p class="sm-big"></p><p class="sm-say"></p><dl class="sm-facts"></dl></div>
+    <div class="sm-hand"><input type="range" min="0" max="11.99" step="0.01" value="3" data-from="3" data-to="8" aria-label="Month of the year"><div class="sm-ends" aria-hidden="true"><span>January</span><span>December</span></div></div>
   </div>
-  <div class="tg-river-field__note"><span>River</span><i></i><span>Pools</span><i></i><span>Swamps</span><i></i><span>South</span></div>
+</section>
+<section class="sm-after">
+  <p class="sm-line">In September you do not look for elephants. You look for water, and then you wait.</p>
+  <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We are thinking of Tarangire in">Ask about your month</a><details><summary>How this is worked out</summary><p>The rain is the <a href="https://www.weather2travel.com/tanzania/tarangire-national-park/climate/">usual amount for each month</a>. It fills 130 pools, and dry months empty them again. Each dot goes to the nearest pool that still has water, and to the river when there is none. The 353 dots stand for about 35,300 zebra and wildebeest <a href="https://pdf.usaid.gov/pdf_docs/PA00TRCQ.pdf">counted from the air in the dry season of 2016</a>. The pools are drawn by us, not mapped, and the map is a sketch. The pattern is <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/149F6F39809E22BF3557D6DF044897E3/S0030605300019797a.pdf/div-class-title-the-increasing-isolation-of-tarangire-national-park-div.pdf">what researchers have described</a> since the 1980s: out across the plains in the rains, back to the river from June. Any single year will differ.</p></details></div>
 </section>
 
 <section class="tg-thesis">
-  <div class="tg-thesis__copy"><p class="tg-kicker">What makes Tarangire different</p><h2>It is not one park all year.</h2><p>The same road can produce a very different safari in April and September. Water distribution, grass, road conditions and wildlife movement change the experience more than the park name suggests.</p></div>
+  <div class="tg-thesis__copy"><h2>It is not one park all year.</h2><p>Drive the same road in April and in September and you will not recognise it.</p></div>
   <div class="tg-thesis__grid">
-    <div class="tg-thesis__item"><span class="tg-kicker">01 · Water</span><strong>The river is the organising feature.</strong><p>As seasonal water disappears, permanent sources pull wildlife into more concentrated patterns.</p></div>
-    <div class="tg-thesis__item"><span class="tg-kicker">02 · Landscape</span><strong>Baobabs are only one layer.</strong><p>Riverine woodland, acacia, swamp, ridges and open flats create very different wildlife-reading conditions.</p></div>
-    <div class="tg-thesis__item"><span class="tg-kicker">03 · Time</span><strong>Distance changes what is practical.</strong><p>Silale and the south need time. A day trip should not pretend to represent the whole park.</p></div>
-    <div class="tg-thesis__item"><span class="tg-kicker">04 · Season</span><strong>Green season is different, not automatically worse.</strong><p>Wildlife disperses, but birding, atmosphere and lower visitor density can become the reason to go.</p></div>
+    <div class="tg-thesis__item"><span class="tg-kicker">Water</span><strong>The river decides.</strong><p>As the pools dry, everything walks to the river. You wait there. It is not complicated.</p></div>
+    <div class="tg-thesis__item"><span class="tg-kicker">Landscape</span><strong>More than baobabs.</strong><p>River woods, acacia, swamp, ridges, open flats. Each hides its animals differently.</p></div>
+    <div class="tg-thesis__item"><span class="tg-kicker">Time</span><strong>The south takes a day.</strong><p>A day trip sees the north and calls it Tarangire. Silale and beyond need a night.</p></div>
+    <div class="tg-thesis__item"><span class="tg-kicker">Season</span><strong>Green is not worse. It is different.</strong><p>The herds spread out, the birds arrive and the other cars go home.</p></div>
   </div>
 </section>
 
 <section class="tg-landscapes" id="landscapes">
-  <div class="tg-landscapes__head"><div><p class="tg-kicker">Landscape intelligence</p><h2>Four ways to read Tarangire.</h2></div><p>Select a landscape to see where it is strongest, what wildlife pattern it supports, how busy it can feel and what the trade-off is.</p></div>
+  <div class="tg-landscapes__head"><div><h2>Four Tarangires.</h2></div><p>Choose one. See when it is good, how busy it is and what you miss by being there.</p></div>
   <div class="tg-land-layout"><div class="tg-land-nav" id="tgLandNav"></div><article class="tg-land-panel" id="tgLandPanel" aria-live="polite"></article></div>
 </section>
 
 <section class="tg-seasons" id="season">
-  <div class="tg-seasons__head"><div><p class="tg-kicker">Seasonal system</p><h2>The same park, five different rhythms.</h2></div><p>Dry-season concentration is real, but it should not erase the green-season reasons to visit. The question is what kind of Tarangire you are actually expecting.</p></div>
+  <div class="tg-seasons__head"><div><h2>Five seasons in one park.</h2></div><p>The dry months are famous for a good reason. The green months are empty for a bad one.</p></div>
   <div class="tg-season-tabs" id="tgSeasonTabs"></div>
   <div class="tg-season-panel" id="tgSeasonPanel"></div>
 </section>
 
 <section class="tg-stay">
-  <div class="tg-stay__copy"><p class="tg-kicker">Stay length & activities</p><h2>Do not confuse access with depth.</h2><p>Tarangire is easy to put into an itinerary because it sits naturally on the northern circuit. That convenience is exactly why it is so often rushed.</p></div>
+  <div class="tg-stay__copy"><h2>Easy to reach. Easy to rush.</h2><p>It is two hours from Arusha, more or less, so most people give it an afternoon. The elephants deserve a morning too.</p></div>
   <div class="tg-stay__body"><div class="tg-stay-grid" id="tgStayGrid"></div><div class="tg-activities" id="tgActivities"></div></div>
 </section>
 
 <section class="tg-journeys">
-  <div class="tg-journeys__head"><div><p class="tg-kicker">Operated evidence</p><h2>Three different roles Tarangire has already played.</h2></div><p>In one journey it was the first long wildlife day; in another it deliberately preceded Ngorongoro; in another it opened the safari chapter before the scale changed again in Serengeti.</p></div>
+  <div class="tg-journeys__head"><div><h2>Three journeys that started here.</h2></div><p>Each time it came first, before the crater and before the plains. It is a good way in.</p></div>
   <div class="tg-journey-grid" id="tgJourneys"></div>
 </section>
 
 <section class="tg-compose" id="tarangire-composer">
-  <div class="tg-compose__copy"><p class="tg-kicker">Tarangire composer</p><h2>How much Tarangire should your route actually contain?</h2><p>The result combines month, available time and what you want most from the park. It can recommend keeping Tarangire short rather than automatically adding nights.</p></div>
+  <div class="tg-compose__copy"><h2>How long would you stay?</h2><p>Three questions. Sometimes we say one night. Sometimes we say do not leave.</p></div>
   <div class="tg-compose__panel">
     <div class="tg-q" data-k="period"><label>When are you travelling?</label><div class="tg-opts"><button data-v="jan-feb">Jan–Feb</button><button data-v="mar-may">Mar–May</button><button data-v="jun-jul">Jun–Jul</button><button data-v="aug-oct">Aug–Oct</button><button data-v="nov-dec">Nov–Dec</button></div></div>
     <div class="tg-q" data-k="time"><label>How much time can Tarangire have?</label><div class="tg-opts"><button data-v="day">Day trip</button><button data-v="1">1 night</button><button data-v="2">2 nights</button><button data-v="3">3+ nights</button></div></div>
     <div class="tg-q" data-k="priority"><label>What matters most?</label><div class="tg-opts"><button data-v="elephants">Elephants</button><button data-v="birding">Birding</button><button data-v="landscape">Baobab landscape</button><button data-v="quiet">Quieter safari</button></div></div>
-    <div class="tg-result" id="tgResult"><span class="tg-kicker">First direction</span><h3>Answer the three questions.</h3><p>We will suggest how deeply Tarangire should enter the route.</p></div>
+    <div class="tg-result" id="tgResult"><span class="tg-kicker">Our first answer</span><h3>Answer the three questions.</h3><p>We will tell you how long to stay.</p></div>
   </div>
 </section>
 

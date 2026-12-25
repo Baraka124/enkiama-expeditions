@@ -19,15 +19,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="ng-context-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="ng-context-stats">'+
-        '<div class="ng-context-stat"><span>Strongest use</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
+        '<div class="ng-context-stat"><span>Come for</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
         '<div class="ng-context-stat"><span>Experience</span><strong>'+esc(x.experience)+'</strong></div>'+
-        '<div class="ng-context-stat"><span>Planning</span><strong>'+esc(x.planning)+'</strong></div>'+
+        '<div class="ng-context-stat"><span>Good to know</span><strong>'+esc(x.planning)+'</strong></div>'+
       '</div>'+
       '<div class="ng-context-grid">'+
-        '<div><h4>Wildlife / landscape</h4><p>'+esc(x.wildlife)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>What lives here</h4><p>'+esc(x.wildlife)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Enkiama stance</h4><p>Use this context only when it genuinely improves the route. More Ngorongoro is not automatically better Ngorongoro.</p></div>'+
+        '<div><h4>What we would do</h4><p>Add it only if you want it for itself. More Ngorongoro is not better Ngorongoro.</p></div>'+
       '</div>';
   }
 
@@ -55,63 +55,63 @@
 
   function renderJourneys(){
     journeys.innerHTML=data.operated_evidence.map(function(j){
-      return '<a class="ng-journey" href="'+esc(j.href)+'"><span class="ng-journey__label">'+esc(j.label)+'</span><h3>'+esc(j.title)+'</h3><p>'+esc(j.insight)+'</p><small>Open operated journey →</small></a>';
+      return '<a class="ng-journey" href="'+esc(j.href)+'"><span class="ng-journey__label">'+esc(j.label)+'</span><h3>'+esc(j.title)+'</h3><p>'+esc(j.insight)+'</p><small>See that journey →</small></a>';
     }).join('');
   }
 
   function recommendation(){
     if(!answers.time||!answers.priority||!answers.onward)return;
-    var title='',copy='',href='#contexts',label='Review the Ngorongoro contexts →';
+    var title='',copy='',href='#contexts',label='See the five places →';
 
     if(answers.time==='1'){
-      title='Keep Ngorongoro focused.';
-      copy='With one night, one well-timed crater descent is usually the strongest use of the area. Protect the next destination rather than squeezing in a token highland stop.';
+      title='One morning in the crater.';
+      copy='With one night, go down once, early, and do it properly. Then move on without hurrying.';
       if(answers.priority!=='wildlife'){
-        copy+=' Your interest goes beyond the crater, but the available time is too compressed to do that context justice.';
+        copy+=' You are curious about more than the crater. One night is not enough for that. Two would be.';
       }
     }else if(answers.time==='2'){
       if(answers.priority==='walking'){
-        title='Crater + one highland layer.';
-        copy='Two nights can support one crater descent plus a carefully chosen Olmoti, Empakaai or highland context, subject to current access and ranger requirements.';
+        title='The crater, then a walk.';
+        copy='One morning on the floor, one on foot at Olmoti or Empakaai, if access and rangers allow it that day.';
       }else if(answers.priority==='history'){
-        title='Crater + deep-time context.';
-        copy='Two nights can pair the crater with Olduvai or another properly interpreted archaeological layer if the onward route supports it.';
+        title='The crater, then the footprints.';
+        copy='One morning with lions, one at Olduvai with someone who can explain what you are looking at, if your road goes that way.';
       }else if(answers.priority==='culture'){
-        title='Crater + lived landscape context.';
-        copy='Two nights can create room to understand the wider conservation area beyond wildlife, but any community encounter should be locally arranged and current to the social context.';
+        title='The crater, and the people around it.';
+        copy='Two nights leave time to meet people as well as animals. We arrange it with them, or we do not do it.';
       }else{
         title='One descent, then keep moving.';
-        copy='Two nights is enough to enjoy the rim, descend once and preserve a calm onward route. A second crater day is rarely the first place we would spend the extra time.';
+        copy='Go down once, enjoy the rim, leave rested. We would rarely spend a second day on the floor.';
       }
     }else{
       if(answers.priority==='walking'){
-        title='Make Ngorongoro a highland chapter.';
-        copy='Three or more nights can justify crater, rim and a proper volcanic-highland walking component rather than treating Olmoti or Empakaai as an afterthought.';
+        title='Stay up in the highlands.';
+        copy='With three nights the walking becomes the reason, and the crater one good morning of it.';
       }else if(answers.priority==='history'){
-        title='Build a conservation + archaeology chapter.';
-        copy='Three or more nights gives enough room for wildlife and deep-time context without reducing Olduvai or Laetoli to a quick roadside reference.';
+        title='Animals, and very old bones.';
+        copy='Three nights give Olduvai and Laetoli a day of their own, not twenty minutes by the road.';
       }else if(answers.priority==='culture'){
-        title='Use the wider conservation area, not only the floor.';
-        copy='The extra time is most valuable when it helps read Ngorongoro as a lived, multiple-use landscape rather than simply adding more crater hours.';
+        title='Look at who lives here.';
+        copy='People, cattle and wild animals share this land, and not always easily. Three nights let you see how.';
       }else{
-        title='Use the extra nights for contrast.';
-        copy='With three or more nights, we would normally broaden the experience into rim, highlands or onward landscape rather than repeat the crater.';
+        title='Do not repeat the crater.';
+        copy='With three nights we would add the rim and the highlands, or give a night to the next place.';
       }
     }
 
     if(answers.onward==='serengeti'){
-      copy+=' Because you continue to Serengeti, preserve the westward flow and avoid additions that create unnecessary backtracking.';
+      copy+=' You go on to the Serengeti, so keep moving west and do not turn back.';
       href='serengeti.html';label='Continue into Serengeti →';
     }else if(answers.onward==='rift'){
-      copy+=' Your onward direction makes the northern highlands and Rift connection strategically more interesting than a standard circuit return.';
+      copy+=' You are heading north, so Empakaai and the road down to Natron make more sense than going back the way you came.';
       href='great-rift.html';label='Continue into the Great Rift →';
     }else if(answers.onward==='south'){
-      copy+=' A southward return can make Karatu, Manyara or Tarangire more useful than extending deeper into the northern highlands.';
+      copy+=' You are heading south, so Karatu, Manyara or Tarangire will serve you better than going deeper into the hills.';
       href='manyara.html';label='Continue toward Lake Manyara →';
     }
 
     result.innerHTML=
-      '<span class="ng-kicker">First direction</span>'+
+      '<span class="ng-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p>Current NCAA access, ranger and site rules should still be checked close to travel.</p>'+
@@ -132,5 +132,5 @@
   fetch('data/ngorongoro.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Ngorongoro data unavailable');return r.json();})
     .then(function(d){data=d;renderContextNav();renderRoutes();renderFactors();renderJourneys();})
-    .catch(function(){if(contextNav)contextNav.innerHTML='<p style="padding:1rem;font-size:12px">Ngorongoro content could not be loaded.</p>';});
+    .catch(function(){if(contextNav)contextNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

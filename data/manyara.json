@@ -15,7 +15,7 @@
     {
       "slug": "groundwater-forest",
       "name": "Groundwater forest",
-      "role": "spring-fed entrance ecosystem",
+      "role": "The forest at the gate",
       "strongest_use": "Arrival / first landscape shift",
       "summary": "Perennial groundwater and springs support dense evergreen forest immediately below the escarpment.",
       "wildlife": "Blue monkeys, baboons, bushbuck, forest birds and elephants can use this cooler, shaded habitat.",
@@ -49,12 +49,12 @@
     {
       "slug": "lake-wetlands",
       "name": "Lake edge & wetlands",
-      "role": "waterbird / alkaline-lake system",
+      "role": "The lake and its birds",
       "strongest_use": "Birding and seasonal lake-edge ecology",
-      "summary": "The alkaline lake, marsh, reedbeds and wetland margins create the park's most important birding system.",
+      "summary": "Lake, marsh and reeds. This is where the birds are.",
       "wildlife": "Flamingos can occur seasonally alongside pelicans, storks, herons and many other waterbirds; hippos use wetland pools.",
-      "experience": "The value is ecological and visual rather than a fixed flamingo spectacle.",
-      "crowd_profile": "Birding can feel slower and less compressed than predator-focused game viewing.",
+      "experience": "Water, light and birds. The flamingos may or may not join in.",
+      "crowd_profile": "Slow and quiet. Few people stop for birds.",
       "best_for": [
         "birding",
         "wetlands",
@@ -68,7 +68,7 @@
       "name": "Escarpment & southern hot-spring country",
       "role": "Rift geology",
       "strongest_use": "Longer full-day exploration",
-      "summary": "The Rift escarpment frames the park while hot springs and mineral-streaked southern flats reveal the geological system behind the landscape.",
+      "summary": "The wall above, hot springs below. You can see how the valley was made.",
       "wildlife": "Wildlife remains present, but the value shifts toward geology, scenery and route depth.",
       "experience": "This is where Manyara becomes more than the northern entrance circuit.",
       "crowd_profile": "Generally requires more time than a short stop allows.",
@@ -78,7 +78,7 @@
         "full-day visits",
         "repeat safari"
       ],
-      "tradeoff": "A rushed northern-circuit schedule often cannot justify the extra distance."
+      "tradeoff": "If you are in a hurry, it is too far."
     }
   ],
   "seasonal_calendar": [
@@ -86,7 +86,7 @@
       "key": "jan-feb",
       "months": "Jan–Feb",
       "ecology": "A relatively drier interval with mixed forest, floodplain and lake-edge conditions.",
-      "planning_note": "Good for a compact northern-circuit chapter, but bird and lake conditions still depend on water levels."
+      "planning_note": "A good short stop. The birds depend on how high the lake is."
     },
     {
       "key": "mar-may",
@@ -116,50 +116,50 @@
   "stay_logic": [
     {
       "shape": "Half day",
-      "stance": "compressed",
+      "stance": "Rushed",
       "note": "Can show the groundwater forest and some open habitats, but risks reducing Manyara to a transit stop."
     },
     {
       "shape": "Full day",
-      "stance": "preferred",
+      "stance": "What we would do",
       "note": "The strongest default: enough time to move through forest, floodplain and lake-edge habitats without rushing."
     },
     {
       "shape": "1 night nearby",
-      "stance": "strong",
+      "stance": "Good",
       "note": "Useful when Manyara also carries Mto wa Mbu, canopy-walk, night-drive or slower Rift-transition value."
     },
     {
       "shape": "2 nights",
-      "stance": "selective",
-      "note": "Best only when the wider Manyara/Mto wa Mbu/Rift context genuinely matters; not an automatic upgrade."
+      "stance": "For some",
+      "note": "Only if you want the town and the valley too."
     }
   ],
   "activities": [
     {
       "name": "Game drive",
-      "status": "core",
+      "status": "Everyone does this",
       "note": "Best for reading the park's rapid habitat changes rather than pursuing one headline species."
     },
     {
       "name": "Birding",
-      "status": "core",
+      "status": "Everyone does this",
       "note": "A major reason to choose Manyara, especially around lake and wetland habitats."
     },
     {
       "name": "Canopy walkway",
-      "status": "conditional",
-      "note": "A TANAPA-managed forest activity; current operating status and access should be checked before travel."
+      "status": "If conditions allow",
+      "note": "Run by the national parks authority. We check that it is open before you go."
     },
     {
       "name": "Night drive",
-      "status": "conditional",
-      "note": "TANAPA lists night drives where permitted; exact operating context should be confirmed."
+      "status": "If conditions allow",
+      "note": "Possible where the park allows it. We confirm it first."
     },
     {
-      "name": "Mto wa Mbu context",
-      "status": "adjacent",
-      "note": "Town, farming, food and cultural context sit outside the park but can make Manyara a richer Rift-transition chapter."
+      "name": "Mto wa Mbu",
+      "status": "Next door",
+      "note": "Outside the gate: banana farms, a market, lunch. Often the best part of the day."
     }
   ],
   "route_roles": [
@@ -176,7 +176,7 @@
         "Lake Manyara",
         "Ngorongoro / Karatu"
       ],
-      "note": "A compact first wildlife chapter before the scale expands later in the route."
+      "note": "A small first day, before everything gets bigger."
     },
     {
       "slug": "tarangire-ngorongoro-bridge",
@@ -191,11 +191,11 @@
         "Lake Manyara / Mto wa Mbu",
         "Ngorongoro highlands"
       ],
-      "note": "Works when Manyara adds ecological contrast rather than simply filling a transfer day."
+      "note": "Works if you want forest between two dry parks. Not to fill a gap."
     },
     {
       "slug": "rift-context",
-      "label": "Rift transition chapter",
+      "label": "The first step into the Rift",
       "best_for": [
         "landscape",
         "birding",
@@ -213,7 +213,7 @@
   "operated_evidence": [
     {
       "journey_slug": "hakuna-matata-three-travellers",
-      "label": "Operated · three travellers",
+      "label": "Our journey · three travellers",
       "title": "Forest, escarpment and lake",
       "insight": "Lake Manyara added a smaller, greener landscape after the open safari plains and changed the visual rhythm of the journey.",
       "href": "trip.html?slug=hakuna-matata-three-travellers"

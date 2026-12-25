@@ -53,3 +53,7 @@ html:has(.sm) .eh-bar{transition:translate .35s}
   .sm--tide .sm-now{display:block}.sm--tide .sm-say{margin-top:.5rem;font-size:19px;min-height:2.6em}.sm--tide .sm-big{font-size:56px}.sm--tide .sm-facts{margin-top:.4rem;gap:.2rem 1.6rem}.sm--tide .sm-facts dd{font-size:18px}
   .sm-after{grid-template-columns:1fr}
 }
+.sm--pools::before,.sm--rift::before,.sm--river::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,20,12,.74) 0%,rgba(18,20,12,.44) 36%,transparent 56%),linear-gradient(0deg,rgba(18,20,12,.7) 0%,transparent 30%)}
+.sm--pools .sm-big,.sm--rift .sm-big{font-size:clamp(58px,7.4vw,132px)}
+@media(max-width:860px){.sm--pools::before,.sm--rift::before,.sm--river::before{background:linear-gradient(0deg,rgba(18,20,12,.94) 0%,rgba(18,20,12,.84) 36%,transparent 58%)}
+  .sm--rift .sm-big{font-size:clamp(40px,11.5vw,64px)}.sm--pools .sm-big{font-size:clamp(54px,15vw,80px)}}

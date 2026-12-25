@@ -21,15 +21,15 @@
       '<h3>'+esc(x.name)+'</h3>'+
       '<p class="my-habitat-panel__summary">'+esc(x.summary)+'</p>'+
       '<div class="my-habitat-stats">'+
-        '<div class="my-habitat-stat"><span>Strongest use</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
+        '<div class="my-habitat-stat"><span>Come for</span><strong>'+esc(x.strongest_use)+'</strong></div>'+
         '<div class="my-habitat-stat"><span>Wildlife</span><strong>'+esc(x.wildlife)+'</strong></div>'+
-        '<div class="my-habitat-stat"><span>Crowd profile</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
+        '<div class="my-habitat-stat"><span>How busy</span><strong>'+esc(x.crowd_profile)+'</strong></div>'+
       '</div>'+
       '<div class="my-habitat-grid">'+
         '<div><h4>How it feels</h4><p>'+esc(x.experience)+'</p></div>'+
-        '<div><h4>Trade-off</h4><p>'+esc(x.tradeoff)+'</p></div>'+
+        '<div><h4>What you give up</h4><p>'+esc(x.tradeoff)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(x.best_for.join(' · '))+'</p></div>'+
-        '<div><h4>Enkiama stance</h4><p>Use this habitat when it adds a real change of pace or ecology, not simply because Manyara appears on a standard circuit map.</p></div>'+
+        '<div><h4>What we would do</h4><p>Stop if you want a change of pace. Not because it is on everybody’s map.</p></div>'+
       '</div>';
   }
 
@@ -75,48 +75,48 @@
 
   function recommendation(){
     if(!answers.time||!answers.priority||!answers.onward)return;
-    var title='',copy='',href='#habitats',label='Review the Manyara habitats →';
+    var title='',copy='',href='#habitats',label='See the four places →';
 
     if(answers.time==='half'){
       if(answers.priority==='birding'||answers.priority==='rift'){
-        title='Keep it precise, not rushed.';
-        copy='A half day can still work if you know exactly why Manyara is there: forest/lake ecology or Rift context. Avoid trying to cover the whole park.';
+        title='Half a day, one thing.';
+        copy='Choose the forest or the lake. Half a day is enough for one of them.';
       }else{
-        title='Manyara may be optional.';
-        copy='With only half a day and a general wildlife priority, Tarangire or Ngorongoro may give the route more value. Manyara does not need to be included by default.';
+        title='Skip it this time.';
+        copy='If you want animals and have half a day, give it to Tarangire or Ngorongoro.';
       }
     }else if(answers.time==='full'){
-      title='A full day is the strongest default.';
-      copy='One full day is enough to read the forest, open habitats and lake edge without turning Manyara into a token transit stop.';
+      title='One full day.';
+      copy='Forest in the morning, lake in the afternoon, and nobody looking at a watch.';
     }else if(answers.time==='1'){
-      title='Use Manyara as a Rift chapter.';
-      copy='One night nearby becomes valuable when the park is paired with Mto wa Mbu, birding, canopy-walk access or a slower transition into the highlands.';
+      title='Sleep nearby.';
+      copy='Then you have time for Mto wa Mbu, the birds, the walk in the treetops, and a slow climb to the highlands next day.';
     }else{
-      title='Only stay two nights if the wider basin matters.';
-      copy='Two nights is not automatically better. It earns its place when Manyara, Mto wa Mbu and Rift context are themselves part of the journey rather than filler between larger parks.';
+      title='Two nights, but only for the valley.';
+      copy='The park does not need two nights. The park, the town and the valley together might.';
     }
 
     if(answers.priority==='birding'){
-      copy+=' Birding is one of the strongest reasons to choose Manyara independently of large-mammal density.';
+      copy+=' For birds alone it is worth the stop.';
     }else if(answers.priority==='rift'){
-      copy+=' Your priority aligns with Manyara’s strongest strategic role: making the Rift Valley transition physically legible.';
+      copy+=' You want to understand the Rift. Stand at the bottom of the wall and look up.';
     }else if(answers.priority==='culture'){
-      copy+=' The value expands beyond the park into Mto wa Mbu and the surrounding basin, so a pure game-drive treatment would underserve your interest.';
+      copy+=' What you are after is in Mto wa Mbu as much as in the park, so leave the car for a few hours.';
     }
 
     if(answers.onward==='ngorongoro'){
-      copy+=' Because you continue to Ngorongoro, Manyara works best as a lower-elevation ecological contrast before the climb into the highlands.';
+      copy+=' Next comes Ngorongoro: from the hot valley floor to cold forest in one drive.';
       href='ngorongoro.html';label='Continue into Ngorongoro →';
     }else if(answers.onward==='tarangire'){
-      copy+=' With Tarangire next, protect the distinction between compact forest/lake ecology and Tarangire’s larger river-and-woodland system.';
+      copy+=' Tarangire comes next and has the space, so spend your time here on the forest and the lake.';
       href='tarangire.html';label='Continue into Tarangire →';
     }else if(answers.onward==='rift'){
-      copy+=' Your onward direction makes Manyara useful as the beginning of a larger Rift narrative rather than an isolated park visit.';
+      copy+=' You are going north, so this is the first page of the Rift.';
       href='great-rift.html';label='Continue into the Great Rift →';
     }
 
     result.innerHTML=
-      '<span class="my-kicker">First direction</span>'+
+      '<span class="my-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
       '<p>Tree-climbing lions, flamingo concentrations and activity availability remain condition-dependent.</p>'+
@@ -137,5 +137,5 @@
   fetch('data/manyara.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Manyara data unavailable');return r.json();})
     .then(function(d){data=d;renderHabitatNav();renderSeasons();renderDepth();renderRoutes();})
-    .catch(function(){if(habitatNav)habitatNav.innerHTML='<p style="padding:1rem;font-size:12px">Lake Manyara content could not be loaded.</p>';});
+    .catch(function(){if(habitatNav)habitatNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});
 })();

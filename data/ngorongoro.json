@@ -18,7 +18,7 @@
       "strongest_use": "One well-timed descent",
       "summary": "A compact caldera floor of grassland, wetland, woodland and lake habitat with unusually high year-round wildlife density.",
       "wildlife": "Strong for lion, buffalo, hyena, plains game and one of Tanzania's better chances of black rhino, while leopard remains less predictable.",
-      "experience": "The crater is visually and ecologically extraordinary, but its compactness also concentrates vehicles.",
+      "experience": "An enormous bowl full of animals. Cars too.",
       "planning": "Choose accommodation and route timing to reduce unnecessary queueing and backtracking; current access rules should be checked close to travel.",
       "best_for": [
         "wildlife density",
@@ -32,16 +32,16 @@
       "slug": "rim-forest",
       "name": "Crater rim & highland forest",
       "role": "altitude / forest transition",
-      "strongest_use": "Arrival, rim stay and early access positioning",
-      "summary": "The approach climbs through cool highland forest before the crater opens below, producing one of the northern circuit's sharpest ecological transitions.",
+      "strongest_use": "Arriving, sleeping on the rim, going down early",
+      "summary": "The road climbs through cool forest, and then the ground opens.",
       "wildlife": "Forest birds, elephant and other highland wildlife occur here, though the value is as much atmospheric and geographic as it is a checklist.",
       "experience": "Sleeping on or near the rim changes the rhythm of a crater day and gives the landscape its own evening and morning rather than using it purely as a transit point.",
-      "planning": "Rim accommodation can be valuable for access and atmosphere, but should be chosen for route logic rather than prestige alone.",
+      "planning": "Sleeping on the rim costs more. It is worth it if you go down early, and not worth it for the name.",
       "best_for": [
         "rim atmosphere",
         "photography",
         "slower arrival",
-        "crater positioning"
+        "an early start to the crater"
       ],
       "tradeoff": "Rim stays can be colder, more expensive and not automatically better if onward routing suffers."
     },
@@ -66,9 +66,9 @@
       "slug": "deep-time",
       "name": "Olduvai, Laetoli & deep time",
       "role": "human origins / archaeology",
-      "strongest_use": "Contextual stop or specialist extension",
+      "strongest_use": "A stop on the way, or a day for the curious",
       "summary": "The conservation area contains a long archaeological and palaeoanthropological record, including Olduvai Gorge and the Laetoli footprint landscape.",
-      "wildlife": "This is not a wildlife chapter; its value is understanding how long humans and changing environments have occupied this landscape.",
+      "wildlife": "Not about animals. About how long people have been here.",
       "experience": "It adds time depth to a route otherwise dominated by wildlife and scenery.",
       "planning": "Public access differs by site. Museum, gorge and specialist archaeological visits should be planned according to current permissions and guiding arrangements.",
       "best_for": [
@@ -83,7 +83,7 @@
       "slug": "pastoral-landscape",
       "name": "Pastoral landscape",
       "role": "lived conservation area",
-      "strongest_use": "Context, not a staged attraction",
+      "strongest_use": "People, not a show",
       "summary": "Ngorongoro was established as a multiple-use conservation area and remains a lived landscape where pastoral communities, livestock, wildlife and conservation policy intersect.",
       "wildlife": "Wildlife and livestock share parts of the wider landscape under changing management rules and seasonal conditions.",
       "experience": "The human landscape makes Ngorongoro fundamentally different from a national park.",
@@ -99,7 +99,7 @@
   "route_shapes": [
     {
       "slug": "crater-only",
-      "label": "Crater-focused",
+      "label": "Only the crater",
       "minimum_shape": "1 night / 1 descent",
       "sequence": [
         "Highlands arrival",
@@ -120,7 +120,7 @@
       "sequence": [
         "Rim / Karatu",
         "Crater descent",
-        "Olmoti or Empakaai / highland context"
+        "Olmoti or Empakaai"
       ],
       "best_for": [
         "walking",
@@ -128,7 +128,7 @@
         "geology",
         "slower travel"
       ],
-      "note": "Turns Ngorongoro from one famous descent into a distinct highland chapter."
+      "note": "The crater, and then the hills most people drive past."
     },
     {
       "slug": "serengeti-transition",
@@ -136,7 +136,7 @@
       "minimum_shape": "1–2 nights plus onward route",
       "sequence": [
         "Crater / highlands",
-        "Olduvai or plains context",
+        "Olduvai or the plains",
         "Serengeti"
       ],
       "best_for": [
@@ -144,7 +144,7 @@
         "first Tanzania",
         "wildlife progression"
       ],
-      "note": "Uses Ngorongoro as a genuine ecological and geographic transition rather than a stop wedged between long drives."
+      "note": "From cold forest down to open plain, with time to notice."
     },
     {
       "slug": "rift-transition",
@@ -153,14 +153,14 @@
       "sequence": [
         "Ngorongoro highlands",
         "Empakaai / northern highlands",
-        "Engaruka / Lake Natron corridor"
+        "Engaruka and Lake Natron"
       ],
       "best_for": [
         "Rift geology",
         "walking",
         "complex-region journeys"
       ],
-      "note": "A less conventional line that connects volcanic highlands directly into the northern Rift system."
+      "note": "From the volcanoes down into the valley. Few people go this way."
     }
   ],
   "planning_factors": [
@@ -181,7 +181,7 @@
     },
     {
       "key": "community",
-      "label": "Community context",
+      "label": "The people who live here",
       "note": "Ngorongoro is a lived multiple-use landscape; cultural encounters should be locally arranged and never treated as a fixed performance."
     },
     {
@@ -195,12 +195,12 @@
       "journey_slug": "july-five-travellers-2026",
       "label": "July 2026 · five travellers",
       "title": "A completely different geography",
-      "insight": "Ngorongoro compressed a great deal of wildlife into one dramatic landscape. Because the route had not been overfilled, the crater remained a distinct chapter rather than another stop between drives.",
+      "insight": "So many animals in one bowl, and enough time around that day to take it in.",
       "href": "trip.html?slug=july-five-travellers-2026"
     },
     {
       "journey_slug": "couple-northern-tanzania-zanzibar",
-      "label": "Operated · couple",
+      "label": "Our journey · a couple",
       "title": "Tarangire to the caldera",
       "insight": "The couple moved from Tarangire's river-and-baobab country into Ngorongoro's enclosed volcanic scale before continuing toward Serengeti and the coast.",
       "href": "trip.html?slug=couple-northern-tanzania-zanzibar"
