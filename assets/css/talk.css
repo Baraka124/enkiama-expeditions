@@ -1,0 +1,52 @@
+/* The contact panel: a letter, not a chat bubble */
+.eh-bar.has-talk .eh-talk{margin:0 clamp(1.1rem,2.4vw,2.4rem) 0 auto;min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 15px/1 'Instrument Sans',sans-serif;letter-spacing:0;cursor:pointer;color:#faf8f2}
+.eh-bar .eh-talk:hover{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}
+.eh-bar .eh-talk:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+html.tk-open{overflow:hidden}
+.tk{position:fixed;inset:0 0 0 auto;width:min(600px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#faf8f2;color:#0f1712;overflow-y:auto;overscroll-behavior:contain;color-scheme:light}
+.tk[open]{animation:tk-in .5s cubic-bezier(.16,.84,.3,1)}
+.tk.out{animation:tk-out .26s ease-in both}
+.tk::backdrop{background:rgba(12,22,17,.62);animation:tk-dim .4s both}
+.tk.out::backdrop{opacity:0;transition:opacity .26s}
+@keyframes tk-in{from{transform:translateX(100%)}}@keyframes tk-out{to{transform:translateX(100%)}}@keyframes tk-dim{from{opacity:0}}
+.tk *{box-sizing:border-box}
+.tk [hidden]{display:none!important}
+.tk-sheet{min-height:100%;display:flex;flex-direction:column;padding:clamp(1.3rem,3.6vh,2.4rem) clamp(1.35rem,6vw,3.2rem) clamp(1.3rem,3vh,2rem)}
+.tk-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.tk h2{margin:0;font:400 clamp(20px,1.5vw,23px)/1.2 'Fraunces',serif;letter-spacing:-.005em;color:#1c3325;outline:0;text-transform:none}
+.tk button{font-family:'Instrument Sans',sans-serif;cursor:pointer}
+.tk-x{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:#0f1712;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.tk-form{display:flex;flex-direction:column;flex:1;margin:clamp(1.2rem,4.4vh,3rem) 0 0;padding:0}
+.tk-dear{font:400 clamp(38px,8.6vw,56px)/1.05 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.03em;color:#0f1712}
+.tk textarea{display:block;width:100%;flex:1 1 7.2rem;min-height:7.2rem;margin:.9rem 0 0;padding:0 0 .8rem;border:0;border-bottom:1px solid rgba(28,51,37,.35);border-radius:0;background:none;color:#0f1712;font:400 clamp(20px,2.4vh,24px)/1.45 'Fraunces',serif;resize:none;outline:0}
+.tk ::placeholder{color:#5d685f;opacity:1}
+.tk-with{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem 1rem;margin:.9rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#3f5233}
+.tk-with button{min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.tk fieldset{margin:1.4rem 0 0;padding:0;border:0;min-width:0}
+.tk legend,.tk-two label{padding:0;font:400 15px/1.4 'Instrument Sans',sans-serif;color:#3a463d;letter-spacing:0;text-transform:none}
+.tk-how div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:.5rem;border:1px solid rgba(28,51,37,.4)}
+.tk-how label{position:relative;display:block;margin:0;cursor:pointer}
+.tk-how label+label{border-left:1px solid rgba(28,51,37,.4)}
+.tk-how input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tk-how span{display:flex;align-items:center;justify-content:center;min-height:48px;font:400 16px/1.2 'Instrument Sans',sans-serif;color:#0f1712;transition:background .2s,color .2s}
+.tk-how input:checked+span{background:#1c3325;color:#faf8f2}
+.tk-how input:focus-visible+span{outline:2px solid #1c3325;outline-offset:3px}
+.tk-two{display:grid;grid-template-columns:1.35fr 1fr;gap:1.1rem 1.6rem;margin-top:1.3rem}
+.tk-two p{margin:0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.tk-two input{width:100%;min-height:46px;margin:0;padding:.3rem 0;border:0;border-bottom:1px solid rgba(28,51,37,.35);border-radius:0;background:none;color:#0f1712;font:400 18px/1.3 'Instrument Sans',sans-serif;outline:0}
+.tk :is(textarea,.tk-two input):focus{border-bottom-color:#1c3325;box-shadow:0 1px 0 #1c3325}
+.tk [aria-invalid]{border-bottom-color:#9b2c1a!important;box-shadow:0 1px 0 #9b2c1a!important}
+.tk-err{margin:.9rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#8f2716}
+.tk-err:empty{display:none}
+.tk a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.tk-send{width:100%;min-height:58px;margin:1.3rem 0 0;padding:0 1.5rem;border:0;background:#1c3325;color:#faf8f2;font-size:18px;font-weight:500;transition:background .2s}
+.tk-send:hover{background:#0f1f16}.tk-send:disabled{background:#56645a}
+.tk :is(a,button):focus-visible{outline:2px solid #1c3325;outline-offset:3px}
+.tk-small,.tk-now{margin:.8rem 0 0;font:400 15px/1.5 'Instrument Sans',sans-serif;color:#3a463d}
+.tk-now{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid rgba(28,51,37,.2)}
+.tk-done{display:flex;flex-direction:column;justify-content:center;flex:1}
+.tk .tk-done h2{font-size:clamp(40px,9vw,62px);line-height:1.04;font-variation-settings:'opsz' 144;letter-spacing:-.03em;text-wrap:balance}
+.tk-done p{margin:1.4rem 0 .8rem;font:400 19px/1.55 'Instrument Sans',sans-serif;overflow-wrap:anywhere}
+@media(max-width:480px){.tk-two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tk[open],.tk::backdrop,.tk.out{animation:none}}
+@media print{.eh-talk,.tk{display:none}}

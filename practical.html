@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
+<link rel="stylesheet" href="assets/css/voice.css">
 <style>@layer enk-premium;</style>
 <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
@@ -47,7 +48,7 @@
       "founder": {"@type":"Person","name":"Baraka","jobTitle":"Founder"},
       "knowsLanguage": ["en","es","sw"],
       "areaServed": {"@type":"Country","name":"Tanzania"},
-      "contactPoint": {"@type":"ContactPoint","contactType":"customer service","telephone":"+34 659 447 627","availableLanguage":["English","Spanish","Swahili"]}
+      "contactPoint": {"@type":"ContactPoint","contactType":"customer service","url": "https://enkiama.com/begin.html","availableLanguage":["English","Spanish","Swahili"]}
     },
     {
       "@type": "FAQPage",
@@ -72,15 +73,15 @@
 /* ── footer layout hoisted into <head> to prevent a flash of unstyled footer ── */
 footer .f-brand{margin-bottom:clamp(2.5rem,5vw,3.5rem);}
 footer .f-logo-img{height:34px;width:auto;display:block;opacity:.95;}
-footer .f-tagline{font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0.04em;margin-top:8px;}
+footer .f-tagline{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0;margin-top:8px;}
 footer .f-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(1.8rem,3.5vw,3rem);margin-bottom:clamp(2.5rem,5vw,3.5rem);}
 footer .f-col{display:flex;flex-direction:column;gap:.65rem;}
-footer .f-col-h{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:.24em;font-size:10px;color:var(--earth);opacity:.85;margin-bottom:.5rem;}
-footer .f-col a{font-family:'Instrument Sans',sans-serif;font-size:12.5px;letter-spacing:.02em;color:var(--muted);text-decoration:none;opacity:.8;}
+footer .f-col-h{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);opacity:.85;margin-bottom:.5rem;}
+footer .f-col a{font-family:'Instrument Sans',sans-serif;font-size:15px;letter-spacing:.02em;color:var(--muted);text-decoration:none;opacity:.8;}
 footer .f-col a:hover{opacity:1;color:var(--earth);}
 footer .f-contact a{color:var(--earth);text-decoration:none;}
 footer .f-base{border-top:1px solid rgba(190,158,104,0.07);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;}
-footer .f-copy{font-family:'Instrument Sans',sans-serif;font-size:10.5px;color:var(--muted);opacity:0.78;letter-spacing:0.1em;}
+footer .f-copy{font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--muted);opacity:0.78;letter-spacing:0;}
 @media (max-width:640px){
   footer .f-base{flex-direction:column;align-items:flex-start;}
   footer .f-col{gap:.15rem;}
@@ -107,7 +108,7 @@ body{
 a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);outline-offset:3px;}
 
 .p-hero{max-width:720px;margin:0 auto;text-align:center;padding:clamp(6rem,14vh,10rem) 1.5rem 2rem;}
-.p-eyebrow{font-variant-caps:all-small-caps;letter-spacing:.34em;font-size:11px;color:var(--earth);margin-bottom:1.6rem;}
+.p-eyebrow{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);margin-bottom:1.6rem;}
 .p-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.1;letter-spacing:-0.025em;text-wrap:balance;margin-bottom:1.6rem;}
 .p-title em{font-style:italic;color:var(--sage);}
 .p-lede{font-size:clamp(1.05rem,2.3vw,1.18rem);line-height:1.75;color:var(--bone3);max-width:52ch;margin:0 auto;text-wrap:pretty;}
@@ -131,7 +132,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 
 .p-cta{text-align:center;padding:0 1.5rem 6rem;max-width:600px;margin:0 auto;}
 .p-cta-txt{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.15rem,2.7vw,1.45rem);line-height:1.5;color:var(--bone3);margin-bottom:2rem;text-wrap:balance;}
-.p-link{display:inline-block;font-variant-caps:all-small-caps;letter-spacing:.16em;font-size:12px;color:var(--earth);text-decoration:none;position:relative;padding-bottom:3px;}
+.p-link{display:inline-block;font-variant-caps:all-small-caps;letter-spacing:0;font-size:15px;color:var(--earth);text-decoration:none;position:relative;padding-bottom:3px;}
 .p-link::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--earth),rgba(190,158,104,0.2));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1);}
 .p-link:hover::after{transform:scaleX(1);}
 
@@ -158,10 +159,10 @@ body[data-page="practical"] .p-rail{
   gap:.55rem .75rem;padding-top:2.5rem;border-top:1px solid rgba(190,158,104,.15)
 }
 body[data-page="practical"] .p-rail span{
-  font-size:9px;letter-spacing:.12em;color:rgba(190,158,104,.55);padding-top:.12rem
+  font-size:14px;letter-spacing:0;color:rgba(190,158,104,.55);padding-top:.12rem
 }
 body[data-page="practical"] .p-rail a{
-  color:rgba(237,230,214,.64);text-decoration:none;font-size:12px;line-height:1.4
+  color:rgba(237,230,214,.64);text-decoration:none;font-size:15px;line-height:1.4
 }
 body[data-page="practical"] .p-rail a:hover{color:var(--earth)}
 body[data-page="practical"] .p-content{min-width:0}
@@ -171,7 +172,7 @@ body[data-page="practical"] .p-item{
   border-color:rgba(190,158,104,.10);scroll-margin-top:7rem
 }
 body[data-page="practical"] .p-item-kicker{
-  grid-column:1;font-variant-caps:all-small-caps;letter-spacing:.18em;font-size:10px;
+  grid-column:1;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;
   color:var(--earth);padding-top:.35rem
 }
 body[data-page="practical"] .p-q{
@@ -213,6 +214,8 @@ body[data-page="practical"] .p-cta-txt{max-width:34ch;font-style:normal;font-siz
   body[data-page="practical"] .p-handled{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="assets/css/talk.css">
+<script src="assets/js/talk.js" defer></script>
 </head>
 <body data-page="practical">
 <!-- ENKIAMA_HEADER_START -->
@@ -228,8 +231,8 @@ body[data-page="practical"] .p-cta-txt{max-width:34ch;font-style:normal;font-siz
 .eh-logo img{height:46px;transition:height .5s cubic-bezier(.16,1,.3,1);display:block;}
 .eh-bar.scrolled .eh-logo img{height:36px;}
 .eh-trigger{display:flex;align-items:center;gap:.85rem;background:none;border:0;cursor:pointer;
-  font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:.22em;
-  font-size:13px;color:var(--bone,#EDE6D6);padding:.3rem 0;transition:color .3s;}
+  font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;
+  font-size:15px;color:var(--bone,#EDE6D6);padding:.3rem 0;transition:color .3s;}
 .eh-trigger:hover{color:var(--earth,#BE9E68);}
 .eh-trigger .eh-mark{position:relative;width:26px;height:9px;display:inline-block;}
 .eh-trigger .eh-mark span{position:absolute;left:0;height:1px;width:100%;background:currentColor;transition:transform .5s cubic-bezier(.16,1,.3,1),width .5s ease;}
@@ -246,7 +249,7 @@ body.eh-locked{overflow:hidden;}
 .eh-nav{display:block;flex:none;}
 .eh-secondary{flex:none;}
 
-.eh-nav-eyebrow{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:.36em;font-size:11px;color:var(--earth,#BE9E68);margin:0 0 1.3rem 0;padding-bottom:1rem;border-bottom:1px solid rgba(190,158,104,0.16);opacity:0;transform:translateY(14px);}
+.eh-nav-eyebrow{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth,#BE9E68);margin:0 0 1.3rem 0;padding-bottom:1rem;border-bottom:1px solid rgba(190,158,104,0.16);opacity:0;transform:translateY(14px);}
 .eh-overlay.open .eh-nav-eyebrow{opacity:1;transform:translateY(0);transition:opacity .7s ease .15s,transform .7s cubic-bezier(.16,1,.3,1) .15s;}
 .eh-nav ul{list-style:none;margin:0;padding:0;}
 .eh-nav li{overflow:hidden;display:block;}
@@ -262,15 +265,15 @@ body.eh-locked{overflow:hidden;}
 .eh-nav li a:hover .eh-lnk{transform:translateX(6px);}
 .eh-nav li a.eh-active .eh-lnk{color:var(--sage,#7A9470);}
 .eh-nav li a .eh-lnk{display:inline-block;transition:transform .4s cubic-bezier(.16,1,.3,1);}
-.eh-nav li a .eh-idx{font-family:'Instrument Sans',sans-serif;font-size:12px;letter-spacing:.14em;color:rgba(190,158,104,0.65);width:1.8rem;flex-shrink:0;transition:color .4s;}
+.eh-nav li a .eh-idx{font-family:'Instrument Sans',sans-serif;font-size:15px;letter-spacing:0;color:rgba(190,158,104,0.65);width:1.8rem;flex-shrink:0;transition:color .4s;}
 .eh-nav li a:hover .eh-idx{color:var(--earth);}
 
 /* secondary "Also" links — clearly discrete, NOT a sentence */
 .eh-secondary{padding-top:0;border-top:1px solid rgba(190,158,104,0.12);
   display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2.2rem;opacity:0;transition:opacity .7s ease .6s;}
 .eh-overlay.open .eh-secondary{opacity:1;}
-.eh-secondary .eh-sec-lbl{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:.26em;font-size:10px;color:rgba(190,158,104,0.7);margin-right:.7rem;}
-.eh-secondary a{font-family:'Instrument Sans',sans-serif;font-size:13.5px;letter-spacing:.05em;color:rgba(237,230,214,0.78);text-decoration:none;position:relative;transition:color .3s;}
+.eh-secondary .eh-sec-lbl{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:rgba(190,158,104,0.7);margin-right:.7rem;}
+.eh-secondary a{font-family:'Instrument Sans',sans-serif;font-size:15px;letter-spacing:0;color:rgba(237,230,214,0.78);text-decoration:none;position:relative;transition:color .3s;}
 .eh-secondary a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--earth,#BE9E68);transition:width .35s ease;}
 .eh-secondary a:hover{color:var(--bone);}
 .eh-secondary a:hover::after{width:100%;}
@@ -293,7 +296,7 @@ body.eh-locked{overflow:hidden;}
 .eh-aside-caption{
   position:absolute;left:clamp(2.5rem,4.5vw,5rem);bottom:clamp(2.2rem,4vw,3.4rem);z-index:3;
   font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;
-  letter-spacing:.24em;font-size:11px;color:rgba(237,230,214,0.62);
+  letter-spacing:0;font-size:14px;color:rgba(237,230,214,0.62);
   opacity:0;transform:translateY(8px);
   transition:opacity .7s ease, transform .8s cubic-bezier(.16,1,.3,1);
   pointer-events:none;
@@ -318,14 +321,14 @@ body.eh-locked{overflow:hidden;}
 .eh-aside-scrim{position:absolute;inset:0;background:linear-gradient(205deg,rgba(12,20,16,0.35) 0%,rgba(12,20,16,0.82) 78%);}
 .eh-aside-inner{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);padding:clamp(2.5rem,4.5vw,5rem);z-index:2;opacity:0;}
 .eh-overlay.open .eh-aside-inner{opacity:1;transform:translateY(-50%);transition:opacity .8s ease .5s;}
-.eh-aside-eyebrow{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:.3em;font-size:11px;color:var(--earth,#BE9E68);margin:0 0 1.5rem;}
+.eh-aside-eyebrow{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth,#BE9E68);margin:0 0 1.5rem;}
 .eh-aside-q{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.6rem,2.4vw,2.2rem);color:var(--bone,#EDE6D6);line-height:1.4;margin:0 0 2.8rem;max-width:24ch;padding-bottom:2.8rem;border-bottom:1px solid rgba(190,158,104,0.14);}
 .eh-aside-contact{display:flex;flex-direction:column;gap:.4rem;font-family:'Instrument Sans',sans-serif;font-size:14px;}
 .eh-aside-contact a{color:var(--earth,#BE9E68);text-decoration:none;width:fit-content;transition:opacity .3s;}
 .eh-aside-contact a:hover{opacity:.7;}
-.eh-aside-place{font-variant-caps:all-small-caps;letter-spacing:.2em;font-size:11px;color:var(--muted,#ADA791);margin-top:1rem;}
+.eh-aside-place{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--muted,#ADA791);margin-top:1rem;}
 
-.eh-close{position:absolute;top:2rem;right:clamp(1.5rem,4vw,3.5rem);z-index:3;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:.7rem;font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:.22em;font-size:13px;color:var(--bone,#EDE6D6);opacity:0;transition:color .3s,opacity .5s ease .4s;}
+.eh-close{position:absolute;top:2rem;right:clamp(1.5rem,4vw,3.5rem);z-index:3;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:.7rem;font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:15px;color:var(--bone,#EDE6D6);opacity:0;transition:color .3s,opacity .5s ease .4s;}
 .eh-overlay.open .eh-close{opacity:1;}
 .eh-close:hover{color:var(--earth);}
 .eh-close .x{position:relative;width:16px;height:16px;}
@@ -370,7 +373,7 @@ body.eh-locked{overflow:hidden;}
       <a href="journeys.html">Journeys</a>
       <a href="compose.html">Compose a journey</a>
       <a href="family.html">The family</a>
-      <p class="mn-act"><a class="mn-begin" href="begin.html">Begin a journey</a><a class="mn-wa" href="https://wa.me/34659447627" target="_blank" rel="noopener">WhatsApp +34 659 447 627</a></p>
+      <p class="mn-act"><a class="mn-begin" href="begin.html">Begin a journey</a><a class="mn-wa" href="begin.html" data-talk>Write to us</a></p>
     </nav>
     <nav class="mn-places" aria-label="Places">
       <h2>North</h2>
@@ -400,18 +403,18 @@ body.eh-locked{overflow:hidden;}
         <defs><clipPath id="mnTz"><path id="mnBorder" d="M325.4,753.1L313.5,747.0L310.6,746.9L309.7,744.2L307.2,742.4L290.2,739.9L285.1,732.0L282.0,729.8L265.3,729.0L256.8,722.8L253.3,723.3L247.7,721.2L243.3,723.6L239.5,722.7L237.6,719.2L237.6,714.8L239.5,711.2L226.2,707.7L219.6,710.2L216.2,709.6L205.8,700.4L204.5,691.2L196.3,685.7L190.0,684.2L188.5,680.9L180.3,684.2L175.5,680.3L173.3,680.3L168.0,683.4L164.2,683.4L153.8,677.6L147.8,671.4L142.5,663.4L138.1,654.6L133.7,638.4L127.4,622.8L108.5,593.7L102.2,568.6L95.9,554.3L77.9,531.6L71.0,525.8L58.7,519.5L44.2,507.6L37.9,492.5L29.4,480.7L24.1,453.4L26.0,447.8L35.1,433.9L36.0,427.3L34.5,419.8L26.0,399.6L22.5,385.5L15.6,372.9L10.9,358.2L10.5,350.7L17.5,328.9L17.8,316.8L38.3,316.5L46.8,318.0L51.2,310.2L52.4,309.3L56.5,309.9L70.4,301.1L74.5,293.1L83.0,284.9L89.3,269.3L94.0,264.5L97.1,258.7L99.3,257.3L103.4,258.6L102.5,251.2L106.9,243.9L107.8,237.8L111.0,234.4L114.5,234.2L114.5,233.2L117.6,232.3L125.8,226.1L126.1,223.8L122.6,222.0L126.1,218.5L132.4,215.8L133.0,213.9L135.6,215.1L140.0,213.4L142.8,204.4L142.8,202.1L140.9,200.1L141.5,198.0L138.1,193.4L142.2,187.3L134.0,188.6L129.9,186.5L125.8,187.0L125.2,184.6L117.0,180.3L112.6,184.3L111.3,180.7L106.3,176.1L109.1,170.0L109.4,166.5L115.7,158.3L108.8,161.1L106.0,160.2L106.3,158.0L110.0,153.8L114.5,142.0L118.6,136.5L120.1,135.4L125.8,136.2L128.9,132.1L136.5,134.7L143.1,131.5L144.4,128.1L143.7,122.2L147.5,108.5L144.7,103.3L141.5,102.9L142.2,95.4L139.6,95.0L142.2,92.6L141.5,91.0L143.1,86.8L142.2,82.4L143.1,80.0L142.2,77.9L142.8,65.4L140.6,66.3L139.3,65.3L137.1,59.3L134.0,55.2L134.6,48.9L125.2,45.5L118.6,41.2L118.6,37.2L114.8,28.1L110.7,26.3L111.3,23.5L109.7,20.8L111.9,18.5L114.8,19.7L121.7,18.8L125.8,19.7L130.2,15.3L138.1,11.9L142.5,13.4L419.9,13.4L419.9,15.8L421.2,16.5L424.3,16.7L738.6,193.2L740.2,195.4L743.6,216.8L741.1,217.7L740.8,220.6L737.0,221.7L732.9,226.5L732.9,228.4L735.4,230.1L734.8,234.4L740.8,234.2L744.3,235.6L749.6,246.9L875.9,337.8L876.2,343.1L872.1,345.8L876.2,347.2L875.9,352.5L871.5,359.8L871.5,351.9L868.6,358.0L866.8,357.9L868.3,360.2L868.6,366.9L865.8,367.2L864.6,369.4L864.6,370.6L868.6,369.4L869.6,373.6L865.5,377.9L860.8,386.2L862.4,386.2L863.6,384.5L864.2,385.5L859.5,398.6L855.7,402.0L857.0,404.8L856.1,409.6L850.4,419.4L847.6,421.3L848.8,421.8L848.2,427.7L842.5,436.9L841.6,446.6L839.7,449.7L837.8,458.0L841.3,465.1L844.7,467.7L845.3,471.5L843.5,476.7L844.4,483.9L848.8,488.8L849.8,491.6L854.2,494.9L860.5,495.8L856.4,492.9L860.8,494.6L875.9,509.7L878.7,517.6L880.3,518.6L881.9,517.2L881.9,526.2L883.4,528.0L882.8,524.9L888.2,527.1L897.9,528.7L905.8,541.2L904.5,543.2L905.2,551.6L903.9,551.5L900.8,556.8L898.9,554.4L895.1,557.1L893.5,562.3L889.4,565.1L889.4,568.3L886.0,568.4L888.2,573.8L886.3,578.5L883.8,580.6L881.2,593.7L883.1,601.9L882.2,604.4L883.8,607.5L879.4,613.6L883.8,610.9L886.0,605.1L888.5,608.7L886.9,610.0L892.0,609.9L896.0,614.5L894.2,620.6L895.4,628.6L897.3,627.4L897.0,630.1L888.8,647.5L886.9,647.5L887.5,653.4L886.6,652.8L886.0,655.2L882.8,652.8L883.8,655.2L881.9,656.4L884.1,663.4L883.4,671.2L883.8,673.6L888.5,680.9L888.2,692.0L895.7,695.6L896.7,700.1L899.8,702.0L902.7,707.7L905.8,710.3L902.7,710.5L896.7,704.8L892.9,705.7L891.3,708.2L897.9,708.2L896.4,710.6L900.1,711.8L899.5,716.7L900.8,717.6L900.1,721.0L901.4,721.6L900.8,728.2L907.1,725.3L913.7,733.8L914.0,736.5L912.4,739.9L914.0,742.1L913.4,749.7L911.2,752.1L907.1,752.8L906.8,756.5L910.5,755.9L911.2,754.6L914.0,756.4L914.0,758.9L916.8,761.7L918.4,768.1L920.6,770.4L920.0,773.2L922.2,775.9L922.5,779.4L918.1,782.7L923.1,783.1L927.9,792.2L925.6,794.9L923.1,794.6L926.3,798.4L919.7,801.0L920.6,805.9L917.8,809.0L920.0,808.5L924.1,803.6L929.4,804.4L937.3,808.2L942.7,816.9L943.3,824.6L944.9,822.2L943.6,816.7L946.4,816.9L956.2,820.0L955.6,824.7L956.5,827.0L954.9,827.9L955.2,829.1L958.7,829.9L960.0,827.7L965.0,831.3L965.6,828.9L968.2,828.9L962.2,826.5L965.0,822.8L971.6,829.6L975.1,836.8L981.7,836.5L982.0,834.7L979.2,832.6L982.0,831.6L983.9,835.6L980.8,839.8L983.0,839.8L981.7,843.6L983.0,847.0L975.7,854.6L966.6,858.9L958.7,867.2L945.5,876.6L934.8,881.2L926.0,887.3L900.8,892.4L882.2,906.8L878.1,908.6L868.3,905.4L862.7,907.4L848.2,908.0L836.2,916.4L832.4,915.8L827.1,917.5L812.9,929.7L800.3,924.7L792.1,917.6L788.0,917.0L784.3,918.2L779.8,915.1L764.4,918.2L758.1,922.1L753.4,935.6L754.3,939.0L752.8,941.1L738.9,949.1L732.3,949.9L726.3,952.4L723.5,956.5L719.7,956.8L712.1,953.1L705.8,954.6L694.8,952.5L688.5,948.5L685.1,942.9L682.2,944.7L674.0,945.4L666.5,943.6L658.3,953.1L653.3,956.0L644.1,957.6L639.7,956.1L638.1,953.1L627.7,953.1L620.5,955.5L615.8,954.3L612.3,954.9L610.4,952.7L609.5,944.1L596.9,937.7L592.2,937.4L592.2,933.8L589.6,931.4L579.6,929.7L574.2,935.0L568.2,936.8L568.9,938.7L564.8,944.1L557.8,946.4L554.1,945.6L553.7,947.2L550.6,944.4L545.9,945.3L544.3,943.9L504.3,943.6L504.0,937.1L497.4,926.2L489.8,922.4L486.4,923.0L484.5,919.3L486.0,917.6L483.5,915.5L482.3,911.1L479.4,909.4L473.4,902.2L472.2,892.4L476.6,884.6L477.2,872.9L478.8,870.2L476.6,867.5L477.5,863.8L474.4,856.5L472.5,856.1L470.6,852.7L471.9,847.6L469.4,841.2L471.2,830.7L465.9,813.6L466.8,809.0L462.1,800.5L448.9,784.9L447.6,780.5L445.1,779.6L426.8,762.0L420.9,759.2L415.2,765.6L416.8,769.5L415.8,775.3L412.0,780.3L407.9,776.2L396.6,768.6L389.4,771.0L381.2,769.5L374.6,772.1L370.8,771.8L367.6,770.4L363.5,764.0L357.2,760.0L354.1,761.3L350.0,760.7L347.5,762.2L341.5,760.1L330.2,750.7ZM935.7,597.2L937.0,598.7L935.4,607.5L929.1,621.6L925.6,620.9L923.1,621.8L920.6,626.8L915.6,628.6L912.4,628.0L908.6,624.4L911.5,623.8L912.4,621.8L917.8,617.8L919.7,612.6L928.5,610.6L925.0,609.4L931.0,606.2ZM904.9,481.5L907.4,486.4L907.1,490.3L904.9,492.9L901.7,494.0L898.6,492.9L896.0,490.3L893.5,479.7L891.6,480.3L892.9,485.7L890.1,485.2L890.1,482.1L885.0,475.4L883.4,474.2L882.2,475.0L882.8,476.7L881.9,476.0L881.2,477.3L881.9,480.6L874.6,472.6L872.7,467.1L875.9,463.2L873.4,452.7L874.0,444.8L874.6,444.0L875.6,446.0L881.9,439.3L883.1,430.1L884.7,428.4L888.5,435.9L888.2,444.0L889.7,450.6L892.6,457.4L895.1,459.2L894.2,464.0L895.4,467.1L893.5,470.0L895.7,470.0L897.3,471.8L897.9,469.8L901.1,470.5L900.8,464.1L903.3,468.6ZM913.4,401.7L914.0,395.0L918.4,395.3L915.3,390.4L920.0,390.7L920.6,389.8L917.8,388.0L922.5,387.4L924.1,388.3L925.6,386.2L921.6,386.4L917.8,383.9L915.6,384.0L914.0,381.9L922.5,383.3L922.2,379.4L920.0,380.1L920.3,377.2L917.8,377.3L918.4,372.1L920.3,372.6L920.6,371.5L916.5,369.2L918.4,366.3L917.1,366.9L916.8,364.1L919.7,364.5L920.0,363.2L916.5,360.4L917.1,355.5L919.7,359.2L921.6,357.3L927.9,361.7L929.1,364.7L929.4,361.4L930.4,360.4L931.0,362.2L931.6,360.7L931.9,356.2L933.2,357.0L934.1,364.1L930.4,367.5L930.4,376.9L931.3,376.9L931.3,374.8L932.6,375.2L931.9,387.4L926.9,401.0L926.0,401.2L925.6,398.9L924.1,403.2L920.9,405.1L921.9,403.2L919.0,404.2L918.4,403.2L914.0,402.9ZM922.2,628.7L926.9,628.6L927.2,629.8L920.3,637.4L918.7,637.2L918.7,633.5ZM877.2,432.9L878.1,440.5L875.9,440.8L875.9,433.6ZM907.7,399.9L911.5,404.1L914.3,404.8L914.9,407.0L911.2,406.0L907.1,401.0Z"/></clipPath></defs>
         <g clip-path="url(#mnTz)">
           <rect width="1000" height="968" fill="#1c3325"/>
-          <image class="mn-img on" data-img="default" data-href="assets/images/hero-serengeti-1100.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="kilimanjaro" data-href="assets/images/kilimanjaro.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="arusha" data-href="assets/images/arusha.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="tarangire" data-href="assets/images/tarangire.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="manyara" data-href="assets/images/manyara.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="ngorongoro" data-href="assets/images/ngorongoro.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="great-rift" data-href="assets/images/great-rift.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="serengeti" data-href="assets/images/serengeti.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="ruaha" data-href="assets/images/ruaha.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="nyerere" data-href="assets/images/nyerere.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="zanzibar" data-href="assets/zanzibar.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
-          <image class="mn-img" data-img="stonetown" data-href="assets/images/stonetown.jpg" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img on" data-img="default" data-href="assets/images/w/hero-serengeti-1100-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="kilimanjaro" data-href="assets/images/w/kilimanjaro-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="arusha" data-href="assets/images/w/arusha-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="tarangire" data-href="assets/images/w/tarangire-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="manyara" data-href="assets/images/w/manyara-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="ngorongoro" data-href="assets/images/w/ngorongoro-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="great-rift" data-href="assets/images/w/great-rift-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="serengeti" data-href="assets/images/w/serengeti-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="ruaha" data-href="assets/images/w/ruaha-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="nyerere" data-href="assets/images/w/nyerere-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="zanzibar" data-href="assets/images/w/a-zanzibar-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="stonetown" data-href="assets/images/w/stonetown-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
         </g>
         <use href="#mnBorder" class="mn-edge"/>
         <g class="mn-pin" data-place="kilimanjaro" data-name="Kilimanjaro" data-line="Africa’s highest mountain, and the coffee country below it." transform="translate(713 195)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
@@ -620,7 +623,7 @@ body.eh-locked{overflow:hidden;}
   </div>
 
   <div class="f-base">
-    <div class="f-contact"><a href="https://wa.me/34659447627" target="_blank" rel="noopener">WhatsApp +34 659 447 627</a></div>
+    <div class="f-contact"><a href="begin.html" data-talk>Write to us</a></div>
     <div class="f-copy">Year&ndash;round &nbsp;&middot;&nbsp; Composed for one group &nbsp;&middot;&nbsp; &copy; 2025&ndash;2026 Enkiama</div>
   </div>
 </footer>
@@ -671,16 +674,16 @@ body.eh-locked{overflow:hidden;}
 footer{border-top:1px solid var(--rule);padding:clamp(3rem,6vw,4.5rem) clamp(1.5rem,4vw,3rem) 2.5rem;display:block;}
 .f-brand{margin-bottom:clamp(2.5rem,5vw,3.5rem);}
 .f-logo-img{height:34px;width:auto;display:block;opacity:.95;}
-.f-tagline{font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0.04em;margin-top:8px;}
+.f-tagline{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0;margin-top:8px;}
 .f-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(1.8rem,3.5vw,3rem);margin-bottom:clamp(2.5rem,5vw,3.5rem);}
 .f-col{display:flex;flex-direction:column;gap:.65rem;}
-.f-col-h{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:.24em;font-size:10px;color:var(--earth);opacity:.85;margin-bottom:.5rem;}
-.f-col a{font-family:'Instrument Sans',sans-serif;font-size:12.5px;letter-spacing:.02em;color:var(--muted);text-decoration:none;opacity:.8;transition:opacity .3s ease,color .3s ease;}
+.f-col-h{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);opacity:.85;margin-bottom:.5rem;}
+.f-col a{font-family:'Instrument Sans',sans-serif;font-size:15px;letter-spacing:.02em;color:var(--muted);text-decoration:none;opacity:.8;transition:opacity .3s ease,color .3s ease;}
 .f-col a:hover{opacity:1;color:var(--bone);}
 .f-base{border-top:1px solid rgba(190,158,104,0.07);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;}
-.f-contact a{font-family:'Instrument Sans',sans-serif;font-size:12px;color:rgba(237,230,214,0.4);text-decoration:none;transition:color .3s;}
+.f-contact a{font-family:'Instrument Sans',sans-serif;font-size:15px;color:rgba(237,230,214,0.4);text-decoration:none;transition:color .3s;}
 .f-contact a:hover{color:var(--earth);}
-.f-copy{font-family:'Instrument Sans',sans-serif;font-size:10.5px;color:var(--muted);opacity:0.78;letter-spacing:0.1em;}
+.f-copy{font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--muted);opacity:0.78;letter-spacing:0;}
 @media (max-width:640px){
   .f-base{flex-direction:column;align-items:flex-start;}
   /* comfortable tap targets: footer links were ~28px, below the 44px guideline */

@@ -1,0 +1,93 @@
+/* Homepage, answering the hand: the light on the mountain follows the pointer, scenes look around,
+   the route has a height at every point, and the sun can be taken and moved. Everything here is extra:
+   without it, or with reduced motion, the page reads the same. */
+(function(){
+  'use strict';
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  /* follow a pointer smoothly and only while something moves */
+  function follow(el,set){
+    var tx=0,ty=0,x=0,y=0,run=false;
+    function step(){x+=(tx-x)*.09;y+=(ty-y)*.09;set(x,y);if(Math.abs(tx-x)+Math.abs(ty-y)>.002)requestAnimationFrame(step);else run=false;}
+    function go(){if(!run){run=true;requestAnimationFrame(step);}}
+    el.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=el.getBoundingClientRect();tx=clamp((e.clientX-r.left)/r.width*2-1,-1,1);ty=clamp((e.clientY-r.top)/r.height*2-1,-1,1);go();},{passive:true});
+    el.addEventListener('pointerleave',function(){tx=0;ty=0;go();});
+  }
+
+  /* first screen: depth, and a sun behind the mountain that goes where you point */
+  var home=document.getElementById('home');
+  if(home&&fine&&!calm){
+    home.classList.add('hk-alive');
+    follow(home,function(x,y){home.style.setProperty('--px',x.toFixed(4));home.style.setProperty('--py',y.toFixed(4));});
+  }
+
+  /* five worlds: look around, and jump between them */
+  var stack=document.querySelector('.wd-stack');
+  if(stack){
+    var worlds=[].slice.call(stack.querySelectorAll('.wd'));
+    if(fine&&!calm) worlds.forEach(function(w){w.classList.add('wd-look');follow(w,function(x,y){w.style.setProperty('--px',x.toFixed(4));w.style.setProperty('--py',y.toFixed(4));});});
+    if(innerHeight>560){
+      var nav=document.createElement('nav');nav.className='wd-nav';nav.setAttribute('aria-label','The five worlds');
+      nav.innerHTML='<div>'+['Savannas','Craters','Rift Valley','Culture','Coast'].map(function(t,i){return '<a href="#'+worlds[i].id+'">'+t+'</a>';}).join('')+'</div>';
+      stack.insertBefore(nav,stack.firstChild);
+      var links=[].slice.call(nav.querySelectorAll('a')),h=function(){return worlds[0].offsetHeight;},top=function(){return stack.getBoundingClientRect().top;},cur=-1,q=false;
+      links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:scrollY+top()+h()*i,behavior:calm?'instant':'smooth'});});});
+      var mark=function(){q=false;var i=clamp(Math.round(-top()/h()),0,4);if(i!==cur){cur=i;links.forEach(function(a,n){if(n===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}};
+      addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(mark);}},{passive:true});mark();
+    }
+  }
+
+  /* the route: slide along the land and read the height under you */
+  var rl=document.querySelector('.rl-stage');
+  if(rl){
+    var ridge=rl.querySelector('.rl-ridge'),stops=[].slice.call(rl.querySelectorAll('.rl-stop'));
+    var pts=(ridge.getAttribute('d').match(/-?[\d.]+,-?[\d.]+/g)||[]).map(function(p){return p.split(',').map(Number);});
+    var here=document.createElement('div');here.className='rl-here';here.setAttribute('aria-hidden','true');here.innerHTML='<i></i><span></span>';rl.appendChild(here);
+    var where=stops.map(function(s){return parseFloat(s.style.left);}),land=rl.querySelector('.rl-land'),held=false;
+    var slide=function(e){
+      var r=land.getBoundingClientRect(),u=clamp((e.clientX-r.left)/r.width*1000,0,999.9),i=1;
+      while(i<pts.length-1&&pts[i][0]<u)i++;
+      var a=pts[i-1],b=pts[i],y=a[1]+(b[1]-a[1])*((u-a[0])/((b[0]-a[0])||1));
+      /* the drawing is to scale: summit 5,895 m at 16.70%, Lake Natron 610 m at 85.40% */
+      var m=5895-(y/6-16.7)*(5895-610)/(85.4-16.7),box=rl.getBoundingClientRect(),x=e.clientX-box.left;
+      here.style.transform='translate('+x+'px,'+(r.top-box.top+y/600*r.height)+'px)';
+      here.lastChild.textContent=(Math.round(m/10)*10).toLocaleString('en-GB')+' m';
+      here.classList.toggle('end',x>box.width-110);rl.classList.add('rl-sliding');
+      if(held||e.pointerType!=='touch'){var n=0;where.forEach(function(w,k){if(Math.abs(w-u/10)<Math.abs(where[n]-u/10))n=k;});
+        if(held&&!stops[n].classList.contains('on'))stops[n].click();}
+    };
+    rl.addEventListener('pointermove',slide,{passive:true});
+    rl.addEventListener('pointerdown',function(e){if(e.target.closest('.rl-stop'))return;held=true;slide(e);});
+    addEventListener('pointerup',function(){held=false;});addEventListener('pointercancel',function(){held=false;rl.classList.remove('rl-sliding');});
+    rl.addEventListener('pointerleave',function(){held=false;rl.classList.remove('rl-sliding');});
+  }
+
+  /* one day: take the sun and move it */
+  var day=document.getElementById('day');
+  if(day&&!calm&&window.EnkiamaDay){
+    var sun=day.querySelector('.dy-sun'),stage=day.querySelector('.dy-stage'),tip=document.createElement('span');
+    tip.className='dy-tip';tip.textContent='Move the sun';sun.appendChild(tip);
+    var grab=0,vw=function(n){return parseFloat(getComputedStyle(stage).getPropertyValue(n))*innerWidth/100;};
+    sun.addEventListener('pointerdown',function(e){
+      if(e.button)return;var r=sun.getBoundingClientRect();grab=e.clientX-(r.left+r.width/2);
+      sun.setPointerCapture(e.pointerId);day.classList.add('dy-hold','dy-moved');e.preventDefault();
+    });
+    sun.addEventListener('pointermove',function(e){
+      if(!sun.hasPointerCapture(e.pointerId))return;
+      window.EnkiamaDay.at(clamp((e.clientX-grab-vw('--x0'))/(vw('--x1')-vw('--x0')),0,1));
+    });
+    ['pointerup','pointercancel'].forEach(function(t){sun.addEventListener(t,function(){day.classList.remove('dy-hold');});});
+  }
+
+  /* the year: slide a finger or the mouse along the months */
+  var row=document.querySelector('.yr-months');
+  if(row){
+    var down=false,skip=false;
+    row.addEventListener('pointerdown',function(e){if(!e.button)down=true;});
+    addEventListener('pointerup',function(){down=false;});addEventListener('pointercancel',function(){down=false;});
+    addEventListener('pointermove',function(e){
+      if(!down)return;var b=document.elementFromPoint(e.clientX,e.clientY);b=b&&b.closest('.yr-months button');
+      if(b&&b.getAttribute('aria-pressed')!=='true')b.click();
+    },{passive:true});
+  }
+})();

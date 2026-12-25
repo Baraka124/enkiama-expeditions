@@ -1,0 +1,219 @@
+{
+  "about": "Every photograph used on a page. origin: enkiama (taken by us or our guests), licensed, generated, placeholder, or to-confirm.",
+  "photos": {
+    "assets/arusha.jpg": {
+      "shows": "Arusha and Mount Meru",
+      "origin": "to-confirm"
+    },
+    "assets/culture-table.jpg": {
+      "shows": "A shared lunch",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/arusha.jpg": {
+      "shows": "Arusha and Mount Meru",
+      "origin": "to-confirm"
+    },
+    "assets/images/camp-arrival.jpg": {
+      "shows": "Arriving at a camp",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/elder-guide.jpg": {
+      "shows": "elder guide",
+      "origin": "to-confirm"
+    },
+    "assets/images/enkiama-guests-road.webp": {
+      "shows": "Enkiama guests walking on a road, from behind",
+      "origin": "enkiama",
+      "note": "No faces visible."
+    },
+    "assets/images/fatima-stonetown.jpg": {
+      "shows": "fatima stonetown",
+      "origin": "to-confirm"
+    },
+    "assets/images/great-rift.jpg": {
+      "shows": "Flamingos on a soda lake",
+      "origin": "to-confirm",
+      "note": "Confirm rights and place: may be Lake Bogoria, Kenya."
+    },
+    "assets/images/group-fire.jpg": {
+      "shows": "Maasai men around a fire",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/guide-daniel.jpg": {
+      "shows": "guide daniel",
+      "origin": "to-confirm"
+    },
+    "assets/images/guide-joseph.jpg": {
+      "shows": "guide joseph",
+      "origin": "to-confirm"
+    },
+    "assets/images/hero-dawn.webp": {
+      "shows": "An elephant and acacia at dawn",
+      "origin": "to-confirm"
+    },
+    "assets/images/hero-dawn1.jpg": {
+      "shows": "hero dawn1",
+      "origin": "to-confirm"
+    },
+    "assets/images/hero-serengeti-1100.webp": {
+      "shows": "Acacia at sunset",
+      "origin": "to-confirm"
+    },
+    "assets/images/kibosho-family.jpg": {
+      "shows": "Coffee harvest below Kilimanjaro",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/kilimanjaro-coffee-blossoms.webp": {
+      "shows": "kilimanjaro coffee blossoms",
+      "origin": "to-confirm"
+    },
+    "assets/images/kilimanjaro-highland-table.webp": {
+      "shows": "kilimanjaro highland table",
+      "origin": "to-confirm"
+    },
+    "assets/images/kilimanjaro.jpg": {
+      "shows": "Kilimanjaro above the clouds",
+      "origin": "to-confirm"
+    },
+    "assets/images/lodge.jpg": {
+      "shows": "Tent interior",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/mahale.jpg": {
+      "shows": "Green placeholder, not a photograph",
+      "origin": "placeholder"
+    },
+    "assets/images/manyara.jpg": {
+      "shows": "A lioness in a tree",
+      "origin": "to-confirm"
+    },
+    "assets/images/ngorongoro.jpg": {
+      "shows": "Wildebeest on the crater floor",
+      "origin": "to-confirm"
+    },
+    "assets/images/ngorongoro.webp": {
+      "shows": "Wildebeest on the crater floor",
+      "origin": "to-confirm"
+    },
+    "assets/images/night-sky.jpg": {
+      "shows": "Tents under the Milky Way",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/nyerere.jpg": {
+      "shows": "A boat and elephants on the Rufiji",
+      "origin": "to-confirm"
+    },
+    "assets/images/places/arusha.webp": {
+      "shows": "Arusha and Mount Meru",
+      "origin": "to-confirm"
+    },
+    "assets/images/places/kilimanjaro.webp": {
+      "shows": "Kilimanjaro above the clouds",
+      "origin": "to-confirm"
+    },
+    "assets/images/places/ruaha.webp": {
+      "shows": "A leopard in dry bush",
+      "origin": "to-confirm"
+    },
+    "assets/images/places/serengeti.webp": {
+      "shows": "A leopard on a branch",
+      "origin": "to-confirm"
+    },
+    "assets/images/places/stonetown.webp": {
+      "shows": "A street in Stone Town",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/places/tarangire.webp": {
+      "shows": "Elephants under an acacia",
+      "origin": "to-confirm"
+    },
+    "assets/images/places/zanzibar.webp": {
+      "shows": "Zanzibar at sunset",
+      "origin": "to-confirm"
+    },
+    "assets/images/ruaha.jpg": {
+      "shows": "A leopard in dry bush",
+      "origin": "to-confirm"
+    },
+    "assets/images/serengeti.jpg": {
+      "shows": "A leopard on a branch",
+      "origin": "to-confirm"
+    },
+    "assets/images/stonetown.jpg": {
+      "shows": "A street in Stone Town",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/synthetic/july26-kibosho-coffee-farmer.jpg": {
+      "shows": "july26 kibosho coffee farmer",
+      "origin": "generated"
+    },
+    "assets/images/synthetic/july26-lake-natron-flamingos-rift.jpg": {
+      "shows": "july26 lake natron flamingos rift",
+      "origin": "generated"
+    },
+    "assets/images/synthetic/july26-serengeti-wildebeest-crossing.jpg": {
+      "shows": "july26 serengeti wildebeest crossing",
+      "origin": "generated"
+    },
+    "assets/images/tarangire.jpg": {
+      "shows": "Elephants under an acacia",
+      "origin": "to-confirm"
+    },
+    "assets/images/worlds/coast.webp": {
+      "shows": "Boats at sunset off Zanzibar",
+      "origin": "to-confirm"
+    },
+    "assets/images/worlds/craters.webp": {
+      "shows": "Wildebeest on the crater floor",
+      "origin": "to-confirm"
+    },
+    "assets/images/worlds/culture.webp": {
+      "shows": "Maasai men around a fire",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/images/worlds/rift.webp": {
+      "shows": "Flamingos on a soda lake",
+      "origin": "to-confirm",
+      "note": "Confirm rights and place: may be Lake Bogoria, Kenya."
+    },
+    "assets/images/worlds/savannas.webp": {
+      "shows": "Elephants under an acacia",
+      "origin": "to-confirm"
+    },
+    "assets/images/zanzibar.jpg": {
+      "shows": "Zanzibar at sunset",
+      "origin": "to-confirm"
+    },
+    "assets/lodge.jpg": {
+      "shows": "Tent interior",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/maasai.jpg": {
+      "shows": "Maasai men around a fire",
+      "origin": "to-confirm",
+      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+    },
+    "assets/serengeti.jpg": {
+      "shows": "A leopard on a branch",
+      "origin": "to-confirm"
+    },
+    "assets/tarangire.jpg": {
+      "shows": "Elephants under an acacia",
+      "origin": "to-confirm"
+    },
+    "assets/zanzibar.jpg": {
+      "shows": "Zanzibar at sunset",
+      "origin": "to-confirm"
+    }
+  }
+}

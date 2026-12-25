@@ -42,7 +42,7 @@ test('begin: a failed save is never shown as received, and keeps the words', asy
   await expect(page.locator('#lfThanks')).toBeHidden();
   await expect(page.locator('#lfMsg')).toHaveValue(/September/);
   await expect(page.locator('#lfSend')).toBeEnabled();
-  await expect(page.locator('#lfFailLink')).toHaveAttribute('href', /wa\.me\/34659447627\?text=.*September/);
+  await expect(page.locator('#lfFailLink')).toHaveAttribute('data-wa-text', /September/);
 });
 
 test('companions: a contact is required, and failure is honest', async ({ page }) => {

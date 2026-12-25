@@ -97,8 +97,8 @@ test('Kilimanjaro visual language uses more than the summit hero image', async (
   const backgrounds = await page.locator('.km-mountain-scene__media').evaluateAll(nodes =>
     nodes.map(node => getComputedStyle(node).backgroundImage)
   );
-  expect(backgrounds.some(bg => bg.includes('kilimanjaro-highland-table.webp'))).toBeTruthy();
-  expect(backgrounds.some(bg => bg.includes('kilimanjaro-coffee-blossoms.webp'))).toBeTruthy();
+  expect(backgrounds.some(bg => bg.includes('kilimanjaro-highland-table'))).toBeTruthy();
+  expect(backgrounds.some(bg => bg.includes('kilimanjaro-coffee-blossoms'))).toBeTruthy();
 });
 
 test('Kilimanjaro atlas remains contained and readable at 390px', async ({ page }) => {
@@ -359,7 +359,7 @@ test('27G route catalogue failure degrades without breaking the flagship shell',
   await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('#kmRouteNav')).toContainText('Route catalogue could not be loaded.');
-  await expect(page.locator('.km-hero')).toBeVisible();
+  await expect(page.locator('.pl')).toBeVisible();
   await expect(page.locator('#mountain-composer')).toBeVisible();
 });
 

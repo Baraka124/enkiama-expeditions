@@ -225,7 +225,6 @@
   function status(t){$('yjStatus').textContent=t;}
   function link(){return location.origin+location.pathname+'#'+T.encode(answers);}
   function actions(){
-    $('yjWhats').href='https://wa.me/34659447627?text='+encodeURIComponent('Hello Enkiama.\n\n'+trip.sentence+(answers.names?'\n\n'+answers.names:'')+'\n\nThe journey you drew for us: '+trip.stops.map(function(s){return s.name;}).join(', ')+'.\n'+link());
     status('');
     $('yjShare').textContent=answers.who==='solo'?'Share it with someone':'Share it with who is coming';
     if(window.EnkiamaJourneyDraft) window.EnkiamaJourneyDraft.write({source:'compose',preferences:{pull:answers.pull,time:answers.time,season:answers.month?String(answers.month):'unsure',pace:answers.pace,coast:answers.coast,who:answers.who},

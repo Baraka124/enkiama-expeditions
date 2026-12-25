@@ -21,10 +21,9 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#yjSub')).toHaveText('Ten days in September');
     await expect(page.locator('#yjTicks button')).toHaveCount(10);
     await expect(page.locator('#yjMoons li')).toHaveCount(30);
-    const wa = decodeURIComponent(await page.locator('#yjWhats').getAttribute('href'));
-    expect(wa).toContain('wa.me/34659447627');
-    expect(wa).toContain('Ana & Luis');
-    expect(wa).toMatch(/your-journey\.html#1/);
+    await page.click('#yjTalk');
+    await expect(page.locator('.tk-with span')).toContainText('The journey you drew goes with it: Arusha to');
+    await page.locator('.tk-x').click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
   });

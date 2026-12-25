@@ -586,3 +586,11 @@ The image should not end as a blunt rectangular object when the composition bene
 - on mobile, prefer a vertical merge or detach the copy below the image.
 
 The effect should feel atmospheric and inevitable, not like a filter.
+
+## Shared layers (December 2026)
+
+- `assets/css/voice.css`: one headline voice for every page. Loaded first; no accent word, one weight.
+- `assets/css/place.css`: the first screen of every place (`.pl`). `--em` is the width of the name in ems at the display cut.
+- `assets/js/talk.js` + `assets/css/talk.css`: the contact panel. The phone number lives only in `talk.js`. Use `data-talk` or `data-wa` on links, never a number.
+- `data/photos.json` + `scripts/build_photos.py`: the photo catalogue and light versions. CI runs `--check`.
+- `assets/js/home-play.js`: homepage interactions. Everything works without it.

@@ -25,7 +25,7 @@
       var d=(m-SUNRISE)/(SUNSET-SUNRISE);
       stage.style.setProperty('--sx',d.toFixed(4));
       stage.style.setProperty('--sy',Math.sin(Math.max(-12,h)*Math.PI/180).toFixed(4));
-      sun.style.opacity=h>-4?1:0;
+      sun.style.opacity=h>-4?1:0;sun.style.pointerEvents=h>-1?'auto':'none';
     };
     var draw=function(){
       var r=stage.getBoundingClientRect(),key=r.width+'x'+r.height;if(key===sized)return;sized=key;
@@ -34,6 +34,7 @@
       var n=Math.round(r.width*r.height/2600);
       for(var i=0;i<n;i++){var g=Math.pow(rnd(),6);c.fillStyle='rgba(255,246,226,'+(.28+rnd()*.5+g*.2)+')';c.beginPath();c.arc(rnd()*stars.width,rnd()*stars.height,(.45+g*1.5)*q,0,7);c.fill();}
     };
+    var rest=function(k){k=Math.max(0,Math.min(1,(k-.3)/.4));return k*k*(3-2*k);};
     var on=-1,tick=false;
     var update=function(){
       tick=false;if(!live)return;
@@ -41,7 +42,7 @@
       if(r.top>vh||r.bottom<0)return;
       var p=Math.max(0,Math.min(1,-r.top/(r.height-vh)))*(T.length-1),i=Math.min(T.length-2,Math.floor(p)),k=p-i;
       /* rest on every moment, travel between them */
-      k=Math.max(0,Math.min(1,(k-.3)/.4));k=k*k*(3-2*k);
+      k=rest(k);
       var m=T[i]+(T[i+1]-T[i])*k,c=Math.round(m),txt=('0'+Math.floor(c/60)).slice(-2)+('0'+c%60).slice(-2);
       dig.forEach(function(el,n){if(el.textContent!==txt[n])el.textContent=txt[n];});
       paint(m);
@@ -56,6 +57,15 @@
     };
     addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update);}},{passive:true});
     addEventListener('resize',setup);setup();
+    /* put the sun at a point between sunrise (0) and sunset (1): find the scroll that shows it */
+    window.EnkiamaDay={at:function(d){
+      if(!live)return;
+      var m=SUNRISE+(SUNSET-SUNRISE)*d,i=0;while(i<T.length-2&&m>=T[i+1])i++;
+      var want=(m-T[i])/(T[i+1]-T[i]),lo=0,hi=1;
+      for(var n=0;n<18;n++){var mid=(lo+hi)/2;if(rest(mid)<want)lo=mid;else hi=mid;}
+      scrollTo({top:dy.getBoundingClientRect().top+scrollY+(dy.offsetHeight-stage.offsetHeight)*(i+(lo+hi)/2)/(T.length-1),behavior:'instant'});
+      update();
+    }};
     /* keyboard users reach links inside a moment: bring that moment on */
     items.forEach(function(li,n){li.addEventListener('focusin',function(){
       if(!live||li.classList.contains('on'))return;

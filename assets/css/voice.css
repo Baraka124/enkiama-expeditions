@@ -1,0 +1,23 @@
+/* One voice for every page. Loaded first, so this layer outranks each page's older rules.
+   Headlines: Fraunces at its display cut, one weight, one tracking, no accent word. */
+@layer enk-premium{
+main :is(h1,h2),body>section :is(h1,h2),.cta-strip :is(h1,h2){font-family:'Fraunces',serif!important;font-weight:400!important;font-style:normal!important;text-transform:none!important}
+main h1,body>section h1{font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;line-height:.98!important;text-wrap:balance}
+main h2,body>section h2{letter-spacing:-.022em!important;text-wrap:balance}
+:is(h1,h2,h3) em{font-style:normal!important;font-weight:inherit!important;color:inherit!important}
+/* pages that open on words alone: let the words fill the screen */
+main :is(h1.ph-hed,h1.w-title,h1.r-title,h1.p-title),body>section h1.ph-hed{font-size:clamp(50px,8.3vw,146px)!important;max-width:9.5em!important;line-height:.95!important}
+@media(min-width:861px){.c-hero>h1.c-title{font-size:clamp(50px,5.4vw,88px)!important;max-width:9.6em!important}}
+@media(max-width:860px){.c-hero{padding-inline:clamp(1.35rem,5vw,3rem)!important;align-items:stretch!important}.c-hero>:is(p,h1.c-title){width:auto!important;margin-inline:0!important;max-width:30em!important}.c-hero>h1.c-title{max-width:none!important}}
+/* phones: a first screen is one column, always */
+@media(max-width:860px){main>section:first-of-type[class$="-hero"]{grid-template-columns:minmax(0,1fr)!important}}
+/* the "why" chapter on each place page */
+main [class$="-thesis__copy"] h2{max-width:none!important;font-size:clamp(38px,3.9vw,66px)!important}
+main [class$="-thesis__copy"]{padding:clamp(3.2rem,5vw,5.5rem) clamp(1.35rem,4vw,4rem)!important}
+@media(max-width:900px){
+main :is([class$="-thesis"],.km-intro,.cta-strip),body>section.cta-strip{grid-template-columns:minmax(0,1fr)!important}
+main .how-two{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(min-width:901px){main :is([class$="-thesis"],.km-intro){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}}
+main .jr-route__path{white-space:normal!important;overflow-wrap:anywhere}
+}

@@ -21,7 +21,8 @@ REQUIRED_META_EXEMPT = {
     # Search-engine verification file, not a public page.
 }
 INACTIVE_CONTACT = "hola@enkiama.com"
-ACTIVE_WHATSAPP = "wa.me/34659447627"
+# The number lives only in assets/js/talk.js; pages open the contact panel instead.
+EXPOSED_NUMBER = re.compile(r"659[\s.-]?447[\s.-]?627")
 
 # These are intentionally self-contained story / client dossier surfaces with
 # their own navigation grammar rather than the shared public-site shell.
@@ -295,10 +296,11 @@ def main() -> int:
                     f"found {footer_count}."
                 )
 
-            if ACTIVE_WHATSAPP.lower() not in text.lower():
-                errors.append(
-                    f"{page.name}: shared public shell is missing the active WhatsApp route."
-                )
+            if "data-talk" not in text or "assets/js/talk.js" not in text:
+                errors.append(f"{page.name}: shared public shell is missing the contact panel.")
+
+        if EXPOSED_NUMBER.search(text):
+            errors.append(f"{page.name}: exposes the phone number; use data-talk or data-wa.")
 
         for marker in REQUIRED_DESIGN_MARKERS.get(page.name, ()):
             if marker not in text:
