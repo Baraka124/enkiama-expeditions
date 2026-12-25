@@ -30,7 +30,7 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     const last = menu.locator('.mn-rest a').last();
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport();
-    await expect(menu.locator('.mn-begin')).toHaveCSS('color', 'rgb(250, 248, 242)');
+    await expect(menu.locator('.mn-begin')).toHaveCSS('color', 'rgb(251, 243, 226)');
   });
 }
 

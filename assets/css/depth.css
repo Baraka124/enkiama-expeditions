@@ -4,6 +4,7 @@
 [class$="-fit-card"],[class$="-route-grid"]>[class$="-route"]{min-height:0!important}
 @media(min-width:1101px){
   [class$="-depth__copy"],[class$="-compose__copy"],[class$="-arrival__copy"],[class$="-stay__copy"]{padding-left:0!important;padding-right:0!important}
+  :is(.rg-compose,.my-depth,.my-compose,.ng-compose,.sg-compose,.st-depth,.st-compose,.tg-stay,.tg-compose)>[class*="__copy"]{padding-left:clamp(1.5rem,5vw,5rem)!important}
   [class$="-depth"]>[class$="-depth__body"]{padding:0!important}
   [class$="-depth"]:not([class*=" "]){grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important;column-gap:clamp(3rem,5vw,5.5rem)!important}
   [class$="__top"]>span:last-child:not(:first-child){max-width:9.5em}

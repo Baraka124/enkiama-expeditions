@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const change = (page, v) => page.evaluate(v => { const f = document.querySelector('#paper form').elements; for (const k in v) typeof v[k] === 'boolean' ? f[k].checked = v[k] : f[k].value = v[k]; f.nights.dispatchEvent(new Event('input', { bubbles: true })); }, v);
 
-test('the front page is set from what the reader chooses, and goes to Baraka in words', async ({ page }) => {
+test('the front page is set from what the reader chooses, and goes to Enkiama in words', async ({ page }) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/index.html');
   await change(page, { name: 'Amina', when: '2027-07-24', nights: 16, people: 4, climb: true, late: true, sea: true });

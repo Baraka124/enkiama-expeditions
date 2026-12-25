@@ -578,7 +578,7 @@ body.eh-locked{overflow:hidden;}
           <label class="sc-flab" for="scJourney">The journey you imagine</label>
           <p class="sc-msg" id="scJourneyMsg" aria-live="polite"></p>
         </div>
-        <button class="sc-send" id="scSend">Send to Baraka</button>
+        <button class="sc-send" id="scSend">Send to Enkiama</button>
         <p id="scFail" role="alert" hidden>Your note did not reach us, and it is still here. Try again, or <a id="scFailLink" href="begin.html" data-wa style="color:inherit;text-decoration:underline;">send it on WhatsApp</a>.</p>
         <p class="sc-promise">Each enquiry is reviewed before any introduction is made. We speak with both sides first, and no traveller is listed publicly.</p>
       </div>
@@ -741,7 +741,7 @@ var OPEN_JOURNEYS = [];
       document.getElementById('scThanks').classList.add('show');
       window.scrollTo({top: document.querySelector('.sc-wrap').offsetTop - 120, behavior:'smooth'});
     }).catch(function(){
-      send.disabled=false; send.textContent='Send to Baraka';
+      send.disabled=false; send.textContent='Send to Enkiama';
       var subject='Journeys seeking companions'+(payload.name?' \u2014 '+payload.name:'');
       var body=(payload.name||'Someone')+' is composing a journey and open to company.\n\n'
         +'Reach them at: '+(payload.contact||'(not given)')+'\n\n'

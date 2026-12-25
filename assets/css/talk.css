@@ -50,3 +50,50 @@ html.tk-open{overflow:hidden}
 @media(max-width:480px){.tk-two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tk[open],.tk::backdrop,.tk.out{animation:none}}
 @media print{.eh-talk,.tk{display:none}}
+
+/* Two gestures for the whole site.
+   To write is an envelope: it opens when you reach for it. To go is a line with a traveller on it. */
+.go-ic{flex:none;display:inline-block;width:44px;height:31px;margin-left:1.15rem;pointer-events:none}
+.go-ic svg{display:block;width:100%;height:100%;overflow:visible}
+.go-ic .e-back,.go-ic .e-front{fill:var(--env,#f4eddf)}.go-ic .e-in{fill:var(--env2,#d9c69d)}
+.go-ic .e-letter{fill:#fffdf8;transform:translateY(1px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.go-ic .e-ink{stroke:#1c3325;stroke-width:.9;opacity:.6}
+.go-ic .e-fold{fill:none;stroke:rgba(28,51,37,.4);stroke-width:.8}
+.go-ic .e-flap{fill:var(--env,#f4eddf);stroke:rgba(28,51,37,.4);stroke-width:.8;transform-origin:22px 1px;transition:transform .42s cubic-bezier(.5,0,.2,1)}
+.go-ic .e-seal{fill:#b0662b;transform-origin:22px 16px;transition:transform .3s,opacity .2s}
+.go-ic .r-way{fill:none;stroke:currentColor;stroke-width:1.3;stroke-dasharray:1 4;stroke-linecap:round}
+.go-ic .r-me{fill:var(--dot,#b0662b);offset-path:path('M2 24C10 24 10 8 20 9S30 24 42 6');offset-distance:0%;transition:offset-distance .8s cubic-bezier(.5,0,.2,1)}
+@media(hover:hover){:is(a,button):hover>.go-ic .e-flap,:is(a,button):hover>.go-ic .e-flap{transform:scaleY(-.82)}:is(a,button):hover>.go-ic .e-letter{transform:translateY(-7px)}:is(a,button):hover>.go-ic .e-seal{opacity:0;transform:scale(1.7)}:is(a,button):hover>.go-ic .r-me{offset-distance:100%}}
+:is(a,button):focus-visible>.go-ic .e-flap{transform:scaleY(-.82)}:is(a,button):focus-visible>.go-ic .e-letter{transform:translateY(-7px)}:is(a,button):focus-visible>.go-ic .e-seal{opacity:0}:is(a,button):focus-visible>.go-ic .r-me{offset-distance:100%}
+:is(a,button):active>.go-ic{transform:scale(.94)}
+.eh-talk .go-ic{width:25px;height:18px;margin:0 .6rem 0 0;vertical-align:-3px}.eh-talk .e-seal{r:4.6px}
+@layer enk-premium{
+:is(.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.tk-send,.hk-go,.end-go),#ehOverlay.mn a.mn-begin{
+  --b:#1c3325;--t:#fbf3e2;--l:rgba(230,207,159,.62);display:inline-flex!important;align-items:center!important;justify-content:space-between!important;min-height:70px!important;padding:.75rem 1.35rem .75rem 1.7rem!important;
+  border:0!important;border-radius:2px!important;background:var(--b)!important;color:var(--t)!important;font:400 clamp(20px,1.5vw,23px)/1.15 'Fraunces',serif!important;letter-spacing:-.01em!important;text-decoration:none!important;text-transform:none!important;text-align:left!important;
+  box-shadow:inset 0 0 0 5px var(--b),inset 0 0 0 6px var(--l)!important;transition:box-shadow .35s,background .35s!important}
+:is(.hk-go,.kr-go,.fr-ask a,.tj-button:not(.tj-button--line),.hs-dark .hs-btn,.end-dark .end-go){--b:#f4eddf;--t:#12211a;--l:rgba(28,51,37,.42);--env:#1c3325;--env2:#0f1f16}
+:is(.hk-go,.kr-go,.fr-ask a,.tj-button:not(.tj-button--line),.hs-dark .hs-btn,.end-dark .end-go) .go-ic :is(.e-fold,.e-flap){stroke:rgba(244,237,223,.55)!important}
+@media(hover:hover){:is(.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.tk-send,.hk-go,.end-go):hover,#ehOverlay.mn a.mn-begin:hover{background:var(--b)!important;color:var(--t)!important;box-shadow:inset 0 0 0 2px var(--b),inset 0 0 0 3px var(--l)!important}}
+.tk-send{width:100%!important}
+.tk .tk-send:disabled{opacity:.7}
+/* quiet links: the line is drawn again under your hand */
+:is(.eh-talk>span,.hk-alt,.kr-alt,.yr-ask,.gz-print,.fr-stop,.hs-rows p>a,.tk-x,.tk-help button){text-decoration:none!important;border-bottom:0!important;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/100% 1px no-repeat!important;transition:background-size .5s cubic-bezier(.3,.7,.2,1)!important}
+@media(hover:hover){:is(.hk-alt,.kr-alt,.yr-ask,.gz-print,.fr-stop,.hs-rows p>a,.tk-x,.tk-help button):hover,.eh-talk:hover>span{animation:line-again .7s cubic-bezier(.3,.7,.2,1)}}
+.eh-talk>span{background-size:0 1px!important}
+@media(hover:hover){.eh-talk:hover>span{background-size:100% 1px!important;animation:none!important}}
+}
+@keyframes line-again{0%{background-size:100% 1px;background-position:100% calc(50% + .72em)}45%{background-size:0 1px;background-position:100% calc(50% + .72em)}46%{background-size:0 1px;background-position:0 calc(50% + .72em)}100%{background-size:100% 1px;background-position:0 calc(50% + .72em)}}
+@media(max-width:480px){.eh-talk .go-ic{margin-right:.45rem}}
+/* the letter starts itself */
+.tk-help{margin:.8rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#3a463d}
+.tk-help button{min-height:44px;padding:0;border:0;color:#1c3325;font-size:16px;text-align:left}
+.tk-who{margin:.35rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#3a463d}
+@layer enk-premium{footer.ft-pad{padding-inline:clamp(1.35rem,4vw,4rem)!important}}
+/* the last thing on every place page */
+.end{background:#12211a;color:#fbf3e2;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem clamp(2rem,7vw,8rem);align-items:end;padding:clamp(4.5rem,8vw,8.5rem) clamp(1.35rem,4vw,4rem)}
+.end div{justify-self:start}.end div p{margin:1.1rem 0 0;max-width:24em;font:400 17px/1.5 'Instrument Sans',sans-serif}
+@layer enk-premium{.end h2{margin:0!important;max-width:11em!important;font:400 clamp(40px,5.6vw,98px)/.98 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.03em!important;color:#fbf3e2!important}.end div p{color:rgba(251,243,226,.9)!important}}
+.ans-send{margin-top:1.6rem!important}
+@media(max-width:860px){.end{grid-template-columns:minmax(0,1fr)}
+  @layer enk-premium{:is(.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.hk-go,.end-go){width:100%!important}}}
+@media(prefers-reduced-motion:reduce){.go-ic *{transition:none!important}}
