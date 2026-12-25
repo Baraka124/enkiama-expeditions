@@ -541,7 +541,7 @@ test('28A route dossier decision frame is dense, non-sticky and four-across on d
 
   expect(state.asidePosition).not.toBe('sticky');
   expect(state.rows).toBe(2);
-  expect(state.gridHeight).toBeLessThan(420);
+  expect(state.gridHeight).toBeLessThan(470); // readable 14–15px labels since December 2026
   expect(state.firstStatHeight).toBeLessThan(210);
 });
 

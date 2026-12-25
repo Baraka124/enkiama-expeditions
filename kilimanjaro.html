@@ -1571,6 +1571,8 @@ html{
 </style>
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/place.css">
+<link rel="stylesheet" href="assets/css/place-sim.css">
+<script src="assets/js/place-sim.js" defer></script>
 <script src="assets/js/talk.js" defer></script>
 </head>
 <body>
@@ -1855,15 +1857,18 @@ body.eh-locked{overflow:hidden;}
   <a href="#mountain-composer"><b>06</b> Direction</a>
 </nav>
 
-<section class="km-altitude-field" id="altitude" aria-label="Kilimanjaro altitude sequence">
-  <div class="km-altitude-field__image" aria-hidden="true"></div>
-  <div class="km-altitude-field__veil"></div>
-  <div class="km-altitude-field__copy">
-    <span class="km-eye">The organising idea</span>
-    <h2>Altitude<br><em>changes everything.</em></h2>
-    <p>The mountain is a sequence of physiological and ecological transitions. Route, pace and days matter because the body experiences every metre differently.</p>
+<section class="sm sm--air" data-sim="air" id="altitude">
+  <img class="sm-photo" src="assets/images/places/kilimanjaro-tall.webp" width="1600" height="2778" loading="lazy" decoding="async" alt="">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sm-body">
+    <h2>Climb, and watch one breath.</h2>
+    <div class="sm-now"><p class="sm-big"></p><p class="sm-say"></p><dl class="sm-facts"></dl></div>
+    <div class="sm-hand"><input type="range" min="1800" max="5895" step="5" value="1800" data-from="1800" data-to="5895" aria-label="Height on the mountain"><div class="sm-ends" aria-hidden="true"><span>Forest</span><span>Uhuru Peak</span></div><div class="sm-days" role="group" aria-label="Day"></div></div>
   </div>
-  <div class="km-altitude-field__scale"><span>Foothills</span><i></i><span>Forest</span><i></i><span>Alpine</span><i></i><b>5,895 m</b></div>
+</section>
+<section class="sm-after">
+  <p class="sm-line">The summit is the easy part to sell. The extra day is the part that gets you there.</p>
+  <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="How many days would you give us on Kilimanjaro? We are">Ask how many days you need</a><details><summary>How this is worked out</summary><p>Air pressure follows the model atmosphere published by John West in 1996 for high mountains, which puts the summit at about half of sea level. The oxygen share of the air stays at 21 per cent; there is simply less air. It describes the mountain, not you: how a body answers to height differs from person to person, and this is not medical advice.</p></details></div>
 </section>
 
 <section class="km-intro">

@@ -594,3 +594,5 @@ The effect should feel atmospheric and inevitable, not like a filter.
 - `assets/js/talk.js` + `assets/css/talk.css`: the contact panel. The phone number lives only in `talk.js`. Use `data-talk` or `data-wa` on links, never a number.
 - `data/photos.json` + `scripts/build_photos.py`: the photo catalogue and light versions. CI runs `--check`.
 - `assets/js/home-play.js`: homepage interactions. Everything works without it.
+- `assets/js/place-sim.js` + `assets/css/place-sim.css`: one true, movable thing per place (`<section class="sm" data-sim="air|light|herds|tide">`). Rule: real data or real geometry, tested against a published figure, with its limits stated on the page under "How this is worked out".
+- Voice: say what others leave out. No "unforgettable", "breathtaking", "bucket list", "luxury", "curated", "once in a lifetime". Prefer a fact the reader can check, then a way to write to us.

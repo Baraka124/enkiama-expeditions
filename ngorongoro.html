@@ -265,6 +265,8 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 </style>
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/place.css">
+<link rel="stylesheet" href="assets/css/place-sim.css">
+<script src="assets/js/place-sim.js" defer></script>
 <script src="assets/js/talk.js" defer></script>
 </head>
 <body>
@@ -539,15 +541,17 @@ body.eh-locked{overflow:hidden;}
   <div class="ng-strip__item"><span>Best planning question</span><strong>Descent only or highland chapter?</strong></div>
 </section>
 
-<section class="ng-descent" aria-label="Ngorongoro descent">
-  <div class="ng-descent__image" aria-hidden="true"></div>
-  <div class="ng-descent__shade"></div>
-  <div class="ng-descent__copy">
-    <span class="ng-kicker">The physical idea</span>
-    <h2>From rim<br>to <em>floor.</em></h2>
-    <p>Ngorongoro is one of the rare places where the journey itself changes altitude, temperature, vegetation and wildlife density in a single descent.</p>
+<section class="sm sm--light" data-sim="light">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sm-body">
+    <h2>The sun reaches the crater in pieces.</h2>
+    <div class="sm-now"><p class="sm-big"></p><p class="sm-say"></p><dl class="sm-facts"></dl></div>
+    <div class="sm-hand"><input type="range" min="345" max="1130" step="1" value="360" data-from="360" data-to="470" aria-label="Time of day in the crater"><div class="sm-ends" aria-hidden="true"><span>Before dawn</span><span>After sunset</span></div><div class="sm-days" role="group" aria-label="Day"></div></div>
   </div>
-  <div class="ng-descent__scale"><span>Highland rim</span><i></i><b>600 m</b><i></i><span>Crater floor</span></div>
+</section>
+<section class="sm-after">
+  <p class="sm-line">Everyone will show you the crater. Ask them which side has light at seven.</p>
+  <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like a morning in the Ngorongoro Crater. We are">Ask for a morning in the crater</a><details><summary>How this is worked out</summary><p>We take the real position of the sun today over 3.17° south, 35.58° east, and the shadow of a 610 metre wall across a floor 19 km wide. The true rim is uneven, between about 400 and 610 metres, and cloud often sits on it at dawn, so treat the times as good to some minutes. The wall is drawn taller than life so you can see it.</p></details></div>
 </section>
 
 <section class="ng-thesis">
