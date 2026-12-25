@@ -50,7 +50,7 @@ test('email answers need an email address', async ({ page }) => {
   await page.goto('/index.html');
   await page.click('.eh-talk');
   await page.fill('#tkMsg', 'Hello');
-  await page.check('input[name=tkHow][value=email]', { force: true });
+  await page.locator('.tk-how label').nth(1).click();
   await expect(page.locator('label[for=tkTo]')).toHaveText('Email address');
   await page.fill('#tkTo', 'ana@');
   await page.click('.tk-form .tk-send');
