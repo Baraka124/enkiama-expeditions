@@ -9,6 +9,9 @@
 .pl--low .pl-name{top:auto;bottom:calc(var(--fs)*.05 + clamp(.6rem,2.2svh,1.6rem))}
 .pl--low .pl-line{bottom:auto;top:calc(88px + 3.4svh)}
 .pl--low::after{background:linear-gradient(180deg,transparent 46%,rgba(10,20,15,.82) 100%),linear-gradient(180deg,rgba(10,20,15,.8) 0%,rgba(10,20,15,.5) 24%,transparent 46%)}
+.pl-manyara{--photo:url(../images/places/manyara.webp)}
+.pl-nyerere{--photo:url(../images/places/nyerere.webp)}
+.pl-mahale{--photo:url(../images/places/mahale.webp)}
 /* no photograph large enough yet: the photograph lives inside the letters */
 .pl--type{background:#1c3325}.pl--type::after{display:none}
 .pl--type .pl-name{top:50%;translate:0 -58%;padding:0 .06em .16em 0;color:transparent;background:linear-gradient(rgba(251,240,215,.34),rgba(251,240,215,.34)),var(--photo) var(--crop)/cover;-webkit-background-clip:text;background-clip:text;filter:brightness(1.28) saturate(1.06)}
