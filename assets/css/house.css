@@ -99,3 +99,4 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:#f4eddf;-webkit-font
 .hs section.hs-pic.ph{min-height:min(80svh,820px)}
 @media(max-width:860px){.hs section.hs-pic{min-height:76svh}.hs-pic::before{background:linear-gradient(180deg,rgba(12,20,16,.4),rgba(12,20,16,.05) 30%,rgba(12,20,16,.72) 58%,rgba(12,20,16,.94))}}
 .begin-conversion .ph-inner{max-width:800px}
+.tr-ch>.tr-text:first-child{padding-top:clamp(4rem,7vw,8rem)}

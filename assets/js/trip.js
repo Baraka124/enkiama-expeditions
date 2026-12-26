@@ -5,7 +5,9 @@
   function fail(){$('tripError').hidden=false;$('tripTitle').textContent='Not this one.';}
   function img(m){return '<img src="'+esc(m.src)+'" alt="'+esc(m.alt||'')+'" style="object-position:'+esc(m.focal_point||'50% 50%')+'" loading="lazy">';}
   function chapter(c,i){
-    var m=c.media||{},two=m.secondary&&m.secondary.src!==(m.primary||{}).src;
+    var m=c.media||{};['primary','secondary'].forEach(function(k){if(m[k]&&m[k].source_type==='unconfirmed')m[k]=null;}); /* only photographs we can stand behind */
+    if(!m.primary){m.primary=m.secondary;m.secondary=null;}
+    var two=m.secondary&&m.secondary.src!==(m.primary||{}).src;
     return '<article class="tr-ch'+(i%2?' hs-dark':'')+'" id="chapter-'+(i+1)+'">'
       +(m.primary?'<div class="tr-pics'+(two?' tr-two':'')+'">'+img(m.primary)+(two?img(m.secondary):'')+'</div>':'')
       +'<div class="tr-text"><div><p class="tr-when">'+esc(c.day_label||'')+'</p><h2>'+esc(c.place||'')+'</h2></div>'

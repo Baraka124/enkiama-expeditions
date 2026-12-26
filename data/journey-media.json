@@ -30,14 +30,14 @@
             "alt": "Shared cultural setting in northern Tanzania",
             "focal_point": "50% 50%",
             "caption": "A slower human chapter in the Kilimanjaro highlands.",
-            "source_type": "existing-library"
+            "source_type": "unconfirmed"
           },
           "secondary": {
             "src": "assets/images/culture-table.jpg",
             "alt": "Shared table and coffee culture in northern Tanzania",
             "focal_point": "48% 54%",
             "caption": "The slower human detail of the day.",
-            "source_type": "existing-library"
+            "source_type": "unconfirmed"
           }
         },
         {
@@ -61,13 +61,20 @@
           }
         },
         {
-          "layout": "split",
+          "layout": "photo-pair",
           "primary": {
-            "src": "assets/images/serengeti.jpg",
-            "alt": "Open Serengeti landscape during safari",
-            "focal_point": "54% 46%",
-            "caption": "Two nights gave the group time inside the plain.",
-            "source_type": "existing-library"
+            "src": "assets/images/morning-0640.webp",
+            "alt": "A morning on the Serengeti plain, 10 July 2026",
+            "focal_point": "50% 50%",
+            "caption": "",
+            "source_type": "enkiama"
+          },
+          "secondary": {
+            "src": "assets/images/morning-0752.webp",
+            "alt": "Later the same morning, Serengeti, 10 July 2026",
+            "focal_point": "50% 50%",
+            "caption": "",
+            "source_type": "enkiama"
           }
         },
         {
@@ -77,14 +84,14 @@
             "alt": "Cultural encounter in northern Tanzania",
             "focal_point": "50% 44%",
             "caption": "The community chapter remained part of the wider journey.",
-            "source_type": "existing-library"
+            "source_type": "unconfirmed"
           },
           "secondary": {
             "src": "assets/images/group-fire.jpg",
             "alt": "Travellers gathered around a fire",
             "focal_point": "50% 52%",
             "caption": "The day continued into a shared evening.",
-            "source_type": "existing-library"
+            "source_type": "unconfirmed"
           }
         },
         {
@@ -164,7 +171,7 @@
             "alt": "Historic alley in Stone Town Zanzibar",
             "focal_point": "50% 52%",
             "caption": "History and urban texture before the beach.",
-            "source_type": "existing-library"
+            "source_type": "unconfirmed"
           }
         },
         {
@@ -234,7 +241,7 @@
             "alt": "Cultural encounter in northern Tanzania",
             "focal_point": "50% 44%",
             "caption": "People remain part of the journey rather than a separate add-on.",
-            "source_type": "existing-library"
+            "source_type": "unconfirmed"
           }
         }
       ]
