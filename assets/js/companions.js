@@ -21,7 +21,7 @@
     grid.innerHTML='<ul class="hs-rows">'+open.map(function(j){
       return '<li id="journey-'+esc(j.slug||j.id)+'"><h3>'+esc(j.name)+'</h3><div><p>'+facts(j).map(esc).join('. ')+'.</p>'
         +[j.for_whom,j.description,(j.route||[]).join(', ')].filter(Boolean).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')
-        +'<p><a style="text-decoration:underline;text-underline-offset:.25em" href="begin.html" data-talk data-talk-program="'+esc(j.program||'open')+'" data-talk-journey="'+esc(j.id)+'" data-talk-topic="'+esc('I would like to join '+j.name+'. ')+'">Ask about this journey</a></p></div></li>';
+        +'<p><a style="text-decoration:underline!important;text-underline-offset:.25em!important" href="begin.html" data-talk data-talk-program="'+esc(j.program||'open')+'" data-talk-journey="'+esc(j.id)+'" data-talk-topic="'+esc('I would like to join '+j.name+'. ')+'">Ask about this journey</a></p></div></li>';
     }).join('')+'</ul>';
     /* a link sent to a friend lands on its own journey */
     var mine=/^#journey-[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));
