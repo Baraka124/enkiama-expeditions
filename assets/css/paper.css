@@ -10,10 +10,10 @@
 .gz-pick:focus-within{outline:2px solid #0f1712;outline-offset:3px}
 .gz-row{margin:0;padding:.95rem 0 1rem;border:0;border-top:1px solid rgba(15,23,18,.3);min-width:0}
 .gz-row legend{float:left;width:100%;padding:0;margin-bottom:.35rem;font:400 16px/1.3 'Instrument Sans',sans-serif;color:#3a3424}
-.gz-opts{clear:both;display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-left:-.7rem}
+.gz-opts{clear:both;display:flex;flex-wrap:wrap;gap:0 .5rem;margin-left:-1.2rem}
 .gz-opts label{position:relative;cursor:pointer}.gz-opts label[hidden]{display:none}
 .gz-opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.gz-opts span{position:relative;display:flex;align-items:center;min-height:44px;padding:0 .7rem}
+.gz-opts span{position:relative;display:flex;align-items:center;min-height:44px;padding:0 1.2rem}
 .gz-opts b{font:400 clamp(19px,1.4vw,23px)/1.2 'Fraunces',serif;color:#0f1712}
 .gz-opts svg{position:absolute;inset:0 0 1px;width:100%;height:calc(100% - 1px);overflow:visible;pointer-events:none}
 .gz-opts path{fill:none;stroke:#8d3f1c;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}
