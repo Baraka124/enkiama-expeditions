@@ -1,0 +1,27 @@
+/* One Serengeti, five countries (assets/js/place-land.js draws them) */
+.ld{position:relative;isolation:isolate;height:100svh;min-height:680px;max-height:1200px;overflow:hidden;background:#ecd9ae;color:#17150f}
+.ld canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.ld canvas:active{cursor:grabbing}
+.ld-body{position:absolute;inset:0;padding:clamp(5.4rem,11svh,7.6rem) clamp(1.35rem,4vw,4rem) clamp(1rem,2.6svh,1.8rem);display:flex;flex-direction:column;pointer-events:none}
+.ld-body>*{pointer-events:auto}
+.ld-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem clamp(2rem,5vw,6rem);align-items:start}
+.ld-who{margin:.9rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif}
+.ld-hand{margin-top:auto}
+.ld-hand input{--p:0%;appearance:none;-webkit-appearance:none;display:block;width:100%;height:46px;margin:0;background:none;cursor:grab}
+.ld-hand input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.42) var(--p))}
+.ld-hand input::-moz-range-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.42) var(--p))}
+.ld-hand input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15.5px;border:0;border-radius:50%;background:#e6cf9f;box-shadow:0 0 0 7px rgba(230,207,159,.25)}
+.ld-hand input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:#e6cf9f}
+.ld-hand input:focus-visible{outline:2px solid #fbf3e2;outline-offset:2px}
+.ld-names{display:flex;justify-content:space-between;margin:0}
+.ld-names button{min-height:44px;padding:0;border:0;background:none;color:#fbf3e2;font:400 17px/1.2 'Instrument Sans',sans-serif;cursor:pointer}
+.ld-names button[aria-pressed=true]{text-decoration:underline;text-decoration-color:#e6cf9f;text-decoration-thickness:2px;text-underline-offset:.4em}
+.ld-names button:focus-visible{outline:2px solid #fbf3e2;outline-offset:3px}
+@layer enk-premium{
+.ld h2{margin:0 0 .9rem!important;max-width:none!important;font:400 17px/1.4 'Instrument Sans',sans-serif!important;letter-spacing:0!important;color:#17150f!important}
+.ld .ld-big{margin:0!important;max-width:none!important;font:400 clamp(52px,8.2vw,142px)/.88 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.042em!important;color:#17150f!important;text-wrap:balance}
+.ld .ld-say{margin:0!important;max-width:27em!important;font:400 clamp(19px,1.5vw,24px)/1.42 'Fraunces',serif!important;color:#17150f!important}
+.ld .ld-who{color:#17150f!important;max-width:30em!important}
+}
+.ld-after{background:#f4eddf;color:#0f1712;padding:clamp(3rem,6vw,6rem) clamp(1.35rem,4vw,4rem)}
+@media(max-width:860px){.ld{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}.ld-body{position:relative;padding-top:5.4rem;min-height:max(100svh,49rem);box-sizing:border-box}.ld-top{grid-template-columns:minmax(0,1fr)}
+  .ld-names button{font-size:15px;min-width:44px}.ld canvas{touch-action:pan-y}}

@@ -92,8 +92,8 @@
         g.fillStyle='rgba(20,34,24,.3)';tufts.forEach(function(t){g.fillRect(cx+t[0]*fx,cy+wall+t[1]*fy,1.6+t[2]*2.4,1);});
         g.restore();
         /* a scale nobody argues with */
-        g.strokeStyle='rgba(251,243,226,.75)';g.lineWidth=1.2;var by=cy+ry+wall*.55+(phone?14:26);g.beginPath();g.moveTo(cx-rx,by);g.lineTo(cx+rx,by);g.moveTo(cx-rx,by-6);g.lineTo(cx-rx,by+6);g.moveTo(cx+rx,by-6);g.lineTo(cx+rx,by+6);g.stroke();
-        g.fillStyle='#fbf3e2';g.font='400 16px "Instrument Sans"';g.textAlign='center';g.fillText('19 km, about four hours on foot',cx,by+24);
+        g.strokeStyle='rgba(251,243,226,.75)';g.lineWidth=1.2;var by=Math.min(cy+ry+wall*.55+(phone?14:26),range.getBoundingClientRect().top-cv.getBoundingClientRect().top-16);g.beginPath();g.moveTo(cx-rx,by);g.lineTo(cx+rx,by);g.moveTo(cx-rx,by-6);g.lineTo(cx-rx,by+6);g.moveTo(cx+rx,by-6);g.lineTo(cx+rx,by+6);g.stroke();
+        g.fillStyle='#fbf3e2';g.font='400 16px "Instrument Sans"';g.textAlign='center';g.fillText('19 km, about four hours on foot',cx,by-12);
         /* floor in the sun: circle overlapping itself, moved by the shadow */
         var d=clamp(L/WIDE,0,1),part=alt<=0?0:(2*Math.acos(d)-2*d*Math.sqrt(1-d*d))/Math.PI;
         show(clock(m),[['Floor in the sun',Math.round(part*100)+'%'],['Shadow of the wall',alt<=0?'all of it':L>WIDE?'over 19 km':L>=1?L.toFixed(1)+' km':Math.round(L*100)*10+' m']]);
@@ -174,12 +174,12 @@
         var bx=W*(phone?.72:.7),by=hz+(bot-hz)*.52,wet=edge(bx)>by+4,bs=phone?.7:1.15,bob=wet&&!calm?Math.sin(now/900)*2:0;
         g.save();g.translate(bx,by+bob);g.rotate(wet?0:.16);g.scale(bs,bs);g.fillStyle='rgb(40 44 36)';g.beginPath();g.moveTo(-62,-16);g.quadraticCurveTo(0,14,66,-20);g.lineTo(52,2);g.quadraticCurveTo(0,20,-50,2);g.fill();g.fillRect(-3,-92,3.4,88);g.strokeStyle='rgb(40 44 36)';g.lineWidth=2.4;g.beginPath();g.moveTo(-44,-52);g.lineTo(46,-112);g.stroke();g.restore();
         /* the day's curve */
-        var y0=bot,h=(phone?H*.1:H*.115),cy=y0+h*.6+20,xx=function(q){return pad+(W-2*pad)*q/1440;},pad=phone?22:Math.max(22,W*.05),YY=function(v){return cy-v/2.1*h*.5;};
+        var y0=bot,h=(phone?H*.1:H*.115),cy=y0+h*.48+24,xx=function(q){return pad+(W-2*pad)*q/1440;},pad=phone?22:Math.max(22,W*.05),YY=function(v){return cy-v/2.1*h*.36;};
         g.fillStyle='#12302f';g.fillRect(0,y0,W,H);
         g.strokeStyle='rgba(251,243,226,.85)';g.lineWidth=2;g.beginPath();for(var q=0;q<=1440;q+=10)g.lineTo(xx(q),YY(level(t0+q*6e4)));g.stroke();
         g.beginPath();g.arc(xx(m),YY(z),8,0,7);g.fillStyle='#e6cf9f';g.fill();
         g.fillStyle='rgba(251,243,226,.88)';g.font='400 14px "Instrument Sans"';g.textAlign='center';
-        for(q=60;q<1440;q+=10){var a=level(t0+(q-10)*6e4),b=level(t0+q*6e4),c=level(t0+(q+10)*6e4);if((b>a&&b>=c)||(b<a&&b<=c))g.fillText(clock(Math.round(q/15)*15),clamp(xx(q),pad+18,W-pad-18),YY(b)+(b>a?-9:19));}
+        for(q=60;q<1380;q+=10){var a=level(t0+(q-10)*6e4),b=level(t0+q*6e4),c=level(t0+(q+10)*6e4);if((b>a&&b>=c)||(b<a&&b<=c))g.fillText(clock(Math.round(q/15)*15),clamp(xx(q),pad+18,W-pad-18),YY(b)-9);}
         var low=0,high=0;for(q=0;q<1440;q+=10){var u=level(t0+q*6e4);low=Math.min(low,u);high=Math.max(high,u);}
         show(clock(m),[['Sea, against its average',(z<0?'\u2212':'+')+Math.abs(z).toFixed(1)+' m'],['Rise and fall that day',(high-low).toFixed(1)+' m']]);
         tell(z>.7?'Swim now. This is when the brochure was photographed.':z<-.7?'The sea has gone out. Walk where it was, with shoes on.':up?'Coming back, quietly and faster than you think.':'Leaving. If you want to swim, go now.');
@@ -218,7 +218,7 @@
         var t=calm?0:now/1000,s=phone?2.3:3.2;g.fillStyle='#fbf3e2';
         A.forEach(function(a){var p=a.at[m],q=a.at[n],e=clamp(k*1.6-a.late*.6,0,1);e=e*e*(3-2*e);var c=[mix(p[0],q[0],e),mix(p[1],q[1],e)];g.beginPath();g.arc(X(c)+Math.sin(t*.5+a.ph)*2,Y(c)+Math.cos(t*.4+a.ph*2)*2,s*.62,0,7);g.fill();});
         g.font='400 '+(phone?14:16)+'px "Instrument Sans"';g.lineJoin='round';g.lineWidth=4;g.strokeStyle=rgb([92,68,36],[38,54,30],f);
-        [['Tarangire River',.44,.99,'right',-.03],['Simanjiro plains',.95,.6,'right',0],['Northern plains',.62,.06,'left',0]].forEach(function(l){g.textAlign=l[3];var x=X([l[1]+l[4],0]),y=Math.min(Y([0,l[2]]),phone?H*.5:H-24);g.strokeText(l[0],x,y);g.fillText(l[0],x,y);});
+        [['Tarangire River',.44,.99,'right',-.03],['Simanjiro plains',.95,.6,'right',0],['Northern plains',.62,.06,'left',0]].forEach(function(l){g.textAlign=l[3];var x=X([l[1]+l[4],0]),y=Math.min(Y([0,l[2]]),phone?H*.5:range.getBoundingClientRect().top-cv.getBoundingClientRect().top-18);g.strokeText(l[0],x,y);g.fillText(l[0],x,y);});
         show(MON[near],[['Usual rain',RAIN[near]+' mm'],['One dot','100 zebra or wildebeest']]);tell(T[near]);
         return MON[near]+', usual rain '+RAIN[near]+' millimetres. '+T[near];
       }};
@@ -286,7 +286,7 @@
         THINGS.slice().reverse().forEach(function(t){var s=t[1]*px,hgt=t[5]*px,room=ground*(phone?.8:.82);var a=clamp((room-hgt)/(room*.07)+.05,0,1)*clamp((half*.98-s*t[2])/(half*.05)+.1,0,1)*clamp((hgt-3)/7,0,1);if(a<=.02)return;
           g.globalAlpha=a;var far=t[0]==='Ol Doinyo Lengai';g.fillStyle=g.strokeStyle=far?'#6d6a55':'#2a2b1e';var x=cx+t[3]*half*1.5;
           if(t[0]==='An acacia'&&s<half*.34){for(var i=0;i<26;i++){var q=(spots[i][0]-.5)*1.9;t[4](cx+q*half,ground,s*(.6+spots[i][1]*.5));}}
-          if(far){g.save();g.beginPath();g.rect(cx-half,0,half*2,ground);g.clip();}t[4](x,ground,s);if(far)g.restore();g.globalAlpha=1;if(a>.6&&hgt>(phone?14:26))tags.push([t[0],x,ground-hgt-(phone?9:14),hgt]);});
+          if(far){g.save();g.beginPath();g.rect(cx-half,0,half*2,ground);g.clip();}t[4](x,ground,s);if(far)g.restore();g.globalAlpha=1;if(a>.6&&hgt>(phone?14:26))tags.push([t[0],x,ground-hgt*(t[0]==='An acacia'?1.07:1)-(phone?9:14),hgt]);});
         /* the two walls */
         [-1,1].forEach(function(d){var e=cx+d*half,o=d<0?0:W,far=Math.abs(o-e);g.save();g.beginPath();g.moveTo(o,0);g.lineTo(e+d*14,0);for(var q=0;q<=20;q++)g.lineTo(e+d*(6+6*Math.sin(q*1.9+v*3)+4*Math.sin(q*4.1)),ground*q/20);g.lineTo(e,H);g.lineTo(o,H);g.closePath();
           var c=g.createLinearGradient(e,0,o,0);c.addColorStop(0,d<0?'#8d5f3c':'#6f4a30');c.addColorStop(Math.min(1,(phone?90:260)/Math.max(1,far)),'#4b3524');c.addColorStop(1,'#33261b');g.fillStyle=c;g.fill();g.clip();

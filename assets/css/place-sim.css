@@ -57,3 +57,4 @@ html:has(.sm) .eh-bar{transition:translate .35s}
 .sm--pools .sm-big,.sm--rift .sm-big{font-size:clamp(58px,7.4vw,132px)}
 @media(max-width:860px){.sm--pools::before,.sm--rift::before,.sm--river::before{background:linear-gradient(0deg,rgba(18,20,12,.94) 0%,rgba(18,20,12,.84) 36%,transparent 58%)}
   .sm--rift .sm-big{font-size:clamp(40px,11.5vw,64px)}.sm--pools .sm-big{font-size:clamp(54px,15vw,80px)}}
+@media(min-width:861px){.sm--rift .sm-now{max-width:min(36rem,39vw)}.sm--pools .sm-now{max-width:min(36rem,42vw)}}

@@ -244,7 +244,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 .sg-hero__lede{max-width:43ch!important}
 .sg-hero__aside>div{background:rgba(15,23,18,.46);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);padding:1.1rem!important;border-top-color:rgba(237,230,214,.34)!important}
 .sg-movement-field{position:relative;min-height:clamp(660px,84svh,920px);overflow:hidden;background:#0f1712}
-.sg-movement-field__image{position:absolute;inset:0;background:url('assets/images/w/july26-serengeti-wildebeest-crossing-1400.webp') 58% 50%/cover no-repeat;filter:saturate(.88) contrast(1.04)}
+.sg-movement-field__image{position:absolute;inset:0;background:url('assets/images/morning-0724.webp') 58% 50%/cover no-repeat;filter:saturate(.88) contrast(1.04)}
 .sg-movement-field__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,9,.82) 0%,rgba(7,11,9,.54) 32%,rgba(7,11,9,.10) 62%,rgba(7,11,9,.04) 100%),linear-gradient(180deg,rgba(7,11,9,.06),rgba(7,11,9,.45))}
 .sg-movement-field__copy{position:absolute;z-index:3;left:clamp(1.5rem,6vw,6rem);bottom:clamp(5rem,10vh,8rem);width:min(560px,42vw);color:#f1eadc}
 .sg-movement-field__copy h2{font-family:'Fraunces',serif;font-size:clamp(58px,7vw,108px);font-weight:300;line-height:.9;letter-spacing:-.045em;margin:.8rem 0 1.3rem}
@@ -273,6 +273,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <link rel="stylesheet" href="assets/css/place-day.css">
 <script src="assets/js/place-day.js" defer></script>
 <link rel="stylesheet" href="assets/css/place-rest.css">
+<link rel="stylesheet" href="assets/css/place-land.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -369,6 +370,18 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <section class="pl-intro">
   <p class="pl-lede">There is not one Serengeti. The south, the centre, the west, the north and the east are different places in different months. Which one is yours depends on when you come and how long you stay.</p>
   <div class="pl-note"><h2>Do not chase a photograph.</h2><p>The herds may move. The rain may come early. The river may stay empty. Your trip should be good anyway, and that is our job, not theirs.</p></div>
+</section>
+
+<section class="ld" aria-labelledby="ldTitle">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ld-body">
+    <div class="ld-top"><div><h2 id="ldTitle">One Serengeti, five countries. Travel it from south to north.</h2><p class="ld-big" aria-live="polite">No trees.</p></div><div><p class="ld-say"></p><p class="ld-who"></p></div></div>
+    <div class="ld-hand"><input type="range" min="0" max="4" step="0.01" value="0" aria-label="From the south of the Serengeti to the north"><div class="ld-names" role="group" aria-label="Go to a part of the park"><button type="button" aria-pressed="true">South</button><button type="button" aria-pressed="false">Rocks</button><button type="button" aria-pressed="false">Centre</button><button type="button" aria-pressed="false">West</button><button type="button" aria-pressed="false">North</button></div></div>
+  </div>
+</section>
+<section class="sm-after">
+  <p class="sm-line">Ask your guide about the ground. The animals are standing on the answer.</p>
+  <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like to see how the Serengeti changes. We are">Ask to cross it slowly</a><details><summary>What is real here</summary><p>The order of the landscapes, the ground under them and the animals that go with each are real. The drawing is ours, and it leaves out many hours of driving between one and the next. You would not see all five on a short stay, and we would not advise trying.</p></details></div>
 </section>
 
 <section class="sg-strip pr pr-light">
@@ -573,5 +586,6 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 })();
 </script>
 <script src="assets/js/enkiama.js" defer></script>
+<script src="assets/js/place-land.js" defer></script>
 </body>
 </html>

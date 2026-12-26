@@ -450,6 +450,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <link rel="stylesheet" href="assets/css/place-day.css">
 <script src="assets/js/place-day.js" defer></script>
 <link rel="stylesheet" href="assets/css/place-rest.css">
+<link rel="stylesheet" href="assets/css/place-look.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -547,6 +548,13 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <p class="pl-lede">“We want Zanzibar” is not enough. In the north you swim all day. In the east the sea goes out for a walk. In Stone Town there is no beach to speak of, and you will not miss it.</p>
   <div class="pl-note"><h2>Choose the coast before the hotel.</h2><p>A lovely hotel on the wrong coast is still the wrong coast. Decide how you want to spend the day. Then we talk about beds.</p></div>
 </section>
+<!-- LOOK_START (scripts/build_looks.py) -->
+<section class="lk" aria-labelledby="lkTitle">
+  <div class="lk-head"><h2 id="lkTitle">Stay after the photograph.</h2><p>Most people leave when the sun touches the water. The good part is the half hour that follows, when the boats turn black and nobody needs anything from you.</p></div>
+  <div class="lk-pan" tabindex="-1"><div class="lk-frame" style="--w:2200;--h:1650"><img src="assets/images/places/zanzibar.webp" srcset="assets/images/places/zanzibar-1100.webp 1100w, assets/images/places/zanzibar.webp 2200w" sizes="(max-width:860px) 170vw, 100vw" width="2200" height="1650" alt="Boats at anchor on a calm sea as the sun goes down off Zanzibar" loading="lazy" decoding="async"><ol class="lk-points"><li style="--x:57%;--y:51%"><button type="button"><i></i><span>The sun</span></button><p>So near the equator it falls almost straight down. You have a few minutes, so put the drink down first.</p></li><li style="--x:16.5%;--y:59.5%"><button type="button"><i></i><span>The man in the boat</span></button><p>Nobody photographs him. He has the best seat.</p></li><li style="--x:63%;--y:55.3%"><button type="button"><i></i><span>The boats</span></button><p>They have worked all day. This is what they do in the evening, and we recommend it.</p></li><li style="--x:58%;--y:77%"><button type="button"><i></i><span>The edge</span></button><p>The tide keeps its own hours, and tomorrow it will be here nearly an hour later. Breakfast can move. The sea will not.</p></li><li style="--x:72%;--y:92%"><button type="button"><i></i><span>The sand</span></button><p>Shoes are now a mistake.</p></li></ol></div></div>
+  <div class="lk-say" data-first="Move over the picture. There is no hurry here either."><p class="lk-name" aria-live="polite">Move over the picture. There is no hurry here either.</p><p class="lk-text"></p><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like some empty evenings in Zanzibar. We are">Ask for empty evenings</a></div>
+</section>
+<!-- LOOK_END -->
 
 <section class="zz-strip pr pr-dark">
   <div class="zz-strip__item"><span>The town</span><strong>Stone Town</strong></div>
@@ -759,5 +767,6 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 })();
 </script>
 <script src="assets/js/enkiama.js" defer></script>
+<script src="assets/js/place-look.js" defer></script>
 </body>
 </html>

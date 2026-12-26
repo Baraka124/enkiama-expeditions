@@ -108,7 +108,7 @@ test('every line on the place pages can be read against its ground', async ({ pa
     const bad = await page.evaluate(() => {
       const lum = c => { const m = c.match(/[\d.]+/g).map(Number), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return [.2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]), m[3] ?? 1]; }, out = [];
       for (const e of document.querySelectorAll('section *')) {
-        if (e.closest('.sm,.sm-after,.pl,.pl-intro,#ehOverlay,footer') || !e.getBoundingClientRect().width) continue;
+        if (e.closest('.sm,.ld,.sm-after,.pl,.pl-intro,#ehOverlay,footer') || !e.getBoundingClientRect().width) continue;
         const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join(''); if (!t) continue;
         let a = e, bg = null;
         while (a) { const c = getComputedStyle(a); if (c.backgroundImage !== 'none') break; const l = lum(c.backgroundColor); if (l[1] > .5) { bg = l[0]; break; } a = a.parentElement; }

@@ -273,6 +273,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <link rel="stylesheet" href="assets/css/place-day.css">
 <script src="assets/js/place-day.js" defer></script>
 <link rel="stylesheet" href="assets/css/place-rest.css">
+<link rel="stylesheet" href="assets/css/place-look.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -370,6 +371,13 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <p class="pl-lede">Everyone goes down into the crater. Few people look up. Around it are cold forest, two more craters you walk into, footprints more than three million years old, and people who live here with their cattle.</p>
   <div class="pl-note"><h2>One descent can be enough.</h2><p>With a second day, do not go down again. Walk Olmoti or Empakaai, visit Olduvai, or do nothing on the rim and watch the cloud come over.</p></div>
 </section>
+<!-- LOOK_START (scripts/build_looks.py) -->
+<section class="lk" aria-labelledby="lkTitle">
+  <div class="lk-head"><h2 id="lkTitle">Stop the car.</h2><p>If you only count animals here, you will miss it. This is a World Heritage landscape with animals in it, not the other way round. We would like you to stop, and wonder. Let the lion be an ornament: far away, half hidden by the grass, and not looking at you.</p></div>
+  <div class="lk-pan" tabindex="-1"><div class="lk-frame" style="--w:1500;--h:835"><img src="assets/images/worlds/craters.webp" srcset="assets/images/worlds/craters-1100.webp 1100w, assets/images/worlds/craters.webp 1500w" sizes="(max-width:860px) 170vw, 100vw" width="1500" height="835" alt="The floor of the Ngorongoro Crater with wildebeest resting, the crater wall behind them and cloud on the highlands" loading="lazy" decoding="async"><ol class="lk-points"><li style="--x:36%;--y:52%"><button type="button"><i></i><span>The wall</span></button><p>About six hundred metres, and it goes all the way round. You are inside a volcano that fell into itself more than two million years ago.</p></li><li style="--x:27%;--y:27%"><button type="button"><i></i><span>The weather</span></button><p>Cloud climbs the outside of the mountain and leans over the rim. That is why it is green and cold up there while the floor is gold.</p></li><li style="--x:65%;--y:38%"><button type="button"><i></i><span>The one behind</span></button><p>Another volcano. There are several, shoulder to shoulder, and two of their craters you can walk into.</p></li><li style="--x:57%;--y:62%"><button type="button"><i></i><span>The pale line</span></button><p>A soda lake. In the dry months most of it leaves, and this is what it leaves behind.</p></li><li style="--x:23%;--y:65.8%"><button type="button"><i></i><span>The dots</span></button><p>Every one is an animal. This is their real size here, and it is the picture almost nobody takes.</p></li><li style="--x:54%;--y:78%"><button type="button"><i></i><span>The ones in front</span></button><p>Everybody looks here first. They have been doing nothing for an hour, and doing it very well.</p></li></ol></div></div>
+  <div class="lk-say" data-first="Move over the picture. Take your time."><p class="lk-name" aria-live="polite">Move over the picture. Take your time.</p><p class="lk-text"></p><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like time to stop and look at Ngorongoro. We are">Ask for a day with time to look</a></div>
+</section>
+<!-- LOOK_END -->
 
 <section class="ng-strip pr pr-light">
   <div class="ng-strip__item"><span>Conservation area</span><strong>809,440 ha</strong></div>
@@ -570,5 +578,6 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 })();
 </script>
 <script src="assets/js/enkiama.js" defer></script>
+<script src="assets/js/place-look.js" defer></script>
 </body>
 </html>

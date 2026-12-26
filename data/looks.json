@@ -1,0 +1,47 @@
+{
+  "about": "Photographs you explore. x and y are per cent of the whole picture; say only what the picture really shows. scripts/build_looks.py writes them into the pages.",
+  "ngorongoro": {
+    "image": "assets/images/worlds/craters.webp", "w": 1500, "h": 835, "alt": "The floor of the Ngorongoro Crater with wildebeest resting, the crater wall behind them and cloud on the highlands",
+    "title": "Stop the car.",
+    "text": "If you only count animals here, you will miss it. This is a World Heritage landscape with animals in it, not the other way round. We would like you to stop, and wonder. Let the lion be an ornament: far away, half hidden by the grass, and not looking at you.",
+    "first": "Move over the picture. Take your time.",
+    "points": [
+      [36, 52, "The wall", "About six hundred metres, and it goes all the way round. You are inside a volcano that fell into itself more than two million years ago."],
+      [27, 27, "The weather", "Cloud climbs the outside of the mountain and leans over the rim. That is why it is green and cold up there while the floor is gold."],
+      [65, 38, "The one behind", "Another volcano. There are several, shoulder to shoulder, and two of their craters you can walk into."],
+      [57, 62, "The pale line", "A soda lake. In the dry months most of it leaves, and this is what it leaves behind."],
+      [23, 65.8, "The dots", "Every one is an animal. This is their real size here, and it is the picture almost nobody takes."],
+      [54, 78, "The ones in front", "Everybody looks here first. They have been doing nothing for an hour, and doing it very well."]
+    ],
+    "ask": "Ask for a day with time to look", "topic": "We would like time to stop and look at Ngorongoro. We are"
+  },
+  "tarangire": {
+    "image": "assets/images/places/tarangire.webp", "w": 2200, "h": 1469, "alt": "Elephants with calves in the shade of a large umbrella acacia on dry grass",
+    "title": "Look at the tree first.",
+    "text": "The elephants will wait. They are only here because of the tree, and the tree looks like that because of them. Once you see it, the whole park becomes one long conversation between the two.",
+    "first": "Move over the picture. Begin at the top.",
+    "points": [
+      [38, 17, "The roof", "An umbrella acacia. Flat on top to catch all the sun, with thorns for anyone who comes to eat it."],
+      [35, 70, "The shade", "At noon this is the most valuable thing for a long way in any direction. Notice that nobody is standing in the sun by choice."],
+      [36.5, 91, "The smallest one", "Kept on the inside. Elephants do this without discussing it."],
+      [18, 57, "The dead one", "Elephants strip bark and push trees over. They do not only live in this view. They have been editing it."],
+      [57, 84, "The one who has seen you", "Ears open means that she is thinking about it. We wait until she stops thinking about it."],
+      [93, 71, "The empty part", "Nothing there. Look again in ten minutes."]
+    ],
+    "ask": "Ask for a slow day here", "topic": "We would like a slow day in Tarangire. We are"
+  },
+  "zanzibar": {
+    "image": "assets/images/places/zanzibar.webp", "w": 2200, "h": 1650, "alt": "Boats at anchor on a calm sea as the sun goes down off Zanzibar",
+    "title": "Stay after the photograph.",
+    "text": "Most people leave when the sun touches the water. The good part is the half hour that follows, when the boats turn black and nobody needs anything from you.",
+    "first": "Move over the picture. There is no hurry here either.",
+    "points": [
+      [57, 51, "The sun", "So near the equator it falls almost straight down. You have a few minutes, so put the drink down first."],
+      [16.5, 59.5, "The man in the boat", "Nobody photographs him. He has the best seat."],
+      [63, 55.3, "The boats", "They have worked all day. This is what they do in the evening, and we recommend it."],
+      [58, 77, "The edge", "The tide keeps its own hours, and tomorrow it will be here nearly an hour later. Breakfast can move. The sea will not."],
+      [72, 92, "The sand", "Shoes are now a mistake."]
+    ],
+    "ask": "Ask for empty evenings", "topic": "We would like some empty evenings in Zanzibar. We are"
+  }
+}

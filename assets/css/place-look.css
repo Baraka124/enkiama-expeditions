@@ -1,0 +1,35 @@
+/* A photograph you explore: nothing is written on it. The words stand below, so they never cover the view. */
+.lk{background:#12211a;color:#f4eddf;padding:clamp(4rem,8vw,8rem) 0 0}
+.lk-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.4rem clamp(2rem,6vw,7rem);align-items:end;padding:0 clamp(1.35rem,4vw,4rem) clamp(2rem,4vw,3.6rem)}
+.lk-frame{position:relative;width:100%;aspect-ratio:var(--w)/var(--h);cursor:none;overflow:hidden}
+.lk-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* a quiet pool of light follows what you are looking at */
+.lk-frame::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),transparent 0,transparent 9%,rgba(10,18,14,.44) 27%)}
+.lk.on .lk-frame::after{opacity:1}
+.lk-points{list-style:none;margin:0;padding:0;position:absolute;inset:0;z-index:1}
+.lk-points li{position:absolute;left:var(--x);top:var(--y)}
+.lk-points p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lk-points button{position:absolute;left:-24px;top:-24px;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer}
+.lk-points span{color:#f4eddf;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lk-points i{position:absolute;inset:18px;border:2px solid #fffaf0;border-radius:50%;box-shadow:0 0 0 1px rgba(10,18,14,.55);transition:inset .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.lk-points .here i{inset:0}.lk.on .lk-points li:not(.here) i{opacity:.45}
+.lk-points button:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px;border-radius:50%}
+.lk-frame{cursor:crosshair}
+.lk-say{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) auto;gap:1rem clamp(1.6rem,4vw,4.5rem);align-items:start;padding:clamp(1.2rem,1.8vw,1.8rem) clamp(1.35rem,4vw,4rem);min-height:8.6rem;box-sizing:border-box;position:sticky;bottom:0;z-index:2;background:#12211a}
+.lk-pan{outline:0}
+@layer enk-premium{
+.lk h2{margin:0!important;max-width:9em!important;font:400 clamp(48px,7.4vw,128px)/.92 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.04em!important;color:#f4eddf!important;text-wrap:balance}
+.lk .lk-head p{margin:0!important;max-width:31em!important;font:400 clamp(19px,1.5vw,24px)/1.48 'Fraunces',serif!important;color:#f4eddf!important}
+.lk .lk-name{margin:0!important;max-width:none!important;font:400 clamp(30px,3.5vw,60px)/1.02 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.028em!important;color:#f4eddf!important;text-wrap:balance}
+.lk .lk-text{margin:.35rem 0 0!important;max-width:27em!important;font:400 clamp(20px,1.6vw,26px)/1.4 'Fraunces',serif!important;color:#f4eddf!important}
+}
+.lk .sm-ask{margin-top:.3rem}
+@media(max-width:1080px){.lk-say{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);min-height:11.5rem;gap:.7rem 2rem}.lk-say .lk-text{grid-column:2;grid-row:1/3}.lk-say .sm-ask{grid-column:1;justify-self:start}}
+@media(max-width:860px){.lk-say{grid-template-columns:minmax(0,1fr);min-height:15.5rem;gap:.5rem}.lk-say .lk-text{grid-column:1;grid-row:auto}}
+@media(max-width:860px){.lk-head{grid-template-columns:minmax(0,1fr)}
+  .lk-pan{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.lk-pan::-webkit-scrollbar{display:none}
+  .lk-frame{width:auto;height:min(58svh,30rem);min-width:100%}}
+@media(prefers-reduced-motion:reduce){.lk-frame::after,.lk-points i{transition:none}}
+@media print{.lk-frame::after{display:none}}
+/* the page clips sideways; `clip` does that without stopping the words from staying in view */
+main:has(.lk),body:has(.lk){overflow:clip!important}
