@@ -27,6 +27,7 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     const menu = page.locator('#ehOverlay');
     expect(await menu.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
     await expect(menu.locator('a[href="serengeti.html"]')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#ehClose')).toBeFocused(); // the menu has settled
     const last = menu.locator('.mn-rest a').last();
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport();
