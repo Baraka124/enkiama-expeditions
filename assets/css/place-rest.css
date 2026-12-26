@@ -55,4 +55,6 @@ main>.pr:is([class*=-strip],[class*=-explore],[class*=-links]){padding-inline:0!
 #kmRoutePanel .km-route__summary{font-size:clamp(21px,1.7vw,26px)!important;line-height:1.35!important;font-weight:400!important}
 .km-operations>p,.km-operations>div>p:last-child,.km-operations [class*=note]{grid-column:1/-1!important;max-width:40em!important}
 .km-intro :is([class*=note],[class*=source],small){font-size:16px!important;color:inherit!important;opacity:.86!important}
+#kmRoutePanel h3{font-size:clamp(42px,4.2vw,64px)!important;line-height:1!important}
+.km-intro__left::after{font-size:16px!important;line-height:1.5!important;color:rgba(251,243,226,.86)!important;max-width:34em!important}
 }
