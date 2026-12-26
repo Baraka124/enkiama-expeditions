@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_HTML = {
     "admin.html",
+    "reflections.html",  # moved to barua.html
     "desk.html",  # the short address of admin.html
 }
 REQUIRED_META_EXEMPT = {
@@ -28,7 +29,6 @@ EXPOSED_NUMBER = re.compile(r"659[\s.-]?447[\s.-]?627")
 # These are intentionally self-contained story / client dossier surfaces with
 # their own navigation grammar rather than the shared public-site shell.
 SHARED_CHROME_EXEMPT = {
-    "barua.html",
     "experience-view.html",
     "journey.html",
     "kilimanjaro-route.html",
@@ -77,12 +77,11 @@ REQUIRED_DESIGN_MARKERS = {
     "compose.html": ('id="tcLetter"', 'assets/js/trip-engine.js'),
     "privacy.html": ('class="hs', 'assets/css/house.css'),
     "terms.html": ('class="hs', 'assets/css/house.css'),
-    "barua.html": ('id="phase8-barua"',),
+    "barua.html": ('class="hs"', 'id="bForm"'),
     "404.html": ('class="hs', 'assets/css/house.css'),
 
     # Phase 15 — previously untouched public surfaces.
     "stories.html": ('class="hs"', 'assets/css/house.css'),
-    "reflections.html": ('class="hs"', 'noindex'),
     "practical.html": ('class="hs', 'assets/css/house.css'),
     "faq.html": ('class="hs', 'assets/css/house.css'),
     "trip.html": ('class="hs', 'assets/css/house.css'),

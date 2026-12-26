@@ -13,7 +13,7 @@
     if(w) try{w.opener=null;}catch(e){}
   }
   try{window.EnkiamaDesk=!!localStorage.getItem('sb-trhwjbavwiiqujcsjppo-auth-token');}catch(e){}
-  var KEY='enkiama.talk',box,form,last,context=null,ask=null,kept={};
+  var KEY='enkiama.talk',box,form,last,look,context=null,ask=null,kept={};
   try{kept=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{};}catch(e){}
   function $(q){return box.querySelector(q);}
   var ASK={
@@ -48,6 +48,7 @@
     $('.tk-help button').addEventListener('click',function(){var t=$('#tkMsg');t.value=trail();$('.tk-help').hidden=true;keep();t.focus();t.setSelectionRange(t.value.length,t.value.length);});
     $('#tkMsg').value=kept.msg||'';$('#tkTo').value=kept.to||'';$('#tkName').value=kept.name||'';
     if(kept.how) form.elements.tkHow.value=kept.how;
+    look=hand($('#tkMsg'),LINES.slice(0,2));
     how();
     form.addEventListener('input',function(e){
       if(e.target.name==='tkHow'){how();$('#tkTo').value='';}
@@ -87,6 +88,7 @@
     form.hidden=false;$('.tk-top').hidden=false;$('.tk-now').hidden=false;$('.tk-done').hidden=true;$('#tkErr').textContent='';
     if(topic&&!$('#tkMsg').value.trim()) $('#tkMsg').value=topic+' ';
     var now=$('#tkMsg').value.trim(),own=trail();$('.tk-help').hidden=!(own&&(!now||topic&&now===topic.trim()&&!/\d{4}:/.test(topic)));
+    look();if(!$('.tk-help').hidden)$('.st-line').hidden=true;
     context=drawn();
     $('.tk-with').hidden=!context;if(context) $('.tk-with span').textContent=context.label;
     if(window.Enkiama&&window.Enkiama.honeypot) window.Enkiama.honeypot(form);
@@ -155,6 +157,17 @@
   }
   function each(q,f){[].forEach.call(document.querySelectorAll(q),f);}
   each('.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.end-go,.tj-button[data-talk]',function(b){dress(b,b.hasAttribute('data-talk')?'write':'go');});
+  each('#lfSend,#scSend,#bSend',function(b){dress(b,'write');});
+  /* the first line is the hard one: a few to begin with, gone as soon as there are words */
+  function hand(area,L){
+    if(!area||area.nextElementSibling&&area.nextElementSibling.className==='st-line')return;
+    var p=document.createElement('div');p.className='st-line';p.setAttribute('role','group');p.setAttribute('aria-label',T('Some first lines'));
+    L.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){area.value=t.replace(/\u2026$/,'')+' ';area.dispatchEvent(new Event('input',{bubbles:true}));area.focus();area.setSelectionRange(area.value.length,area.value.length);});p.appendChild(b);});
+    function look(){p.hidden=!!area.value.trim();}
+    p.hidden=false;area.insertAdjacentElement('afterend',p);area.addEventListener('input',look);look();return look;
+  }
+  var LINES=[T('There are two of us, and we have never been\u2026'),T('It is for a birthday that ends in zero\u2026'),T('My family does not all walk at the same speed\u2026')];
+  hand(document.getElementById('lfMsg'),LINES);
   each('.hk-go,.yr-draw,.mn-begin',function(b){dress(b,'go');});
   /* when a planner has answered, the answer can be sent as it stands */
   each('[id$="Result"]',function(box){

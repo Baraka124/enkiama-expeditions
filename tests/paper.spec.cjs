@@ -15,7 +15,7 @@ test('the front page is set from what the reader chooses, and goes to Enkiama in
   await expect(page.locator('.gz-head')).toHaveText('Four leave for Tanzania.');
   await expect(page.locator('.gz-for')).toHaveText('One copy, for Amina');
   await expect(page.locator('.gz-moon h4')).toHaveText('No moon on Monday 2 August.');
-  await expect(page.locator('.gz-plan li')).toContainText(['Moshi those who climb', 'Kilimanjaro', 'Moshi those who do not', 'Arusha those who do not', 'Arusha', 'Mto wa Mbu', 'Central Serengeti', 'Northern Serengeti', 'Selela', 'Above Lake Manyara', 'Stone Town', 'The north coast of Zanzibar']);
+  await expect(page.locator('.gz-plan li')).toContainText(['Moshi those who climb', 'Kilimanjaro', 'Moshi those who do not', 'Arusha those who do not', 'Arusha', 'Mto wa Mbu', 'Central Serengeti', 'Northern Serengeti', 'The Maasai valley', 'Above Lake Manyara', 'Stone Town', 'The north coast of Zanzibar']);
   await change(page, { nights: 9 });
   await expect(page.locator('.gz-note')).toContainText('To fit, we left out');
   await change(page, { parks: 'herds', back: 'natron' });
@@ -47,7 +47,7 @@ test('the paper fits every screen', async ({ page }) => {
 });
 
 test('no invented voices or empty frames on the pages about us', async ({ page }) => {
-  for (const p of ['why', 'how', 'family', 'partners', 'stories', 'notes', 'reflections']) {
+  for (const p of ['why', 'how', 'family', 'partners', 'stories', 'notes']) {
     await page.goto(`/${p}.html`);
     const t = await page.locator('main').innerText();
     expect(t, p).not.toMatch(/2024|Marina|Blanca|Patricia|Casilda|\[ /);

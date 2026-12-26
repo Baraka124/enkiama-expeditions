@@ -83,7 +83,7 @@
       document.getElementById('scThanks').classList.add('show');
       window.scrollTo({top: document.querySelector('.sc-wrap').offsetTop - 120, behavior:'smooth'});
     }).catch(function(){
-      send.disabled=false; send.textContent='Send to Enkiama';
+      send.disabled=false; send.textContent='Send the letter';
       var subject='Journeys seeking companions'+(payload.name?' \u2014 '+payload.name:'');
       var body=(payload.name||'Someone')+' is planning a journey and would like company.\n\n'
         +'Reach them at: '+(payload.contact||'(not given)')+'\n\n'

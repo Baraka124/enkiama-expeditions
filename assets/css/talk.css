@@ -107,3 +107,5 @@ html.tk-open{overflow:hidden}
 .eh-lang:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
 @media(max-width:760px){.eh-bar.has-talk .eh-lang{display:none}.eh-bar.has-talk .eh-lang+.eh-talk{margin-left:auto!important}}
 @media print{.eh-lang{display:none}}
+.tk .st-line{margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:0 1.2rem}.tk .st-line button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:italic 400 17px/1.25 'Fraunces',serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}
+.tk .st-line[hidden]{display:none}

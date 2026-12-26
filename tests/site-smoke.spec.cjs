@@ -30,7 +30,6 @@ const allPages = [
   'practical.html',
   'faq.html',
   'stories.html',
-  'reflections.html',
   'notes.html',
 
   // conversion / product interfaces
@@ -339,7 +338,7 @@ for (const viewport of viewports) {
           expect(beginState.contactName, 'Contact field should be serializable').toBe('contact');
           expect(beginState.messageName, 'Message field should be serializable').toBe('message');
           expect(beginState.sendType, 'Begin action should submit the form semantically').toBe('submit');
-          expect(beginState.sendText, 'Public send action should remain Enkiama-branded').toContain('Send to Enkiama');
+          expect(beginState.sendText, 'Public send action should remain Enkiama-branded').toContain('Send the letter');
           expect(beginState.bodyText, 'Public conversion UI must not expose a personal-name fallback').not.toContain('Send to Baraka');
           expect(beginState.hasRedundantStatement, 'Begin should not repeat the same post-form conversation statement').toBe(false);
 

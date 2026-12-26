@@ -1783,16 +1783,17 @@ body[data-page="home"] .lp-welcome-photo img{
 <section class="hk" id="home">
   <img class="hk-sky" src="assets/images/hero-kilimanjaro-sky.webp" width="900" height="1190" alt="" decoding="async">
   <div class="hk-dusk"></div>
+  <div class="hk-stars" aria-hidden="true"></div>
   <div class="hk-glow"></div>
   <img class="hk-rock" src="assets/images/hero-kilimanjaro-2000.webp" srcset="assets/images/hero-kilimanjaro-1200.webp 1200w, assets/images/hero-kilimanjaro-2000.webp 2000w" sizes="(max-width:860px) 200vw, 100vw" width="2000" height="1575" alt="The snow summit of Kilimanjaro above a band of cloud at first light" fetchpriority="high" decoding="async">
   <div class="hk-ground"></div>
   <h1 class="hk-word" aria-label="Tanzania already knows how to receive you."><span>Tanzania</span></h1>
   <div class="hk-foot">
     <p class="hk-h hk-line" aria-hidden="true">already knows how to receive you.</p>
-    <form class="hk-letter" id="hkLetter" action="compose.html" aria-label="Start your journey">
+    <div class="hk-side"><p class="hk-now" id="hkNow" hidden></p><form class="hk-letter" id="hkLetter" action="compose.html" aria-label="Start your journey">
       <p>We are coming for <span class="hk-hold"><span class="hk-pick"><span>the wildlife</span><select id="hkPull" aria-label="What draws you"><option value="1" selected>the wildlife</option><option value="0">space and quiet</option><option value="2">the people</option><option value="3">a bit of everything</option></select></span>.</span> We have <span class="hk-hold"><span class="hk-pick"><span>two weeks</span><select id="hkTime" aria-label="How long"><option value="0">a week</option><option value="1">ten days</option><option value="2" selected>two weeks</option></select></span> in <span class="hk-pick"><span>September</span><select id="hkMonth" aria-label="Which month"><option value="0">any month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9" selected>September</option><option value="a">October</option><option value="b">November</option><option value="c">December</option></select></span>.</span></p>
       <div class="hk-acts"><button class="hk-go" type="submit">Draw our journey</button><a class="hk-alt" href="begin.html" data-talk>Or write to us</a></div>
-    </form>
+    </form></div>
   </div>
 </section>
 
@@ -1807,6 +1808,7 @@ body[data-page="home"] .lp-welcome-photo img{
 <section class="gz" id="paper" aria-labelledby="gzTitle">
   <div class="gz-side">
     <h2 id="gzTitle">Read about your journey before you take it.</h2>
+    <p class="gz-ex">This edition is an example. Change anything on it, and it becomes yours.</p>
     <form autocomplete="off">
       <p class="gz-line">We are <span class="gz-pick"><span></span><select name="people" id="gzPeople" aria-label="How many of you"><option value="1">one person</option><option value="2">two people</option><option value="3">three people</option><option value="4">four people</option><option value="5" selected>five people</option><option value="6">six people</option><option value="7">seven people</option><option value="8">eight people</option></select></span>. We land on <span class="gz-pick gz-day"><span></span><input type="date" name="when" id="gzWhen" aria-label="The day you land"></span> <span class="gz-pick"><span></span><select name="arr" id="gzArr" aria-label="What time you land"><option value="am" selected>in the morning</option><option value="pm">in the evening</option></select></span> and we have <span class="gz-pick"><span></span><select name="nights" id="gzNights" aria-label="How many nights"><option value="5">five nights</option><option value="6">six nights</option><option value="7">seven nights</option><option value="8">eight nights</option><option value="9">nine nights</option><option value="10">ten nights</option><option value="11">eleven nights</option><option value="12">twelve nights</option><option value="13">thirteen nights</option><option value="14">fourteen nights</option><option value="15">fifteen nights</option><option value="16">sixteen nights</option><option value="17" selected>seventeen nights</option><option value="18">eighteen nights</option><option value="19">nineteen nights</option><option value="20">twenty nights</option><option value="21">twenty-one nights</option><option value="22">twenty-two nights</option><option value="23">twenty-three nights</option><option value="24">twenty-four nights</option></select></span>.</p>
       <fieldset class="gz-row gz-r-trips"><legend>The first days, between Moshi and Arusha</legend><div class="gz-opts"><label><input type="checkbox" name="trip" value="coffee" checked><span><b>Coffee and a waterfall</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 1 74 0 90 9C103 18 97 33 72 37C46 41 9 39 4 25C0 12 22 3 58 3"/></svg></span></label><label><input type="checkbox" name="trip" value="springs" checked><span><b>A warm spring</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 1 74 0 90 9C103 18 97 33 72 37C46 41 9 39 4 25C0 12 22 3 58 3"/></svg></span></label><label><input type="checkbox" name="trip" value="chala"><span><b>A lake in a crater</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 1 74 0 90 9C103 18 97 33 72 37C46 41 9 39 4 25C0 12 22 3 58 3"/></svg></span></label><label><input type="checkbox" name="trip" value="duluti"><span><b>A forest walk</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 1 74 0 90 9C103 18 97 33 72 37C46 41 9 39 4 25C0 12 22 3 58 3"/></svg></span></label><label><input type="checkbox" name="trip" value="giraffes"><span><b>First giraffes</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 1 74 0 90 9C103 18 97 33 72 37C46 41 9 39 4 25C0 12 22 3 58 3"/></svg></span></label><label><input type="checkbox" name="trip" value="city" checked><span><b>Arusha and its market</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 1 74 0 90 9C103 18 97 33 72 37C46 41 9 39 4 25C0 12 22 3 58 3"/></svg></span></label></div><p class="gz-hint" id="gzHint"></p></fieldset>
@@ -1822,9 +1824,9 @@ body[data-page="home"] .lp-welcome-photo img{
     <p class="gz-say" role="status"></p>
   </div>
   <article class="gz-page" aria-label="Your front page">
-    <header class="gz-mast"><p class="gz-ears"><span>Tomorrow’s news, today</span><b>Enkiama Expeditions</b><span class="gz-early"></span></p><strong lang="sw" title="Newspaper, in Swahili">Gazeti</strong><p class="gz-folio"><span class="gz-for">One copy, for you</span><span class="gz-date"></span><span class="gz-n"></span></p></header>
+    <header class="gz-mast"><p class="gz-ears"><span class="gz-kind">An example edition</span><b>Enkiama Expeditions</b><span class="gz-early"></span></p><strong lang="sw" title="Newspaper, in Swahili">Gazeti</strong><p class="gz-folio"><span class="gz-for">One copy, for you</span><span class="gz-date"></span><span class="gz-n"></span></p></header>
     <div class="gz-lead"><h3 class="gz-head">Your journey, in print.</h3><p class="gz-deck">Turn on JavaScript to have it set for you.</p></div>
-    <figure class="gz-fig"><div class="gz-map"><svg viewBox="0 0 1000 240" preserveAspectRatio="none" role="img"></svg></div><figcaption>One line for each of you, at the height of each night’s bed.</figcaption></figure>
+    <figure class="gz-fig"><div class="gz-map"><svg viewBox="0 0 1000 240" preserveAspectRatio="none" role="img"></svg><i class="gz-at" aria-hidden="true"></i><input type="range" class="gz-walk" min="1" max="17" value="1" aria-label="Walk along the journey, night by night"></div><figcaption class="gz-night">One line for each of you, at the height of each night’s bed. Move along it.</figcaption></figure>
     <div class="gz-spread"><figure class="gz-film"><button type="button" aria-label="Pause or play the picture"><video muted loop playsinline preload="none" width="1024" height="576" poster="assets/images/elephants-walking.webp" data-src="assets/video/elephants-walking.mp4" aria-hidden="true"></video></button><figcaption>Filmed by one of our travellers. Hold the picture and the ink gives way.</figcaption></figure><div class="gz-cols"><p class="gz-a"></p><p class="gz-b"></p><p class="gz-c"></p></div></div>
     <section class="gz-plan"><h4>Where you sleep</h4><ol></ol></section>
     <div class="gz-small"><div class="gz-sun"><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M4 46H116" class="k"/><path class="arc"/><circle r="6" class="ink"/></svg><h4></h4><p></p></div><div class="gz-moon"><svg viewBox="0 0 120 56" aria-hidden="true"><circle cx="30" cy="28" r="24" class="ink"/><path class="lit"/><text x="62" y="32"></text></svg><h4></h4><p></p></div><div class="gz-herd"><svg viewBox="0 0 120 56" aria-hidden="true"><g></g><text x="118" y="12" text-anchor="end">north</text><text x="118" y="54" text-anchor="end">south</text></svg><h4></h4><p></p></div><div class="gz-rain"><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M2 54H118" class="k"/></svg><h4></h4><p></p></div></div>
@@ -1964,36 +1966,31 @@ body[data-page="home"] .lp-welcome-photo img{
     <a class="ef-logo" href="index.html" aria-label="Enkiama, home"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" width="160" height="46" loading="lazy"></a>
     <a class="ef-write" href="begin.html" data-talk>Write to us</a>
   </div>
-  <nav class="ef-index" aria-label="All pages">
-    <div class="ef-row">
-      <h2>Where you could go</h2>
-      <p><a href="tanzania.html">The whole country</a> <a href="parks.html">Which park for you</a> <a href="experience-view.html">Tanzania in eight scenes</a> <a href="album.html">The album</a></p>
-    </div>
-    <div class="ef-row ef-sub"><h3>North</h3><p><a href="kilimanjaro.html">Kilimanjaro</a> <a href="arusha.html">Arusha</a> <a href="tarangire.html">Tarangire</a> <a href="manyara.html">Lake Manyara</a> <a href="ngorongoro.html">Ngorongoro</a> <a href="great-rift.html">The Great Rift</a> <a href="serengeti.html">Serengeti</a></p></div>
-    <div class="ef-row ef-sub"><h3>South and west</h3><p><a href="ruaha.html">Ruaha</a> <a href="nyerere.html">Nyerere</a> <a href="mahale.html">Mahale</a></p></div>
-    <div class="ef-row ef-sub"><h3>Coast</h3><p><a href="zanzibar.html">Zanzibar</a> <a href="stonetown.html">Stone Town</a></p></div>
-    <div class="ef-row">
-      <h2>Climbing Kilimanjaro</h2>
-      <p><a href="kilimanjaro.html">The mountain</a> <a href="kilimanjaro-nights.html">Night by night</a> <a href="kilimanjaro-ready.html">Getting ready</a> <a href="kilimanjaro-park.html">Without the summit</a></p>
-    </div>
-    <div class="ef-row">
-      <h2>Travelling together</h2>
-      <p><a href="together.html">Four ways to share it</a> <a href="summer.html">Summer with the founder</a> <a href="climb-together.html">One mountain, one group</a> <a href="your-group.html">Your own group</a> <a href="companions.html">Open journeys</a></p>
-    </div>
-    <div class="ef-row">
-      <h2>How you could spend the days</h2>
-      <p><a href="journeys.html">Four ways to travel</a> <a href="stories.html">Journeys that happened</a> <a href="compose.html">Draw your own</a> <a href="companions.html">Coming alone</a></p>
-    </div>
-    <div class="ef-row">
-      <h2>Who you would travel with</h2>
-      <p><a href="why.html">Why Enkiama</a> <a href="family.html">The family</a> <a href="how.html">How we work</a> <a href="partners.html">Where you sleep</a> <a href="society-and-culture.html">People live here</a> <a href="foundation.html">The Mereu Foundation</a> <a href="notes.html">Field notes</a></p>
-    </div>
-    <div class="ef-row">
-      <h2>Before you leave</h2>
-      <p><a href="practical.html">Papers, health, packing</a> <a href="faq.html">Questions</a> <a href="terms.html">How booking works</a> <a href="privacy.html">Privacy</a> <a href="photographs.html">Photographs</a></p>
-    </div>
+  <nav class="ef-down" aria-label="Places, from the mountain to the sea">
+    <svg viewBox="0 0 1200 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60.0C30,48.0 38,18.0 50,14.0C92,14 108,60 150,60C192,60 208,73.5 250,73.5C292,73.5 308,75.3 350,75.3C392,75.3 408,81.3 450,81.3C492,81.3 508,83.4 550,83.4C592,83.4 608,84.2 650,84.2C692,84.2 708,88.4 750,88.4C792,88.4 808,92.5 850,92.5C892,92.5 908,109.7 950,109.7C992,109.7 1008,116.7 1050,116.7C1092,116.7 1108,118 1150,118L1200,118.0"/></svg>
+    <ul>
+      <li style="--n:0.111"><a href="kilimanjaro.html">Kilimanjaro</a><span>5,895 m</span></li>
+      <li style="--n:0.476"><a href="ngorongoro.html">Ngorongoro</a><span>2,300 m</span></li>
+      <li style="--n:0.583"><a href="serengeti.html">Serengeti</a><span>1,500 m</span></li>
+      <li style="--n:0.598"><a href="arusha.html">Arusha</a><span>1,400 m</span></li>
+      <li style="--n:0.645"><a href="tarangire.html">Tarangire</a><span>1,100 m</span></li>
+      <li style="--n:0.662"><a href="ruaha.html">Ruaha</a><span>1,000 m</span></li>
+      <li style="--n:0.668"><a href="manyara.html">Lake Manyara</a><span>960 m</span></li>
+      <li style="--n:0.702"><a href="mahale.html">Mahale</a><span>775 m</span></li>
+      <li style="--n:0.734"><a href="great-rift.html">The Great Rift</a><span>610 m</span></li>
+      <li style="--n:0.871"><a href="nyerere.html">Nyerere</a><span>100 m</span></li>
+      <li style="--n:0.926"><a href="stonetown.html">Stone Town</a><span>0 m</span></li>
+      <li style="--n:0.937"><a href="zanzibar.html">Zanzibar</a><span>0 m</span></li>
+    </ul>
   </nav>
-  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a></p>
+  <nav class="ef-cols" aria-label="All pages">
+    <div><h2>Decide</h2><ul><li><a href="tanzania.html">The whole country</a></li><li><a href="parks.html">Which park for you</a></li><li><a href="journeys.html">Four ways to travel</a></li><li><a href="compose.html">Draw your own</a></li><li><a href="experience-view.html">Tanzania in eight scenes</a></li><li><a href="album.html">The album</a></li></ul></div>
+    <div><h2>Climb</h2><ul><li><a href="kilimanjaro-nights.html">Night by night</a></li><li><a href="kilimanjaro-ready.html">Getting ready</a></li><li><a href="kilimanjaro-park.html">Without the summit</a></li><li><a href="climb-together.html">Climb with others</a></li></ul></div>
+    <div><h2>Come together</h2><ul><li><a href="together.html">Four ways to share it</a></li><li><a href="summer.html">Summer with the founder</a></li><li><a href="your-group.html">Bring your own group</a></li><li><a href="companions.html">Journeys with a free place</a></li></ul></div>
+    <div><h2>Know us</h2><ul><li><a href="why.html">Why Enkiama</a></li><li><a href="family.html">The family</a></li><li><a href="how.html">How we work</a></li><li><a href="stories.html">Journeys that happened</a></li><li><a href="partners.html">Where you sleep</a></li><li><a href="foundation.html">The Mereu Foundation</a></li></ul></div>
+    <div><h2>Before you leave</h2><ul><li><a href="practical.html">Papers, health, packing</a></li><li><a href="faq.html">Questions</a></li><li><a href="terms.html">How booking works</a></li><li><a href="society-and-culture.html">People live here</a></li><li><a href="notes.html">Things we checked</a></li><li><a href="barua.html">When you are back</a></li></ul></div>
+  </nav>
+  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span><a href="privacy.html">Privacy</a><a href="photographs.html">Photographs</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a></span></p>
 </footer>
 
 <script>
@@ -2190,6 +2187,7 @@ body[data-page="home"] .lp-welcome-photo img{
 <script src="assets/js/enkiama.js" defer></script>
 <script src="assets/js/route-line.js" defer></script>
 <script src="assets/js/home-chapters.js" defer></script>
+<script src="assets/js/home-now.js" defer></script>
 <script src="assets/js/home-play.js" defer></script>
 <script src="assets/js/paper-plan.js" defer></script>
 <script src="assets/js/paper.js" defer></script>

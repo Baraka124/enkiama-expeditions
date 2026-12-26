@@ -8,7 +8,7 @@
    "featured": true,
    "title": "Cinco viajeros, y un lago que nadie esperaba",
    "party_label": "5 viajeros, 13 noches",
-   "summary": "Cinco amigos de Baraka, de distintas edades, que querían animales pero también hablar entre ellos. Empezaron al pie del Kilimanjaro, cruzaron los parques, durmieron en su aldea y siguieron hasta el lago Natron.",
+   "summary": "Cinco amigos de Baraka, de distintas edades, que querían animales pero también hablar entre ellos. Empezaron al pie del Kilimanjaro, cruzaron los parques y terminaron en el lago Natron, con una invitación por el camino.",
    "match_profile": {
     "pull": [
      "all",
@@ -117,8 +117,8 @@
      "stop": 4,
      "day_label": "Una invitación",
      "place": "Selela",
-     "title": "Durmieron en la aldea",
-     "narrative": "Selela es la aldea de Baraka, bajo la pared del Rift. Los cinco eran amigos suyos, así que no fue una visita. Estaban invitados, hubo fiesta y se quedaron a dormir.",
+     "title": "No estaba en ningún programa",
+     "narrative": "Selela es una aldea de camino al lago Natron, y es la de Baraka. Los cinco eran amigos suyos, así que los invitaron a pasar la noche, y hubo fiesta. Esto no lo vendemos. Si vas a Natron, a veces ocurre.",
      "fact": "El ganado sigue siendo el centro de la vida masái. Preguntar a alguien cuántas vacas tiene es preguntarle cuánto tiene en el banco. Así que no preguntamos.",
      "photos": []
     },

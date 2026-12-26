@@ -112,7 +112,7 @@
     if(p.stops[p.stops.length-1].id!=='last')tag(T('The sea'),p.endAt,p.total-p.endAt);
   }
   /* where you sleep: the name of the place, and one line about why */
-  var NAME={moshi:T('Moshi'),mountain:T('Kilimanjaro').replace(/^el /,''),arusha:T('Arusha'),karatu:T('Karatu, by the crater'),mto:T('Mto wa Mbu'),central:T('Central Serengeti'),south:T('Southern Serengeti'),west:T('Western Serengeti'),north:T('Northern Serengeti'),natron:T('Lake Natron'),selela:T('Selela'),escarp:T('Above Lake Manyara'),town:T('Stone Town'),coast:T('The north coast of Zanzibar'),last:T('Arusha again')};
+  var NAME={moshi:T('Moshi'),mountain:T('Kilimanjaro').replace(/^el /,''),arusha:T('Arusha'),karatu:T('Karatu, by the crater'),mto:T('Mto wa Mbu'),central:T('Central Serengeti'),south:T('Southern Serengeti'),west:T('Western Serengeti'),north:T('Northern Serengeti'),natron:T('Lake Natron'),selela:T('The Maasai valley'),escarp:T('Above Lake Manyara'),town:T('Stone Town'),coast:T('The north coast of Zanzibar'),last:T('Arusha again')};
   var OUT={coffee:T('coffee and the waterfall at Materuni'),springs:T('the warm springs at Kikuletwa'),chala:T('Lake Chala, inside its crater'),duluti:T('the forest around Lake Duluti'),giraffes:T('giraffes in Arusha National Park'),city:T('Arusha and its market')};
   function list(a){a=a.map(function(k){return OUT[k];});var z=a.pop();return a.length?a.join(', ')+T(' and ')+z:z||'';}
   function line(s,v){
@@ -131,7 +131,7 @@
     if(s.id==='west')t=T('The Grumeti river, where the herds stop to think.');
     if(s.id==='south')t=T('The crater at first light, then the short grass where the calves are born.');
     if(s.id==='natron')t=T('Out by Klein’s Gate and down through Loliondo. The lowest bed on the mainland, and the hottest.');
-    if(s.id==='selela')t=s.after?T('Past Ol Doinyo Lengai to a Maasai village. One evening, one fire, nothing staged.'):T('A Maasai village in the valley. One evening, one fire, nothing staged.');
+    if(s.id==='selela')t=s.after?T('Past Ol Doinyo Lengai and down the valley. One evening, one fire, nothing staged.'):T('Under the wall of the Rift, among people who live here. One evening, one fire.');
     if(s.id==='escarp')t=T('The lake below, and a light day on purpose.');
     if(s.id==='town')t=T('A small plane over the water. The old town first, so that the beach is not a shock.');
     if(s.id==='coast')t=T('Sand, warm water, and no plan.');
@@ -223,7 +223,7 @@
     ['.gz-a','.gz-b','.gz-c'].forEach(function(q,i){put(q,w.cols[i]);});
     ['moon','sun','herd','rain'].forEach(function(k){put('.gz-'+k+' h4',w[k][0]);put('.gz-'+k+' p',w[k][1]);});
     put('.gz-fix p',w.fix);svg.setAttribute('aria-label',w.map);
-    names(p);table(v,p,ES?ES.span:span);go(shape(v,p));
+    names(p);var wk=$('.gz-walk');wk.max=p.total;if(map.classList.contains('on'))wk.dispatchEvent(new Event('input'));table(v,p,ES?ES.span:span);go(shape(v,p));
     $('.gz-send').setAttribute('data-talk-topic',w.msg);
     var say=$('.gz-say');clearTimeout(print.t);print.t=setTimeout(function(){say.textContent=w.said+w.head;},900);
   }
@@ -238,6 +238,29 @@
   var iso=function(t){return dt(t).toISOString().slice(0,10);};
   form.elements.when.value=iso(first);form.elements.when.min=iso(Date.now());
   form.elements.when.addEventListener('click',function(){try{this.showPicker();}catch(e){}});
+  /* an example until somebody touches it */
+  form.addEventListener('input',function(){if(root.classList.contains('gz-own'))return;root.classList.add('gz-own');put('.gz-ex',T('This edition is yours. Nobody else has it.'));put('.gz-kind',T('Tomorrow\u2019s news, today'));});
+  /* walk along the lines: which night, who sleeps where, and how high */
+  var walk=$('.gz-walk'),at=$('.gz-at'),tell=$('.gz-night');
+  function step(){
+    var p=names.p,v=read(),n=+walk.value-1,seen=[],x=(6+(n+.5)/p.total*988)/10;
+    at.style.left=x+'%';map.classList.add('on');
+    [[true,p.up],[false,p.rest]].forEach(function(g){
+      if(!g[1])return;
+      var s=p.stops.filter(function(q){return (!q.who||(q.who==='up')===g[0])&&n>=q.at&&n<q.at+q.n;})[0];
+      if(!s||(!g[0]&&p.late&&p.up&&n<p.stops.filter(function(q){return q.late;})[0].at))return;
+      var h=s.id==='mountain'?CAMP[n-s.at]:BED[s.id],same=seen.filter(function(q){return q.id===s.id;})[0];
+      if(same)same.c+=g[1];else seen.push({id:s.id,c:g[1],h:h});
+    });
+    var one=v.people===1;
+    tell.textContent=T('Night {n}, {d}.',{n:n+1,d:(ES?ES.day(dt(v.t+n*D)):long(dt(v.t+n*D)))})+' '+seen.map(function(q){
+      var o={n:q.c,p:NAME[q.id],h:ES?String(q.h).replace(/(\d)(\d{3})$/,'$1.$2'):q.h.toLocaleString('en')};
+      return one?T('You: {p}, {h} m.',o):q.c===v.people?T('All of you: {p}, {h} m.',o):T('{n} of you: {p}, {h} m.',o);
+    }).join(' ');
+    walk.setAttribute('aria-valuetext',tell.textContent);
+  }
+  walk.addEventListener('input',function(e){e.stopPropagation();step();});
+  map.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=walk.getBoundingClientRect(),n=Math.max(1,Math.min(+walk.max,Math.ceil((e.clientX-r.left)/r.width*walk.max)));if(+walk.value!==n||!map.classList.contains('on')){walk.value=n;step();}});
   form.addEventListener('input',print);form.addEventListener('submit',function(e){e.preventDefault();});
   $('.gz-print').addEventListener('click',function(){document.documentElement.classList.add('gz-printing');window.print();});
   addEventListener('afterprint',function(){document.documentElement.classList.remove('gz-printing');});

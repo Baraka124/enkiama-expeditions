@@ -45,6 +45,10 @@
 .gz-fig path{transition:opacity .4s}
 .gz-map span{position:absolute;bottom:0;transform:translateX(-50%);white-space:nowrap;font:400 16px/1.3 'Instrument Sans',sans-serif}.gz-map span.top{bottom:auto;top:-1.35rem}
 .gz-fig figcaption{margin-top:.8rem;padding-top:.5rem;border-top:1px solid rgba(23,21,15,.4);font:400 15px/1.4 'Instrument Sans',sans-serif}
+.gz-ex{margin:1.2rem 0 0;max-width:24em;font:400 clamp(18px,1.35vw,21px)/1.45 'Instrument Sans',sans-serif}.gz-ex+form .gz-line{margin-top:1.3rem}
+.gz-walk{position:absolute;inset:0 0 1.7rem;width:100%;height:calc(100% - 1.7rem);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.gz-at{position:absolute;top:0;bottom:1.7rem;width:1px;background:#17150f;opacity:0;pointer-events:none;transition:left .18s ease-out}.gz-map.on .gz-at{opacity:1}.gz-map:has(.gz-walk:focus-visible){outline:2px solid #0f1712;outline-offset:4px}
+.gz-fig .gz-night{min-height:3.2em;font-size:17px}
 /* the story */
 .gz-spread{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--g);align-items:start}
 .gz-cols p{margin:0;orphans:2;widows:2}.gz-cols p+p{text-indent:1.3em}
@@ -90,7 +94,8 @@
   .gz-foot>div+div{border-left:0;margin-left:0;padding:1.2rem 0 0;border-top:1px solid rgba(23,21,15,.3)}
   .gz-map svg{height:52cqw}.gz-small svg text{font-size:19px}
 }
-@media(prefers-reduced-motion:reduce){.gz-film video,.gz-herd circle,.gz-fig path,.gz-opts input:checked+span svg{transition:none}}
+@media print{.gz-at{display:none}}
+@media(prefers-reduced-motion:reduce){.gz-at,.gz-film video,.gz-herd circle,.gz-fig path,.gz-opts input:checked+span svg{transition:none}}
 @media print{
   html.gz-printing,html.gz-printing body{background:#fff!important;min-height:0!important}
   html.gz-printing body *{visibility:hidden!important}

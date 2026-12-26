@@ -231,3 +231,23 @@ body[data-page="home"] .wd-nav a:is([aria-current],:hover){background-size:100% 
   .fr-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 1.35rem;scroll-padding:0 1.35rem;gap:8px}
   .fr-row li{flex:0 0 74vw;scroll-snap-align:start}.fr-row time{font-size:58px}
 }
+
+/* the light there, now */
+.hk-now{margin:0 0 .9rem;font:italic 400 clamp(19px,1.55vw,25px)/1.35 'Fraunces',serif;color:#fbf3e2;max-width:25em;text-wrap:balance;text-shadow:0 1px 14px rgba(12,24,20,.75)}
+.hk-stars{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.6s}.hk-stars svg{display:block;width:100%;height:100%}
+.hk-sky,.hk .hk-rock{transition:filter 1.6s}
+.hk[data-light=night]{background:#0b1520}
+.hk[data-light=night] .hk-sky{filter:brightness(.2) saturate(.5) hue-rotate(170deg)}
+.hk[data-light=night] .hk-dusk{background:linear-gradient(180deg,#0f1a17 0%,rgba(14,28,38,.72) 22%,rgba(22,42,58,.5) 55%,transparent 82%)}
+.hk[data-light=night] .hk-rock{filter:brightness(.5) contrast(1.12) saturate(.45) hue-rotate(150deg)}
+.hk[data-light=night] .hk-stars{opacity:1}.hk[data-light=night] .hk-glow{display:none}
+.hk[data-light=day] .hk-sky{filter:saturate(.3) hue-rotate(165deg) brightness(.92)}
+.hk[data-light=day] .hk-dusk{background:linear-gradient(180deg,#1c3b3a 0%,rgba(44,92,106,.82) 20%,rgba(86,140,154,.6) 48%,transparent 82%)}
+.hk[data-light=day] .hk-rock{filter:brightness(1.12) contrast(1.08) saturate(.55)}
+.hk[data-light=day] .hk-glow{opacity:.35}
+.hk[data-light=dusk] .hk-sky{filter:brightness(.62) saturate(1.1)}
+.hk[data-light=dusk] .hk-dusk{background:linear-gradient(180deg,#141f2a 0%,rgba(40,44,66,.8) 22%,rgba(120,62,58,.5) 50%,transparent 82%)}
+.hk[data-light=dusk] .hk-rock{filter:brightness(.72) contrast(1.12) saturate(.8)}
+.hk[data-light=dusk] .hk-glow{opacity:.5}
+@media(max-width:860px){.hk-now{margin-bottom:.6rem}}
+@media(prefers-reduced-motion:reduce){.hk-stars,.hk-sky,.hk .hk-rock{transition:none}}
