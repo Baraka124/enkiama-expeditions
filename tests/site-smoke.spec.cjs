@@ -95,6 +95,8 @@ for (const viewport of viewports) {
           }
         });
         page.on('requestfailed', request => {
+          // The open-source test browser cannot decode H.264 and cancels films; a missing film still fails as a 404 above.
+          if (request.url().endsWith('.mp4') && request.failure()?.errorText === 'net::ERR_ABORTED') return;
           if (isLocal(request.url())) {
             failedLocalRequests.push(`${request.url()} — ${request.failure()?.errorText || 'failed'}`);
           }

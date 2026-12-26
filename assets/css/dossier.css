@@ -11,3 +11,4 @@
 :is(.route-grid,.route-intelligence,.route-compare,.route-actions,.exp-meta,.exp-continuity,.exp-action) :is(p,li,span,strong,h2,h3){color:#0f1712!important}
 :is(.route-page,#expPage) :is(span,.route-eye,.eye){font-size:15px!important}
 }
+@media(min-width:861px){.route-intelligence article{padding-block:clamp(2rem,3vw,3.2rem)!important;min-height:0!important}}
