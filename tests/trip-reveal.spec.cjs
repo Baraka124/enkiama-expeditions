@@ -61,3 +61,27 @@ test('a damaged link explains itself', async ({ page }) => {
   await expect(page.locator('#yjEmpty')).toBeVisible();
   await expect(page.locator('#yjEmpty a')).toHaveAttribute('href', 'compose.html');
 });
+
+test('the journey is travelled on the map, and every stop says what to expect', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/your-journey.html#1019000');
+  await expect(page.locator('.tm-chart .tm-water')).toHaveCount(7);
+  await expect(page.locator('#yjPlate h2')).toHaveText('Arusha', { timeout: 6000 });
+  await expect(page.locator('.yj-card-when')).toContainText('On the road to Tarangire', { timeout: 12000 });
+  await expect(page.locator('.tm-ride')).toHaveClass(/on/);
+  await expect(page.locator('#yjPlate h2')).toHaveText('Tarangire', { timeout: 12000 });
+  await page.locator('#yjLine button').last().click();
+  await expect(page.locator('#yjPlate h2')).toHaveText('Zanzibar');
+  await expect(page.locator('#yjPlate')).toContainText('Nungwi');
+  await expect(page.locator('.tm-shot')).toHaveCount(0);                 // no photograph stretched over the country
+  for (const li of await page.locator('.yj-stop').all()) expect(await li.locator('.yj-expect li').count()).toBeGreaterThan(2);
+});
+
+test('with reduced motion the whole route is there at once and the names still turn the card', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/your-journey.html#1328010');
+  await expect(page.locator('#yjPlate h2')).toHaveText('Kilimanjaro foothills');
+  await page.locator('#yjLine button').last().click();
+  await expect(page.locator('#yjPlate h2')).toHaveText('Serengeti');
+});

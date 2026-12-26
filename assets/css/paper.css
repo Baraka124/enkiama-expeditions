@@ -98,12 +98,15 @@
   html.gz-printing body>*:not(#paper):not(:has(#paper)),html.gz-printing :has(>#paper)>*:not(#paper){display:none!important}
   html.gz-printing .gz-side{display:none!important}
   html.gz-printing .gz{display:block!important;padding:0!important;background:none!important}
-  html.gz-printing .gz-page{box-shadow:none;margin:0;padding:0;font-size:9pt;line-height:1.36;--p:0px;--g:5mm}
-  html.gz-printing .gz-mast strong{font-size:84pt}html.gz-printing .gz-mast p{font-size:8.5pt}html.gz-printing .gz-head{font-size:46pt}html.gz-printing .gz-deck{font-size:14pt;margin-top:.4rem}html.gz-printing .gz-lead{padding-top:.4rem}
-  html.gz-printing .gz-fig{margin:1.2rem 0 .5rem}html.gz-printing .gz-map svg{height:2.9cm}html.gz-printing :is(.gz-fig,.gz-film) figcaption{display:none}
+  html.gz-printing .gz-page{box-shadow:none;margin:0;padding:0;font-size:11pt;line-height:1.42;--p:0px;--g:5mm}
+  html.gz-printing .gz-mast strong{font-size:118pt}html.gz-printing .gz-mast p{font-size:8.5pt}html.gz-printing .gz-head{font-size:62pt}html.gz-printing .gz-deck{font-size:17pt;margin-top:.4rem}html.gz-printing .gz-lead{padding-top:.4rem}
+  html.gz-printing .gz-fig{margin:1.2rem 0 .5rem}html.gz-printing .gz-map svg{height:3.6cm}html.gz-printing :is(.gz-fig,.gz-film) figcaption{display:none}
   html.gz-printing .gz-film video{aspect-ratio:16/9}html.gz-printing .gz-cols p:first-child::first-letter{font-size:4.2em}
-  html.gz-printing .gz-plan{margin-top:.7rem;border-top-width:3px}html.gz-printing .gz-plan h4{font-size:19pt;padding:.35rem 0}html.gz-printing .gz-plan li{padding:.17rem 0;break-inside:avoid}html.gz-printing .gz-plan h5{font-size:11pt}html.gz-printing .gz-plan .gz-when{font-size:8.5pt}html.gz-printing .gz-plan h5 i{display:inline}
-  html.gz-printing .gz-small{background:none;color:#17150f;grid-template-columns:repeat(4,1fr);gap:4mm;margin:.6rem 0 0;padding:.5rem 0 0;border-top:1px solid #17150f}html.gz-printing .gz-small>div{display:block}html.gz-printing .gz-small svg{display:none}html.gz-printing :is(.gz-small,.gz-foot) h4{font-size:11.5pt}html.gz-printing .gz-foot{padding-top:.6rem}
+  html.gz-printing .gz-plan{margin-top:.7rem;border-top-width:3px}html.gz-printing .gz-plan h4{font-size:34pt;padding:.5rem 0}html.gz-printing .gz-plan li{padding:.4rem 0;break-inside:avoid}html.gz-printing .gz-plan h5{font-size:15pt}html.gz-printing .gz-plan .gz-when{font-size:9.5pt}html.gz-printing .gz-plan h5 i{display:inline}
+  html.gz-printing .gz-small{background:none;color:#17150f;grid-template-columns:repeat(4,1fr);gap:4mm;margin:.6rem 0 0;padding:.5rem 0 0;border-top:1px solid #17150f}html.gz-printing .gz-small>div{display:block}html.gz-printing .gz-small svg{display:none}html.gz-printing :is(.gz-small,.gz-foot) h4{font-size:14pt}html.gz-printing .gz-foot{padding-top:.6rem}
+  html.gz-printing main{min-height:0!important;padding:0!important}html.gz-printing .gz-page{box-decoration-break:clone}html.gz-printing .gz-plan{break-before:page}
+  html.gz-printing .gz-film video{aspect-ratio:4/3}
+  @layer enk-premium{html.gz-printing body>:is(footer.ef,#ehOverlay,header,.eh-bar){display:none!important}}
   @page{size:A4;margin:11mm}
 }
 .gz-small h4{hyphens:none!important;-webkit-hyphens:none!important}

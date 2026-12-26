@@ -20,12 +20,22 @@
     var line=$('yjLine');line.textContent='';
     trip.stops.forEach(function(s,i){
       var li=el('li'),b=el('button',null,s.name);b.type='button';
-      b.addEventListener('click',function(){jump(i);});
+      b.addEventListener('click',function(){map.go.to(i);$('yjAgain').hidden=false;});
       li.appendChild(b);line.appendChild(li);
     });
-    map.draw(trip,{still:!play,near:520,onStop:function(i){[].forEach.call(line.children,function(l,n){l.classList.toggle('on',n===i);if(n<=i)l.classList.add('seen');});},
-      onEnd:function(){[].forEach.call(line.children,function(l){l.classList.add('seen');});}});
+    var wide=innerWidth>860,items=line.children;
+    function on(i){[].forEach.call(items,function(l,n){l.classList.toggle('on',n===i);if(n<=i)l.classList.add('seen');});}
+    map.draw(trip,{still:!play,follow:true,rest:5200,room:wide?[.12,.12,.62,.62]:[.14,.24,.86,.86],end_room:wide?[.14,.13,.9,.56]:[.1,.24,.9,.88],
+      onStop:function(i){on(i);plate(i);},onLeave:function(i){way(i);},onEnd:function(){[].forEach.call(items,function(l){l.classList.add('seen');});}});
   }
+  /* the card that turns over at every stop */
+  function expect(s,most){var u=el('ul','yj-see');s.see.slice(0,most||9).forEach(function(t){u.appendChild(el('li',null,t));});return u;}
+  function plate(i){
+    var s=trip.stops[i],c=$('yjPlate'),im=new Image();c.textContent='';c.classList.remove('turn');void c.offsetWidth;c.classList.add('turn');c.hidden=false;
+    im.alt='';im.src=M.src(s.image);im.className='p-'+s.key;c.appendChild(im);
+    var d=el('div');d.appendChild(el('p','yj-card-when',days(s)+', '+nights(s.nights)));d.appendChild(el('h2',null,s.name));d.appendChild(expect(s,3));c.appendChild(d);
+  }
+  function way(i){var h=$('yjPlate').querySelector('.yj-card-when'),s=trip.stops[i];if(h)h.textContent=s.move.mode==='air'?'In the air, on the way to '+s.name:'On the road to '+s.name+(s.move.hours?', about '+s.move.hours.toString().replace('.5','½')+' hours':'');}
 
   /* ── days: width is time, height is altitude ── */
   var TOP=2500,W=1000,H=400,SEA=336;
@@ -90,6 +100,7 @@
       a.appendChild(el('h2',null,s.name));
       if(s.where) a.appendChild(el('p','yj-where',cap(s.where)));
       a.appendChild(el('p','yj-why',s.why));
+      var card=el('aside','yj-expect');card.appendChild(el('h3',null,s.alt<50?'What you could do':'What you could expect to see'));card.appendChild(expect(s));a.appendChild(card);
       if(s.season) a.appendChild(el('p','yj-season',s.season));
       if(s.move) a.appendChild(el('p','yj-move','Getting here: '+s.move.text.charAt(0).toLowerCase()+s.move.text.slice(1)));
       stops.appendChild(a);

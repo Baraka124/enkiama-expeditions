@@ -131,6 +131,7 @@
       stop.move=i?move(all[i-1][0],s[0],a.month):null;
       stop.why=why(s[0],a);
       stop.season=season(s[0],a.month);
+      stop.see=see(s[0],a.month);
       stop.where=s[0]==='serengeti'?serengetiArea(a.month):'';
       return stop;
     });
@@ -186,6 +187,23 @@
         _:'Warm water, slow mornings, nothing planned. The journey needs somewhere to settle.'}
     }[k];
     return t[a.pull]||t[a.who]||t._;
+  }
+
+  /* What a visitor would expect to find. Animals are likely, never promised. */
+  function see(k,m){
+    var dry=m>=6&&m<=10;
+    return {
+      kilimanjaro:['Coffee picked, roasted, pounded and drunk with the family who grows it','The waterfall at Materuni, cold and loud','A swim in the clear springs at Kikuletwa','The mountain itself, at dawn, if it feels like it'],
+      arusha:['Mount Meru standing over the city','The central market, before the heat','Giraffes and colobus monkeys in Arusha National Park, if there is time'],
+      tarangire:[dry?'Elephants by the hundred, digging for water in the river bed':'Elephant families moving through long green grass','Baobabs older than any building you have slept in','Zebra, wildebeest, giraffe, and lions that follow all three'],
+      manyara:['Hundreds of baboons, all with something to discuss','Lions that now and then climb trees','Hippos, and flamingos when the water suits them'],
+      ngorongoro:['Lions, buffalo, zebra and wildebeest on one crater floor','Old bull elephants with very long tusks','A black rhino, far away, with luck and binoculars','No giraffes. The walls are too steep for them'],
+      'great-rift':['Flamingos on water that would burn your skin','Ol Doinyo Lengai, the volcano the Maasai call the Mountain of God','Human footprints thousands of years old','A walk up a gorge to a waterfall'],
+      serengeti:[!m?'The great herds, wherever the rain has sent them':m<=3||m===12?'Calves in the south, and everybody who would like to eat them':m<=5||m===11?'Long columns of wildebeest on the move':m===6?'The herds near the Grumeti river, thinking about it':'The herds around the Mara river, and perhaps a crossing','Lions on the granite hills, leopards in the trees above the rivers','Cheetahs, where the grass is short','More sky than you are used to'],
+      ruaha:['Big prides of lions, and few people looking at them','Greater and lesser kudu, side by side','Elephants among the baobabs, and hippos in what is left of the river'],
+      stonetown:['Carved doors, and lanes that do not go where you thought','Darajani market in the morning: fish, spices, noise','The old slave market and its cathedral, with someone who can explain them','The house where Freddie Mercury’s family lived','Dinner from the grills at Forodhani, by the sea'],
+      zanzibar:['Nungwi, where wooden dhows are still built on the beach','Kendwa, for a swim at almost any tide, and music at Kendwa Rocks around the full moon','A dhow at sunset','Lunch at The Rock, a restaurant on a rock in the sea','Snorkelling at the reef by Mnemba, or red colobus monkeys in Jozani forest']
+    }[k];
   }
 
   function season(k,m){
