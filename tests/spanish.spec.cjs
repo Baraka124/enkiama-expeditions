@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const PAGES = ['index', 'why', 'how', 'begin', 'family', 'partners', 'journeys', 'stories', 'faq', 'practical', 'terms', 'privacy'];
+const PAGES = ['index', 'why', 'how', 'begin', 'family', 'partners', 'journeys', 'stories', 'trip', 'faq', 'practical', 'terms', 'privacy'];
 
 test('every Spanish page loads whole, fits, and leads back to its English twin', async ({ page }) => {
   test.setTimeout(120_000);

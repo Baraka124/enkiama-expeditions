@@ -1,0 +1,589 @@
+{
+ "version": 2,
+ "updated_at": "2026-12-26",
+ "journeys": [
+  {
+   "slug": "july-five-travellers-2026",
+   "status": "operated",
+   "featured": true,
+   "title": "Cinco viajeros, y un lago que nadie esperaba",
+   "party_label": "5 viajeros, 13 noches",
+   "summary": "Cinco personas de distintas edades que querían animales, pero también hablar entre ellas. Empezaron al pie del Kilimanjaro, cruzaron los parques y terminaron en el lago Natron.",
+   "match_profile": {
+    "pull": [
+     "all",
+     "people"
+    ],
+    "time": [
+     "long"
+    ],
+    "season": [
+     "jun-oct"
+    ],
+    "pace": [
+     "slow",
+     "balanced"
+    ],
+    "coast": [
+     "no",
+     "maybe"
+    ],
+    "who": [
+     "friends",
+     "family"
+    ]
+   },
+   "chapters": [
+    {
+     "stop": 0,
+     "day_label": "Los primeros días",
+     "place": "Moshi",
+     "title": "Cascadas antes que animales",
+     "narrative": "Los primeros días fueron para la montaña, no para la carretera. Caminaron hasta las cascadas y volvieron a una buena cama. El safari podía esperar.",
+     "fact": "El Kilimanjaro mide 5.895 metros. La mayoría de quienes lo disfrutan nunca lo suben.",
+     "photos": [
+      {
+       "src": "assets/images/living/materuni.webp",
+       "alt": "Una cascada alta entre paredes verdes de selva",
+       "caption": "Materuni, encima de Moshi",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 0,
+     "day_label": "Todavía al pie de la montaña",
+     "place": "Kibosho",
+     "title": "Café, hecho sin prisa",
+     "narrative": "Un día con gente chagga en Kibosho, aprendiendo cómo hacen su café. Poca distancia y mucha conversación.",
+     "fact": "Los misioneros trajeron el café a estas laderas a finales del siglo XIX. Las familias chagga lo siguen cultivando, a la sombra de sus plataneras.",
+     "photos": []
+    },
+    {
+     "stop": 1,
+     "day_label": "El primer parque",
+     "place": "Tarangire",
+     "title": "Un día entero, y ninguna lista",
+     "narrative": "Tuvieron un día largo en Tarangire y lo usaron entero. Luego volvieron al alojamiento cuando aún quedaba luz para disfrutarlo.",
+     "fact": "En la estación seca, el río es la única agua en muchos kilómetros. Los elefantes lo saben, y nosotros también.",
+     "photos": [
+      {
+       "src": "assets/images/album/baobab-elephants.webp",
+       "alt": "Elefantes en el agua junto a un viejo baobab",
+       "caption": "Tarangire",
+       "focus": "50% 62%"
+      }
+     ]
+    },
+    {
+     "stop": 2,
+     "day_label": "Bajando al cráter",
+     "place": "Ngorongoro",
+     "title": "Dentro de un antiguo volcán",
+     "narrative": "La carretera baja por la pared, y los animales ya están allí. Tuvieron el día para el cráter y para nada más.",
+     "fact": "El volcán se hundió sobre sí mismo hace más de dos millones de años. El fondo mide unos 260 kilómetros cuadrados.",
+     "photos": [
+      {
+       "src": "assets/images/album/crater-car.webp",
+       "alt": "Un coche de safari en el fondo inmenso del cráter",
+       "caption": "Ngorongoro",
+       "focus": "50% 60%"
+      }
+     ]
+    },
+    {
+     "stop": 3,
+     "day_label": "Dos noches",
+     "place": "El Serengeti",
+     "title": "Dos mañanas, no una",
+     "narrative": "Durmieron allí dos veces, así que vieron despertar la llanura dos veces. Hubo elefantes antes del desayuno y música en el coche.",
+     "fact": "Serengeti viene de una palabra masái para un lugar donde la tierra no se acaba nunca.",
+     "photos": [
+      {
+       "src": "assets/images/morning-0640.webp",
+       "alt": "Elefantes bajo un árbol sin hojas con la primera luz",
+       "caption": "10 de julio de 2026, 06:40. Hecha en este viaje",
+       "focus": "50% 50%"
+      },
+      {
+       "src": "assets/images/morning-0752.webp",
+       "alt": "Sol y polvo detrás de un árbol",
+       "caption": "La misma mañana, 07:52",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 4,
+     "day_label": "Una tarde que se alargó",
+     "place": "La tierra masái",
+     "title": "Se quedaron a cenar",
+     "narrative": "La visita iba a ser una visita. Entonces alguien encendió un fuego, hubo carne a la brasa y nadie tenía prisa por irse.",
+     "fact": "El ganado sigue siendo el centro de la vida masái. Preguntar a alguien cuántas vacas tiene es preguntarle cuánto tiene en el banco. Así que no preguntamos.",
+     "photos": [
+      {
+       "src": "assets/images/enkiama-guests-road.webp",
+       "alt": "Cinco viajeros se alejan por una carretera vacía",
+       "caption": "Cinco de nuestros viajeros",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 5,
+     "day_label": "El final de la carretera",
+     "place": "Lago Natron",
+     "title": "La parte de la que todavía hablan",
+     "narrative": "Hace calor, está lejos y en teoría no iba a ser lo mejor. Se convirtió en uno de los recuerdos más fuertes de todo el viaje.",
+     "fact": "El agua es tan salada que puede quemar la piel. Eso mantiene lejos a otros animales, y por eso los flamencos enanos de África oriental anidan aquí.",
+     "photos": [
+      {
+       "src": "assets/images/album/lengai-lake.webp",
+       "alt": "Flamencos en fila bajo el volcán Lengai",
+       "caption": "El Lengai, sobre el lago Natron",
+       "focus": "50% 50%"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "src": "assets/images/hero-dawn.webp",
+    "alt": "Elefantes junto a una acacia con la primera luz",
+    "caption": "",
+    "focus": "50% 46%"
+   },
+   "why": "Organizamos los días alrededor de los cinco, no del número de sitios. Algunas mañanas empezaron antes del amanecer. Otras no.",
+   "stops": [
+    {
+     "name": "Kilimanjaro",
+     "lat": -3.33,
+     "lon": 37.33,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Tarangire",
+     "lat": -3.85,
+     "lon": 36.0,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Ngorongoro",
+     "lat": -3.2,
+     "lon": 35.55,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Serengeti",
+     "lat": -2.4,
+     "lon": 34.85,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "La tierra masái",
+     "lat": -3.25,
+     "lon": 35.98,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Lago Natron",
+     "lat": -2.55,
+     "lon": 36.03,
+     "move": {
+      "mode": "road"
+     }
+    }
+   ],
+   "subtitle": "Norte de Tanzania, julio de 2026"
+  },
+  {
+   "slug": "couple-northern-tanzania-zanzibar",
+   "status": "operated",
+   "featured": true,
+   "title": "Dos personas, de los manantiales templados al mar",
+   "party_label": "2 viajeros",
+   "summary": "Una pareja de España que quería primero animales y luego nada de nada. Pasaron la primera parte en el continente y la última junto al mar.",
+   "match_profile": {
+    "pull": [
+     "all",
+     "spectacle"
+    ],
+    "time": [
+     "mid",
+     "long"
+    ],
+    "season": [
+     "jan-mar",
+     "jun-oct",
+     "nov-dec",
+     "unsure"
+    ],
+    "pace": [
+     "balanced"
+    ],
+    "coast": [
+     "yes"
+    ],
+    "who": [
+     "couple"
+    ]
+   },
+   "chapters": [
+    {
+     "stop": 0,
+     "day_label": "Los primeros días",
+     "place": "Kilimanjaro",
+     "title": "La montaña, desde abajo",
+     "narrative": "Vieron cascadas, el bosque y las laderas bajas. No lo subieron.",
+     "fact": "El bosque de las laderas bajas recoge casi toda la lluvia. De ella viven los campos y la ciudad de Moshi.",
+     "photos": [
+      {
+       "src": "assets/images/album/kili-forest.webp",
+       "alt": "Un sendero por el bosque húmedo de las laderas bajas",
+       "caption": "El bosque del Kilimanjaro",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 0,
+     "day_label": "Antes del safari",
+     "place": "Los manantiales templados",
+     "title": "Un día en el agua",
+     "narrative": "Un día lento antes de que empezaran los madrugones. El plan era bañarse.",
+     "fact": "El agua sale de la roca bajo las higueras, en medio de una tierra seca. Está templada, no caliente.",
+     "photos": [
+      {
+       "src": "assets/images/album/kikuletwa-s.webp",
+       "alt": "Agua azul y clara bajo las higueras",
+       "caption": "Kikuletwa, al sur del Kilimanjaro",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 1,
+     "day_label": "El primer parque",
+     "place": "Tarangire",
+     "title": "Elefantes, de cerca",
+     "narrative": "El río, los baobabs y muchísimos elefantes. Es un buen parque para empezar, porque no hay que esperar mucho.",
+     "fact": "Un baobab grande puede tener más de mil años. Su tronco guarda agua para los meses secos.",
+     "photos": [
+      {
+       "src": "assets/images/elephants-walking.webp",
+       "alt": "Una fila de elefantes con crías cruza la hierba seca",
+       "caption": "Del teléfono de un viajero",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 2,
+     "day_label": "Después",
+     "place": "Ngorongoro",
+     "title": "Todo en un mismo cuenco",
+     "narrative": "Después del campo abierto, un lugar con paredes. Se ve el cráter de lado a lado, y los animales también te ven a ti.",
+     "fact": "El borde está a más de 2.200 metros. Lleva una chaqueta, también en octubre.",
+     "photos": [
+      {
+       "src": "assets/images/album/crater-rim.webp",
+       "alt": "El fondo del cráter entre la bruma, visto desde el borde",
+       "caption": "Desde el borde",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 3,
+     "day_label": "Dos noches",
+     "place": "El Serengeti",
+     "title": "Temprano, y luego tarde",
+     "narrative": "Los animales se mueven cuando hace fresco. Con dos noches allí, la pareja pudo salir temprano y volver a salir al final del día.",
+     "fact": "Los leones duermen hasta veinte horas al día. Casi todas las fotos de leones son fotos de un gato durmiendo.",
+     "photos": [
+      {
+       "src": "assets/images/album/kopje-lion.webp",
+       "alt": "Una leona descansa sobre rocas grandes",
+       "caption": "El Serengeti",
+       "focus": "50% 60%"
+      }
+     ]
+    },
+    {
+     "stop": 4,
+     "day_label": "Al otro lado del agua",
+     "place": "Stone Town",
+     "title": "Primero caminar, luego nadar",
+     "narrative": "Tuvieron tiempo en la ciudad vieja antes de la playa. Allí te vas a perder. Luego encuentras el mar al final de un callejón.",
+     "fact": "Stone Town es Patrimonio de la Humanidad desde el año 2000. Muchas de sus puertas talladas son más antiguas que las casas en las que están.",
+     "photos": [
+      {
+       "src": "assets/images/album/stonetown-blue.webp",
+       "alt": "Una calle antigua de Stone Town a primera hora",
+       "caption": "Stone Town, temprano",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 5,
+     "day_label": "Los últimos días",
+     "place": "Nungwi",
+     "title": "Nada, a propósito",
+     "narrative": "Sin plan y sin despertador. El viaje pudo terminar despacio.",
+     "fact": "En casi toda la isla el mar se retira con la marea baja. En Nungwi la playa tiene más pendiente, así que puedes nadar casi todo el día.",
+     "photos": [
+      {
+       "src": "assets/images/album/nungwi-dhow-s.webp",
+       "alt": "Un dhow sobre la arena blanca de Nungwi",
+       "caption": "Nungwi",
+       "focus": "50% 50%"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "src": "assets/images/zanzibar.jpg",
+    "alt": "Barcos fondeados en Zanzíbar al atardecer",
+    "caption": "",
+    "focus": "50% 58%"
+   },
+   "why": "La idea era el orden. Primero los madrugones y al final la playa. Al revés no funciona igual de bien.",
+   "stops": [
+    {
+     "name": "Kilimanjaro",
+     "lat": -3.33,
+     "lon": 37.33,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Tarangire",
+     "lat": -3.85,
+     "lon": 36.0,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Ngorongoro",
+     "lat": -3.2,
+     "lon": 35.55,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Serengeti",
+     "lat": -2.4,
+     "lon": 34.85,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Stone Town",
+     "lat": -6.16,
+     "lon": 39.19,
+     "move": {
+      "mode": "air"
+     }
+    },
+    {
+     "name": "Nungwi",
+     "lat": -5.73,
+     "lon": 39.29,
+     "move": {
+      "mode": "road"
+     }
+    }
+   ],
+   "subtitle": "El norte y Zanzíbar, octubre de 2025"
+  },
+  {
+   "slug": "hakuna-matata-three-travellers",
+   "status": "operated",
+   "featured": false,
+   "title": "Tres viajeros que querían un poco de todo",
+   "party_label": "3 viajeros",
+   "summary": "Tres amigos que no querían elegir entre los animales y la gente. Se hacían llamar Hakuna Matata, así que ya sabíamos con quién tratábamos.",
+   "match_profile": {
+    "pull": [
+     "people",
+     "all"
+    ],
+    "time": [
+     "mid",
+     "long"
+    ],
+    "season": [
+     "unsure",
+     "jun-oct",
+     "jan-mar",
+     "nov-dec"
+    ],
+    "pace": [
+     "balanced"
+    ],
+    "coast": [
+     "no",
+     "maybe"
+    ],
+    "who": [
+     "friends"
+    ]
+   },
+   "chapters": [
+    {
+     "stop": 0,
+     "day_label": "Los primeros días",
+     "place": "Al pie del Kilimanjaro",
+     "title": "El tiempo suficiente para verlo",
+     "narrative": "La montaña se esconde entre nubes buena parte del día. Se quedaron varios días, fueron a las cascadas, visitaron a gente y le dieron tiempo para salir.",
+     "fact": "Lo mejor es probar por la mañana temprano, o justo antes del atardecer.",
+     "photos": [
+      {
+       "src": "assets/images/album/kibo-cloud.webp",
+       "alt": "La cima del Kilimanjaro con una sola nube blanca",
+       "caption": "El Kibo, un día despejado",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 1,
+     "day_label": "En camino",
+     "place": "Arusha",
+     "title": "La ciudad de en medio",
+     "narrative": "Todos los safaris del norte pasan por Arusha. Ellos le dedicaron un tiempo, cosa que no todo el mundo hace.",
+     "fact": "Arusha está a 1.400 metros, bajo el monte Meru, así que las tardes son frescas.",
+     "photos": [
+      {
+       "src": "assets/images/arusha.jpg",
+       "alt": "El monte Meru por encima de los árboles",
+       "caption": "El monte Meru, sobre Arusha",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 2,
+     "day_label": "El primer parque",
+     "place": "Tarangire",
+     "title": "Empiezan los animales",
+     "narrative": "Los trayectos se hicieron más largos y el coche más silencioso. Es normal. La gente deja de hablar cuando hay algo que mirar.",
+     "fact": "Aquí los elefantes viven en familias dirigidas por la hembra de más edad. Ella decide adónde ir, y nadie discute.",
+     "photos": [
+      {
+       "src": "assets/images/tarangire.jpg",
+       "alt": "Elefantes a la sombra de una gran acacia",
+       "caption": "",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 3,
+     "day_label": "El grande",
+     "place": "El Serengeti",
+     "title": "Mucha hierba, y de pronto",
+     "narrative": "Conduces una hora y no ves nada. Luego lo ves todo. Es difícil de explicar en casa.",
+     "fact": "El parque mide casi 15.000 kilómetros cuadrados. Es un poco más que Montenegro.",
+     "photos": [
+      {
+       "src": "assets/images/album/cheetahs.webp",
+       "alt": "Dos guepardos casi escondidos en la hierba seca",
+       "caption": "Dos guepardos, vistos por nuestros viajeros",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 4,
+     "day_label": "Un lugar más pequeño",
+     "place": "Lago Manyara",
+     "title": "Bosque otra vez",
+     "narrative": "Después de la llanura, árboles. El parque es estrecho, entre la pared del Rift y el lago, y se ve bien en medio día.",
+     "fact": "El bosque está verde todo el año porque el agua brota al pie de la pared del Rift.",
+     "photos": [
+      {
+       "src": "assets/images/album/lions-in-tree.webp",
+       "alt": "Leones dormidos sobre las ramas de un árbol",
+       "caption": "Los leones trepan. Nadie sabe muy bien por qué",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": null,
+     "day_label": "Durante todo el camino",
+     "place": "Y la gente",
+     "title": "No fue un día aparte",
+     "narrative": "Conocieron a gente durante todo el camino, masáis y otros. No fue una parada llamada cultura.",
+     "fact": "En Tanzania viven más de 120 pueblos. Entre ellos hablan suajili.",
+     "photos": []
+    }
+   ],
+   "hero": {
+    "src": "assets/images/album/acacia-sunset.webp",
+    "alt": "Una acacia contra la última luz del Serengeti",
+    "caption": "",
+    "focus": "50% 50%"
+   },
+   "why": "Pusimos primero a la gente. Cuando llegaron a los parques ya sabían dar los buenos días, y a quién.",
+   "stops": [
+    {
+     "name": "Kilimanjaro",
+     "lat": -3.33,
+     "lon": 37.33,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Arusha",
+     "lat": -3.37,
+     "lon": 36.68,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Tarangire",
+     "lat": -3.85,
+     "lon": 36.0,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Serengeti",
+     "lat": -2.4,
+     "lon": 34.85,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Lago Manyara",
+     "lat": -3.55,
+     "lon": 35.83,
+     "move": {
+      "mode": "road"
+     }
+    }
+   ],
+   "subtitle": "La tierra del Kilimanjaro y los parques del norte"
+  }
+ ]
+}

@@ -15,12 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
-         "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation"]
+         "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip"]
 # Names that are the same in both languages.
 SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "Ngorongoro", "Serengeti",
         "Ruaha", "Nyerere", "Mahale", "Stone Town", "Gazeti", "Nyika", "Bonde", "Bonde la Ufa", "Utamaduni",
         "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Malaria", "WhatsApp",
-        "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Ana", "Sadick", "Charles", "Dorene", "Abel"}
+        "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Moshi", "Kibosho", "Nungwi", "Ana", "Sadick", "Charles", "Dorene", "Abel"}
 # Replacements that depend on where the words stand.
 RAW = [('<span aria-hidden="true">May</span>', '<span aria-hidden="true">may</span>')]
 ATTRS = r'\b(alt|aria-label|placeholder|title|data-talk-topic|data-line|data-name|data-wa-text)="([^"]*)"'
@@ -73,7 +73,7 @@ def spanish(page, text, words, missing):
 
     def path(value):
         name, _, rest = value.partition("#")
-        if name.endswith(".html") and name[:-5] in PAGES:
+        if name.partition("?")[0].endswith(".html") and name.partition("?")[0][:-5] in PAGES:
             return value
         return "../" + value
 
@@ -114,18 +114,37 @@ def spanish(page, text, words, missing):
 
 def sitemap(text):
     text = re.sub(r"  <url><loc>https://enkiama\.com/es/.*?</url>\n", "", text)
-    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p != "invite")
+    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p not in ("invite", "trip"))
     return text.replace("</urlset>", rows + "</urlset>")
 
 
 def script_words():
     """Everything the shared scripts say through T('…') must have Spanish in es.js."""
     es, gone = (ROOT / "assets/js/es.js").read_text(encoding="utf-8"), []
-    for f in ("talk", "begin", "house", "home-play", "home-chapters", "paper", "together", "invite"):
+    for f in ("talk", "begin", "house", "home-play", "home-chapters", "paper", "together", "invite", "trip", "trip-map"):
         for s in re.findall(r"\bT\('((?:\\.|[^'\\])*)'", (ROOT / f"assets/js/{f}.js").read_text(encoding="utf-8")):
             if "'" + s + "':" not in es:
                 gone.append(f"{f}.js: {s}")
     return gone
+
+
+def journeys(words, missing):
+    """The real journeys, told in Spanish: data/journeys.es.json."""
+    keep = {"slug", "status", "src", "focus", "mode", "updated_at", "match_profile"}
+
+    def say(x, key=""):
+        if isinstance(x, dict):
+            return {k: v if k in keep else say(v, k) for k, v in x.items()}
+        if isinstance(x, list):
+            return [say(v, key) for v in x]
+        if not isinstance(x, str) or not x or x in SAME:
+            return x
+        if x not in words:
+            missing.append("data/journeys.json: " + x)
+        return words.get(x, x)
+
+    data = json.loads((ROOT / "data/journeys.json").read_text(encoding="utf-8"))
+    return json.dumps(say(data), ensure_ascii=False, indent=1)
 
 
 def main():
@@ -147,6 +166,7 @@ def main():
         new = spanish(page, text, words, gone)
         missing += [f"{page}.html: {x}" for x in dict.fromkeys(gone)]
         put(ROOT / f"es/{page}.html", new)
+    put(ROOT / "data/journeys.es.json", journeys(words, missing))
     put(ROOT / "sitemap.xml", sitemap((ROOT / "sitemap.xml").read_text(encoding="utf-8")))
     missing += script_words()
     if missing:

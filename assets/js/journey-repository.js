@@ -1,7 +1,7 @@
 /* Enkiama public journey content repository.
    Static JSON today; Supabase RPC can replace it without changing the UI. */
 (function(){
-  var STATIC_URL='data/journeys.json';
+  var ES=document.documentElement.lang==='es',STATIC_URL=ES?'../data/journeys.es.json':'data/journeys.json';
   var cache=null;
 
   function staticLoad(){

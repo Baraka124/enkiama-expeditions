@@ -2,12 +2,13 @@
    The map stays beside the days; how far you have read is how far the car has driven. */
 (function(){
   var $=function(id){return document.getElementById(id);},slug=new URLSearchParams(location.search).get('slug')||'';
+  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;},base=document.documentElement.lang==='es'?'../':'';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fail(){$('tripError').hidden=false;$('tripTitle').textContent='Not this one.';}
+  function fail(){$('tripError').hidden=false;$('tripTitle').textContent=T('Not this one.');}
   function pictures(L){
     if(!L||!L.length)return '';
     return '<div class="'+(L.length>1?'tr-two':'')+'">'+L.map(function(m){
-      return '<figure><img src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" style="object-position:'+esc(m.focus||'50% 50%')+'" loading="lazy" decoding="async">'+(m.caption?'<figcaption>'+esc(m.caption)+'</figcaption>':'')+'</figure>';
+      return '<figure><img src="'+esc(base+m.src)+'" alt="'+esc(m.alt)+'" style="object-position:'+esc(m.focus||'50% 50%')+'" loading="lazy" decoding="async">'+(m.caption?'<figcaption>'+esc(m.caption)+'</figcaption>':'')+'</figure>';
     }).join('')+'</div>';
   }
   function chapter(c,i){
@@ -44,12 +45,15 @@
   }
   function render(j){
     document.title=j.title+': Enkiama';
-    $('tripHero').src=j.hero.src;$('tripHero').alt=j.hero.alt;$('tripHero').style.objectPosition=j.hero.focus;
+    $('tripHero').src=base+j.hero.src;$('tripHero').alt=j.hero.alt;$('tripHero').style.objectPosition=j.hero.focus;
     $('tripTitle').textContent=j.title;$('tripSubtitle').textContent=j.subtitle+'.';
     $('tripWho').textContent=j.party_label+'.';$('tripSummary').textContent=j.summary;$('tripWhy').textContent=j.why;
     $('tripRoute').innerHTML=j.chapters.map(function(c,i){return '<li><a href="#chapter-'+(i+1)+'">'+esc(c.place)+'</a></li>';}).join('');
     $('tripChapters').innerHTML=j.chapters.map(chapter).join('');
-    $('tripAsk').setAttribute('data-talk-topic','We read \u201c'+j.title+'\u201d. We would keep');
+    $('tripAsk').setAttribute('data-talk-topic',T('We read \u201c{t}\u201d. We would keep',{t:j.title}));
+    /* the same journey in the other language, and an address of its own */
+    [].forEach.call(document.querySelectorAll('a.lang,a.eh-lang'),function(a){a.search=location.search;});
+    var c=document.querySelector('link[rel=canonical]');if(c)c.href+='?slug='+encodeURIComponent(j.slug);
     $('trip').hidden=false;
     road(j);
     var a=/^#chapter-\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(a)a.scrollIntoView();

@@ -3,6 +3,10 @@
 (function(){
   'use strict';
   var W={
+    /* the map of the country, and one real journey */
+    'Lake Victoria':'Lago Victoria','Lake Tanganyika':'Lago Tanganica','Lake Nyasa':'Lago Nyasa','Indian Ocean':'Océano Índico',
+    'Not this one.':'Este no.',
+    'We read \u201c{t}\u201d. We would keep':'Hemos leído \u201c{t}\u201d. Nos quedaríamos con',
     /* travelling together */
     'Only you, and Baraka. You choose everything. You also have to do half of the talking.':'Solo tú, y Baraka. Lo eliges todo. También te toca la mitad de la conversación.',
     'Two people, one car, one opinion. Sometimes two opinions.':'Dos personas, un coche, una opinión. A veces, dos opiniones.',

@@ -3,6 +3,7 @@
    The outline is read from the shared menu, so there is one border on the whole site. */
 (function(root){
   'use strict';
+  var T=root.EnkT||function(s){return s;};
   var NS='http://www.w3.org/2000/svg',uid=0;
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function xy(s){return [(s.lon-29.2)*88*.994,(-.85-s.lat)*88];}
@@ -67,7 +68,7 @@
     var shots=el('g',{},land);
     el('rect',{width:1000,height:968,class:'tm-veil'},land);
     el('path',{d:border,class:'tm-edge'},svg);
-    var names=el('g',{},svg);NAMES.forEach(function(n){var c=at(n[1],n[2]);el('text',{x:c[0],y:c[1],'text-anchor':'middle',class:'tm-name'},names).textContent=n[0];});
+    var names=el('g',{},svg);NAMES.forEach(function(n){var c=at(n[1],n[2]);el('text',{x:c[0],y:c[1],'text-anchor':'middle',class:'tm-name'},names).textContent=T(n[0]);});
     var lines=el('g',{},svg),pins=el('g',{},svg),ride=el('g',{class:'tm-ride'},svg);
     var rideBack=el('circle',{r:17,class:'tm-ride-back'},ride),rideShape=el('path',{'fill-rule':'evenodd'},ride);
     var view=[0,0,1000,968],camId=0,playId=0,images={},current=null;
