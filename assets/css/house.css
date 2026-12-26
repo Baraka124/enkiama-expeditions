@@ -141,3 +141,4 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:#f4eddf;-webkit-font
 .st-line[hidden]{display:none}
 .hs-form label.lt-yes{display:flex;gap:.8rem;align-items:flex-start;font-size:17px;line-height:1.4;cursor:pointer}.hs .hs-form .lt-yes input[type=checkbox]{flex:none;width:24px;min-height:0;height:24px;margin:0;padding:0;border:1px solid;accent-color:#1c3325}.hs-form[hidden]{display:none}
 .hs .iv-empty{padding-top:clamp(9rem,22svh,14rem)}
+.hs section.pt-place{padding-top:0}.pt-place figure{margin:0 0 clamp(2.4rem,4.5vw,4.6rem)}.pt-place img{display:block;width:100%;height:auto}.pt-place figure img{min-height:46vw;object-fit:cover}@media(min-width:861px){.pt-place figure img{min-height:0}.pt-place .hs-two>img{max-width:520px;justify-self:end}}
