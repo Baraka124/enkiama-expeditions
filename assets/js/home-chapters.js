@@ -8,7 +8,7 @@
   if(dy&&!calm){
     var stage=dy.querySelector('.dy-stage'),sun=dy.querySelector('.dy-sun'),stars=dy.querySelector('.dy-stars'),clock=dy.querySelector('.dy-clock'),head=dy.querySelector('.dy-head');
     var items=[].slice.call(dy.querySelectorAll('.dy-m')),alt=JSON.parse(dy.dataset.alt);
-    var T=items.map(function(li){var t=li.querySelector('time').getAttribute('datetime').split(':');return +t[0]*60+ +t[1];});
+    var AT=items.map(function(li){var t=li.querySelector('time').getAttribute('datetime').split(':');return +t[0]*60+ +t[1];});
     clock.innerHTML='<b></b><b></b><i>:</i><b></b><b></b>';
     var dig=[].slice.call(clock.querySelectorAll('b')),SUNRISE=386,SUNSET=1114,live=false,sized='';
     /* sun height in degrees, every half hour from 05:00 */
@@ -41,10 +41,10 @@
       tick=false;if(!live)return;
       var r=dy.getBoundingClientRect(),vh=stage.offsetHeight;
       if(r.top>vh||r.bottom<0)return;
-      var p=Math.max(0,Math.min(1,-r.top/(r.height-vh)))*(T.length-1),i=Math.min(T.length-2,Math.floor(p)),k=p-i;
+      var p=Math.max(0,Math.min(1,-r.top/(r.height-vh)))*(AT.length-1),i=Math.min(AT.length-2,Math.floor(p)),k=p-i;
       /* rest on every moment, travel between them */
       k=rest(k);
-      var m=T[i]+(T[i+1]-T[i])*k,c=Math.round(m),txt=('0'+Math.floor(c/60)).slice(-2)+('0'+c%60).slice(-2);
+      var m=AT[i]+(AT[i+1]-AT[i])*k,c=Math.round(m),txt=('0'+Math.floor(c/60)).slice(-2)+('0'+c%60).slice(-2);
       dig.forEach(function(el,n){if(el.textContent!==txt[n])el.textContent=txt[n];});
       paint(m);
       var now=k<.5?i:i+1;
@@ -61,16 +61,16 @@
     /* put the sun at a point between sunrise (0) and sunset (1): find the scroll that shows it */
     window.EnkiamaDay={at:function(d){
       if(!live)return;
-      var m=SUNRISE+(SUNSET-SUNRISE)*d,i=0;while(i<T.length-2&&m>=T[i+1])i++;
-      var want=(m-T[i])/(T[i+1]-T[i]),lo=0,hi=1;
+      var m=SUNRISE+(SUNSET-SUNRISE)*d,i=0;while(i<AT.length-2&&m>=AT[i+1])i++;
+      var want=(m-AT[i])/(AT[i+1]-AT[i]),lo=0,hi=1;
       for(var n=0;n<18;n++){var mid=(lo+hi)/2;if(rest(mid)<want)lo=mid;else hi=mid;}
-      scrollTo({top:dy.getBoundingClientRect().top+scrollY+(dy.offsetHeight-stage.offsetHeight)*(i+(lo+hi)/2)/(T.length-1),behavior:'instant'});
+      scrollTo({top:dy.getBoundingClientRect().top+scrollY+(dy.offsetHeight-stage.offsetHeight)*(i+(lo+hi)/2)/(AT.length-1),behavior:'instant'});
       update();
     }};
     /* keyboard users reach links inside a moment: bring that moment on */
     items.forEach(function(li,n){li.addEventListener('focusin',function(){
       if(!live||li.classList.contains('on'))return;
-      scrollTo({top:dy.getBoundingClientRect().top+scrollY+(dy.offsetHeight-stage.offsetHeight)*n/(T.length-1),behavior:'instant'});
+      scrollTo({top:dy.getBoundingClientRect().top+scrollY+(dy.offsetHeight-stage.offsetHeight)*n/(AT.length-1),behavior:'instant'});
     });});
   }
 
