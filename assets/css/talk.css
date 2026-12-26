@@ -100,6 +100,9 @@ html.tk-open{overflow:hidden}
 /* the other language, beside the letter; on phones it lives in the menu */
 .eh-bar.has-talk .eh-lang{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;color:#faf8f2;font:400 15px/1 'Instrument Sans',sans-serif;text-decoration:none}
 .eh-bar.has-talk .eh-lang+.eh-talk{margin-left:clamp(1.1rem,2.4vw,2.4rem)!important}
+.eh-bar.has-talk .eh-desk{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;color:#e6cf9f;font:400 15px/1 'Instrument Sans',sans-serif;text-decoration:none}
+.eh-bar.has-talk .eh-desk+.eh-lang,.eh-bar.has-talk .eh-desk+.eh-talk,.eh-bar.has-talk .eh-desk+.eh-lang+.eh-talk{margin-left:clamp(1.1rem,2.4vw,2.4rem)!important}
+.eh-desk:hover{text-decoration:underline;text-underline-offset:.4em}
 .eh-lang:hover{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}
 .eh-lang:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
 @media(max-width:760px){.eh-bar.has-talk .eh-lang{display:none}.eh-bar.has-talk .eh-lang+.eh-talk{margin-left:auto!important}}

@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_HTML = {
     "admin.html",
+    "desk.html",  # the short address of admin.html
 }
 REQUIRED_META_EXEMPT = {
     # Search-engine verification file, not a public page.

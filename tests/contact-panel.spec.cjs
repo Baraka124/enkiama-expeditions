@@ -12,7 +12,7 @@ async function api(page, status) {
 }
 
 test('no page shows, links or publishes the phone number', () => {
-  for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'admin.html'))
+  for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'admin.html' && f !== 'desk.html'))
     expect(/659[\s.-]?447[\s.-]?627/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f).toBe(false);
 });
 

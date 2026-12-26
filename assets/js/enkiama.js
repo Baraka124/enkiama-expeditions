@@ -66,6 +66,8 @@
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     /* only the real site counts: not a preview, not a computer running tests */
     if (!/(^|\.)enkiama\.com$/.test(location.hostname) || navigator.webdriver) return;
+    /* nor the founder, on a device where he is signed in to the desk */
+    try { if (localStorage.getItem('sb-trhwjbavwiiqujcsjppo-auth-token')) return; } catch (e) {}
 
     var KEY = 'enk_s';
     var sess = sessionStorage.getItem(KEY);

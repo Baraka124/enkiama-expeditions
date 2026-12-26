@@ -318,7 +318,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 <div class="shell" id="shell">
   <div class="topbar">
     <div class="topbar-l"><span class="fr">Enkiama</span><span class="sep"></span><span class="ldg">The Ledger</span><span id="whoami"></span></div>
-    <button class="signout" id="signout">Sign out</button>
+    <a class="signout" href="index.html" style="margin-left:auto;margin-right:.6rem;text-decoration:none">The website</a><button class="signout" id="signout">Sign out</button>
   </div>
 
   <div class="tabs">
@@ -535,7 +535,7 @@ $('sendLink').addEventListener('click', async () => {
   if(!email){ $('loginMsg').textContent='Enter your email first.'; return; }
   $('loginMsg').textContent='Sending…';
   const { error } = await sb.auth.signInWithOtp({
-    email, options:{ emailRedirectTo: window.location.href.split('#')[0] }
+    email, options:{ emailRedirectTo: window.location.href.split('#')[0], shouldCreateUser: false }
   });
   $('loginMsg').textContent = error
     ? 'Could not send: ' + error.message

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/images/w"
 WIDTHS = (700, 1400)
 CATALOGUE = json.loads((ROOT / "data/photos.json").read_text(encoding="utf-8"))["photos"]
-SKIP = {"admin.html", "trip.html", "journey.html", "barua.html", "experience-view.html"}
+SKIP = {"admin.html", "desk.html", "trip.html", "journey.html", "barua.html", "experience-view.html"}
 IMG = re.compile(r"<img\b[^>]*>", re.S)
 RASTER = re.compile(r"assets/[\w/.-]+\.(?:jpe?g|png|webp)")
 CHECK = "--check" in sys.argv
