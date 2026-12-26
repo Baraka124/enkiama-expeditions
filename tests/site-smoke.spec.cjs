@@ -394,7 +394,8 @@ for (const viewport of viewports) {
             document.documentElement.style.scrollBehavior = 'auto';
             window.scrollTo(0, 60);
           });
-          await page.waitForFunction(() => Math.abs(window.scrollY - 60) <= 2);
+          // the page may still be settling (fonts, scroll anchoring), so ask again until it holds
+          await page.waitForFunction(() => { if (Math.abs(window.scrollY - 60) <= 2) return true; window.scrollTo(0, 60); return false; });
           await page.waitForTimeout(80);
           await expect(masthead, 'Home masthead should stay transparent during early hero scroll').not.toHaveClass(/scrolled/);
 
