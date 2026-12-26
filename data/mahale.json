@@ -16,109 +16,109 @@
     {
       "slug": "chimpanzee-trekking",
       "name": "Chimpanzee trekking",
-      "role": "primary expedition objective",
-      "strongest_window": "June–October generally easiest",
-      "summary": "Ranger-led trekking through forest to locate habituated wild chimpanzees. Trek difficulty varies with where the animals are ranging that day.",
+      "role": "why people come",
+      "strongest_window": "Easiest from June to October",
+      "summary": "A ranger leads you through the forest to wild chimpanzees who are used to people. Some days it takes an hour. Some days it takes all of them.",
       "wildlife": "Chimpanzees first. Other monkeys and forest animals keep you company while you look.",
-      "experience": "The value is behavioural observation in a wild forest, not a guaranteed close encounter.",
-      "planning": "Fitness, humidity, forest terrain, health screening and current ranger guidance all matter.",
+      "experience": "You watch them live. They may ignore you completely, and that is the best sign.",
+      "planning": "You need to be fit enough, healthy that day, and willing to do what the ranger says.",
       "best_for": [
-        "primates",
-        "behaviour",
-        "research-minded travel",
-        "repeat safari"
+        "chimpanzees",
+        "watching quietly",
+        "curious people",
+        "a second safari"
       ],
-      "tradeoff": "Sightings are never guaranteed and trekking effort can vary substantially."
+      "tradeoff": "Nobody can promise that you will find them, or that it will be easy."
     },
     {
       "slug": "forest",
       "name": "Montane forest",
-      "role": "The wider lake",
-      "strongest_window": "Year-round · access and trail conditions seasonal",
-      "summary": "Steep forested ridges, valleys, streams and sub-montane habitats form the chimpanzees' home range and make Mahale fundamentally different from savanna safari.",
-      "wildlife": "Red colobus, red-tailed monkeys, vervets, bushbuck, bushpig, forest birds and other species occupy different forest layers.",
-      "experience": "The forest makes the journey physical and intimate; visibility is selective rather than panoramic.",
-      "planning": "Closed shoes, rain protection and realistic fitness expectations matter more here than in a vehicle-led park.",
+      "role": "their home",
+      "strongest_window": "All year, with worse paths in the rain",
+      "summary": "Steep ridges, streams and thick forest. As far from the open plains as you can get.",
+      "wildlife": "Red colobus, red-tailed monkeys, vervets, bushbuck, bushpigs, and birds you hear before you see.",
+      "experience": "It is close, wet and physical. You see one thing at a time.",
+      "planning": "Good closed shoes, something for the rain, and honesty about your knees.",
       "best_for": [
-        "forest ecology",
-        "primates",
+        "forest",
+        "monkeys",
         "walking",
-        "birding"
+        "birds"
       ],
-      "tradeoff": "Dense vegetation means wildlife can be heard or tracked without always being clearly seen."
+      "tradeoff": "Much of what lives here you will only hear."
     },
     {
       "slug": "lake-tanganyika",
       "name": "Lake Tanganyika",
-      "role": "recovery / aquatic landscape",
-      "strongest_window": "June–October for classic dry-season conditions",
-      "summary": "The lake is not a backdrop. Boat transfers, kayaking, snorkeling, swimming in designated areas and shoreline time create a second expedition rhythm after forest trekking.",
+      "role": "the afternoons",
+      "strongest_window": "June–October",
+      "summary": "After the forest, the lake: clear, deep and warm. You swim where the camp says it is safe, or take a kayak, a mask or a chair.",
       "wildlife": "Cichlids, fish eagles, kingfishers. Bring a mask.",
-      "experience": "Mahale works best when the lake has real time, not when every day is organised only around chimpanzees.",
-      "planning": "Wind, lake safety, skipper guidance and local activity conditions should be checked daily.",
+      "experience": "Give the lake time of its own. It is half the reason to come.",
+      "planning": "Wind changes everything. The skipper decides each day.",
       "best_for": [
-        "recovery",
-        "water activities",
-        "photography",
-        "honeymoon"
+        "resting",
+        "swimming",
+        "photographs",
+        "honeymoons"
       ],
-      "tradeoff": "Lake activities are weather-dependent and should not be treated as guaranteed daily programming."
+      "tradeoff": "Some days the wind says no."
     },
     {
       "slug": "mountain",
       "name": "Mahale Mountains",
-      "role": "hiking / elevation",
-      "strongest_window": "Drier months generally easier",
-      "summary": "The mountains rise directly behind the lakeshore and extend Mahale from low forest into higher ridges and Mount Nkungwe.",
-      "wildlife": "Forest and highland species shift with elevation, but the main value is topography, exertion and perspective over the lake.",
+      "role": "up, and further up",
+      "strongest_window": "Easier in the dry months",
+      "summary": "The mountains stand straight up behind the beach. The highest is Nkungwe.",
+      "wildlife": "The forest changes as you climb, but you go for the effort and for the lake far below.",
       "experience": "If you are fit, the mountain is worth days of its own.",
-      "planning": "Longer hikes require appropriate fitness, time, ranger/guide planning and current trail assessment.",
+      "planning": "You need time, fitness, a guide, and a path that is open that week.",
       "best_for": [
-        "hiking",
-        "mountain landscape",
-        "active travel",
+        "hikers",
+        "views",
+        "strong legs",
         "long stays"
       ],
-      "tradeoff": "Peak objectives compete directly with chimp trekking and lake time; not every stay is long enough for both."
+      "tradeoff": "A summit costs you mornings with the chimpanzees. Short stays cannot have both."
     }
   ],
   "seasonal_calendar": [
     {
       "key": "jun-aug",
       "months": "Jun–Aug",
-      "ecology": "Drier conditions generally improve trail comfort and make access more reliable.",
-      "planning_note": "A strong all-round window for chimp trekking, lake time and hiking."
+      "ecology": "Dry paths, and easier to reach.",
+      "planning_note": "Good for the chimpanzees, the lake and the walking."
     },
     {
       "key": "sep-oct",
       "months": "Sep–Oct",
-      "ecology": "Late dry-season conditions can make chimp trekking especially rewarding as fruiting patterns and water influence ranging behaviour.",
-      "planning_note": "Often considered one of the strongest periods, but exact chimp location remains unpredictable."
+      "ecology": "The end of the dry season. Fruit and water move the chimpanzees around, often in your favour.",
+      "planning_note": "Many people say these are the best months. The chimpanzees have not confirmed it."
     },
     {
       "key": "nov-jan",
       "months": "Nov–Jan",
-      "ecology": "Short rains green the forest and increase humidity while maintaining year-round chimp trekking potential.",
-      "planning_note": "Good for lush forest and lower visitor pressure; weather can affect lake and trail conditions."
+      "ecology": "The short rains. Green, humid, and the chimpanzees are still there.",
+      "planning_note": "Fewer visitors. Rain and wind can change a day."
     },
     {
       "key": "feb-early-mar",
       "months": "Feb–early Mar",
-      "ecology": "Humid green-season conditions continue with rich forest atmosphere and birdlife.",
-      "planning_note": "Best for travellers comfortable with heat, humidity and less predictable trail conditions."
+      "ecology": "Warm, wet and loud with birds.",
+      "planning_note": "If heat and mud do not bother you."
     },
     {
       "key": "mid-mar-may",
       "months": "Mid-Mar–May",
-      "ecology": "Long rains can make access, trekking and camp operation more difficult.",
-      "planning_note": "Do not design a Mahale journey in this period without confirming actual lodge, flight and boat operations."
+      "ecology": "The long rains. Harder to reach, harder to walk, and some camps close.",
+      "planning_note": "We would not plan it without checking the camp, the flight and the boat first."
     }
   ],
   "stay_logic": [
     {
       "nights": "2 nights",
       "stance": "Too short",
-      "note": "The access effort is too high for most travellers, and a missed or difficult chimp day leaves almost no recovery margin."
+      "note": "One bad morning and it is over. Too far to come for that."
     },
     {
       "nights": "3 nights",
@@ -128,51 +128,51 @@
     {
       "nights": "4 nights",
       "stance": "What we would do",
-      "note": "The strongest default: enough room for multiple trekking opportunities and real lake time."
+      "note": "Several mornings in the forest, and real time in the water."
     },
     {
       "nights": "5–7 nights",
       "stance": "Unhurried",
-      "note": "Allows chimp trekking, lake life, hiking and slower recovery without making every day dependent on one activity."
+      "note": "Forest, lake, a longer walk, and a day of nothing."
     }
   ],
   "access_logic": [
     {
       "mode": "Light aircraft + boat",
       "stance": "Usual way in",
-      "note": "The standard high-end access pattern: fly into western Tanzania / Mahale airstrip logistics, then continue by boat to camp."
+      "note": "A small plane to the west, and then a boat to the camp. There is no road to the door."
     },
     {
       "mode": "Via Kigoma + boat",
       "stance": "For some",
-      "note": "Can work when Kigoma itself matters to the journey or when flight routing makes it sensible."
+      "note": "If you want to see Kigoma, or if the flights work better that way."
     },
     {
       "mode": "Remote 4x4 access",
       "stance": "Rarely",
-      "note": "TANAPA notes limited dry-season road access, but this should not be treated as the normal international-traveller route."
+      "note": "There is a track in the dry season. We would not send you on it."
     }
   ],
   "health_protocol": [
     {
       "item": "Respiratory health",
-      "rule": "Do not trek with cold/flu symptoms.",
-      "reason": "Chimpanzees are susceptible to human respiratory disease."
+      "rule": "If you have a cold, you do not go.",
+      "reason": "They catch our illnesses, and they can die of them."
     },
     {
       "item": "Viewing distance",
-      "rule": "Follow ranger-directed distance rules at all times.",
-      "reason": "Distance protects both visitors and chimpanzees."
+      "rule": "Keep the distance the ranger tells you, always.",
+      "reason": "It protects them, and it protects you."
     },
     {
-      "item": "Group / viewing limits",
-      "rule": "Group size and time with chimpanzees are controlled.",
-      "reason": "Trekking pressure must remain limited."
+      "item": "Small groups",
+      "rule": "Few people at a time, and not for long.",
+      "reason": "They need most of the day without us."
     },
     {
-      "item": "Food / behaviour",
-      "rule": "Do not feed wildlife, eat near chimpanzees or mimic calls.",
-      "reason": "Avoid behavioural disturbance and disease risk."
+      "item": "Food and noise",
+      "rule": "Do not feed any animal, eat near the chimpanzees or copy their calls.",
+      "reason": "It changes how they behave, and it can make them ill."
     }
   ],
   "traveller_fit": [
@@ -189,12 +189,12 @@
     {
       "type": "Two of you",
       "fit": "Good",
-      "note": "The forest-and-lake combination can work exceptionally well if both travellers are comfortable with trekking and remote logistics."
+      "note": "Forest in the morning, lake in the afternoon. Wonderful, if you both like to walk."
     },
     {
       "type": "You like a hard walk",
       "fit": "Yes",
-      "note": "Mahale rewards fitness through trekking, hiking, kayaking and walking."
+      "note": "Come. The paths go up."
     },
     {
       "type": "Only 7 or 8 days",
@@ -214,11 +214,11 @@
       ],
       "best_for": [
         "chimpanzees",
-        "lake time",
-        "honeymoon",
-        "active travel"
+        "the lake",
+        "honeymoons",
+        "active people"
       ],
-      "note": "The cleanest expression of Mahale: enough time for trekking and lake life without competing destinations."
+      "note": "Forest and lake, and nowhere else to be."
     },
     {
       "slug": "mahale-katavi",
@@ -230,11 +230,11 @@
         "Departure"
       ],
       "best_for": [
-        "western Tanzania",
-        "repeat safari",
-        "savanna + primates"
+        "the west",
+        "a second safari",
+        "plains and then forest"
       ],
-      "note": "The classic western Tanzania contrast: remote savanna and predator country followed by forest, chimpanzees and Lake Tanganyika."
+      "note": "Remote plains with lions, and then the forest and the lake."
     },
     {
       "slug": "ruaha-mahale",
@@ -246,9 +246,9 @@
         "Coast / departure"
       ],
       "best_for": [
-        "long journey",
-        "predators + primates",
-        "remote Tanzania"
+        "a long journey",
+        "lions and chimpanzees",
+        "far from everyone"
       ],
       "note": "Two of the hardest places to reach, in one journey. It takes time and it is not cheap."
     }

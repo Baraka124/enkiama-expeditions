@@ -47,7 +47,7 @@
     document.querySelectorAll('.mh-season-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.key===s.key);});
     seasonPanel.innerHTML=
       '<div class="mh-season-panel__left"><span class="mh-season__label">'+esc(s.months)+'</span><h3>'+esc(s.ecology)+'</h3></div>'+
-      '<div class="mh-season-panel__right"><span class="mh-season__label">Planning note</span><p>'+esc(s.planning_note)+'</p></div>';
+      '<div class="mh-season-panel__right"><span class="mh-season__label">Our advice</span><p>'+esc(s.planning_note)+'</p></div>';
   }
 
   function renderSeasons(){

@@ -17,84 +17,84 @@
       "name": "Stone Town & west",
       "role": "the town, its history, your first night",
       "strongest_use": "1–2 nights before or after the beach",
-      "summary": "Historic streets, seafront, markets, architecture and food create a completely different Zanzibar from the beach resorts.",
-      "swimming": "Not the island's strongest beach base; the value is urban and cultural.",
-      "tides": "Tides matter less to the experience than on the east coast.",
-      "atmosphere": "Dense, walkable, social and historically layered.",
+      "summary": "Old streets, the seafront, markets and very good food. Nothing like the beach hotels.",
+      "swimming": "Not here. You come for the town.",
+      "tides": "They hardly matter in town.",
+      "atmosphere": "Narrow, warm, talkative and old.",
       "best_for": [
         "history",
         "food",
-        "architecture",
-        "first night",
-        "short city stay"
+        "doors",
+        "a first night",
+        "a short stay"
       ],
-      "tradeoff": "Heat, traffic and urban intensity make it a poor substitute for beach recovery."
+      "tradeoff": "Heat, scooters and noise. This is not where you rest."
     },
     {
       "slug": "north",
       "name": "North · Nungwi / Kendwa",
-      "role": "swimming / social beach",
+      "role": "swimming, and company",
       "strongest_use": "Swimming whenever you like",
-      "summary": "Northern beaches are among the easiest places on the island for swimming through more of the tidal cycle, with stronger resort and nightlife infrastructure.",
-      "swimming": "One of the island's strongest swimming areas.",
-      "tides": "Less disruptive than many east-coast beaches, though tides still exist.",
-      "atmosphere": "More social, busier and more developed.",
+      "summary": "The easiest beaches on the island for swimming, at almost any hour. Also the ones with the most hotels and the most music.",
+      "swimming": "Among the best on the island.",
+      "tides": "They come and go here too, but they spoil less.",
+      "atmosphere": "Busy, sociable, awake at night.",
       "best_for": [
         "swimming",
         "couples",
-        "social atmosphere",
-        "short beach stays"
+        "evenings out",
+        "a short stay"
       ],
-      "tradeoff": "Less quiet and less village-scale than many east/south-east locations."
+      "tradeoff": "It is not quiet, and it is not a village any more."
     },
     {
       "slug": "north-east",
       "name": "North-east · Matemwe / Mnemba-facing coast",
-      "role": "reef / diving / quieter coast",
-      "strongest_use": "Diving, snorkeling and quieter beach time",
+      "role": "the reef, and quiet",
+      "strongest_use": "Diving, snorkelling, and silence",
       "summary": "Long beaches, the Mnemba reef within reach, and quieter than Nungwi.",
-      "swimming": "Good in suitable tidal windows, but more tide-dependent than the north.",
+      "swimming": "Good at the right hour. It depends more on the tide than the north does.",
       "tides": "Yes. The hour decides whether you swim or walk.",
-      "atmosphere": "Quieter, more spacious and reef-oriented.",
+      "atmosphere": "Quiet, wide, facing the reef.",
       "best_for": [
         "diving",
-        "snorkeling",
+        "snorkelling",
         "quiet",
         "couples"
       ],
-      "tradeoff": "Travellers wanting all-day easy swimming may prefer the north."
+      "tradeoff": "If you want to swim at any hour, go north."
     },
     {
       "slug": "east-southeast",
       "name": "East & south-east · Paje / Jambiani / Bwejuu",
-      "role": "tides / wind / village-coast rhythm",
-      "strongest_use": "Long beach days, kitesurfing, slower stays",
-      "summary": "Broad pale beaches and dramatic tidal movement define much of the east and south-east coast.",
-      "swimming": "Excellent at the right tide, but shallow reef flats can make low tide a completely different experience.",
-      "tides": "A central part of the day rather than a minor detail.",
-      "atmosphere": "Long, open, active and increasingly social around Paje; quieter farther south or in smaller villages.",
+      "role": "tide, wind and villages",
+      "strongest_use": "Long beach days, kites, and no hurry",
+      "summary": "Wide pale beaches, and a sea that goes out so far you can lose sight of it.",
+      "swimming": "Lovely at high tide. At low tide you walk, among pools and seaweed farmers.",
+      "tides": "They decide the day. Learn to like it and you will love it here.",
+      "atmosphere": "Open and windy, lively in Paje, quieter in the villages further south.",
       "best_for": [
-        "kitesurfing",
+        "kites",
         "long walks",
-        "tide-aware beach stays",
-        "village context"
+        "watching the sea leave",
+        "villages"
       ],
-      "tradeoff": "Not ideal for travellers expecting deep-water swimming directly in front of the hotel all day."
+      "tradeoff": "If you want deep water in front of the hotel all day, not here."
     },
     {
       "slug": "south-southwest",
       "name": "South & south-west",
-      "role": "quiet / sunsets / lower-density coast",
-      "strongest_use": "Slow stays away from the busiest resort zones",
-      "summary": "Southern and south-western areas offer quieter coastal rhythms, mangrove/lagoon environments in places, fishing communities and west-facing sunset possibilities.",
-      "swimming": "Highly location-specific; some areas are less straightforward for classic beach swimming.",
-      "tides": "Can be significant depending on the exact bay or shoreline.",
-      "atmosphere": "Lower-density and quieter.",
+      "role": "quiet, with sunsets",
+      "strongest_use": "Going slowly, far from the big hotels",
+      "summary": "Fishing villages, mangroves, small bays, and in places the sun going down over the water.",
+      "swimming": "It depends on the bay. Ask us about the exact hotel.",
+      "tides": "They can matter a lot. Again, the bay decides.",
+      "atmosphere": "Fewer people, less noise.",
       "best_for": [
         "quiet",
         "sunsets",
-        "slow travel",
-        "repeat Zanzibar"
+        "going slowly",
+        "a second Zanzibar"
       ],
       "tradeoff": "Fewer hotels to choose from, and swimming depends on the tide."
     }
@@ -103,50 +103,50 @@
     {
       "key": "jan-feb",
       "months": "Jan–Feb",
-      "climate": "Hot, relatively dry and bright.",
-      "planning_note": "Strong for beach and diving, but heat and humidity are more pronounced."
+      "climate": "Hot, bright and mostly dry.",
+      "planning_note": "Very good for the beach and for diving. You will feel the heat."
     },
     {
       "key": "mar-may",
       "months": "Mar–May",
-      "climate": "Long-rains period with heavier showers and more unsettled conditions.",
-      "planning_note": "Some properties or marine operators may reduce operations or close; confirm actual availability."
+      "climate": "The long rains, with heavy showers and unsettled days.",
+      "planning_note": "Some hotels and boats stop. We check who is open."
     },
     {
       "key": "jun-aug",
       "months": "Jun–Aug",
-      "climate": "Drier, cooler and breezier.",
-      "planning_note": "One of the easiest periods to combine with mainland dry-season safari."
+      "climate": "Drier, cooler, with a breeze.",
+      "planning_note": "The easiest months to join with a safari."
     },
     {
       "key": "sep-oct",
       "months": "Sep–Oct",
-      "climate": "Warm, generally dry and increasingly hot toward October.",
-      "planning_note": "Strong all-round coast period; marine conditions still vary by day and coast."
+      "climate": "Warm and mostly dry, getting hotter towards October.",
+      "planning_note": "Good for nearly everything. The sea still has its own opinion each day."
     },
     {
       "key": "nov",
       "months": "November",
-      "climate": "Short-rain period can bring intermittent showers.",
-      "planning_note": "Often still highly usable for beach travel, but weather is less predictable."
+      "climate": "The short rains: showers that come and go.",
+      "planning_note": "Often perfectly good for the beach. Just harder to predict."
     },
     {
       "key": "dec",
       "months": "December",
-      "climate": "Warmer festive-season conditions with mixed but often improving weather.",
-      "planning_note": "High-demand period; accommodation availability and pricing become major planning factors."
+      "climate": "Warm, with mixed weather that usually improves.",
+      "planning_note": "Everybody wants to come at Christmas. Book early."
     }
   ],
   "stay_logic": [
     {
       "nights": "2 nights",
       "stance": "Rushed",
-      "note": "Enough for either Stone Town or beach, but not both without rushing."
+      "note": "The town or the beach. Not both."
     },
     {
       "nights": "3 nights",
       "stance": "Good",
-      "note": "Works for a single beach base after safari or a short Stone Town + beach split."
+      "note": "One beach after the safari, or a night in the town and two by the sea."
     },
     {
       "nights": "4 nights",
@@ -163,7 +163,7 @@
     {
       "name": "Swimming",
       "status": "Depends on the coast",
-      "note": "Best matched by coast; north is generally easier for all-day swimming, while east/south-east is more tide-led."
+      "note": "In the north, most of the day. In the east, when the tide lets you."
     },
     {
       "name": "Diving / snorkeling",
@@ -173,7 +173,7 @@
     {
       "name": "Kitesurfing",
       "status": "Depends on month and coast",
-      "note": "Especially associated with east/south-east areas such as Paje; wind conditions vary seasonally."
+      "note": "Above all around Paje, in the windy months."
     },
     {
       "name": "Stone Town",
@@ -183,34 +183,34 @@
     {
       "name": "Spices, food, a village",
       "status": "For some",
-      "note": "Useful when locally guided and specific; avoid turning the island into a checklist of staged stops."
+      "note": "Lovely with somebody who lives there. Dreadful as a show."
     }
   ],
   "traveller_fit": [
     {
       "type": "Tired after a safari",
       "fit": "Yes",
-      "note": "Works best when the coast is designed around the traveller's energy after safari rather than automatically adding activities."
+      "note": "Good, as long as nobody fills your days again."
     },
     {
       "type": "Two of you",
       "fit": "Yes",
-      "note": "Strongest when the exact coast is chosen around swimming, quiet, food and privacy rather than generic luxury."
+      "note": "Tell us whether you like quiet or company, and we will tell you which beach."
     },
     {
       "type": "With children",
       "fit": "Yes, on the right coast",
-      "note": "Swimming conditions, room setup, transfers and activity age limits matter more than island-level labels."
+      "note": "Ask about the swimming, the rooms and the drive. They matter more than the stars on the door."
     },
     {
-      "type": "Divers and snorkelers",
+      "type": "Divers and snorkellers",
       "fit": "Good",
-      "note": "Choose coast and property around actual marine access rather than beach appearance alone."
+      "note": "Choose the hotel for its boat, not for its beach."
     },
     {
       "type": "You love old towns",
       "fit": "Yes, with Stone Town",
-      "note": "The island becomes much richer when Stone Town and Swahili/Indian Ocean history are treated as central rather than optional."
+      "note": "Give the town real time, and the rest of the island makes sense."
     }
   ],
   "route_shapes": [
@@ -223,8 +223,8 @@
         "Departure"
       ],
       "best_for": [
-        "first Zanzibar",
-        "history + easy swimming",
+        "a first Zanzibar",
+        "history and easy swimming",
         "couples"
       ],
       "note": "For a first time on the island: a town, then easy water."
@@ -238,11 +238,11 @@
         "Departure"
       ],
       "best_for": [
-        "history + long beach",
-        "kitesurfing",
-        "slower coast"
+        "history and a long beach",
+        "kites",
+        "a slower coast"
       ],
-      "note": "Best when the traveller understands and welcomes tidal beach rhythm."
+      "note": "If you like a sea that comes and goes."
     },
     {
       "slug": "safari-beach-only",
@@ -253,9 +253,9 @@
         "Departure"
       ],
       "best_for": [
-        "recovery",
+        "resting",
         "shorter journeys",
-        "travellers who already know Stone Town"
+        "people who know the town already"
       ],
       "note": "If you want to rest, rest. The town will still be there."
     }

@@ -14,19 +14,19 @@
     {
       "slug": "crater-floor",
       "name": "Ngorongoro Crater floor",
-      "role": "wildlife concentration",
+      "role": "where the animals are",
       "strongest_use": "One well-timed descent",
-      "summary": "A compact caldera floor of grassland, wetland, woodland and lake habitat with unusually high year-round wildlife density.",
-      "wildlife": "Strong for lion, buffalo, hyena, plains game and one of Tanzania's better chances of black rhino, while leopard remains less predictable.",
+      "summary": "Grass, swamp, a wood and a lake on the floor of an old volcano, with animals all year.",
+      "wildlife": "Lions, buffalo, hyenas, and one of the better chances in Tanzania of a black rhinoceros. Leopards are here too, and they know how to hide.",
       "experience": "An enormous bowl full of animals. Cars too.",
-      "planning": "Choose accommodation and route timing to reduce unnecessary queueing and backtracking; current access rules should be checked close to travel.",
+      "planning": "Sleep on the right side and go down early. We check the current access rules shortly before you travel.",
       "best_for": [
-        "wildlife density",
-        "first Tanzania safari",
-        "geology",
-        "black rhino possibility"
+        "many animals",
+        "a first safari",
+        "the volcano itself",
+        "perhaps a rhinoceros"
       ],
-      "tradeoff": "The same concentration that makes wildlife viewing efficient can make famous sightings feel busy."
+      "tradeoff": "Everybody sees the same lion."
     },
     {
       "slug": "rim-forest",
@@ -34,66 +34,66 @@
       "role": "altitude / forest transition",
       "strongest_use": "Arriving, sleeping on the rim, going down early",
       "summary": "The road climbs through cool forest, and then the ground opens.",
-      "wildlife": "Forest birds, elephant and other highland wildlife occur here, though the value is as much atmospheric and geographic as it is a checklist.",
-      "experience": "Sleeping on or near the rim changes the rhythm of a crater day and gives the landscape its own evening and morning rather than using it purely as a transit point.",
+      "wildlife": "Forest birds, sometimes elephants. You come for the air and the view more than for a list.",
+      "experience": "Sleep up here and the crater gets an evening and a morning, and is not only something you drove through.",
       "planning": "Sleeping on the rim costs more. It is worth it if you go down early, and not worth it for the name.",
       "best_for": [
-        "rim atmosphere",
-        "photography",
-        "slower arrival",
-        "an early start to the crater"
+        "the view",
+        "photographs",
+        "arriving slowly",
+        "going down first"
       ],
-      "tradeoff": "Rim stays can be colder, more expensive and not automatically better if onward routing suffers."
+      "tradeoff": "It is colder and dearer, and not always better for the road next day."
     },
     {
       "slug": "volcanic-highlands",
       "name": "Olmoti, Empakaai & volcanic highlands",
       "role": "walking / geology",
-      "strongest_use": "1–2 additional highland days",
-      "summary": "North of the main crater, the volcanic highlands continue through Olmoti and Empakaai, moorland, forest and high escarpments.",
-      "wildlife": "The focus shifts from concentrated game drives toward landscape, birds, pastoral country and walking.",
-      "experience": "This is where Ngorongoro becomes a highland journey rather than a crater visit.",
-      "planning": "Some walks require ranger accompaniment and current route/access confirmation; exact walking options should be verified with NCAA and local operators.",
+      "strongest_use": "One or two more days",
+      "summary": "The volcanoes go on to the north: Olmoti and Empakaai, forest, open hills and a very long way down.",
+      "wildlife": "Fewer animals. More walking, birds, cattle and view.",
+      "experience": "Here Ngorongoro stops being a crater and becomes a country of its own.",
+      "planning": "Some walks need a ranger. We confirm which paths are open with the authority and the people who guide there.",
       "best_for": [
         "walking",
-        "geology",
+        "volcanoes",
         "landscape",
-        "repeat Tanzania"
+        "a second time in Tanzania"
       ],
-      "tradeoff": "Highland time competes directly with Serengeti or other safari nights, so it should be added only when the traveller values the change of pace."
+      "tradeoff": "Every night here is a night less with the lions. Take it only if you like the idea."
     },
     {
       "slug": "deep-time",
       "name": "Olduvai, Laetoli & deep time",
-      "role": "human origins / archaeology",
+      "role": "very old bones",
       "strongest_use": "A stop on the way, or a day for the curious",
-      "summary": "The conservation area contains a long archaeological and palaeoanthropological record, including Olduvai Gorge and the Laetoli footprint landscape.",
+      "summary": "Olduvai Gorge and the footprints of Laetoli. Some of the oldest traces of us anywhere.",
       "wildlife": "Not about animals. About how long people have been here.",
-      "experience": "It adds time depth to a route otherwise dominated by wildlife and scenery.",
-      "planning": "Public access differs by site. Museum, gorge and specialist archaeological visits should be planned according to current permissions and guiding arrangements.",
+      "experience": "After a week of animals, it is good to remember that we are one too.",
+      "planning": "Not every site is open to visitors. We check what is, and who can guide you.",
       "best_for": [
         "archaeology",
-        "human evolution",
-        "education",
-        "specialist interest"
+        "where we come from",
+        "curious children",
+        "long questions"
       ],
-      "tradeoff": "It deserves real interpretive interest; it should not be inserted as a token roadside stop."
+      "tradeoff": "If you are not curious, skip it. Twenty minutes by the road does nobody any good."
     },
     {
       "slug": "pastoral-landscape",
       "name": "Pastoral landscape",
-      "role": "lived conservation area",
+      "role": "people live here",
       "strongest_use": "People, not a show",
-      "summary": "Ngorongoro was established as a multiple-use conservation area and remains a lived landscape where pastoral communities, livestock, wildlife and conservation policy intersect.",
-      "wildlife": "Wildlife and livestock share parts of the wider landscape under changing management rules and seasonal conditions.",
-      "experience": "The human landscape makes Ngorongoro fundamentally different from a national park.",
-      "planning": "Community encounters should be locally arranged, host-led and current to the social and management context; the site should avoid simplistic claims that erase contemporary tensions.",
+      "summary": "This is not a national park. Maasai families live and keep cattle here, beside the wild animals, and the rules about how are still argued over.",
+      "wildlife": "Cattle, zebra and wildebeest, sometimes in the same picture.",
+      "experience": "It is the people that make this place different from every park in the country.",
+      "planning": "We go only where somebody from here has invited us. There are real disagreements about this land, and we will not pretend otherwise.",
       "best_for": [
-        "society & culture",
-        "land-use understanding",
-        "longer highland routes"
+        "people",
+        "how the land is shared",
+        "longer stays in the hills"
       ],
-      "tradeoff": "This is a sensitive, changing context and should not be reduced to a generic 'Maasai visit'."
+      "tradeoff": "It is not a “Maasai visit”. If that is what you want, we are the wrong company."
     }
   ],
   "route_shapes": [
@@ -107,11 +107,11 @@
         "Onward"
       ],
       "best_for": [
-        "first safari",
-        "limited time",
-        "wildlife density"
+        "a first safari",
+        "little time",
+        "many animals"
       ],
-      "note": "The efficient choice when Ngorongoro's wildlife and geology matter more than wider highland exploration."
+      "note": "One good morning on the floor, and on you go."
     },
     {
       "slug": "crater-highlands",
@@ -125,40 +125,40 @@
       "best_for": [
         "walking",
         "landscape",
-        "geology",
-        "slower travel"
+        "volcanoes",
+        "going slowly"
       ],
       "note": "The crater, and then the hills most people drive past."
     },
     {
       "slug": "serengeti-transition",
       "label": "Ngorongoro → Serengeti",
-      "minimum_shape": "1–2 nights plus onward route",
+      "minimum_shape": "1–2 nights, then on",
       "sequence": [
         "Crater / highlands",
         "Olduvai or the plains",
         "Serengeti"
       ],
       "best_for": [
-        "northern circuit",
-        "first Tanzania",
-        "wildlife progression"
+        "the north by road",
+        "a first Tanzania",
+        "a landscape that keeps opening"
       ],
       "note": "From cold forest down to open plain, with time to notice."
     },
     {
       "slug": "rift-transition",
       "label": "Ngorongoro → Rift / Natron",
-      "minimum_shape": "2+ nights depending on route",
+      "minimum_shape": "2 nights or more",
       "sequence": [
         "Ngorongoro highlands",
         "Empakaai / northern highlands",
         "Engaruka and Lake Natron"
       ],
       "best_for": [
-        "Rift geology",
+        "volcanoes",
         "walking",
-        "complex-region journeys"
+        "long, varied journeys"
       ],
       "note": "From the volcanoes down into the valley. Few people go this way."
     }
@@ -167,34 +167,34 @@
     {
       "key": "crowding",
       "label": "Crowding",
-      "note": "The crater floor is compact and popular. Timing, chosen access point and accommodation position matter more than pretending crowds do not exist."
+      "note": "The floor is small and famous. The hour you go down matters more than anything a brochure says about it."
     },
     {
       "key": "altitude",
       "label": "Altitude & weather",
-      "note": "The rim and highlands are cool and can be wet, especially compared with the crater floor or Serengeti plains."
+      "note": "The rim is high, cold and sometimes wet. On the same day the floor can be warm."
     },
     {
       "key": "walking",
       "label": "Walking",
-      "note": "Highland walks can require ranger accompaniment and should be confirmed under current NCAA rules."
+      "note": "Many walks need a ranger. We confirm it under the current rules."
     },
     {
       "key": "community",
       "label": "The people who live here",
-      "note": "Ngorongoro is a lived multiple-use landscape; cultural encounters should be locally arranged and never treated as a fixed performance."
+      "note": "Maasai families live here. We arrange visits with them, or we do not visit."
     },
     {
       "key": "archaeology",
       "label": "Archaeology",
-      "note": "Olduvai and Laetoli belong to the conservation area's identity, but access and interpretation vary by site."
+      "note": "Olduvai and Laetoli are part of this place. What you can visit differs from one to the other."
     }
   ],
   "operated_evidence": [
     {
       "journey_slug": "july-five-travellers-2026",
       "label": "July 2026 · five travellers",
-      "title": "A completely different geography",
+      "title": "Another country, before lunch",
       "insight": "So many animals in one bowl, and enough time around that day to take it in.",
       "href": "trip.html?slug=july-five-travellers-2026"
     },

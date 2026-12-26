@@ -16,101 +16,100 @@
     {
       "slug": "great-ruaha",
       "name": "The Great Ruaha River",
-      "role": "dry-season lifeline",
+      "role": "the last water",
       "strongest_window": "June–October",
-      "summary": "Permanent pools, sand-river seeps and riverine habitat organise wildlife movement as the dry season deepens.",
-      "wildlife": "Elephants, buffalo, antelope, crocodiles, hippos and predators concentrate around remaining water.",
+      "summary": "When the dry season deepens, everything lives by the pools and the seeps that are left in the river.",
+      "wildlife": "Elephants, buffalo, antelope, crocodiles, hippos, and lions who know that everyone must drink.",
       "experience": "The best days here cover very few kilometres.",
-      "crowd_profile": "Lower overall vehicle density than the northern circuit, though prime river locations can still attract vehicles.",
+      "crowd_profile": "Far fewer cars than in the north, though the best bends still draw some.",
       "best_for": [
-        "predators",
+        "lions",
         "elephants",
-        "dry-season wildlife",
-        "photography"
+        "the dry months",
+        "photographs"
       ],
-      "tradeoff": "Peak dry-season concentration comes with hotter, dustier conditions and less lush scenery."
+      "tradeoff": "It is hot and dusty, and nothing is green."
     },
     {
       "slug": "mwagusi-sand-rivers",
       "name": "Mwagusi & sand-river country",
-      "role": "predator / tracking landscape",
+      "role": "reading tracks",
       "strongest_window": "Dry season",
-      "summary": "Seasonal sand rivers and adjoining woodland create classic Ruaha tracking country where water, shade and crossings structure animal movement.",
-      "wildlife": "Lion, leopard, elephant, giraffe and plains game use the riverbeds and adjacent cover; wild dogs range more widely and remain unpredictable.",
-      "experience": "This is a landscape that rewards guide knowledge, tracks and patience rather than fast driving.",
-      "crowd_profile": "Usually quieter than classic northern-circuit predator hotspots.",
+      "summary": "Rivers of sand with woods along them. Water, shade and crossings decide who walks where.",
+      "wildlife": "Lions, leopards, elephants and giraffe in the sand. Wild dogs too, but they cover a lot of ground.",
+      "experience": "A place for a good guide, fresh tracks and patience. Not for driving fast.",
+      "crowd_profile": "Usually quieter than the famous lion places in the north.",
       "best_for": [
-        "guiding depth",
+        "a great guide",
         "big cats",
-        "tracking",
+        "tracks",
         "walking"
       ],
-      "tradeoff": "Wildlife can be spread across large areas and sightings may require more searching."
+      "tradeoff": "The animals are spread out. You look longer."
     },
     {
       "slug": "miombo-kudu",
       "name": "Miombo & special-antelope country",
-      "role": "east / southern species overlap",
-      "strongest_window": "Dry season visibility strongest",
+      "role": "where two worlds meet",
+      "strongest_window": "Easiest to see in the dry season",
       "summary": "Miombo woodland meets open savanna here, so you find animals together that never meet in the north.",
-      "wildlife": "Greater kudu, lesser kudu, sable, roan and varied birdlife can occur alongside more familiar East African species.",
-      "experience": "Best for travellers interested in habitat and species range rather than only headline predators.",
-      "crowd_profile": "Often quiet because these habitats are less suited to high-speed game-viewing circuits.",
+      "wildlife": "Greater and lesser kudu, sable and roan, beside the animals you already know.",
+      "experience": "For people who have started to notice antelopes.",
+      "crowd_profile": "Quiet. You cannot rush this kind of country.",
       "best_for": [
-        "repeat safari",
-        "special species",
-        "birding",
-        "habitat"
+        "a second safari",
+        "rare antelopes",
+        "birds"
       ],
-      "tradeoff": "Woodland sightings can be brief and less predictable than open plains game viewing."
+      "tradeoff": "In the woods you get a glimpse, not a show."
     },
     {
       "slug": "usangu-southwest",
       "name": "Usangu & wider south-west",
-      "role": "wetland / expedition edge",
-      "strongest_window": "Highly seasonal",
+      "role": "the wet edge",
+      "strongest_window": "Only in some months",
       "summary": "To the south-west the land turns to floodplain and wetland, nothing like the valleys in the middle.",
-      "wildlife": "Seasonal water, birdlife and wide-ranging mammals define this broader landscape.",
-      "experience": "This is specialist Ruaha: more expeditionary, more dependent on camp location and current water conditions.",
-      "crowd_profile": "Very low relative to the main tourism zones.",
+      "wildlife": "Birds, water that comes and goes, and animals that walk a long way.",
+      "experience": "For people who like the word expedition. It depends on the water and on which camp is working.",
+      "crowd_profile": "Almost nobody.",
       "best_for": [
-        "repeat safari",
+        "a second safari",
         "wetlands",
-        "research-style travel",
-        "expedition feel"
+        "curious people",
+        "adventure"
       ],
-      "tradeoff": "Access, camp operation and activities are strongly seasonal and should never be assumed."
+      "tradeoff": "Roads, camps and activities open and close with the season. We confirm every one."
     }
   ],
   "seasonal_calendar": [
     {
       "key": "jun-jul",
       "months": "Jun–Jul",
-      "ecology": "The park emerges from the rains greener than later dry-season Ruaha while wildlife begins to concentrate around permanent water.",
-      "planning_note": "Excellent for travellers wanting dry-season access before the landscape reaches its most austere stage."
+      "ecology": "Still green from the rains, and the animals are starting to come to the water.",
+      "planning_note": "Dry roads, and the land has not turned to dust yet."
     },
     {
       "key": "aug-oct",
       "months": "Aug–Oct",
       "ecology": "The driest months. Everything gathers at the last pools and at the holes dug in the sand.",
-      "planning_note": "Prime game-viewing and walking period, but expect heat, dust and a visibly dry landscape."
+      "planning_note": "The best months for animals and for walking. Also heat, dust and bare trees."
     },
     {
       "key": "nov-jan",
       "months": "Nov–Jan",
-      "ecology": "Short rains can rapidly green the park and begin to disperse wildlife away from dry-season concentration points.",
-      "planning_note": "Strong photography and birding can replace peak dry-season density as the reason to travel."
+      "ecology": "The short rains turn it green fast, and the animals leave the river.",
+      "planning_note": "Come for the light and the birds, not for crowds of animals."
     },
     {
       "key": "feb-early-mar",
       "months": "Feb–early Mar",
-      "ecology": "Green-season Ruaha is quieter, more vegetated and rich in birdlife, with wildlife less tied to a few water points.",
-      "planning_note": "Good for experienced safari travellers comfortable with lower predictability and thicker vegetation."
+      "ecology": "Green, quiet and full of birds. The animals can drink anywhere.",
+      "planning_note": "Good if you have been on safari before and do not mind looking."
     },
     {
       "key": "mid-mar-may",
       "months": "Mid-Mar–May",
-      "ecology": "Long rains can disrupt roads, air access and camp operations.",
+      "ecology": "The long rains. Roads, airstrips and camps all have trouble.",
       "planning_note": "Many camps close for part of this time. We check which are open before anything else."
     }
   ],
@@ -118,17 +117,17 @@
     {
       "nights": "2 nights",
       "stance": "Rushed",
-      "note": "Possible, but travel effort is high relative to time on safari. Usually not how Enkiama should introduce Ruaha."
+      "note": "You can. You would spend as long getting there as being there."
     },
     {
       "nights": "3 nights",
       "stance": "Good",
-      "note": "Enough for a first read of one Ruaha area, especially if flights and camp position are efficient."
+      "note": "Enough to know one part of the park, if the flights fit."
     },
     {
       "nights": "4 nights",
       "stance": "What we would do",
-      "note": "A strong default for game drives, slower guiding and at least one alternative activity where available."
+      "note": "Drives, slow mornings by the river, and at least one walk if the camp offers it."
     },
     {
       "nights": "5–7 nights",
@@ -140,7 +139,7 @@
     {
       "mode": "Light aircraft",
       "stance": "Usual way in",
-      "note": "Usually the cleanest way to connect Ruaha with Dar es Salaam, Zanzibar or another southern/western safari area. Exact routes and frequencies are seasonal."
+      "note": "The simplest way from Dar es Salaam, Zanzibar or another park. Flights change with the season."
     },
     {
       "mode": "Road via Iringa",
@@ -157,7 +156,7 @@
     {
       "type": "First time in Tanzania",
       "fit": "If conditions allow",
-      "note": "Excellent if the traveller values wilderness, predators and guiding depth more than iconic northern-circuit names."
+      "note": "Yes, if you want wild country and cats more than famous names."
     },
     {
       "type": "You have been on safari",
@@ -172,7 +171,7 @@
     {
       "type": "Only 7 or 8 days in Tanzania",
       "fit": "For some",
-      "note": "Works best if the trip is intentionally southern. It is usually a poor add-on to a short northern circuit."
+      "note": "Good if the whole trip is in the south. Not good squeezed in after the north."
     },
     {
       "type": "Cats and cameras",
@@ -192,10 +191,10 @@
       "best_for": [
         "depth",
         "walking",
-        "photography",
-        "repeat safari"
+        "photographs",
+        "a second safari"
       ],
-      "note": "The cleanest expression of Ruaha: enough nights to let one large park become the journey rather than one stop."
+      "note": "One big park, and enough nights for it to become the journey."
     },
     {
       "slug": "ruaha-nyerere",
@@ -207,9 +206,9 @@
         "Coast / Dar"
       ],
       "best_for": [
-        "southern circuit",
-        "walking + boating",
-        "first southern safari"
+        "the south",
+        "walking and boats",
+        "a first time in the south"
       ],
       "note": "Dry country and cats, then the river and the boat."
     },
@@ -222,9 +221,9 @@
         "Mahale / Lake Tanganyika"
       ],
       "best_for": [
-        "long journey",
-        "repeat Tanzania",
-        "wildlife contrast"
+        "a long journey",
+        "people who know Tanzania",
+        "two opposite worlds"
       ],
       "note": "More flights, more patience, and two places almost nobody combines."
     }

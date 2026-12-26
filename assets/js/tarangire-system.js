@@ -47,7 +47,7 @@
     document.querySelectorAll('.tg-season-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.key===s.key);});
     seasonPanel.innerHTML=
       '<div class="tg-season-panel__left"><span class="tg-season__label">'+esc(s.months)+'</span><h3>'+esc(s.landscape)+'</h3><p>'+esc(s.wildlife_pattern)+'</p></div>'+
-      '<div class="tg-season-panel__right"><span class="tg-season__label">Planning note</span><p>'+esc(s.planning_note)+'</p></div>';
+      '<div class="tg-season-panel__right"><span class="tg-season__label">Our advice</span><p>'+esc(s.planning_note)+'</p></div>';
   }
 
   function renderSeasons(){

@@ -14,68 +14,68 @@
     {
       "slug": "river-corridor",
       "name": "The Tarangire River",
-      "role": "dry-season lifeline",
+      "role": "where everyone drinks",
       "strongest_window": "June–October",
-      "summary": "The river and its remaining pools become the organising feature of the park as surrounding seasonal water sources diminish.",
-      "wildlife": "Elephants, buffalo, zebra, wildebeest, giraffe and predators can concentrate strongly around water in the dry season.",
-      "experience": "Best for unhurried watching rather than driving continuously. Waterholes and river bends reward staying put.",
-      "crowd_profile": "The most obvious river loops can become busy in peak dry-season hours.",
+      "summary": "When the other water dries up, the river and its last pools are what the whole park turns around.",
+      "wildlife": "Elephants, buffalo, zebra, wildebeest, giraffe, and whatever is following them.",
+      "experience": "Stop at a bend in the river and stay there. It works better than driving.",
+      "crowd_profile": "The best-known bends fill up in the dry months.",
       "best_for": [
         "elephants",
-        "dry-season density",
-        "first Tarangire",
-        "photography"
+        "the dry months",
+        "a first Tarangire",
+        "photographs"
       ],
       "tradeoff": "It is seasonal. In the green months the animals spread far beyond the park."
     },
     {
       "slug": "silale",
       "name": "Silale Swamp & eastern wetlands",
-      "role": "wetland refuge",
-      "strongest_window": "Dry season especially strong",
-      "summary": "Silale Swamp creates a different Tarangire: broad wetland edges, open views, water-dependent wildlife and exceptional birdlife.",
-      "wildlife": "Elephants, buffalo and water-associated birdlife are especially important here; predators use the surrounding plains and woodland.",
-      "experience": "A slower, more open landscape than the tighter riverine loops and an important counterpoint to baobab country.",
+      "role": "the big swamp",
+      "strongest_window": "Best in the dry season",
+      "summary": "A wide green swamp with open views, a great many birds, and elephants up to their knees in it.",
+      "wildlife": "Elephants, buffalo and water birds. The cats use the dry ground around it.",
+      "experience": "Slower and more open than the river, and a rest from baobabs.",
       "crowd_profile": "Quieter than the river. The road decides whether you get there.",
       "best_for": [
-        "birding",
+        "birds",
         "elephants",
-        "landscape",
+        "wide views",
         "longer stays"
       ],
-      "tradeoff": "It takes time to reach from the main gate; a rushed day trip rarely does the area justice."
+      "tradeoff": "It is far from the main gate. A day trip hardly gets there."
     },
     {
       "slug": "baobab-country",
       "name": "Baobab woodland & ridges",
-      "role": "signature landscape",
-      "strongest_window": "Year-round visually · wildlife density seasonal",
-      "summary": "Tarangire's baobab-dotted ridges, acacia woodland, termite mounds and open grassland create one of northern Tanzania's most distinctive visual identities.",
-      "wildlife": "Elephants use this habitat extensively; giraffe, browsers, birds and predators move through the woodland and open flats.",
-      "experience": "This is the Tarangire many travellers remember visually, even when wildlife density is lower than peak dry season.",
-      "crowd_profile": "Varies by loop and proximity to the main gate.",
+      "role": "the one on the postcards",
+      "strongest_window": "All year for the trees, dry months for the animals",
+      "summary": "Baobabs on the ridges, acacias, termite mounds taller than you, and open grass between.",
+      "wildlife": "Elephants everywhere, with giraffes, birds and the occasional cat.",
+      "experience": "This is what people remember, even in the months with fewer animals.",
+      "crowd_profile": "Busier near the main gate.",
       "best_for": [
-        "landscape",
+        "the trees",
         "elephants",
-        "baobabs",
-        "photography"
+        "photographs",
+        "evening light"
       ],
       "tradeoff": "It is so photogenic that people forget to look for animals."
     },
     {
       "slug": "south",
       "name": "Southern Tarangire",
-      "role": "space & depth",
-      "strongest_window": "Best with enough time and suitable road conditions",
-      "summary": "The southern half of the park is farther from the main gate and typically receives less day-trip traffic.",
-      "wildlife": "The same wider Tarangire ecology continues south, with seasonal access to swamps, woodland, plains and water-dependent wildlife.",
-      "experience": "Most useful when the itinerary includes an overnight location that makes the south practical rather than forcing long out-and-back driving.",
-      "crowd_profile": "Generally quieter than northern main-gate circuits.",
+      "role": "the quiet end",
+      "strongest_window": "When the road is good and you have time",
+      "summary": "The southern half is far from the gate, so the day trips do not come.",
+      "wildlife": "The same animals, with more room: swamps, woods and plains.",
+      "experience": "Sleep down there. Driving in and out from the north would eat your day.",
+      "crowd_profile": "Usually very quiet.",
       "best_for": [
         "space",
-        "repeat safari",
+        "a second safari",
         "longer stays",
-        "slow travel"
+        "going slowly"
       ],
       "tradeoff": "It is far. You need time, the right camp and someone who knows the road this month."
     }
@@ -84,66 +84,66 @@
     {
       "key": "jan-feb",
       "months": "Jan–Feb",
-      "wildlife_pattern": "A drier interval within the broader green season can produce good wildlife, but conditions are less concentrated than the main June–October dry season.",
-      "landscape": "Green-to-drying woodland and open country.",
-      "planning_note": "Useful for mixed northern-circuit journeys; do not sell it as identical to September Tarangire."
+      "wildlife_pattern": "A dry spell in the green season. Good animals, but not gathered at the river as they are in September.",
+      "landscape": "Green, and starting to dry.",
+      "planning_note": "A good stop on the way through the north. It is not September, and we will not say it is."
     },
     {
       "key": "mar-may",
       "months": "Mar–May",
-      "wildlife_pattern": "Long rains spread water and forage through the wider ecosystem, so many animals disperse beyond the park's dry-season concentration points.",
-      "landscape": "Lush, green and strong for birdlife; roads can be slower or more difficult.",
+      "wildlife_pattern": "There is water everywhere, so many animals leave the park altogether.",
+      "landscape": "Very green and full of birds, with slow, muddy roads.",
       "planning_note": "For birds, green light and an empty road, more than for big herds."
     },
     {
       "key": "jun-jul",
       "months": "Jun–Jul",
-      "wildlife_pattern": "Dry-season concentration begins to build around the river, pools and swamps.",
-      "landscape": "Vegetation starts opening and wildlife becomes easier to watch around water.",
-      "planning_note": "A strong balance before the driest peak months."
+      "wildlife_pattern": "They start to gather at the river, the pools and the swamps.",
+      "landscape": "The bush opens, and you can see them again.",
+      "planning_note": "Good animals, and the crowds have not arrived yet."
     },
     {
       "key": "aug-oct",
       "months": "Aug–Oct",
-      "wildlife_pattern": "The classic dry-season Tarangire period, with high concentrations of elephants and other large mammals around permanent water.",
-      "landscape": "Dry, open and strongly structured by the river and swamps.",
+      "wildlife_pattern": "The famous months. Elephants in great numbers wherever there is still water.",
+      "landscape": "Dry and open. Everything happens at the river and the swamps.",
       "planning_note": "Very good, and busy in the north. Where you sleep makes the difference."
     },
     {
       "key": "nov-dec",
       "months": "Nov–Dec",
-      "wildlife_pattern": "Short rains can disperse wildlife again as temporary water and fresh forage return across the wider ecosystem.",
-      "landscape": "Rapidly greening, dramatic skies and strong birding.",
-      "planning_note": "A beautiful transition season; choose it for the whole experience rather than expecting peak dry-season concentration."
+      "wildlife_pattern": "The short rains fall, and the animals spread out again.",
+      "landscape": "Green within days, big skies, many birds.",
+      "planning_note": "Beautiful. Come for all of it, not only for the elephants."
     }
   ],
   "stay_logic": [
     {
       "nights": "Day trip",
       "stance": "For some",
-      "note": "Works when Tarangire is one element of a short northern circuit and expectations are modest. Best kept to the northern park rather than pretending to cover Tarangire."
+      "note": "Fine on a short trip through the north, if you know that you will see only the north of the park."
     },
     {
       "nights": "1 night",
       "stance": "Good",
-      "note": "Adds an evening and early morning, already making the park materially stronger than a transit stop."
+      "note": "One evening and one dawn. Already another park."
     },
     {
       "nights": "2 nights",
       "stance": "What we would do",
-      "note": "Allows proper early and late wildlife periods and enough time to reach beyond the nearest river loops."
+      "note": "Early and late on both days, and time to go further than the first bends of the river."
     },
     {
       "nights": "3+ nights",
       "stance": "Unhurried",
-      "note": "Makes Silale, quieter southern areas, walking or other permitted activities more realistic without turning each day into transfer time."
+      "note": "Silale, the quiet south, a walk where it is allowed, and no day spent only driving."
     }
   ],
   "activities": [
     {
       "name": "Game drives",
       "status": "Everyone does this",
-      "note": "The primary way to read the river, woodland, swamp and seasonal concentration patterns."
+      "note": "By car: river, woods, swamp, and back to the river."
     },
     {
       "name": "Guided walking",
@@ -158,14 +158,14 @@
     {
       "name": "Birding",
       "status": "Everyone does this",
-      "note": "Strong year-round, with particularly rich wetland and green-season interest."
+      "note": "All year, and best at the swamps when it is green."
     }
   ],
   "operated_evidence": [
     {
       "journey_slug": "july-five-travellers-2026",
       "label": "July 2026 · five travellers",
-      "title": "The first full wildlife day",
+      "title": "The first whole day with animals",
       "insight": "The first park: baobabs, elephants, and time to watch them.",
       "href": "trip.html?slug=july-five-travellers-2026"
     },

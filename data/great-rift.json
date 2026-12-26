@@ -9,7 +9,7 @@
       "slug": "engaruka",
       "name": "Engaruka",
       "type": "Old city",
-      "role": "historic landscape",
+      "role": "an old farming city",
       "summary": "A large abandoned farming city on the valley floor: terraces, channels and fields built up over centuries.",
       "fit": "Proof that people farmed this dry valley, and farmed it well.",
       "public": true
@@ -18,8 +18,8 @@
       "slug": "lake-natron",
       "name": "Lake Natron",
       "type": "Lake",
-      "role": "ecology",
-      "summary": "A highly alkaline Rift Valley soda lake and Ramsar wetland, especially important as East Africa’s only regular breeding area for Lesser Flamingos.",
+      "role": "a soda lake",
+      "summary": "A shallow, burning lake of soda, and the only place in East Africa where lesser flamingos breed regularly.",
       "fit": "Give it a night at least. Two are better.",
       "public": true
     },
@@ -27,8 +27,8 @@
       "slug": "oldoinyo-lengai",
       "name": "Ol Doinyo Lengai",
       "type": "Active volcano",
-      "role": "geology / conditional climb",
-      "summary": "An active stratovolcano south of Lake Natron, known for its unusual carbonatite lavas and for its significance in Maasai culture.",
+      "role": "a live volcano",
+      "summary": "An active volcano south of the lake, with a strange, thin, black lava. For the Maasai it is the mountain of God.",
       "fit": "You will see it whatever happens. Climbing it depends on the volcano, the path and the guides that week.",
       "public": true,
       "activity_status": "conditional"
@@ -37,8 +37,8 @@
       "slug": "engaruka-natron-communities",
       "name": "Rift floor communities",
       "type": "People",
-      "role": "human landscape",
-      "summary": "Pastoral and agricultural communities are part of the corridor itself, not an attraction added to it.",
+      "role": "the people of the valley",
+      "summary": "Herders and farmers live along the whole road. They are not an attraction on it.",
       "fit": "With a guide from here and with people who have agreed to receive you.",
       "public": true
     }
@@ -54,10 +54,10 @@
         "Lake Natron"
       ],
       "best_for": [
-        "mountain-plus-safari",
-        "culture",
+        "the mountain and then animals",
+        "people",
         "landscape",
-        "slower travel"
+        "going slowly"
       ],
       "onward": [
         "Serengeti",
@@ -74,9 +74,9 @@
         "Lake Natron"
       ],
       "best_for": [
-        "Rift geology",
-        "archaeology",
-        "pastoral landscape"
+        "volcanoes",
+        "old Engaruka",
+        "Maasai country"
       ],
       "onward": [
         "Serengeti north / central",
@@ -86,15 +86,15 @@
     {
       "slug": "natron-to-serengeti",
       "label": "Natron → Serengeti",
-      "days": "Transfer-dependent",
+      "days": "Depends on the road",
       "sequence": [
         "Lake Natron",
         "the northern Rift, by Loliondo",
         "Serengeti"
       ],
       "best_for": [
-        "longer northern journeys",
-        "route contrast"
+        "longer journeys in the north",
+        "never the same road twice"
       ],
       "onward": [
         "Serengeti"
@@ -105,17 +105,17 @@
     {
       "key": "time",
       "label": "Time",
-      "note": "Natron makes most sense when it is given destination time, not inserted as a rushed transfer."
+      "note": "Natron deserves a night of its own. As a stop on the way to somewhere, it is only heat."
     },
     {
       "key": "roads",
       "label": "Road conditions",
-      "note": "Rough-road time and seasonal conditions materially affect routing and comfort."
+      "note": "The road is rough, and it changes with the rain. It decides the plan more than we do."
     },
     {
       "key": "heat",
       "label": "Heat",
-      "note": "The Rift floor can be very hot; walking and activity timing matter."
+      "note": "The valley floor can be very hot. You walk early, or late, or not at all."
     },
     {
       "key": "flamingos",
@@ -125,7 +125,7 @@
     {
       "key": "lengai",
       "label": "Lengai",
-      "note": "The volcano is active. Climbing is conditional and must be assessed close to travel."
+      "note": "The volcano is active. Whether you can climb it is decided close to the day."
     }
   ],
   "operated_evidence": [

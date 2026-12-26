@@ -16,67 +16,65 @@
       "slug": "groundwater-forest",
       "name": "Groundwater forest",
       "role": "The forest at the gate",
-      "strongest_use": "Arrival / first landscape shift",
-      "summary": "Perennial groundwater and springs support dense evergreen forest immediately below the escarpment.",
-      "wildlife": "Blue monkeys, baboons, bushbuck, forest birds and elephants can use this cooler, shaded habitat.",
-      "experience": "The forest creates an unusually abrupt beginning for a northern-circuit safari: enclosed, green and humid before the park opens toward floodplain and lake.",
-      "crowd_profile": "The northern entrance zone is the most commonly used part of the park.",
+      "strongest_use": "First thing in the morning",
+      "summary": "Springs come out of the foot of the wall, so the forest stays green all year.",
+      "wildlife": "Blue monkeys, baboons, bushbuck, forest birds, and elephants who like the shade.",
+      "experience": "You drive in and the light goes green and cool. Nobody expects a safari to begin like that.",
+      "crowd_profile": "The busiest part, because everybody enters here.",
       "best_for": [
-        "primates",
+        "monkeys",
         "forest birds",
-        "landscape transition",
-        "first safari day"
+        "shade",
+        "a first safari day"
       ],
-      "tradeoff": "Dense vegetation can make large-mammal viewing less open than Tarangire or Serengeti."
+      "tradeoff": "The trees are thick. You hear more than you see."
     },
     {
       "slug": "acacia-floodplain",
       "name": "Acacia woodland & floodplain",
-      "role": "savanna transition",
-      "strongest_use": "General game viewing",
-      "summary": "Woodland and open floodplain sit between the groundwater forest and the lake, creating a quick transition into more open wildlife country.",
-      "wildlife": "Elephant, giraffe, buffalo, zebra, wildebeest and antelope use these habitats, with predators present but never guaranteed.",
-      "experience": "This is where Manyara starts to feel less like forest and more like northern Tanzania safari country.",
-      "crowd_profile": "Vehicle traffic varies with wildlife distribution and road access.",
+      "role": "the open part",
+      "strongest_use": "Looking for the big animals",
+      "summary": "Between the forest and the lake the trees thin out and the animals come into the open.",
+      "wildlife": "Elephants, giraffe, buffalo, zebra, wildebeest and antelope. Lions too, when they feel like it.",
+      "experience": "Here Manyara starts to look like the safari you had in mind.",
+      "crowd_profile": "Depends on the day and the road.",
       "best_for": [
         "elephants",
-        "mixed game",
-        "contrast",
+        "a bit of everything",
         "short visits"
       ],
-      "tradeoff": "Wildlife density can be less concentrated than peak dry-season Tarangire."
+      "tradeoff": "Fewer animals than Tarangire in the dry months."
     },
     {
       "slug": "lake-wetlands",
       "name": "Lake edge & wetlands",
       "role": "The lake and its birds",
-      "strongest_use": "Birding and seasonal lake-edge ecology",
+      "strongest_use": "Birds",
       "summary": "Lake, marsh and reeds. This is where the birds are.",
-      "wildlife": "Flamingos can occur seasonally alongside pelicans, storks, herons and many other waterbirds; hippos use wetland pools.",
+      "wildlife": "Pelicans, storks, herons, and flamingos in some seasons. Hippos in the pools.",
       "experience": "Water, light and birds. The flamingos may or may not join in.",
       "crowd_profile": "Slow and quiet. Few people stop for birds.",
       "best_for": [
-        "birding",
-        "wetlands",
-        "photography",
-        "seasonal ecology"
+        "birds",
+        "still water",
+        "photographs"
       ],
-      "tradeoff": "Flamingo numbers and shoreline access change with water conditions and season."
+      "tradeoff": "The lake moves. Some years the shore is close, some years it is not, and the flamingos do as they like."
     },
     {
       "slug": "escarpment-hot-springs",
       "name": "Escarpment & southern hot-spring country",
       "role": "Rift geology",
-      "strongest_use": "Longer full-day exploration",
+      "strongest_use": "A whole day",
       "summary": "The wall above, hot springs below. You can see how the valley was made.",
-      "wildlife": "Wildlife remains present, but the value shifts toward geology, scenery and route depth.",
-      "experience": "This is where Manyara becomes more than the northern entrance circuit.",
-      "crowd_profile": "Generally requires more time than a short stop allows.",
+      "wildlife": "There are animals, but you come for the valley itself.",
+      "experience": "Most people turn round before they get here.",
+      "crowd_profile": "Quiet, because it takes time.",
       "best_for": [
-        "geology",
-        "Rift context",
-        "full-day visits",
-        "repeat safari"
+        "hot springs",
+        "the great wall",
+        "a whole day",
+        "a second visit"
       ],
       "tradeoff": "If you are in a hurry, it is too far."
     }
@@ -85,49 +83,49 @@
     {
       "key": "jan-feb",
       "months": "Jan–Feb",
-      "ecology": "A relatively drier interval with mixed forest, floodplain and lake-edge conditions.",
+      "ecology": "A dry spell, with forest, open ground and lake all at their ease.",
       "planning_note": "A good short stop. The birds depend on how high the lake is."
     },
     {
       "key": "mar-may",
       "months": "Mar–May",
-      "ecology": "Long rains intensify the park's green character and wetland expression.",
-      "planning_note": "Strong for atmosphere and birding, while road and water conditions can affect access."
+      "ecology": "The long rains. Everything is green and the marsh grows.",
+      "planning_note": "Lovely for birds and for mood. Some tracks may be under water."
     },
     {
       "key": "jun-aug",
       "months": "Jun–Aug",
-      "ecology": "Drier conditions improve road reliability and concentrate some wildlife around persistent water and feeding areas.",
-      "planning_note": "A strong general safari period, but Manyara remains more about habitat variety than raw wildlife density."
+      "ecology": "Dry roads, and animals close to the water that is left.",
+      "planning_note": "A good season. Come for the variety, not for the numbers."
     },
     {
       "key": "sep-oct",
       "months": "Sep–Oct",
-      "ecology": "Dry conditions continue, with open floodplain and woodland visibility often improved.",
-      "planning_note": "Useful as a compact contrast between Tarangire and Ngorongoro; do not oversell tree-climbing lions."
+      "ecology": "Dry and open, and easier to see through.",
+      "planning_note": "Good between Tarangire and Ngorongoro. The lions here do climb trees. Not by appointment."
     },
     {
       "key": "nov-dec",
       "months": "Nov–Dec",
-      "ecology": "Short rains can refresh vegetation and wetland conditions quickly.",
-      "planning_note": "Good for changing skies, birdlife and a greener Rift-edge journey."
+      "ecology": "The short rains bring the green back quickly.",
+      "planning_note": "Changing skies, many birds, and the wall above you turning green."
     }
   ],
   "stay_logic": [
     {
       "shape": "Half day",
       "stance": "Rushed",
-      "note": "Can show the groundwater forest and some open habitats, but risks reducing Manyara to a transit stop."
+      "note": "The forest and a piece of the open country. Then you have to go."
     },
     {
       "shape": "Full day",
       "stance": "What we would do",
-      "note": "The strongest default: enough time to move through forest, floodplain and lake-edge habitats without rushing."
+      "note": "Forest, open ground and lake, and nobody looking at a watch."
     },
     {
       "shape": "1 night nearby",
       "stance": "Good",
-      "note": "Useful when Manyara also carries Mto wa Mbu, canopy-walk, night-drive or slower Rift-transition value."
+      "note": "If you also want the town, the walk in the treetops or a drive at night."
     },
     {
       "shape": "2 nights",
@@ -139,12 +137,12 @@
     {
       "name": "Game drive",
       "status": "Everyone does this",
-      "note": "Best for reading the park's rapid habitat changes rather than pursuing one headline species."
+      "note": "The land changes every ten minutes. That is the pleasure of it."
     },
     {
       "name": "Birding",
       "status": "Everyone does this",
-      "note": "A major reason to choose Manyara, especially around lake and wetland habitats."
+      "note": "The best reason to come, above all by the lake."
     },
     {
       "name": "Canopy walkway",
@@ -167,9 +165,9 @@
       "slug": "first-safari-day",
       "label": "First safari day",
       "best_for": [
-        "gentle arrival",
-        "first-time safari",
-        "mixed habitats"
+        "an easy start",
+        "a first safari",
+        "a bit of everything"
       ],
       "sequence": [
         "Arusha / Kilimanjaro region",
@@ -180,11 +178,11 @@
     },
     {
       "slug": "tarangire-ngorongoro-bridge",
-      "label": "Tarangire → Ngorongoro bridge",
+      "label": "Between Tarangire and Ngorongoro",
       "best_for": [
-        "contrast",
-        "Rift geography",
-        "northern circuit flow"
+        "a change of air",
+        "the valley",
+        "the north by road"
       ],
       "sequence": [
         "Tarangire",
@@ -198,16 +196,16 @@
       "label": "The first step into the Rift",
       "best_for": [
         "landscape",
-        "birding",
+        "birds",
         "Mto wa Mbu",
-        "slower travel"
+        "going slowly"
       ],
       "sequence": [
         "Manyara Basin",
         "Mto wa Mbu",
         "Ngorongoro or Great Rift"
       ],
-      "note": "Makes the Rift itself visible as part of the journey rather than as background scenery."
+      "note": "For people who want to stand in the valley, and not only drive across it."
     }
   ],
   "operated_evidence": [

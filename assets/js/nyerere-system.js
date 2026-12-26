@@ -46,7 +46,7 @@
     document.querySelectorAll('.ny-season-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.key===s.key);});
     seasonPanel.innerHTML=
       '<div class="ny-season-panel__left"><span class="ny-season__label">'+esc(s.months)+'</span><h3>'+esc(s.ecology)+'</h3></div>'+
-      '<div class="ny-season-panel__right"><span class="ny-season__label">Planning note</span><p>'+esc(s.planning_note)+'</p></div>';
+      '<div class="ny-season-panel__right"><span class="ny-season__label">Our advice</span><p>'+esc(s.planning_note)+'</p></div>';
   }
 
   function renderSeasons(){

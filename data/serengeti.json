@@ -13,91 +13,91 @@
     {
       "slug": "south",
       "name": "Southern plains",
-      "geography": "Short-grass plains extending into the southern Serengeti ecosystem; the Ndutu area lies largely within the Ngorongoro Conservation Area rather than Serengeti National Park.",
+      "geography": "Short grass as far as you can see. Ndutu, where most people sleep, is officially in the Ngorongoro Conservation Area next door.",
       "strongest_window": "December–March",
-      "migration_role": "Calving and wet-season congregation",
-      "resident_strength": "Cheetah, lion, hyena and plains game remain important beyond the migration itself.",
-      "crowd_profile": "Can become busy around peak calving areas, but distribution changes with rain and access.",
+      "migration_role": "The calves are born here",
+      "resident_strength": "Cheetahs, lions and hyenas, with or without the herds.",
+      "crowd_profile": "Busy where the calves are. Rain moves everybody around, cars included.",
       "stay_strategy": "A seasonal camp close by beats driving down from the centre every day.",
       "best_for": [
-        "calving",
-        "predator activity",
-        "green season",
-        "photography"
+        "calves",
+        "cheetahs",
+        "green plains",
+        "photographs"
       ],
-      "tradeoff": "Less useful for a migration-focused traveller outside the wet-season southern movement.",
+      "tradeoff": "Outside the wet months the herds are somewhere else.",
       "stance": "Best in its season"
     },
     {
       "slug": "central",
       "name": "Central Serengeti · Seronera",
-      "geography": "River valleys, kopjes and mixed habitats around Seronera in the centre of the park.",
+      "geography": "River valleys, granite hills and a bit of everything, in the middle of the park.",
       "strongest_window": "Year-round",
-      "migration_role": "Herds may pass through during seasonal movement, but the region does not depend on migration for wildlife value.",
-      "resident_strength": "One of the most reliable areas for resident predators and general game viewing throughout the year.",
-      "crowd_profile": "The most consistently visited part of the Serengeti; excellent sightings can attract multiple vehicles.",
+      "migration_role": "The herds pass through some months. The lions do not care either way.",
+      "resident_strength": "One of the surest places for lions and leopards in any month.",
+      "crowd_profile": "The busiest part. A good leopard gathers cars the way a good story gathers people.",
       "stay_strategy": "Good for a first visit or a short one, and for anyone who cares more about lions than about wildebeest.",
       "best_for": [
-        "first Serengeti",
-        "resident predators",
-        "year-round wildlife",
-        "shorter stays"
+        "a first Serengeti",
+        "cats",
+        "any month",
+        "short stays"
       ],
-      "tradeoff": "Convenience and wildlife density come with more traffic than quieter outer regions.",
+      "tradeoff": "Many animals, and many people looking at them.",
       "stance": "Good all year"
     },
     {
       "slug": "west",
       "name": "Western Corridor · Grumeti",
-      "geography": "Riverine woodland and open country stretching west toward the Grumeti River.",
+      "geography": "Woods along the rivers and open country, running west to the Grumeti.",
       "strongest_window": "May–July",
       "migration_role": "As the south dries, the herds go west and north, and the rivers get in their way.",
-      "resident_strength": "Buffalo, elephant, hippo, crocodile and predators add value beyond moving herds.",
-      "crowd_profile": "Generally less continuously busy than Seronera, with seasonal peaks around migration movement.",
+      "resident_strength": "Buffalo, elephants, hippos and crocodiles, with or without the herds.",
+      "crowd_profile": "Quieter than Seronera, except when the herds come through.",
       "stay_strategy": "Go when the herds are likely to be moving west. At other times, sleep elsewhere.",
       "best_for": [
-        "migration transition",
-        "riverine habitat",
-        "June travel",
-        "fewer central crowds"
+        "the herds on the move",
+        "rivers",
+        "June",
+        "fewer cars"
       ],
-      "tradeoff": "Migration timing through the west is highly rain-dependent and can be brief or dispersed.",
+      "tradeoff": "The herds can pass in a week or hardly at all. The rain decides.",
       "stance": "Best in its season"
     },
     {
       "slug": "north",
       "name": "Northern Serengeti · Mara River",
-      "geography": "Woodland, kopjes, open plains and the Mara River close to the Kenyan border.",
+      "geography": "Hills, woods, open plains and the Mara River, close to Kenya.",
       "strongest_window": "July–October",
-      "migration_role": "Dry-season concentration and potential Mara River crossings.",
-      "resident_strength": "The north remains a serious wildlife area even when the main herds are elsewhere.",
-      "crowd_profile": "Crossing zones can become very busy when herds gather; away from the river, the north can feel much quieter.",
+      "migration_role": "The herds in the dry months, and sometimes a crossing.",
+      "resident_strength": "Good even when the herds are somewhere else.",
+      "crowd_profile": "Very busy where the herds gather to cross. Ten minutes from the river it can be empty.",
       "stay_strategy": "Stay long enough that a quiet day at the river does not spoil the trip. Nobody can promise you a crossing.",
       "best_for": [
-        "northern dry season",
-        "migration possibility",
-        "longer Serengeti stays",
-        "resident wildlife"
+        "the dry months",
+        "a chance of a crossing",
+        "longer stays",
+        "quiet away from the river"
       ],
-      "tradeoff": "Crossings are unpredictable, and peak-season pricing and vehicle density can be high around famous points.",
+      "tradeoff": "Nobody can promise a crossing, and the famous months are the expensive ones.",
       "stance": "Best in its season"
     },
     {
       "slug": "east",
       "name": "Eastern Serengeti",
-      "geography": "Open plains and kopje country east of Seronera, including areas known for strong cheetah and big-cat viewing.",
-      "strongest_window": "Variable · especially green season and shoulder periods",
-      "migration_role": "Not the headline migration zone for most itineraries, though herd movement can reach the eastern plains depending on rain.",
-      "resident_strength": "Strong predator country with space and a different feel from central Seronera.",
-      "crowd_profile": "Often quieter than the central circuit.",
+      "geography": "Open plains and granite hills east of Seronera. Cheetah country.",
+      "strongest_window": "Green months above all",
+      "migration_role": "Not where the herds usually are, though rain can bring them.",
+      "resident_strength": "Many cats, much space.",
+      "crowd_profile": "Often quieter than the centre.",
       "stay_strategy": "For cats, space and fewer names to tick off.",
       "best_for": [
         "big cats",
         "space",
-        "repeat safari",
-        "photography"
+        "a second safari",
+        "photographs"
       ],
-      "tradeoff": "Less useful for travellers whose only objective is to position for a famous river crossing.",
+      "tradeoff": "If you came only for the river crossing, this is the wrong side.",
       "stance": "For the patient"
     }
   ],
@@ -106,48 +106,48 @@
       "months": "Jan–Mar",
       "key": "jan-mar",
       "likely_focus": "Southern plains and Ndutu",
-      "ecological_story": "Green short-grass plains, calving and intense predator-prey activity.",
-      "planning_note": "Excellent for wildlife even without a river crossing objective. Rain patterns still determine exact herd distribution."
+      "ecological_story": "Green grass, new calves, and everything that eats them.",
+      "planning_note": "A wonderful time that nobody at home has heard of. Where exactly the herds are depends on the rain."
     },
     {
       "months": "Apr–May",
       "key": "apr-may",
-      "likely_focus": "South → central / westward movement",
-      "ecological_story": "Long rains, green country and far fewer visitors.",
-      "planning_note": "Road conditions and camp closures matter. This can be rewarding for travellers comfortable with weather."
+      "likely_focus": "From the south to the centre and west",
+      "ecological_story": "The long rains. Green country, and hardly anyone in it.",
+      "planning_note": "Some roads get difficult and some camps close. Good if weather does not upset you."
     },
     {
       "months": "Jun",
       "key": "jun",
-      "likely_focus": "Western Corridor / central-west",
-      "ecological_story": "Drying conditions push movement north and west; Grumeti becomes more relevant.",
-      "planning_note": "Do not treat June as one fixed migration location. Herds can be spread across a large area."
+      "likely_focus": "The west and the centre",
+      "ecological_story": "The land dries and the herds turn north and west, towards the Grumeti.",
+      "planning_note": "In June they can be spread over a very large area. Do not bet on one place."
     },
     {
       "months": "Jul–Oct",
       "key": "jul-oct",
-      "likely_focus": "Northern Serengeti",
-      "ecological_story": "Dry-season concentration in the north with possible Mara River crossings.",
-      "planning_note": "Crossings are never guaranteed. Build a northern safari that remains worthwhile even if no crossing occurs."
+      "likely_focus": "The north",
+      "ecological_story": "The herds are in the north, and some days they cross the Mara.",
+      "planning_note": "Nobody can promise a crossing. We plan the north so that it is good without one."
     },
     {
       "months": "Nov–Dec",
       "key": "nov-dec",
       "likely_focus": "North/central → southward return",
-      "ecological_story": "Short rains can trigger southward movement and rapidly change grazing conditions.",
-      "planning_note": "An underrated transition period; exact herd position is especially rain-dependent."
+      "ecological_story": "The short rains fall, the grass comes back, and the herds turn south.",
+      "planning_note": "Underrated. Where the herds are changes from week to week."
     }
   ],
   "stay_logic": [
     {
       "nights": "2 nights",
       "stance": "Rushed",
-      "note": "Enough to experience one area, but arrival/departure can consume valuable morning or afternoon wildlife time."
+      "note": "One part of the park, and probably one good morning lost to travelling."
     },
     {
       "nights": "3 nights",
       "stance": "Good",
-      "note": "A stronger minimum for one Serengeti region, giving two full dawn-to-dusk cycles."
+      "note": "Two whole days, from dark to dark, in one part of the park."
     },
     {
       "nights": "4 nights",
@@ -157,24 +157,24 @@
     {
       "nights": "5+ nights",
       "stance": "Two parts of the park",
-      "note": "Two parts of the park: one for the herds, one for the animals that never leave."
+      "note": "One for the herds, one for the animals that never leave."
     }
   ],
   "access_logic": [
     {
       "mode": "Drive",
       "best_for": "Northern-circuit continuity",
-      "note": "Works naturally when Serengeti follows Ngorongoro, Manyara or Tarangire and the road journey itself is part of the route."
+      "note": "Natural if you come from Ngorongoro, Manyara or Tarangire. The road is part of the journey."
     },
     {
       "mode": "Light aircraft",
       "best_for": "Reducing transfer load",
-      "note": "Especially useful for northern Serengeti, shorter itineraries, or when linking the park with Zanzibar or other distant regions."
+      "note": "Good for the north, for short trips, and for going straight on to Zanzibar."
     },
     {
       "mode": "Drive + fly",
       "best_for": "One-way flow",
-      "note": "Often the strongest compromise: enter overland through the northern circuit and fly out rather than repeating long road transfers."
+      "note": "Often the best of both: in by road, out by air, and no road twice."
     }
   ],
   "operated_evidence": [
@@ -182,21 +182,21 @@
       "journey_slug": "july-five-travellers-2026",
       "label": "July 2026 · five travellers · two nights",
       "title": "Enough time to wake up inside the plain",
-      "insight": "Two nights changed the Serengeti from a drive-through destination into somewhere the group could settle into. Early starts mattered, but so did the growing rhythm of travelling together.",
+      "insight": "Two nights, so nobody had to rush. They got up early, and travelling together began to feel natural.",
       "href": "trip.html?slug=july-five-travellers-2026"
     },
     {
       "journey_slug": "couple-northern-tanzania-zanzibar",
       "label": "Our journey · a couple · two nights",
       "title": "The wildlife centre of the journey",
-      "insight": "Two nights gave the couple morning and evening wildlife rhythms before the journey changed completely on Zanzibar.",
+      "insight": "Two mornings and two evenings with the animals, and then the sea.",
       "href": "trip.html?slug=couple-northern-tanzania-zanzibar"
     },
     {
       "journey_slug": "hakuna-matata-three-travellers",
       "label": "Our journey · three travellers",
       "title": "The animals begin",
-      "insight": "The Serengeti sat inside a broader northern journey rather than becoming the entire definition of Tanzania.",
+      "insight": "One part of a longer road through the north, and not the whole of Tanzania.",
       "href": "trip.html?slug=hakuna-matata-three-travellers"
     }
   ],

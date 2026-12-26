@@ -47,7 +47,7 @@
     document.querySelectorAll('.my-season-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.key===s.key);});
     seasonPanel.innerHTML=
       '<div class="my-season-panel__left"><span class="my-season__label">'+esc(s.months)+'</span><h3>'+esc(s.ecology)+'</h3></div>'+
-      '<div class="my-season-panel__right"><span class="my-season__label">Planning note</span><p>'+esc(s.planning_note)+'</p><p style="margin-top:1.2rem">Flamingo presence, shoreline conditions and visibility change with water levels; tree-climbing lions are never a guaranteed feature.</p></div>';
+      '<div class="my-season-panel__right"><span class="my-season__label">Our advice</span><p>'+esc(s.planning_note)+'</p><p style="margin-top:1.2rem">Flamingo presence, shoreline conditions and visibility change with water levels; tree-climbing lions are never a guaranteed feature.</p></div>';
   }
 
   function renderSeasons(){

@@ -31,7 +31,7 @@
         '<div><h4>Where to sleep</h4><p>'+esc(r.stay_strategy)+'</p></div>'+
         '<div><h4>Best for</h4><p>'+esc(r.best_for.join(' · '))+'</p></div>'+
       '</div>'+
-      '<div class="sg-region-link"><a href="#season">Check the seasonal window →</a></div>';
+      '<div class="sg-region-link"><a href="#season">See the seasons</a></div>';
   }
 
   function renderRegionNav(){
@@ -48,7 +48,7 @@
     document.querySelectorAll('.sg-season-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.key===s.key);});
     seasonPanel.innerHTML=
       '<div class="sg-season-panel__left"><span class="sg-season__label">'+esc(s.months)+'</span><h3>'+esc(s.likely_focus)+'</h3><p>'+esc(s.ecological_story)+'</p></div>'+
-      '<div class="sg-season-panel__right"><span class="sg-season__label">Planning note</span><p>'+esc(s.planning_note)+'</p><p class="sg-season-note">This is what usually happens. Rain can bring the herds early, late or not at all.</p></div>';
+      '<div class="sg-season-panel__right"><span class="sg-season__label">Our advice</span><p>'+esc(s.planning_note)+'</p><p class="sg-season-note">This is what usually happens. Rain can bring the herds early, late or not at all.</p></div>';
   }
 
   function renderSeasons(){
@@ -110,14 +110,14 @@
     var top=ranked[0].r,alt=ranked[1].r;
     var nights=Number(answers.nights);
     var strategy=nights<=2
-      ? 'Keep the Serengeti to one region. Two nights is already compressed, so do not split camps.'
+      ? 'Keep the Serengeti to one region. Two nights are short, so sleep in one camp.'
       : nights===3
-        ? 'Three nights works best as one regional base with two full wildlife days.'
+        ? 'Three nights are best in one place, with two whole days.'
         : nights===4
-          ? 'Four nights gives you room to slow down; split regions only if the transfer genuinely adds ecological value.'
+          ? 'Four nights let you slow down. Move camp only if the second place is really different.'
           : 'With five nights or more you can sleep in two parts of the park and still have your mornings.';
     var caution=answers.priority==='migration'
-      ? 'Being where the herds are improves probability, not certainty. The journey should remain worthwhile if the herds shift or no crossing happens.'
+      ? 'We put you where the herds usually are. If they go somewhere else, or nobody crosses, it should still be a good journey.'
       : 'We went by what you said you want to watch, not by the migration.';
     result.innerHTML=
       '<span class="sg-kicker">Our first answer</span>'+

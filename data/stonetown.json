@@ -15,48 +15,48 @@
     {
       "slug": "urban-fabric",
       "name": "Lanes, courtyards & urban fabric",
-      "role": "how the city is read",
-      "strongest_use": "Guided orientation + later wandering",
+      "role": "learn it by walking",
+      "strongest_use": "A guide first, then alone",
       "summary": "Narrow lanes, small squares, courtyards, stone benches, and suddenly the sea. You learn it by walking.",
-      "what_to_notice": "Street width, shade, thresholds, domestic-to-commercial transitions, public seating and how buildings meet the lane.",
+      "what_to_notice": "How narrow the lanes are, where the shade falls, and the stone benches where people sit and talk.",
       "experience": "Confusing for an hour. After a walk with a guide it starts to make sense.",
       "best_for": [
-        "first visit",
-        "architecture",
-        "photography",
-        "slow walking"
+        "a first visit",
+        "buildings",
+        "photographs",
+        "slow walks"
       ],
-      "tradeoff": "Without interpretation, the maze is beautiful but much of the social and historical meaning remains invisible."
+      "tradeoff": "Alone it is beautiful. With someone who can read it, it is also interesting."
     },
     {
       "slug": "architecture",
       "name": "Houses, doors & building traditions",
-      "role": "material history",
-      "strongest_use": "Architecture-led guided walk",
-      "summary": "Swahili courtyard houses, Omani-influenced townhouses, Indian shopfronts, verandas, carved doors and later European civic/religious buildings overlap within the same urban fabric.",
-      "what_to_notice": "Coral-rag walls, lime plaster, carved doors, balconies, shopfront proportions, courtyards and changing decorative languages.",
-      "experience": "Architecture works best when read as evidence of trade, migration, wealth, religion and adaptation rather than as decorative detail.",
+      "role": "who built what",
+      "strongest_use": "A walk about the buildings",
+      "summary": "Swahili courtyard houses, Omani town houses, Indian shops with verandas, and European churches, all leaning on one another.",
+      "what_to_notice": "Coral walls, lime plaster, carved doors, balconies, and how the carving changes from street to street.",
+      "experience": "Every house is a clue about who had money, where it came from and what they believed.",
       "best_for": [
         "design",
         "history",
         "craft",
-        "Indian Ocean exchange"
+        "the Indian Ocean"
       ],
-      "tradeoff": "Door symbolism and building attribution are often oversimplified in tourism narratives; avoid rigid one-symbol-one-identity explanations."
+      "tradeoff": "Many guides will tell you exactly what every flower on a door means. Be a little careful."
     },
     {
       "slug": "trade-markets",
       "name": "Trade, markets & everyday commerce",
-      "role": "living economy",
-      "strongest_use": "Morning / daytime city",
-      "summary": "Bazaar streets, shops, Darajani-area commerce and food networks continue the city's role as a commercial centre rather than a heritage shell.",
-      "what_to_notice": "Retail frontages, produce, spice and fish trade, movement between Stone Town and Ng'ambo, and how local daily life overlaps with visitor routes.",
-      "experience": "This layer keeps Stone Town contemporary and prevents the city from being narrated only through sultans and monuments.",
+      "role": "the working town",
+      "strongest_use": "In the morning",
+      "summary": "The bazaar streets and the market at Darajani. People come here to buy dinner, not souvenirs.",
+      "what_to_notice": "Fish, spices, fruit, and people crossing between the old town and Ng’ambo, where most of the city lives.",
+      "experience": "It keeps the place honest. This was never only sultans and palaces.",
       "best_for": [
         "food",
         "street life",
         "markets",
-        "social context"
+        "everyday Zanzibar"
       ],
       "tradeoff": "The market is hot, loud and full. Go early, and ask before you take a picture."
     },
@@ -65,76 +65,76 @@
       "name": "Slavery, abolition & memory",
       "role": "hard history",
       "strongest_use": "Going with a guide",
-      "summary": "Stone Town was one of the major East African slave-trading centres and later became symbolically important to abolition. The former slave-market area and related sites require careful historical interpretation.",
-      "what_to_notice": "How trade, power, religion and abolition are represented in the urban landscape and in present-day memorialisation.",
-      "experience": "This should be approached as historical memory, not as a dramatic attraction.",
+      "summary": "This was one of the great slave markets of East Africa, and later a symbol of the end of the trade. A church stands where the market was.",
+      "what_to_notice": "What is shown, what is only told, and what is left out.",
+      "experience": "You come to remember. It is not an attraction.",
       "best_for": [
         "history",
-        "education",
-        "context",
-        "responsible travel"
+        "honesty",
+        "older children",
+        "time to think afterwards"
       ],
       "tradeoff": "It is hard to hear. It should be. Do not squeeze it in before lunch."
     },
     {
       "slug": "seafront-evening",
       "name": "Seafront, food & evening",
-      "role": "public life after the walk",
-      "strongest_use": "Late afternoon / evening",
-      "summary": "The seafront, Forodhani area, rooftops, cafés and evening street life shift the city from interpretation into lived public space.",
-      "what_to_notice": "Sea-facing urban form, evening gathering, food, dhow movement, public space and the change in temperature and pace after sunset.",
-      "experience": "One overnight stay changes Stone Town materially because the city feels different after day visitors leave and evening public life begins.",
+      "role": "when it cools down",
+      "strongest_use": "Late afternoon and evening",
+      "summary": "The seafront, Forodhani, the rooftops and the cafés. In the evening the whole town comes out to sit by the sea.",
+      "what_to_notice": "The boats, the smoke from the grills, and how everything slows down after sunset.",
+      "experience": "Stay one night and you will see a different town. The day visitors have gone.",
       "best_for": [
         "food",
         "sunset",
-        "unstructured time",
+        "having no plan",
         "couples"
       ],
-      "tradeoff": "Forodhani and major seafront areas can be busy; the best evening is not necessarily the most scheduled one."
+      "tradeoff": "Forodhani gets busy. The best evening may be on a bench two streets away."
     }
   ],
   "time_shapes": [
     {
       "shape": "3–4 hours",
       "stance": "A first look",
-      "note": "Enough for a focused guided walk or one historical theme. Do not describe this as having 'done Stone Town'."
+      "note": "One good walk with a guide. You will not have seen the town, and that is fine."
     },
     {
       "shape": "1 night",
       "stance": "Good",
-      "note": "Allows a guided afternoon or morning plus an evening and independent wandering. This is the best default before moving to the beach."
+      "note": "A walk with a guide, an evening by the sea, and a morning on your own. Then the beach."
     },
     {
       "shape": "2 nights",
       "stance": "What we would do",
-      "note": "Separates history/architecture from food, markets and unstructured city time without turning the stay into a checklist."
+      "note": "One day for the history, one for food, markets and wrong turns."
     },
     {
       "shape": "3+ nights",
       "stance": "For some",
-      "note": "Best for architecture, photography, food or cultural-interest travellers; not automatically necessary for safari-recovery trips."
+      "note": "If you love buildings, food or photographs. You do not need it just to rest."
     }
   ],
   "visit_modes": [
     {
-      "name": "Guide-led orientation",
+      "name": "A walk with a guide",
       "status": "Start here",
       "note": "Someone from here, for the buildings, the trade, the slave market and the way the lanes work."
     },
     {
-      "name": "Independent wandering",
+      "name": "Getting lost",
       "status": "Everyone does this",
       "note": "Best after a guided walk, with nowhere to be."
     },
     {
-      "name": "Food / evening",
+      "name": "An evening",
       "status": "Everyone does this",
-      "note": "Give the city an evening rather than treating it only as a daylight heritage visit."
+      "note": "Eat outside. The town is at its best when the sun is down."
     },
     {
-      "name": "Monument interiors",
+      "name": "Inside the old buildings",
       "status": "If conditions allow",
-      "note": "Access, conservation work and opening conditions change. Confirm major-site availability close to travel."
+      "note": "Some are being repaired and some are closed. We check which ones you can enter."
     }
   ],
   "route_shapes": [
@@ -147,8 +147,8 @@
         "Departure"
       ],
       "best_for": [
-        "first Zanzibar",
-        "history + easy swimming",
+        "a first Zanzibar",
+        "history and easy swimming",
         "couples"
       ],
       "note": "The town first, then the coast where swimming is easiest."
@@ -162,11 +162,11 @@
         "Departure"
       ],
       "best_for": [
-        "history + tide-led beach",
+        "history and a tidal beach",
         "longer stays",
-        "kitesurfing"
+        "kites"
       ],
-      "note": "A sharper contrast between dense urban heritage and open, tidal Indian Ocean coast."
+      "note": "From narrow lanes to a beach with no end."
     },
     {
       "slug": "stone-town-only",
@@ -177,11 +177,11 @@
         "Departure / onward Tanzania"
       ],
       "best_for": [
-        "short stop",
-        "culture-first",
-        "business / transit"
+        "a short stop",
+        "people who prefer towns",
+        "a night between flights"
       ],
-      "note": "Useful when the city itself is the reason for Zanzibar and a beach stay is not required."
+      "note": "When you came for the town, and do not need the beach."
     }
   ],
   "operated_evidence": [

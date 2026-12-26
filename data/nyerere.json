@@ -14,70 +14,70 @@
     {
       "slug": "rufiji-river",
       "name": "Rufiji River",
-      "role": "river spine",
-      "strongest_window": "Dry season especially strong",
+      "role": "the great river",
+      "strongest_window": "Best in the dry season",
       "summary": "The Rufiji decides where the animals are, where the camps are and how you travel: by boat.",
-      "wildlife": "Hippo, crocodile, elephants, waterbirds and other mammals use the river and its margins; exact sightings remain variable.",
+      "wildlife": "Hippos, crocodiles, elephants and water birds, in and beside the river.",
       "experience": "Lower, slower and quieter than a car.",
-      "crowd_profile": "Boat traffic is typically dispersed by channel and camp area rather than concentrated at one major sighting point.",
+      "crowd_profile": "The boats spread out over the channels. You rarely meet another.",
       "best_for": [
-        "boating",
-        "water ecology",
-        "photography",
-        "activity diversity"
+        "boats",
+        "life in the water",
+        "photographs",
+        "doing different things"
       ],
       "tradeoff": "The river changes with the season, and so does what your camp can offer."
     },
     {
       "slug": "lakes-channels",
       "name": "Lakes, channels & floodplain",
-      "role": "wetland mosaic",
-      "strongest_window": "Dry season concentration / green-season birding",
+      "role": "a maze of water",
+      "strongest_window": "Dry months for animals, green months for birds",
       "summary": "Old bends of the river, channels and marsh. A maze of water with trees around it.",
-      "wildlife": "Waterbirds, hippos, crocodiles, elephants, buffalo and predators may use the mosaic depending on water levels and season.",
-      "experience": "This is the softer, greener side of southern Tanzania compared with Ruaha's dry sand-river country.",
+      "wildlife": "Water birds, hippos, crocodiles, elephants and buffalo, depending on how high the water is.",
+      "experience": "The soft, green side of the south. Ruaha is the dry one.",
       "crowd_profile": "Usually quiet. The lakes nearest the camps see more boats.",
       "best_for": [
-        "birding",
+        "birds",
         "wetlands",
-        "slow safari",
-        "boat + drive"
+        "going slowly",
+        "boat and car"
       ],
-      "tradeoff": "Water levels and road access materially affect what can be reached."
+      "tradeoff": "The water decides which channels and tracks you can use."
     },
     {
       "slug": "woodland-savanna",
       "name": "Woodland & savanna",
-      "role": "vehicle safari",
+      "role": "by car",
       "strongest_window": "Dry season",
       "summary": "Away from the river: miombo woods, clearings and savanna, by car.",
-      "wildlife": "Elephant, giraffe, buffalo, antelope, lion and wild dog can occur, but Nyerere should not be sold as a guaranteed predator checklist.",
-      "experience": "Vehicle time complements boating rather than replacing it. The strongest itineraries use both.",
-      "crowd_profile": "Generally lower traffic than classic northern-circuit parks.",
+      "wildlife": "Elephants, giraffe, buffalo, antelope, lions, and wild dogs with luck. Not a list to tick.",
+      "experience": "The car does not replace the boat. Do both.",
+      "crowd_profile": "Fewer cars than in the north.",
       "best_for": [
-        "general wildlife",
-        "predators",
-        "mixed activities",
-        "first southern safari"
+        "a bit of everything",
+        "lions",
+        "mixed days",
+        "a first time in the south"
       ],
-      "tradeoff": "Wildlife density can feel less immediate than the Serengeti or Ngorongoro Crater."
+      "tradeoff": "The animals are not lined up for you as they are in the crater."
     },
     {
       "slug": "walking-country",
       "name": "Walking country",
-      "role": "on-foot safari",
+      "role": "on foot",
       "strongest_window": "Dry season, depending on the camp",
       "summary": "People have walked here for a long time. You go with an authorised guide, in the area your camp is allowed to use.",
-      "wildlife": "The emphasis shifts from close-up species collection to tracks, plants, ecology, small signs and how animals use the landscape.",
-      "experience": "Walking changes the scale of the safari and makes Nyerere more than a river park.",
-      "crowd_profile": "Very low by design.",
+      "wildlife": "Tracks, plants, dung, and what each of them means. You see fewer animals and understand more.",
+      "experience": "On foot everything is larger, including you.",
+      "crowd_profile": "Only your group.",
       "best_for": [
         "walking",
-        "fieldcraft",
-        "repeat safari",
-        "slower travel"
+        "learning to look",
+        "a second safari",
+        "going slowly"
       ],
-      "tradeoff": "Not every camp offers the same walking programme, and heat, age, season and guide availability matter."
+      "tradeoff": "Not every camp walks. Heat, age, season and guides all matter."
     }
   ],
   "seasonal_calendar": [
@@ -85,30 +85,30 @@
       "key": "jun-jul",
       "months": "Jun–Jul",
       "ecology": "The roads dry out and the animals start coming to the water.",
-      "planning_note": "A strong balance of access, water-based activity and comfortable temperatures."
+      "planning_note": "Good roads, boats running, and days that are not too hot."
     },
     {
       "key": "aug-oct",
       "months": "Aug–Oct",
-      "ecology": "Classic dry-season Nyerere, with increasing concentration around permanent water and more open vegetation.",
-      "planning_note": "Strongest for game viewing and activity diversity, but hotter and dustier later in the period."
+      "ecology": "The dry months. Everything is near the water and the bush is thin.",
+      "planning_note": "The best months for animals. Hot and dusty towards the end."
     },
     {
       "key": "nov-jan",
       "months": "Nov–Jan",
-      "ecology": "Short rains green the park and spread wildlife more widely across the landscape.",
-      "planning_note": "Birding and scenery strengthen while dry-season concentration becomes less pronounced."
+      "ecology": "The short rains turn it green, and the animals spread out.",
+      "planning_note": "Better for birds and light than for numbers."
     },
     {
       "key": "feb-early-mar",
       "months": "Feb–early Mar",
-      "ecology": "Green-season conditions continue with lush vegetation and lower traffic.",
-      "planning_note": "Best for travellers comfortable with less predictable large-mammal viewing and more seasonal access variation."
+      "ecology": "Green, thick and quiet.",
+      "planning_note": "For people who do not mind looking harder. Some tracks may be closed."
     },
     {
       "key": "mid-mar-may",
       "months": "Mid-Mar–May",
-      "ecology": "Long rains can affect roads, airstrips and camp operations.",
+      "ecology": "The long rains. Roads, airstrips and camps all have trouble.",
       "planning_note": "Some camps close. We check which are open before anything else."
     }
   ],
@@ -116,17 +116,17 @@
     {
       "nights": "2 nights",
       "stance": "Rushed",
-      "note": "Possible, but activity variety becomes hard to use well. A single boat trip plus one full game-drive day can feel rushed."
+      "note": "One boat trip and one day in the car. You will feel the clock."
     },
     {
       "nights": "3 nights",
       "stance": "Good",
-      "note": "Enough time to combine game drives with at least one river or walking activity without sacrificing the entire safari to transfers."
+      "note": "Drives, and the river or a walk, without packing every morning."
     },
     {
       "nights": "4 nights",
       "stance": "What we would do",
-      "note": "The strongest first Nyerere shape for mixed activities and slower river/lake exploration."
+      "note": "Boat, boots and car, each with a good day of its own."
     },
     {
       "nights": "5+ nights",
@@ -138,17 +138,17 @@
     {
       "name": "Boat safari",
       "status": "Why you come",
-      "note": "The clearest differentiator from most northern parks; exact routes depend on river level, camp and current permissions."
+      "note": "What the northern parks do not have. The route depends on the river, the camp and the permits."
     },
     {
       "name": "Game drives",
       "status": "Everyone does this",
-      "note": "Essential for woodland, floodplain and general wildlife that is not best accessed from the river."
+      "note": "For the woods and the open ground, where the river does not go."
     },
     {
       "name": "Walking safari",
       "status": "If conditions allow",
-      "note": "A major strength where offered by authorised guides and appropriate camps."
+      "note": "One of the good reasons to come, with the right camp and an authorised guide."
     },
     {
       "name": "Birding",
@@ -160,22 +160,22 @@
     {
       "type": "Your first safari",
       "fit": "If you like doing things",
-      "note": "Best when activity diversity and a quieter southern style matter more than migration or northern-circuit iconography."
+      "note": "If you would rather do several things quietly than see the famous names."
     },
     {
       "type": "You have been on safari",
       "fit": "Yes",
-      "note": "Especially good for travellers who want boats, walking and river ecology rather than another vehicle-only safari."
+      "note": "Boats and boots, when you have had enough of sitting in a car."
     },
     {
       "type": "With children",
       "fit": "Depends on the camp",
-      "note": "Boat and walking activities may have age or safety restrictions; exact suitability must be checked with the chosen property."
+      "note": "Boats and walks may have a minimum age. We ask the camp before we ask you to pay."
     },
     {
       "type": "Only a few days",
       "fit": "For some",
-      "note": "Works well if Nyerere is the core safari and access is efficient. Poor as a rushed add-on."
+      "note": "Good if this is your safari. Poor as something extra."
     },
     {
       "type": "Safari + coast",
@@ -193,11 +193,11 @@
         "Coast or departure"
       ],
       "best_for": [
-        "activity diversity",
-        "short southern safari",
-        "coast pairing"
+        "different days",
+        "a short safari in the south",
+        "the coast after"
       ],
-      "note": "The simplest way to let boating, walking and driving all matter."
+      "note": "Boat, boots and car, in one place."
     },
     {
       "slug": "ruaha-nyerere",
@@ -209,9 +209,9 @@
         "Dar / coast"
       ],
       "best_for": [
-        "southern circuit",
-        "dry-country + river contrast",
-        "repeat safari"
+        "the south",
+        "dry land and then water",
+        "a second safari"
       ],
       "note": "Dry country and big cats first, then the river."
     },
@@ -224,11 +224,11 @@
         "Zanzibar"
       ],
       "best_for": [
-        "safari + coast",
-        "honeymoon",
-        "shorter Tanzania journey"
+        "animals and the sea",
+        "honeymoons",
+        "shorter journeys"
       ],
-      "note": "One of the cleanest southern Tanzania pairings when the coast is important."
+      "note": "Hippos in the morning and the sea by evening. Small planes make it easy."
     }
   ],
   "operated_evidence": [],
