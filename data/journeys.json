@@ -149,9 +149,16 @@
      "day_label": "The last stop",
      "place": "Mto wa Mbu",
      "title": "A whole country in one town",
-     "narrative": "They came back down the same valley to sleep in Mto wa Mbu, a small town close to Lake Manyara.",
+     "narrative": "They came back down the same valley to sleep in Mto wa Mbu, a small town close to Lake Manyara. On this journey they also slept up on the escarpment above it, beside this pool.",
      "fact": "People from more than a hundred of Tanzania’s peoples live here side by side. The name means river of mosquitoes. Bring long sleeves for the evening.",
-     "photos": []
+     "photos": [
+      {
+       "src": "assets/images/w/escarpment-valley-720.webp",
+       "alt": "A blue pool with the valley opening between two green hills behind it",
+       "caption": "The escarpment, above Mto wa Mbu",
+       "focus": "60% 60%"
+      }
+     ]
     }
    ],
    "hero": {

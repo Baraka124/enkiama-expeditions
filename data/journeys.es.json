@@ -149,9 +149,16 @@
      "day_label": "La última parada",
      "place": "Mto wa Mbu",
      "title": "Un país entero en un pueblo",
-     "narrative": "Volvieron por el mismo valle para dormir en Mto wa Mbu, un pueblo pequeño cerca del lago Manyara.",
+     "narrative": "Volvieron por el mismo valle para dormir en Mto wa Mbu, un pueblo pequeño cerca del lago Manyara. En este viaje también durmieron arriba, sobre el escarpe, junto a esta piscina.",
      "fact": "Aquí viven juntas personas de más de cien pueblos de Tanzania. El nombre significa río de los mosquitos. Lleva manga larga para la tarde.",
-     "photos": []
+     "photos": [
+      {
+       "src": "assets/images/w/escarpment-valley-720.webp",
+       "alt": "Una piscina azul con el valle que se abre detrás entre dos colinas verdes",
+       "caption": "El escarpe, encima de Mto wa Mbu",
+       "focus": "60% 60%"
+      }
+     ]
     }
    ],
    "hero": {

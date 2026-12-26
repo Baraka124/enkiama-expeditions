@@ -1689,6 +1689,11 @@
       "shows": "Tents around an acacia on the escarpment",
       "origin": "permission",
       "changes": "Cropped"
+    },
+    "assets/images/w/escarpment-valley-720.webp": {
+      "shows": "A pool above the valley, on the edge of the Rift",
+      "origin": "permission",
+      "changes": "Cropped"
     }
   }
 }
