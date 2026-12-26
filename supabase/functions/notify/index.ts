@@ -95,9 +95,10 @@ Deno.serve(async (req: Request) => {
       console.error("notify: resend error", res.status, out);
       return reply({ ok: false, status: res.status }, 502);
     }
-    let traveller = "not this kind";
-    if (kind !== "letter") { try { traveller = await thank(contact, String(words)); } catch (e) { console.error("thank", e); traveller = "failed"; } }
-    return reply({ ok: true, sent: true, traveller });
+    // answered after this reply, so it can never delay or lose the founder's alert
+    // deno-lint-ignore no-explicit-any
+    if (kind !== "letter") (globalThis as any).EdgeRuntime.waitUntil(thank(contact, String(words)).then((r) => console.log("thank:", r)).catch((e) => console.error("thank: failed", e)));
+    return reply({ ok: true, sent: true });
   } catch (e) {
     console.error("notify: exception", e);
     return reply({ ok: false }, 500);
