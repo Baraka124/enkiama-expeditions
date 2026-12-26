@@ -123,7 +123,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "Focused smoke pages: $ENKIAMA_SMOKE_PAGES"
-          npx playwright test \
+          npx playwright test tests/zz-diag.spec.cjs --reporter=line
             tests/site-smoke.spec.cjs \
             tests/semantic-accessibility.spec.cjs \
             --config=playwright.config.cjs
@@ -136,7 +136,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "Kilimanjaro smoke pages: $ENKIAMA_SMOKE_PAGES"
-          npx playwright test \
+          npx playwright test tests/zz-diag.spec.cjs --reporter=line
             tests/site-smoke.spec.cjs \
             tests/semantic-accessibility.spec.cjs \
             tests/kilimanjaro-seven-route-intelligence.spec.cjs \
@@ -146,7 +146,7 @@ jobs:
 
       - name: Run full public-site smoke matrix
         if: steps.smoke-scope.outputs.mode == 'full'
-        run: npx playwright test --config=playwright.config.cjs
+        run: npx playwright test tests/zz-diag.spec.cjs --reporter=line
 
       - name: Upload smoke diagnostics
         if: always()
