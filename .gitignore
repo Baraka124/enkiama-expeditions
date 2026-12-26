@@ -14,3 +14,6 @@ desktop.ini
 
 # Tailwind build
 node_modules/
+
+# Python
+__pycache__/
