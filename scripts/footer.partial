@@ -1,0 +1,28 @@
+<footer class="ef">
+  <div class="ef-top">
+    <a class="ef-logo" href="index.html" aria-label="Enkiama, home"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" width="160" height="46" loading="lazy"></a>
+    <a class="ef-write" href="begin.html" data-talk>Write to us</a>
+  </div>
+  <nav class="ef-index" aria-label="All pages">
+    <div class="ef-row">
+      <h2>Where you could go</h2>
+      <p><a href="tanzania.html">The whole country</a> <a href="parks.html">Which park for you</a> <a href="experience-view.html">Tanzania in eight scenes</a></p>
+    </div>
+    <div class="ef-row ef-sub"><h3>North</h3><p><a href="kilimanjaro.html">Kilimanjaro</a> <a href="arusha.html">Arusha</a> <a href="tarangire.html">Tarangire</a> <a href="manyara.html">Lake Manyara</a> <a href="ngorongoro.html">Ngorongoro</a> <a href="great-rift.html">The Great Rift</a> <a href="serengeti.html">Serengeti</a></p></div>
+    <div class="ef-row ef-sub"><h3>South and west</h3><p><a href="ruaha.html">Ruaha</a> <a href="nyerere.html">Nyerere</a> <a href="mahale.html">Mahale</a></p></div>
+    <div class="ef-row ef-sub"><h3>Coast</h3><p><a href="zanzibar.html">Zanzibar</a> <a href="stonetown.html">Stone Town</a></p></div>
+    <div class="ef-row">
+      <h2>How you could spend the days</h2>
+      <p><a href="journeys.html">Four ways to travel</a> <a href="stories.html">Journeys that happened</a> <a href="compose.html">Draw your own</a> <a href="companions.html">Coming alone</a></p>
+    </div>
+    <div class="ef-row">
+      <h2>Who you would travel with</h2>
+      <p><a href="why.html">Why Enkiama</a> <a href="family.html">The family</a> <a href="how.html">How we work</a> <a href="partners.html">Where you sleep</a> <a href="society-and-culture.html">People live here</a> <a href="notes.html">Field notes</a></p>
+    </div>
+    <div class="ef-row">
+      <h2>Before you leave</h2>
+      <p><a href="practical.html">Papers, health, packing</a> <a href="faq.html">Questions</a> <a href="terms.html">How booking works</a> <a href="privacy.html">Privacy</a></p>
+    </div>
+  </nav>
+  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span>English, Español, Kiswahili</span></p>
+</footer>

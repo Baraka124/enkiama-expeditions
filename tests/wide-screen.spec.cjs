@@ -7,9 +7,9 @@ const pages = {
     headline: '.hk-line',
   },
   'journeys.html': {
-    hero: '.ph',
-    copy: '.journey-cover__copy',
-    headline: '.ph-hed',
+    hero: '.hs-hero',
+    copy: '.hs-hero p',
+    headline: '.hs-hero h1',
   },
   'tanzania.html': {
     hero: '.tz-hero',
@@ -22,9 +22,9 @@ const pages = {
     headline: '.hs-hero h1',
   },
   'companions.html': {
-    hero: '.c-hero',
-    copy: '.c-title',
-    headline: '.c-title',
+    hero: '.hs-hero',
+    copy: '.hs-hero p',
+    headline: '.hs-hero h1',
   },
   'compose.html': {
     hero: '.tc-stage',
@@ -32,9 +32,9 @@ const pages = {
     headline: '.tc-title',
   },
   'society-and-culture.html': {
-    hero: '.culture-hero',
-    copy: '.culture-hero__copy',
-    headline: '.culture-hero__copy h1',
+    hero: '.hs-hero',
+    copy: '.hs-hero p',
+    headline: '.hs-hero h1',
   },
 };
 

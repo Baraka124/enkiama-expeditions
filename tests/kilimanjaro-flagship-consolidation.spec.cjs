@@ -265,7 +265,7 @@ test('27F carries mountain composer direction into Begin without repetition', as
   await expect(page.locator('#lfCarriedMeta span')).toHaveCount(4);
   await expect(page.locator('#lfCarriedReturn')).toHaveAttribute('href','kilimanjaro.html#mountain-composer');
   await expect(page.locator('#lfMsg')).toHaveValue('');
-  await expect(page.locator('#lfMsgLabel')).toContainText('Approximate dates');
+  await expect(page.locator('#lfMsgLabel')).toContainText('who is climbing');
 });
 
 test('27F serializes Kilimanjaro direction through the existing enquiry schema', async ({ page }) => {
@@ -482,10 +482,9 @@ test('27G Kilimanjaro Begin intro acknowledges the carried route instead of rest
   await page.locator('#kmResult .km-result__continue').click();
   await page.waitForURL(/begin\.html\?kilimanjaro=direction/);
 
-  await expect(page.locator('#lfIntroEye')).toHaveText('Continue from the mountain');
-  await expect(page.locator('#lfIntroTitle')).toHaveText('Dates. People. What changes the route.');
-  await expect(page.locator('#lfIntroCopy')).toContainText('route direction is already attached');
-  await expect(page.locator('#lfIntroCopy')).not.toContainText('The route can wait');
+  await expect(page.locator('#lfIntroTitle')).toHaveText('When, and who is climbing?');
+  await expect(page.locator('#lfIntroCopy')).toContainText('Your route is attached');
+  await expect(page.locator('#lfIntroCopy')).not.toContainText('the route can wait');
 });
 
 

@@ -28,7 +28,6 @@ EXPOSED_NUMBER = re.compile(r"659[\s.-]?447[\s.-]?627")
 # their own navigation grammar rather than the shared public-site shell.
 SHARED_CHROME_EXEMPT = {
     "barua.html",
-    "trip.html",
     "experience-view.html",
     "journey.html",
     "kilimanjaro-expedition.html",
@@ -40,11 +39,11 @@ SHARED_CHROME_EXEMPT = {
 REQUIRED_DESIGN_MARKERS = {
     # Phase 1/2 — homepage media hierarchy.
     "index.html": ('id="paper"', 'id="phase1-media-karibu"', 'id="phase2-home-media-hierarchy"'),
-    "parks.html": ('id="phase1-parks-editorial"',),
-    "companions.html": ('id="companions-editorial-recomposition"',),
+    "parks.html": ('class="hs', 'assets/css/house.css'),
+    "companions.html": ('class="hs', 'assets/css/house.css'),
 
     # Phase 3 — Journeys editorial/media rollout.
-    "journeys.html": ('id="phase3-journeys-media-standard"',),
+    "journeys.html": ('class="hs', 'assets/css/house.css'),
 
     # Phase 4/5 — destination ecosystem.
     "tanzania.html": ('id="phase4-tanzania-atlas"',),
@@ -65,7 +64,7 @@ REQUIRED_DESIGN_MARKERS = {
     "family.html": ('class="hs"', 'assets/css/house.css'),
     "how.html": ('class="hs"', 'assets/css/house.css'),
     "partners.html": ('class="hs"', 'assets/css/house.css'),
-    "society-and-culture.html": ('id="phase6-culture"', 'class="culture-continuity"'),
+    "society-and-culture.html": ('class="hs', 'assets/css/house.css'),
     "why.html": ('class="hs"', 'assets/css/house.css'),
 
     # Phase 7 — client-facing dossier interfaces.
@@ -75,19 +74,19 @@ REQUIRED_DESIGN_MARKERS = {
     "kilimanjaro-expedition.html": ('id="phase7-expedition-dossier"',),
 
     # Conversion and Phase 8 utility treatments.
-    "begin.html": ('id="begin-conversion-v2"', 'class="lf-thanks lf-thanks--editorial"'),
+    "begin.html": ('class="hs begin-conversion"', 'id="lfForm"', 'assets/js/begin.js'),
     "compose.html": ('id="tcLetter"', 'assets/js/trip-engine.js'),
-    "privacy.html": ('id="phase8-pv-document"',),
-    "terms.html": ('id="phase8-tm-document"', 'id="phase8-terms-process"'),
+    "privacy.html": ('class="hs', 'assets/css/house.css'),
+    "terms.html": ('class="hs', 'assets/css/house.css'),
     "barua.html": ('id="phase8-barua"',),
-    "404.html": ('id="phase8-404"',),
+    "404.html": ('class="hs', 'assets/css/house.css'),
 
     # Phase 15 — previously untouched public surfaces.
     "stories.html": ('class="hs"', 'assets/css/house.css'),
     "reflections.html": ('class="hs"', 'noindex'),
-    "practical.html": ('id="phase15-practical-dossier"',),
-    "faq.html": ('id="phase15-faq-index"',),
-    "trip.html": ('id="phase15-trip-reader"',),
+    "practical.html": ('class="hs', 'assets/css/house.css'),
+    "faq.html": ('class="hs', 'assets/css/house.css'),
+    "trip.html": ('class="hs', 'assets/css/house.css'),
     "notes.html": ('class="hs"', 'assets/css/house.css'),
 }
 

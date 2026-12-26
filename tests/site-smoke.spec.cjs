@@ -445,19 +445,6 @@ for (const viewport of viewports) {
           await expect(page.locator('#about h2')).toContainText('Karibu');
         }
 
-        if (path === 'companions.html') {
-          const heroDisplay = await page.evaluate(() => {
-            const hero = document.querySelector('.c-hero');
-            return hero ? getComputedStyle(hero).display : null;
-          });
-          expect(heroDisplay, 'Companions hero should exist').not.toBeNull();
-          if (viewport.width <= 860) {
-            expect(heroDisplay, 'Companions hero should switch to flex below 860px').toBe('flex');
-          } else {
-            expect(heroDisplay, 'Companions hero should use editorial grid at laptop width').toBe('grid');
-          }
-        }
-
         const menuTrigger = page.locator('#ehTrigger');
 
         if (await menuTrigger.count()) {

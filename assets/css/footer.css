@@ -1,0 +1,21 @@
+/* The last page: the same index everywhere, in the order a journey is decided. Written into pages by scripts/build_menu.py */
+@layer enk-premium{
+footer.ef{position:relative!important;display:block!important;max-width:none!important;margin:0!important;padding:clamp(2.6rem,5vw,5rem) clamp(1.35rem,4vw,4rem) 1.8rem!important;background:#12211a!important;color:#fbf3e2!important;border:0!important;text-align:left!important;font:400 17px/1.5 'Instrument Sans',sans-serif!important}
+footer.ef :is(h2,h3){margin:0!important;max-width:none!important;color:inherit!important;letter-spacing:-.015em!important;text-transform:none!important}
+footer.ef h2{font:400 clamp(23px,1.9vw,32px)/1.15 'Fraunces',serif!important}
+footer.ef h3{font:400 17px/1.75 'Instrument Sans',sans-serif!important;letter-spacing:0!important;color:rgba(251,243,226,.72)!important}
+footer.ef a{color:#fbf3e2!important;text-decoration:none!important}
+footer.ef a:hover{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:.3em!important}
+footer.ef a:focus-visible{outline:2px solid #e6cf9f!important;outline-offset:4px}
+}
+.ef *{box-sizing:border-box}
+.ef-top{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding-bottom:clamp(1.8rem,3vw,3rem)}
+.ef-logo img{display:block;height:46px;width:auto}
+.ef-write{display:inline-flex;align-items:center;min-height:44px;font-size:18px}
+.ef-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:.4rem clamp(1.5rem,4vw,4rem);align-items:baseline;padding:clamp(1rem,1.5vw,1.5rem) 0;border-top:1px solid rgba(251,243,226,.22)}
+.ef-row.ef-sub{border:0;padding:0 0 .35rem}.ef-row:has(+.ef-sub){padding-bottom:.5rem}.ef-sub:has(+.ef-row:not(.ef-sub)){padding-bottom:clamp(1rem,1.5vw,1.5rem)}
+.ef-row p{display:flex;flex-wrap:wrap;gap:0 clamp(1.2rem,2vw,2.2rem);margin:0}
+.ef-row p a{display:inline-flex;align-items:center;min-height:40px}
+.ef-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;margin:0;padding-top:1.4rem;border-top:1px solid rgba(251,243,226,.22);font-size:15px;color:rgba(251,243,226,.78)}
+@media(max-width:760px){.ef-row{grid-template-columns:minmax(0,1fr)}.ef-row p a{min-height:44px}}
+@media print{.ef{display:none!important}}

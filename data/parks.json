@@ -15,7 +15,8 @@
         "photography"
       ],
       "min_nights": 3,
-      "region": "north"
+      "region": "north",
+      "why": "Space, cats, and the herds if you come to the right end of it in the right month."
     },
     {
       "slug": "tarangire",
@@ -28,7 +29,8 @@
         "dry season"
       ],
       "min_nights": 1,
-      "region": "north"
+      "region": "north",
+      "why": "Elephants and baobabs along one river. Best when everything else is dry."
     },
     {
       "slug": "ngorongoro",
@@ -41,7 +43,8 @@
         "history"
       ],
       "min_nights": 1,
-      "region": "north"
+      "region": "north",
+      "why": "One morning on the floor of a volcano, with more animals than seems reasonable."
     },
     {
       "slug": "manyara",
@@ -54,7 +57,8 @@
         "short stop"
       ],
       "min_nights": 0,
-      "region": "north"
+      "region": "north",
+      "why": "Forest, a lake and birds, under a wall of rock. Half a day is enough. It is a good half day."
     },
     {
       "slug": "ruaha",
@@ -67,7 +71,8 @@
         "space"
       ],
       "min_nights": 3,
-      "region": "south"
+      "region": "south",
+      "why": "Big, dry and far away. Lions, walking, and hardly another car."
     },
     {
       "slug": "nyerere",
@@ -80,7 +85,8 @@
         "mixed activities"
       ],
       "min_nights": 3,
-      "region": "south"
+      "region": "south",
+      "why": "You see it from a boat. Hippos, crocodiles, and elephants drinking."
     },
     {
       "slug": "mahale",
@@ -93,7 +99,8 @@
         "expedition"
       ],
       "min_nights": 3,
-      "region": "west"
+      "region": "west",
+      "why": "Chimpanzees in the forest and a clear lake below it. No roads. You arrive by boat."
     },
     {
       "slug": "arusha",
@@ -106,7 +113,8 @@
         "meru"
       ],
       "min_nights": 0,
-      "region": "north"
+      "region": "north",
+      "why": "Forest, monkeys and Mount Meru, an hour from the airport road. Good for a first or last day."
     }
   ],
   "publication_rules": [

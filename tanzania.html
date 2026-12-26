@@ -796,6 +796,7 @@ body[data-page="tanzania"] .tz-system-entry--people .tz-system-entry__index{
 </style><link rel="stylesheet" href="assets/css/talk.css">
 <script src="assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="assets/css/depth.css">
+<link rel="stylesheet" href="assets/css/footer.css">
 </head>
 <body data-page="tanzania">
 <!-- ENKIAMA_HEADER_START -->
@@ -877,37 +878,7 @@ body[data-page="tanzania"] .tz-system-entry--people .tz-system-entry__index{
     <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a>
   </nav>
 </div>
-<script>
-(function(){
-  var bar=document.getElementById('ehBar'),trg=document.getElementById('ehTrigger'),ov=document.getElementById('ehOverlay'),cl=document.getElementById('ehClose'),photo=document.getElementById('ehAsidePhoto');
-  if(!bar||!trg||!ov) return;
-  var lastFocus=null;
-  function focusables(){return [].slice.call(ov.querySelectorAll('a[href],button')).filter(function(el){return el.tabIndex>=0&&el.offsetParent!==null&&!el.hasAttribute('disabled')&&el.getAttribute('aria-hidden')!=='true';});}
-  function open(){
-    ov.classList.add('open');document.body.classList.add('eh-locked');trg.setAttribute('aria-expanded','true');
-    lastFocus=document.activeElement;
-    if(photo&&!photo.dataset.tried){photo.dataset.tried=1;var img=new Image();img.onload=function(){photo.style.backgroundImage="url('/assets/images/hero-dawn.webp')";};img.src='/assets/images/hero-dawn.webp';}
-    (function land(n){setTimeout(function(){if(!ov.classList.contains('open'))return;var f=focusables();if(f.length)f[0].focus();if(n&&!ov.contains(document.activeElement))land(n-1);},100);})(20);
-  }
-  function close(){ov.classList.remove('open');document.body.classList.remove('eh-locked');trg.setAttribute('aria-expanded','false');if(lastFocus)lastFocus.focus();}
-  trg.addEventListener('click',open);cl.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&ov.classList.contains('open'))close();
-    // focus trap
-    if(e.key==='Tab'&&ov.classList.contains('open')){
-      var f=focusables();if(!f.length)return;var first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-    }
-  });
-  // active state
-  var page=document.body.getAttribute('data-page');
-  if(page){var a=ov.querySelector('.eh-nav a[data-nav="'+page+'"]');if(a)a.classList.add('eh-active');}
-  // scroll condense
-  var ticking=false;
-  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(function(){bar.classList.toggle('scrolled',window.scrollY>40);ticking=false;});ticking=true;}},{passive:true});
-})();
-</script>
+<script src="assets/js/header.js"></script>
 
 <script src="assets/js/menu.js" defer></script>
 <!-- ENKIAMA_HEADER_END -->
@@ -942,60 +913,33 @@ body[data-page="tanzania"] .tz-system-entry--people .tz-system-entry__index{
 <section class="tz-section"><div class="tz-head"><div><span class="tz-kicker">Before you choose</span><h2>Three things decide. Fame is not one of them.</h2></div><p>When you can come, how many days you have, and what you like to do all day. Hotels come last.</p></div><div class="tz-principles"><article><span class="tz-kicker">01 · Season</span><h3>There is no single “best time”.</h3><p>The herds, the rain, the wind, the tide and the mountain each keep their own calendar. None of them has seen yours.</p></article><article><span class="tz-kicker">02 · Time</span><h3>Far places need more nights.</h3><p>If you have three nights, do not spend one of them getting to Mahale.</p></article><article><span class="tz-kicker">03 · Fit</span><h3>Your first safari is not your third.</h3><p>The first time, see the famous places. They are famous for a reason. After that, walk, go by boat, stay longer.</p></article></div></section>
 <section class="tz-cta"><div><span class="tz-kicker">Next step</span><h2>Now put it in order.</h2><p>Choose the places and see how the days and the roads add up.</p></div><a href="compose.html">Start putting it together →</a></section>
 </main><script src="assets/js/tanzania-system.js" defer></script>
-<footer>
-  <div class="f-brand">
-    <div class="f-logo"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" class="f-logo-img"></div>
-    <div class="f-tagline">Not a tour. A journey composed for you alone.</div>
+<footer class="ef">
+  <div class="ef-top">
+    <a class="ef-logo" href="index.html" aria-label="Enkiama, home"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" width="160" height="46" loading="lazy"></a>
+    <a class="ef-write" href="begin.html" data-talk>Write to us</a>
   </div>
-
-  <div class="f-cols">
-    <div class="f-col">
-      <p class="f-col-h">Explore</p>
-      <a href="tanzania.html">Tanzania</a>
-      <a href="parks.html">Wild Tanzania</a>
-      <a href="kilimanjaro.html">Kilimanjaro</a>
-      <a href="great-rift.html">The Great Rift</a>
-      <a href="journeys.html">Journeys</a>
-      <a href="compose.html">Compose a journey</a>
-      <a href="companions.html">Companions</a>
+  <nav class="ef-index" aria-label="All pages">
+    <div class="ef-row">
+      <h2>Where you could go</h2>
+      <p><a href="tanzania.html">The whole country</a> <a href="parks.html">Which park for you</a> <a href="experience-view.html">Tanzania in eight scenes</a></p>
     </div>
-    <div class="f-col">
-      <p class="f-col-h">Destinations</p>
-      <a href="serengeti.html">Serengeti</a>
-      <a href="ngorongoro.html">Ngorongoro</a>
-      <a href="tarangire.html">Tarangire</a>
-      <a href="manyara.html">Lake Manyara</a>
-      <a href="ruaha.html">Ruaha</a>
-      <a href="nyerere.html">Nyerere</a>
-      <a href="mahale.html">Mahale</a>
-      <a href="zanzibar.html">Zanzibar</a>
-      <a href="stonetown.html">Stone Town</a>
-      <a href="arusha.html">Arusha</a>
+    <div class="ef-row ef-sub"><h3>North</h3><p><a href="kilimanjaro.html">Kilimanjaro</a> <a href="arusha.html">Arusha</a> <a href="tarangire.html">Tarangire</a> <a href="manyara.html">Lake Manyara</a> <a href="ngorongoro.html">Ngorongoro</a> <a href="great-rift.html">The Great Rift</a> <a href="serengeti.html">Serengeti</a></p></div>
+    <div class="ef-row ef-sub"><h3>South and west</h3><p><a href="ruaha.html">Ruaha</a> <a href="nyerere.html">Nyerere</a> <a href="mahale.html">Mahale</a></p></div>
+    <div class="ef-row ef-sub"><h3>Coast</h3><p><a href="zanzibar.html">Zanzibar</a> <a href="stonetown.html">Stone Town</a></p></div>
+    <div class="ef-row">
+      <h2>How you could spend the days</h2>
+      <p><a href="journeys.html">Four ways to travel</a> <a href="stories.html">Journeys that happened</a> <a href="compose.html">Draw your own</a> <a href="companions.html">Coming alone</a></p>
     </div>
-    <div class="f-col">
-      <p class="f-col-h">Enkiama</p>
-      <a href="why.html">Why Enkiama</a>
-      <a href="how.html">How we work</a>
-      <a href="family.html">The family</a>
-      <a href="partners.html">Partners &amp; properties</a>
-      <a href="society-and-culture.html">Society &amp; culture</a>
-      <a href="notes.html">Field notes</a>
-      <a href="stories.html">Stories</a>
+    <div class="ef-row">
+      <h2>Who you would travel with</h2>
+      <p><a href="why.html">Why Enkiama</a> <a href="family.html">The family</a> <a href="how.html">How we work</a> <a href="partners.html">Where you sleep</a> <a href="society-and-culture.html">People live here</a> <a href="notes.html">Field notes</a></p>
     </div>
-    <div class="f-col">
-      <p class="f-col-h">Practical</p>
-      <a href="begin.html">Begin a conversation</a>
-      <a href="practical.html">Practical Tanzania</a>
-      <a href="faq.html">Safari FAQ</a>
-      <a href="terms.html">How booking works</a>
-      <a href="privacy.html">Privacy</a>
+    <div class="ef-row">
+      <h2>Before you leave</h2>
+      <p><a href="practical.html">Papers, health, packing</a> <a href="faq.html">Questions</a> <a href="terms.html">How booking works</a> <a href="privacy.html">Privacy</a></p>
     </div>
-  </div>
-
-  <div class="f-base">
-    <div class="f-contact"><a href="begin.html" data-talk>Write to us</a></div>
-    <div class="f-copy">Year&ndash;round &nbsp;&middot;&nbsp; Composed for one group &nbsp;&middot;&nbsp; &copy; 2025&ndash;2026 Enkiama</div>
-  </div>
+  </nav>
+  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span>English, Español, Kiswahili</span></p>
 </footer>
 
 <script>

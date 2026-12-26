@@ -84,3 +84,12 @@ GitHub Pages from the `main` branch, root folder. The site will be live at
 Fraunces and Instrument Sans load from Google Fonts on the public pages. The
 itinerary documents additionally use EB Garamond, Cormorant Garamond, Playfair
 Display, and Outfit. All load over the network; no local font files needed.
+
+## How the site is put together (December 2026)
+
+- `scripts/menu.partial` and `scripts/footer.partial` are the only copies to edit. Run `python3 scripts/build_menu.py` to write them into every page.
+- `assets/css/voice.css` sets the type. `house.css` is the design of every page about us, help, booking, enquiries and real journeys. `place.css` and `place-sim.css` are the place pages. `dossier.css` covers the Kilimanjaro route pages.
+- `assets/css/header.css`, `assets/js/header.js`, `assets/js/talk.js`: the bar, the menu and the letter to Enkiama. The phone number lives only in `talk.js`.
+- `data/*.json` holds parks, journeys and routes. Pages read from there, so facts are changed in one place.
+- `docs/design-notes/` keeps the older planning notes.
+- Before publishing: `python3 scripts/site_integrity.py` and `npx playwright test`.
