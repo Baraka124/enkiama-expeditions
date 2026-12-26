@@ -1,19 +1,29 @@
 const { test, expect } = require('@playwright/test');
-const change = (page, v) => page.evaluate(v => { const f = document.querySelector('#paper form').elements; for (const k in v) typeof v[k] === 'boolean' ? f[k].checked = v[k] : f[k].value = v[k]; f.nights.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+const change = (page, v) => page.evaluate(v => {
+  const form = document.querySelector('#paper form'), f = form.elements, fire = e => e.dispatchEvent(new Event('input', { bubbles: true }));
+  for (const k in v) {
+    if (['climb', 'parks', 'back', 'end'].includes(k)) { const e = form.querySelector(`[name=${k}][value="${v[k]}"]`); e.checked = true; fire(e); }
+    else if (typeof v[k] === 'boolean') { f[k].checked = v[k]; fire(f[k]); } else { f[k].value = v[k]; fire(f[k]); }
+  }
+}, v);
 
 test('the front page is set from what the reader chooses, and goes to Enkiama in words', async ({ page }) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/index.html');
-  await change(page, { name: 'Amina', when: '2027-07-24', nights: 16, people: 4, climb: true, late: true, sea: true });
+  await expect(page.locator('.gz-ears b')).toHaveText('Enkiama Expeditions');
+  await change(page, { name: 'Amina', people: 4, when: '2027-07-24', nights: 18 });
   await expect(page.locator('.gz-head')).toHaveText('Four leave for Tanzania.');
   await expect(page.locator('.gz-for')).toHaveText('One copy, for Amina');
   await expect(page.locator('.gz-moon h4')).toHaveText('No moon on Monday 2 August.');
-  await change(page, { nights: 8 });
-  await expect(page.locator('.gz-fix')).toContainText('does not fit');
-  await change(page, { nights: 14, climb: false, people: 1, late: true, early: true });
-  await expect(page.locator('#paper')).not.toContainText('arrives a little later');
+  await expect(page.locator('.gz-plan li')).toContainText(['Moshi those who climb', 'Kilimanjaro', 'Moshi those who do not', 'Arusha those who do not', 'Arusha', 'Mto wa Mbu', 'Central Serengeti', 'Northern Serengeti', 'Selela', 'Above Lake Manyara', 'Stone Town', 'The north coast of Zanzibar']);
+  await change(page, { nights: 9 });
+  await expect(page.locator('.gz-note')).toContainText('To fit, we left out');
+  await change(page, { parks: 'herds', back: 'natron' });
+  await expect(page.locator('.gz-note')).toContainText('That makes it');
+  await change(page, { people: 1, nights: 14, climb: '0' });
+  await expect(page.locator('.gz-opts label:visible', { hasText: 'Some land later' })).toHaveCount(0);
   await page.click('.gz-send');
-  await expect(page.locator('#tkMsg')).toHaveValue(/One person, fourteen nights from Saturday 24 July 2027/);
+  await expect(page.locator('#tkMsg')).toHaveValue(/One person, fourteen nights from Saturday 24 July 2027, landing in the morning\. The route: .*Lake Natron/);
   expect(errors).toEqual([]);
 });
 

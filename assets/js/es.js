@@ -35,6 +35,78 @@
     /* films, days, worlds, months */
     'Pause':'Pausa','Play':'Ver','Play the films':'Ver los vídeos','Move the sun':'Mueve el sol','The five worlds':'Los cinco mundos',
     'Savannas':'Sabanas','Craters':'Cráteres','Rift Valley':'Valle del Rift','Culture':'Cultura','Coast':'Costa',
+/* the paper */
+    'Kilimanjaro, 5,895 m':'Kilimanjaro, 5.895 m',
+    'Moshi and Arusha':'Moshi y Arusha',
+    'The parks':'Los parques',
+    'The Rift':'El Rift',
+    'The sea':'El mar',
+    'Moshi':'Moshi',
+    'Arusha':'Arusha',
+    'Karatu, by the crater':'Karatu, junto al cráter',
+    'Mto wa Mbu':'Mto wa Mbu',
+    'Central Serengeti':'Serengeti central',
+    'Southern Serengeti':'Sur del Serengeti',
+    'Western Serengeti':'Oeste del Serengeti',
+    'Northern Serengeti':'Norte del Serengeti',
+    'Lake Natron':'Lago Natron',
+    'Selela':'Selela',
+    'Above Lake Manyara':'Sobre el lago Manyara',
+    'The north coast of Zanzibar':'Costa norte de Zanzíbar',
+    'Arusha again':'Arusha, otra vez',
+    'coffee and the waterfall at Materuni':'el café y la cascada de Materuni',
+    'the warm springs at Kikuletwa':'las aguas termales de Kikuletwa',
+    'Lake Chala, inside its crater':'el lago Chala, dentro de su cráter',
+    'the forest around Lake Duluti':'el bosque del lago Duluti',
+    'giraffes in Arusha National Park':'jirafas en el Parque Nacional de Arusha',
+    'Arusha and its market':'Arusha y su mercado',
+    'You land in the morning. A shower, a sleep, and only then the town.':'Aterrizáis por la mañana. Una ducha, una siesta y solo entonces la ciudad.',
+    'You land in the evening. Dinner and bed. Tanzania starts tomorrow.':'Aterrizáis de noche. Cena y cama. Tanzania empieza mañana.',
+    'Then boots, bags and guides, checked twice.':'Después, botas, mochilas y guías, revisados dos veces.',
+    'From here: {l}.':'Desde aquí: {l}.',
+    'Seven days by the Machame route, slowly. The summit comes at dawn on the sixth.':'Siete días por la ruta Machame, despacio. La cumbre llega al amanecer del sexto.',
+    'Boots off. Everyone at the same table.':'Botas fuera. Todos a la misma mesa.',
+    'The last good road, and the first early night.':'La última carretera buena y la primera noche de acostarse pronto.',
+    'The others land today.':'Hoy aterrizan los demás.',
+    'Tarangire one day, the crater the next, and the same bed to come back to.':'Un día Tarangire, al siguiente el cráter, y la misma cama al volver.',
+    'Tarangire first, then the crater at dawn. The same bed both nights.':'Primero Tarangire, después el cráter al amanecer. La misma cama las dos noches.',
+    'Elephants in Tarangire on the way, and a bed under the wall of the Rift.':'Elefantes en Tarangire de camino, y una cama al pie de la pared del Rift.',
+    'Down into the crater at first light, and out on the plains by evening.':'Al fondo del cráter con la primera luz, y en las llanuras al atardecer.',
+    'Big plains, big cats, and nothing planned for the middle of the day.':'Grandes llanuras, grandes felinos y ningún plan para el mediodía.',
+    'The Mara river. The herds decide the rest.':'El río Mara. Lo demás lo deciden las manadas.',
+    'The Grumeti river, where the herds stop to think.':'El río Grumeti, donde las manadas se paran a pensar.',
+    'The crater at first light, then the short grass where the calves are born.':'El cráter con la primera luz, y luego la hierba corta donde nacen las crías.',
+    'Out by Klein’s Gate and down through Loliondo. The lowest bed on the mainland, and the hottest.':'Salida por Klein’s Gate y bajada por Loliondo. La cama más baja del continente, y la más calurosa.',
+    'Past Ol Doinyo Lengai to a Maasai village. One evening, one fire, nothing staged.':'Por delante del Ol Doinyo Lengai hasta un pueblo masái. Una noche, un fuego, nada preparado para la foto.',
+    'A Maasai village in the valley. One evening, one fire, nothing staged.':'Un pueblo masái en el valle. Una noche, un fuego, nada preparado para la foto.',
+    'The lake below, and a light day on purpose.':'El lago abajo, y un día ligero a propósito.',
+    'A small plane over the water. The old town first, so that the beach is not a shock.':'Una avioneta sobre el agua. Primero la ciudad vieja, para que la playa no llegue de golpe.',
+    'Sand, warm water, and no plan.':'Arena, agua templada y ningún plan.',
+    'A long shower, red dust in the suitcase, and a flight tomorrow.':'Una ducha larga, polvo rojo en la maleta y un vuelo mañana.',
+    'There is a cake. Say nothing.':'Hay una tarta. No digáis nada.',
+    'One of you goes home from here, with company to the airport.':'Desde aquí vuelve a casa uno del grupo, acompañado hasta el aeropuerto.',
+    'who climbs':'quien sube',
+    'those who climb':'quienes suben',
+    'who does not':'quien no sube',
+    'those who do not':'quienes no suben',
+    'the Maasai valley':'el valle masái',
+    'some of the first outings':'alguna de las primeras salidas',
+    'the beach':'la playa',
+    'the summit':'la cumbre',
+    'Three outings are enough. We took one out.':'Con tres salidas basta. Hemos quitado una.',
+    'Lake Natron is reached from the northern Serengeti, so we left it out.':'Al lago Natron se llega desde el norte del Serengeti, así que lo hemos quitado.',
+    'That makes it {n}.':'Con eso son {n}.',
+    'To fit, we left out {l}.':'Para que quepa, hemos quitado: {l}.',
+    'Not this time':'Esta vez no',
+    'Nobody':'Nadie',
+    'I do':'Yo',
+    'Both of us':'Los dos',
+    'All of us':'Todos',
+    'The mountain has these days. The others land when it is over.':'Estos días son de la montaña. Los demás aterrizan cuando termina.',
+    'The mountain has these days.':'Estos días son de la montaña.',
+    'For whoever stays low. Up to three.':'Para quien se queda abajo. Hasta tres.',
+    'Up to three. You land early, so a short one fits the same day.':'Hasta tres. Llegáis temprano, así que una corta cabe el mismo día.',
+    'Up to three, from the morning after you land.':'Hasta tres, desde la mañana siguiente a vuestra llegada.',
     'Draw a journey in {m}':'Dibujar un viaje en {m}'
   };
   window.EnkT=function(s,v){s=W[s]||s;return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
@@ -65,26 +137,28 @@
   function full(d){return long(d)+' de '+d.getUTCFullYear();}
   var HERD=[['Las manadas siguen en el sur.','Hierba corta, hierba nueva y casi todos los ñus en el mismo sitio.'],['Se espera medio millón de nacimientos.','Las crías llegan en el sur con pocas semanas de diferencia. Los leones están avisados.'],['Las manadas se reparten por el sur.','Este mes viene poca gente. Ellos se lo pierden.'],['Manadas en marcha, si la carretera lo permite.','Las lluvias largas. Cierran algunos campamentos, y os diremos cuáles.'],['Se informa de largas columnas en el centro.','Nadie puede decir qué día pasan. Quien lo dice, adivina.'],['Primer río a la vista.','Las manadas suelen estar en el oeste, mirando el Grumeti y pensándoselo.'],['La cabeza de la manada se acerca al norte.','El resto llega tarde. Siempre llega tarde.'],['Media manada puede estar en Kenia.','La otra media sigue a este lado del río, sopesando sus opciones.'],['Cruces posibles en el norte.','Antes del desayuno, o nunca. El río no admite reservas.'],['Las manadas emprenden la vuelta.','El norte se vacía antes de gente que de animales.'],['Llueve en el sur, y ya lo huelen.','El mes que nadie anuncia.'],['Las manadas vuelven a casa.','Las llanuras del sur se ponen verdes antes de llenarse.']];
   window.EnkPaper={
-    full:full,day:day,
+    full:full,day:day,nights:nights,
+    span:function(a,b){return a.getUTCMonth()===b.getUTCMonth()?a.getUTCDate()+'–'+b.getUTCDate()+' de '+MON[b.getUTCMonth()]:day(a)+' – '+day(b);},
     write:function(c){
-      var v=c.v,p=c.p,one=v.people===1,W=one?'una persona':N[v.people]+' personas',rest=c.rest,up=c.up,L=[],mon=MON[c.mm],r=c.rain;
-      L.push((v.name?v.name+(one?' aterriza':' y compañía aterrizan'):one?'Nuestra lectora o lector aterriza':'El grupo aterriza')+' cerca del Kilimanjaro el '+long(c.start)+'. '+(v.climb?(one?'Se sube':'Quienes suben lo hacen')+' despacio, siete días de montaña, porque el aire es poco y la prisa no ayuda. '+(rest?(v.late?'Los demás llegan cuando ya ha pasado todo, y la cena los reúne.':'Los demás se quedan abajo, entre cafetales, cascadas y aguas termales.'):''):(p.low===1?'La primera noche es tranquila':'Las primeras '+nights(p.low)+' son tranquilas')+': café en las laderas, un manantial templado y una montaña que quizá se deje ver y quizá no.'+(v.late&&!one?' Parte del grupo llega algo más tarde, y se le perdona.':'')));
-      L.push(p.wild>0?'Después, '+nights(p.wild)+' entre animales, con el sol en pie a las '+c.up_at+' y acostado a las '+c.down_at+'. '+(v.cake?'Una de esas noches hay un cumpleaños. La tarta es secreta, así que no leáis esto en voz alta. ':'')+(v.early&&!one?'Alguien tiene que volver antes a casa, y no irá solo al aeropuerto.':''):'No queda tiempo para los animales, y es una lástima.');
-      L.push(v.sea?'Las últimas '+nights(p.sea)+' son en Zanzíbar: primero la ciudad vieja, luego una playa y ningún plan.':(one?'Vuelve':'Vuelven')+' a casa desde el continente, con polvo rojo en todos los bolsillos.');
-      var parts=[];if(v.climb)parts.push('el Kilimanjaro');parts.push('los parques');if(v.sea)parts.push('el mar');
+      var v=c.v,p=c.p,one=v.people===1,W=one?'una persona':N[v.people]+' personas',rest=p.rest,up=p.up,L=[],mon=MON[c.mm],r=c.rain,sea=v.end!=='home',ends=p.total-p.endAt;
+      var a=(v.name?v.name+(one?' aterriza':' y compañía aterrizan'):one?'Nuestro viajero, o viajera, aterriza':'El grupo aterriza')+' cerca del Kilimanjaro el '+long(c.start)+(v.arr==='am'?', a tiempo de desayunar. A nadie se le pide nada inteligente antes de comer.':', ya de noche. La cena está caliente, y nadie habla del plan hasta la mañana.');
+      if(up)a+=' '+(rest?(up===1?'Quien sube lo hace':'Quienes suben lo hacen'):one?'Sube':'Suben todos')+' despacio, porque el aire es poco y la prisa no ayuda.'+(rest?(p.late?' Los demás llegan cuando ya ha pasado todo.':rest>1?' Los demás se quedan abajo e insisten en que cansa lo mismo.':' La otra persona se queda abajo e insiste en que cansa lo mismo.'):'');
+      L.push(a);
+      L.push('Después, '+nights(p.wild)+' entre animales, con el sol en pie a las '+c.up_at+' y acostado a las '+c.down_at+'. '+(v.parks==='short'?'Es una visita corta, así que se queda en dos sitios y los hace bien. ':v.parks==='herds'?'La ruta va adonde suelen estar las manadas en '+mon+'. Las manadas no han firmado nada. ':'')+(v.back==='fly'?'':'La vuelta baja por el valle del Rift, porque repetir carretera es una pena.'));
+      L.push(sea?'Las últimas '+nights(ends)+' son '+(v.end==='sea'?'de Zanzíbar: primero la ciudad vieja, luego una playa y ningún plan.':'en Stone Town, cuyas calles no se hicieron para entenderlas.'):(one?'Vuelve':'Vuelven')+' a casa desde el continente, con polvo rojo en todos los bolsillos.');
       return {
-        one_copy:'Un ejemplar, para '+(v.name||'ti'),date:Cap(full(c.start)),nights:Cap(nights(v.nights)),
+        one_copy:'Un ejemplar, para '+(v.name||'ti'),date:Cap(full(c.start)),nights:Cap(nights(v.nights)),land:long(c.start),
         early:c.days>1?'Impreso con '+c.days+' días de antelación':'Impreso justo a tiempo',
         head:one?(v.name?v.name+' sale hacia Tanzania.':'Alguien sale hacia Tanzania.'):Cap(N[v.people])+' salen hacia Tanzania.',
-        deck:v.climb?(rest?(up===2?'Dos subirán':'Una persona subirá')+' el Kilimanjaro. '+(rest>1?'Los demás dicen que van a descansar.':'La otra dice que va a descansar.'):(one?'El plan incluye':'Ambos piensan subir')+' el Kilimanjaro. Se ha consultado a las rodillas.'):v.sea?'Primero los animales, después el mar. Zapatos opcionales al final.':'Ni playa ni cumbre. Solo animales, y gente que los sabe leer.',
+        deck:up?(rest?(up===1?'Una persona subirá':Cap(N[up])+' subirán')+' el Kilimanjaro. '+(rest>1?'Los demás dicen que van a descansar.':'La otra dice que va a descansar.'):(one?'El plan incluye':up===2?'Ambos piensan subir':'Todos piensan subir')+' el Kilimanjaro. Se ha consultado a las rodillas.'):sea?'Primero los animales, después el mar. Zapatos opcionales al final.':'Ni playa ni cumbre. Solo animales, y gente que los sabe leer.',
         cols:L,
         moon:c.inTrip?['Sin luna el '+long(c.nm)+'.','Esa es la noche de las estrellas. Intentaríamos que os pillara lejos de cualquier farola.']:['Se espera luna.',(c.gap>0?'Irá menguando':'Irá creciendo')+' mientras estéis entre animales. La noche oscura más cercana es la del '+long(c.nm)+'. Moviendo el viaje unos días, la tendríais.'],
         sun:['El sol sale a las '+c.up_at+'.','Se pone a las '+c.down_at+', y veinte minutos después es de noche. El té llega a la tienda antes de las seis. No os importará. No mucho.'],
         herd:HERD[c.mm],
         rain:[r<2?'En '+mon+' no suele llover.':'En '+mon+' suelen caer '+r+' mm.',r<20?'Polvo, hierba dorada y todo el mundo en el río. Llevad un pañuelo.':r<120?'Chaparrones y luego sol. Todo está verde, incluidos los zapatos.':'Llueve a cántaros, casi siempre por la tarde. El país está vacío y precioso.'],
-        fix:p.tight?(p.wild<1?'Esto no cabe en '+nights(v.nights)+'. ':(p.wild===1?'Una noche':Cap(nights(p.wild)))+' para los parques '+(p.wild===1?'es poco. ':'son pocas. '))+(v.climb?'Añadiríamos '+nights(4-Math.max(0,p.wild))+' o más, o dejaríamos la cumbre para otro año.':v.sea?'Quitaríamos el mar, o nos quedaríamos más.':'Nos quedaríamos más.'):'Esta es una primera edición. Baraka la corregirá, y suele mejorarla.',
-        map:Cap(W)+(v.climb?', '+(up===1?'una':N[up])+' por el Kilimanjaro primero':'')+(v.late&&!one?', parte del grupo llega después':'')+(v.early&&!one?', alguien se va antes':'')+(v.sea?', y el mar al final':''),
-        msg:Cap(W)+', '+nights(v.nights)+' desde el '+full(c.start)+': '+parts.join(', ')+'.'+(v.late&&!one?' Algunos llegamos después.':'')+(v.early&&!one?' Alguien tiene que irse antes.':'')+(v.cake?' Hay un cumpleaños por el camino.':'')+' ',
+        fix:'Esta es una primera edición. Baraka la corregirá, y suele mejorarla.',
+        map:Cap(W)+(up?', '+(up===1?'una':N[up])+' por el Kilimanjaro primero':'')+(p.late?', parte del grupo llega después':'')+(p.early?', alguien se va antes':'')+(sea?', y el mar al final':''),
+        msg:Cap(W)+', '+nights(v.nights)+' desde el '+full(c.start)+', con llegada por la '+(v.arr==='am'?'mañana':'noche')+'. '+(up?(up===v.people?(one?'Subo':'Subimos todos'):up===1?'Una persona sube':Cap(N[up])+' suben')+' el Kilimanjaro. ':'')+'La ruta: '+c.route+'.'+(p.late?' Algunos llegamos después.':'')+(p.early?' Alguien tiene que irse antes.':'')+(v.cake?' Hay un cumpleaños por el camino.':'')+' ',
         said:'Tu portada se ha compuesto de nuevo. '
       };
     }
