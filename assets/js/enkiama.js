@@ -64,6 +64,8 @@
      not double-counted. Nothing personal is recorded.      */
   try {
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    /* only the real site counts: not a preview, not a computer running tests */
+    if (!/(^|\.)enkiama\.com$/.test(location.hostname) || navigator.webdriver) return;
 
     var KEY = 'enk_s';
     var sess = sessionStorage.getItem(KEY);
