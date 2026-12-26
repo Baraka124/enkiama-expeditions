@@ -1,0 +1,24 @@
+/* The team. Until a portrait arrives, the first letter of the name is cut out of the place where that person works.
+   To use a portrait: replace <span class="tm-letter"> with <img> inside the same figure and delete the caption. */
+.hs section.tm-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2.6rem clamp(2rem,6vw,7rem);align-items:end;min-height:min(100svh,980px);padding-top:clamp(7.5rem,17svh,11rem)}
+.tm-names{list-style:none;margin:0;padding:0}
+.tm-names li{border-top:1px solid rgba(15,23,18,.24)}.tm-names li:last-child{border-bottom:1px solid rgba(15,23,18,.24)}
+.tm-names a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem 1.6rem;min-height:56px;padding:.85rem 0;text-decoration:none}
+.tm-names b{font:400 clamp(30px,2.9vw,48px)/1 'Fraunces',serif;letter-spacing:-.02em}.tm-names span{font-size:17px;line-height:1.35}
+.tm-names a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.14em}
+.tm-one{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem clamp(2rem,7vw,8rem);align-items:center}
+.tm-one--b{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.tm-one--b .tm-face{order:2}
+.tm-one+.tm-one{margin-top:clamp(4rem,8vw,8rem)}
+.hs [id^="tm-"]{scroll-margin-top:5rem}
+.tm-face{margin:0}.tm-face img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.tm-letter{display:block;font:600 clamp(300px,42vw,700px)/.86 'Fraunces',serif;font-variation-settings:'opsz' 144;text-align:center;color:transparent;background-size:cover;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;user-select:none}
+.tm-face figcaption{margin-top:.4rem;text-align:center;font-size:16px;line-height:1.4}
+.tm-say p{margin:1.2rem 0 0;max-width:31em;font-size:clamp(18px,1.4vw,22px);line-height:1.5}.tm-say p.tm-job{margin-top:.8rem;font:400 clamp(22px,1.9vw,31px)/1.25 'Fraunces',serif}
+.tm-go{display:flex;flex-wrap:wrap;gap:0 2rem;margin-top:1.2rem}.tm-go a{display:inline-flex;align-items:center;min-height:46px;font-size:18px}
+.hs section.tm-pick{background:#e6cf9f}.tm-pick .mb-row{margin-top:clamp(1.4rem,2.6vw,2.6rem)}.tm-pick .mb-row legend{font-size:18px}
+.tm-with{list-style:none;margin:1.8rem 0 2.2rem;padding:0;border-bottom:1px solid rgba(15,23,18,.3)}
+.tm-with li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:.2rem 2rem;align-items:baseline;padding:1.05rem 0;border-top:1px solid rgba(15,23,18,.3)}.tm-with li[hidden]{display:none}
+.tm-with b{font:400 clamp(26px,2.4vw,40px)/1.05 'Fraunces',serif;letter-spacing:-.015em}.tm-with span{font-size:18px;line-height:1.45}
+@layer enk-premium{.hs section.tm-hero h1{max-width:7em!important;font-size:clamp(50px,7.4vw,126px)!important}.tm-say h2{font-size:clamp(50px,6.6vw,112px)!important}}
+@media(max-width:860px){.hs section.tm-hero,.tm-one,.tm-one--b,.tm-with li{grid-template-columns:minmax(0,1fr)}.hs section.tm-hero{min-height:0}.tm-one--b .tm-face{order:0}.tm-letter{font-size:min(88vw,430px)}}
+@media(forced-colors:active){.tm-letter{color:CanvasText;background:none}}

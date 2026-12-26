@@ -20,7 +20,7 @@ PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stor
 SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "Ngorongoro", "Serengeti",
         "Ruaha", "Nyerere", "Mahale", "Stone Town", "Gazeti", "Nyika", "Bonde", "Bonde la Ufa", "Utamaduni",
         "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Malaria", "WhatsApp",
-        "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Ana"}
+        "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Ana", "Sadick", "Charles", "Dorene", "Abel"}
 # Replacements that depend on where the words stand.
 RAW = [('<span aria-hidden="true">May</span>', '<span aria-hidden="true">may</span>')]
 ATTRS = r'\b(alt|aria-label|placeholder|title|data-talk-topic|data-line|data-name|data-wa-text)="([^"]*)"'
