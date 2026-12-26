@@ -22,7 +22,7 @@
     box=document.createElement('dialog');
     box.className='tk';box.setAttribute('aria-labelledby','tkTitle');
     box.innerHTML='<div class="tk-sheet">'+
-      '<header class="tk-top"><h2 id="tkTitle" tabindex="-1">Write to Enkiama</h2><button type="button" class="tk-x">Close</button></header>'+
+      '<header class="tk-top"><h2 id="tkTitle" tabindex="-1">Write to Enkiama Expeditions</h2><button type="button" class="tk-x">Close</button></header>'+
       '<form class="tk-form" novalidate>'+
         '<label class="tk-dear" for="tkMsg">Dear Enkiama,</label><p class="tk-who">Baraka, who founded Enkiama, reads every letter himself.</p>'+
         '<textarea id="tkMsg" rows="4" maxlength="4000" placeholder="Who is coming, roughly when, and what you hope to see."></textarea>'+

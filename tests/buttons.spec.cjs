@@ -5,7 +5,7 @@ test('the letter can start itself from what was read, in this tab only', async (
   await page.goto('/ruaha.html'); await page.goto('/tarangire.html');
   await page.evaluate(() => { const r = document.querySelector('.sm input'); r.value = 8; r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); });
   await page.click('.eh-talk');
-  await expect(page.locator('#tkTitle')).toHaveText('Write to Enkiama');
+  await expect(page.locator('#tkTitle')).toHaveText('Write to Enkiama Expeditions');
   await page.click('.tk-help button');
   await expect(page.locator('#tkMsg')).toHaveValue('We have been reading about Ruaha and Tarangire, and thinking of September. We are ');
   expect(await page.evaluate(() => Object.keys(localStorage).filter(k => /trail/.test(k)))).toEqual([]);
