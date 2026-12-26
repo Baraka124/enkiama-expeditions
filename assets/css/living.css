@@ -1,0 +1,27 @@
+/* Living photographs: a real picture that answers the hand. Without WebGL the photograph simply stays. */
+.hs section.lv,section.lv{position:relative;margin:0;padding:0;background:#0d1712;color:#fbf3e2}
+.lv-pic{position:relative;margin:0;height:min(66.7vw,calc(100svh - 21.5rem));min-height:24rem;overflow:hidden}
+.lv-pic img,.lv-pic canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.lv-pic canvas{opacity:0}.lv.on canvas{opacity:1}
+.lv-under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.1rem clamp(2rem,6vw,7rem);align-items:start;padding:.9rem clamp(1.35rem,4vw,4rem) 1.8rem}
+.lv-hand{grid-column:1/-1}
+.lv-hand input{--p:0%;appearance:none;-webkit-appearance:none;display:block;width:100%;height:46px;margin:0;background:none;cursor:grab}
+.lv-hand input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.36) var(--p))}
+.lv-hand input::-moz-range-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.36) var(--p))}
+.lv-hand input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15.5px;border:0;border-radius:50%;background:#e6cf9f;box-shadow:0 0 0 7px rgba(230,207,159,.25)}
+.lv-hand input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:#e6cf9f}
+.lv-hand input:focus-visible{outline:2px solid #fbf3e2;outline-offset:2px}
+.lv-ends{display:flex;justify-content:space-between;gap:1rem;font:400 16px/1.4 'Instrument Sans',sans-serif}
+.lv-clock{margin:.5rem 0 0;font:400 clamp(34px,3.4vw,58px)/1 'Fraunces',serif;font-variation-settings:'opsz' 144;font-feature-settings:'tnum','lnum';letter-spacing:-.03em}
+.lv-list{list-style:none;margin:0;padding:0}.lv-list li+li{margin-top:1.8rem}
+.lv.on .lv-list{display:grid}.lv.on .lv-list li{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transition:opacity .35s}.lv.on .lv-list li.now{visibility:visible;opacity:1}
+.lv-list p{margin:.45rem 0 0;max-width:36em;font-size:clamp(17px,1.25vw,20px);line-height:1.45}
+.lv-by{grid-column:1/-1;margin:0;max-width:52em;font:400 16px/1.5 'Instrument Sans',sans-serif}.lv-by a{color:inherit}
+@layer enk-premium{.lv h2{margin:0!important;max-width:14em!important;font:400 clamp(34px,3.9vw,66px)/1 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.03em!important;color:inherit!important}.lv h3{margin:0!important;font:400 clamp(24px,1.9vw,32px)/1.1 'Fraunces',serif!important;color:inherit!important}.lv p{color:inherit!important}}
+/* a photograph on paper */
+.hs section.ph-wide{padding:0;background:#12211a;color:#fbf3e2}.ph-wide figure{margin:0}.ph-wide img{display:block;width:100%;height:auto;max-height:96svh;object-fit:cover;object-position:50% 60%}
+.ph-wide figcaption{padding:1rem clamp(1.35rem,4vw,4rem);font:400 16px/1.5 'Instrument Sans',sans-serif}
+.ph-tall{margin:0}.ph-tall img{display:block;width:100%;max-width:34rem;height:auto}.ph-tall figcaption{margin-top:.6rem;font-size:16px;line-height:1.5}
+.ph-by{margin:0;padding:1rem clamp(1.35rem,4vw,4rem) 0;font-size:16px}
+@media(max-width:860px){.lv-under{grid-template-columns:minmax(0,1fr)}.lv-pic{height:44svh;min-height:0}.lv-under{gap:.9rem}}
+@media(prefers-reduced-motion:reduce){.lv-list li{transition:none!important}}

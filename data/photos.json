@@ -104,6 +104,83 @@
       "shows": "Kilimanjaro above the clouds",
       "origin": "to-confirm"
     },
+    "assets/images/living/crater-cloud-1000.webp": {
+      "shows": "Cloud over the wall of the Ngorongoro Crater, wildebeest below",
+      "origin": "licensed",
+      "by": "Mariola Grobelska",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/mYiFarnp-ko"
+    },
+    "assets/images/living/crater-cloud.webp": {
+      "shows": "Cloud over the wall of the Ngorongoro Crater, wildebeest below",
+      "origin": "licensed",
+      "by": "Mariola Grobelska",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/mYiFarnp-ko"
+    },
+    "assets/images/living/kili-from-the-air.webp": {
+      "shows": "Kilimanjaro above the clouds, from a plane",
+      "origin": "licensed",
+      "by": "David Clode",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/3xJ9AeCwjTQ"
+    },
+    "assets/images/living/kili-heather-path-1000.webp": {
+      "shows": "The Rongai route through heather, Kilimanjaro ahead",
+      "origin": "licensed",
+      "by": "Crispin Jones",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/ZulYpcsh2-w"
+    },
+    "assets/images/living/kili-heather-path.webp": {
+      "shows": "The Rongai route through heather, Kilimanjaro ahead",
+      "origin": "licensed",
+      "by": "Crispin Jones",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/ZulYpcsh2-w"
+    },
+    "assets/images/living/kili-summit-dawn-1000.webp": {
+      "shows": "Sunrise just below Uhuru Peak, Mawenzi in the cloud",
+      "origin": "licensed",
+      "by": "Kristoffer Darj",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/QvUp9XXZgdc"
+    },
+    "assets/images/living/kili-summit-dawn.webp": {
+      "shows": "Sunrise just below Uhuru Peak, Mawenzi in the cloud",
+      "origin": "licensed",
+      "by": "Kristoffer Darj",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/QvUp9XXZgdc"
+    },
+    "assets/images/living/kili-tent-dawn-1000.webp": {
+      "shows": "A tent below Kilimanjaro at sunrise",
+      "origin": "licensed",
+      "by": "Yoad Shejtman",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/S8IflvEHBFk"
+    },
+    "assets/images/living/kili-tent-dawn.webp": {
+      "shows": "A tent below Kilimanjaro at sunrise",
+      "origin": "licensed",
+      "by": "Yoad Shejtman",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/S8IflvEHBFk"
+    },
+    "assets/images/living/kili-walkers-1000.webp": {
+      "shows": "A line of walkers on the Rongai route",
+      "origin": "licensed",
+      "by": "Crispin Jones",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/DDEBAl7ULAo"
+    },
+    "assets/images/living/kili-walkers.webp": {
+      "shows": "A line of walkers on the Rongai route",
+      "origin": "licensed",
+      "by": "Crispin Jones",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/DDEBAl7ULAo"
+    },
     "assets/images/lodge.jpg": {
       "shows": "Tent interior",
       "origin": "to-confirm",
