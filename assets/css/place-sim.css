@@ -58,3 +58,6 @@ html:has(.sm) .eh-bar{transition:translate .35s}
 @media(max-width:860px){.sm--pools::before,.sm--rift::before,.sm--river::before{background:linear-gradient(0deg,rgba(18,20,12,.94) 0%,rgba(18,20,12,.84) 36%,transparent 58%)}
   .sm--rift .sm-big{font-size:clamp(40px,11.5vw,64px)}.sm--pools .sm-big{font-size:clamp(54px,15vw,80px)}}
 @media(min-width:861px){.sm--rift .sm-now{max-width:min(36rem,39vw)}.sm--pools .sm-now{max-width:min(36rem,42vw)}}
+/* snow is pale: the whole mountain sits a little darker, so one breath and its caption read clearly */
+@media(min-width:861px){.sm--air::before{background:linear-gradient(90deg,rgba(10,20,16,.6) 0%,rgba(10,20,16,.3) 46%,rgba(10,20,16,0) 70%),linear-gradient(0deg,rgba(10,20,16,.72) 0%,rgba(10,20,16,.34) 38%,rgba(10,20,16,.3) 100%)}}
+@media(min-width:861px) and (max-width:1200px){.sm--air .sm-now{max-width:47vw}}
