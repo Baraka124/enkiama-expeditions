@@ -219,7 +219,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 .zz-routes{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--bone2);color:var(--ink)}
 .zz-routes__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.4rem}.zz-routes__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.zz-routes__head p{font-size:15px;line-height:1.8;color:rgba(15,23,18,.65);max-width:53ch}
 .zz-route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}.zz-route{padding:2rem;background:var(--bone2);min-height:350px;display:flex;flex-direction:column}.zz-route h3{font-family:'Fraunces',serif;font-size:28px;font-weight:300;line-height:1.08;margin:.8rem 0}.zz-route p{font-size:15px;line-height:1.72;color:rgba(15,23,18,.62)}.zz-route ol{margin:1.2rem 0 0 1rem;font-size:14px;line-height:1.8;color:rgba(15,23,18,.66)}.zz-route small{margin-top:auto;padding-top:1.5rem;font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}
-.zz-journey{display:grid;grid-template-columns:1.04fr .96fr;background:var(--ink);color:var(--bone)}.zz-journey__media{min-height:620px;background:url('assets/images/w/fatima-stonetown-1400.webp') center/cover no-repeat;position:relative}.zz-journey__media:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,9,.04),rgba(8,12,9,.45))}.zz-journey__copy{padding:clamp(4.5rem,7vw,7rem);display:flex;flex-direction:column;justify-content:center}.zz-journey__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;margin:.8rem 0 1.3rem;max-width:10ch}.zz-journey__copy p{font-size:15px;line-height:1.85;color:rgba(237,230,214,.67);max-width:50ch}.zz-journey__copy a{margin-top:1.6rem;color:var(--earth);font-size:14px;letter-spacing:0;text-transform:none}
+.zz-journey{display:grid;grid-template-columns:1.04fr .96fr;background:var(--ink);color:var(--bone)}.zz-journey__media{min-height:620px;background:url('assets/images/worlds/coast.webp') center/cover no-repeat;position:relative}.zz-journey__media:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,9,.04),rgba(8,12,9,.45))}.zz-journey__copy{padding:clamp(4.5rem,7vw,7rem);display:flex;flex-direction:column;justify-content:center}.zz-journey__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;margin:.8rem 0 1.3rem;max-width:10ch}.zz-journey__copy p{font-size:15px;line-height:1.85;color:rgba(237,230,214,.67);max-width:50ch}.zz-journey__copy a{margin-top:1.6rem;color:var(--earth);font-size:14px;letter-spacing:0;text-transform:none}
 .zz-compose{display:grid;grid-template-columns:.7fr 1.3fr;background:var(--ink2)}.zz-compose__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid var(--rule)}.zz-compose__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.3rem}.zz-compose__copy p{font-size:15px;line-height:1.82;color:rgba(237,230,214,.64)}
 .zz-compose__panel{padding:clamp(3rem,5vw,5rem)}.zz-q{margin-bottom:2rem}.zz-q label{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth);margin-bottom:.7rem}.zz-opts{display:flex;gap:.55rem;flex-wrap:wrap}.zz-opts button{background:transparent;border:1px solid var(--rule);color:var(--bone);padding:.7rem .85rem;font:inherit;font-size:14px;cursor:pointer}.zz-opts button.active{background:var(--bone);color:var(--ink)}
 .zz-result{border-top:1px solid var(--rule);padding-top:1.5rem}.zz-result h3{font-family:'Fraunces',serif;font-size:30px;font-weight:300;margin:.6rem 0}.zz-result p{font-size:15px;line-height:1.72;color:rgba(237,230,214,.62)}.zz-result a{display:inline-block;margin-top:1rem;color:var(--earth);font-size:14px;letter-spacing:0;text-transform:none}
@@ -447,6 +447,9 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <script src="assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="assets/css/depth.css">
 <link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/place-day.css">
+<script src="assets/js/place-day.js" defer></script>
+<link rel="stylesheet" href="assets/css/place-rest.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -545,7 +548,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div class="pl-note"><h2>Choose the coast before the hotel.</h2><p>A lovely hotel on the wrong coast is still the wrong coast. Decide how you want to spend the day. Then we talk about beds.</p></div>
 </section>
 
-<section class="zz-strip">
+<section class="zz-strip pr pr-dark">
   <div class="zz-strip__item"><span>The town</span><strong>Stone Town</strong></div>
   <div class="zz-strip__item"><span>Swimming</span><strong>Easiest in the north</strong></div>
   <div class="zz-strip__item"><span>Big tides</span><strong>East and south-east</strong></div>
@@ -565,7 +568,26 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like some days by the sea in Zanzibar. We are">Ask which coast suits you</a><details><summary>How this is worked out</summary><p>Seven tides, driven by where the moon and the sun really are, fitted to published tables for Zanzibar. On eight days it had never seen, it was on average 20 minutes and 10 cm out; around the quarter moons it can be an hour out, and wind moves everything. Never use this for boats or for walking to the reef: ask locally that day. The beach is a gentle east-coast flat, drawn, not surveyed.</p></details></div>
 </section>
 
-<section class="zz-thesis">
+<!-- DAY_START (scripts/build_days.py) -->
+<section class="pd" id="day" data-scene="sea" data-date="2027-07-18" data-lat="-5.73" data-lon="39.3" data-faces="north" data-rise="395" data-set="1104">
+  <canvas aria-hidden="true"></canvas>
+  <div class="pd-body">
+    <div class="pd-head"><h2>One day at the north end.</h2><p>18 July in Nungwi, where the sun comes out of the sea and goes back into it. Take it and move it.</p></div>
+    <ol class="pd-list">
+      <li class="pd-m"><time datetime="05:50">05:50</time><div><h3>The night boats come in.</h3><p>You can buy breakfast, or you can just watch the argument about the price.</p></div></li>
+      <li class="pd-m"><time datetime="06:35">06:35</time><div><h3>It comes out of the sea.</h3><p>On your right. Remember where, because tonight it goes in on your left.</p></div></li>
+      <li class="pd-m"><time datetime="10:00">10:00</time><div><h3>The sea has gone out.</h3><p>Walk where it was, with shoes on. Here in the north there is usually still enough of it left to swim.</p></div></li>
+      <li class="pd-m"><time datetime="13:00">13:00</time><div><h3>Shade, fish, lime.</h3><p>If you brought a plan, put it under the towel.</p></div></li>
+      <li class="pd-m"><time datetime="16:20">16:20</time><div><h3>High water. Swim now.</h3><p>This is the hour the brochures were photographed.</p></div></li>
+      <li class="pd-m"><time datetime="18:24">18:24</time><div><h3>And there it goes.</h3><p>On your left, as arranged.</p></div></li>
+      <li class="pd-m"><time datetime="19:50">19:50</time><div><h3>Full moon. No lamp needed.</h3><p>It came up as the sun went down. We looked it up before we chose the night.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="pd-after"><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like a day like this in Zanzibar. We are">Ask for a day like this</a><details><summary>What is real here</summary><p>Sunrise, sunset and the full moon are calculated for that date. The tide in the picture is the real one for that day, worked out for Zanzibar town; at Nungwi it can be some minutes different. The boat is a real one, from a photograph.</p></details></section>
+<!-- DAY_END -->
+
+<section class="zz-thesis pr pr-dark">
   <div class="zz-thesis__copy"><h2>Four things nobody tells you.</h2><p>All the beaches are beautiful in the photograph. They were photographed at high tide.</p></div>
   <div class="zz-thesis__grid">
     <div class="zz-thesis__item"><span class="zz-kicker">Urban</span><strong>Sleep in the town.</strong><p>By day it is full of day trips. At night it belongs to the people who live there, and to you.</p></div>
@@ -575,38 +597,38 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   </div>
 </section>
 
-<section class="zz-zones" id="zones">
+<section class="zz-zones pr pr-light" id="zones">
   <div class="zz-zones__head"><div><h2>Five coasts.</h2></div><p>Choose one before you choose a hotel.</p></div>
   <div class="zz-zone-layout"><div class="zz-zone-nav" id="zzZoneNav"></div><article class="zz-zone-panel" id="zzZonePanel" aria-live="polite"></article></div>
 </section>
 
-<section class="zz-seasons" id="season">
+<section class="zz-seasons pr pr-dark" id="season">
   <div class="zz-seasons__head"><div><h2>The coast has its own calendar.</h2></div><p>A perfect month for lions can be a wet one for you on the beach. We look at both.</p></div>
   <div class="zz-season-tabs" id="zzSeasonTabs"></div>
   <div class="zz-season-panel" id="zzSeasonPanel"></div>
 </section>
 
-<section class="zz-depth">
+<section class="zz-depth pr pr-light">
   <div class="zz-depth__copy"><h2>How much island should follow the safari?</h2><p>Two nights is a full stop. Four is a rest. Six, and you will start telling people you live here.</p></div>
   <div class="zz-depth__body"><div class="zz-stay-grid" id="zzStayGrid"></div><div class="zz-activities" id="zzActivities"></div></div>
 </section>
 
-<section class="zz-fit">
+<section class="zz-fit pr pr-dark">
   <div class="zz-fit__head"><div><h2>Who are you, after a safari?</h2></div><p>Tired, in love, with children, or looking for fish. Each of these has a different coast.</p></div>
   <div class="zz-fit-grid" id="zzFitGrid"></div>
 </section>
 
-<section class="zz-routes">
+<section class="zz-routes pr pr-light">
   <div class="zz-routes__head"><div><h2>Three ways to do it.</h2></div><p>Only beach is allowed. We will not tell anyone.</p></div>
   <div class="zz-route-grid" id="zzRoutes"></div>
 </section>
 
-<section class="zz-journey">
+<section class="zz-journey pr pr-dark">
   <div class="zz-journey__media" aria-hidden="true"></div>
   <div class="zz-journey__copy"><span class="zz-journey__label">Our journey · a couple</span><h2>History before the beach.</h2><p>One couple began in Stone Town and then went north to Nungwi. First the streets, then the sea, on a coast where the tide does not send you away.</p><a href="trip.html?slug=couple-northern-tanzania-zanzibar">See that journey</a></div>
 </section>
 
-<section class="zz-compose" id="zanzibar-composer">
+<section class="zz-compose pr pr-dark" id="zanzibar-composer">
   <div class="zz-compose__copy"><h2>Which coast is yours?</h2><p>Four questions. It may tell you to skip Stone Town, and that is fine too.</p></div>
   <div class="zz-compose__panel">
     <div class="zz-q" data-k="swim"><label>How important is easy swimming?</label><div class="zz-opts"><button data-v="high">Very</button><button data-v="some">Somewhat</button><button data-v="low">Not central</button></div></div>
@@ -619,7 +641,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 
 <section class="end end-dark"><h2>Tell us how you want to spend the day. We will tell you which coast.</h2><div><a class="end-go" href="begin.html" data-talk data-talk-topic="We are thinking of Zanzibar. On a good day we would">Write to Enkiama</a><p>The founder reads it and answers you himself, usually within a day. It commits you to nothing.</p></div></section>
 
-<section class="zz-explore">
+<section class="zz-explore pr pr-light">
   <a href="stonetown.html"><span>The town</span><strong>Stone Town →</strong></a>
   <a href="nyerere.html"><span>Southern safari</span><strong>Nyerere →</strong></a>
   <a href="serengeti.html"><span>Northern safari</span><strong>Serengeti →</strong></a>

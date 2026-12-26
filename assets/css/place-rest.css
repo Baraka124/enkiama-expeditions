@@ -1,0 +1,58 @@
+/* The lower half of every place page speaks the same language as the top:
+   two grounds, one headline, text you can read, lines instead of boxes. */
+@layer enk-premium{
+main>.pr{max-width:none!important;margin:0!important;padding:clamp(4rem,7vw,7.5rem) clamp(1.35rem,4vw,4rem)!important;border:0!important}
+.pr-light{background-color:#f4eddf!important;color:#0f1712!important;--pl:rgba(15,23,18,.22)}
+.pr-dark{background-color:#12211a!important;color:#fbf3e2!important;--pl:rgba(251,243,226,.24)}
+.pr :is(div,article,aside,li,ul,ol,dl,a):not([class*=img]):not([class*=media]):not([class*=photo]):not([class*=hero]){background-color:transparent!important;box-shadow:none!important;border-color:var(--pl)!important}
+.pr :is(h2,h3,h4,h5,p,li,strong,b,span,label,dt,dd,small,em,button,a){color:inherit!important;opacity:1!important}
+.pr h2{max-width:12em!important;margin:0!important;font:400 clamp(38px,5vw,86px)/1 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.022em!important}
+.pr :is(h3,h4){font-family:'Fraunces',serif!important;font-weight:400!important;letter-spacing:-.015em!important}
+.pr h3{font-size:clamp(25px,2.4vw,40px)!important;line-height:1.12!important}
+.pr h4{font-size:clamp(20px,1.5vw,24px)!important;line-height:1.2!important}
+.pr p{font-size:clamp(17px,1.25vw,20px)!important;line-height:1.5!important;max-width:36em!important}
+.pr :is(li,dd,dt,span,small,label){font-size:clamp(16px,1.1vw,18px)!important;line-height:1.45!important;letter-spacing:0!important;text-transform:none!important}
+.pr :is(h2,h3,h4,p,strong,a,button)>span{font-size:inherit!important;line-height:inherit!important}
+.pr button{font-family:'Instrument Sans',sans-serif!important;font-size:17px!important;letter-spacing:0!important;text-transform:none!important}
+/* a small word above a heading earned nothing there */
+.pr :is([class*=kicker],[class*=eyebrow],[class*=eye]):not(:only-child){display:none!important}
+/* choices */
+.pr [class*=opts]{display:flex!important;flex-wrap:wrap!important;gap:.6rem!important}
+.pr [class*=opts] button{min-height:48px!important;margin:0!important;padding:.5rem 1.1rem!important;border:1px solid currentColor!important;background:none!important}
+.pr-dark :is([class*=opts],[class*=tabs]) button:is(.active,.on,[aria-pressed=true]){background:#e6cf9f!important;border-color:#e6cf9f!important;color:#0f1712!important}
+.pr-light :is([class*=opts],[class*=tabs]) button:is(.active,.on,[aria-pressed=true]){background:#1c3325!important;border-color:#1c3325!important;color:#fbf3e2!important}
+.pr :is(button,a):focus-visible{outline:2px solid currentColor!important;outline-offset:3px!important}
+/* the short row of facts and the way onward stay short */
+main>.pr:is([class*=-strip],[class*=-explore],[class*=-links]){padding-block:clamp(1.4rem,2.2vw,2.2rem)!important}
+.pr:is([class*=-strip],[class*=-explore],[class*=-links]) strong{font:400 clamp(20px,1.6vw,26px)/1.2 'Fraunces',serif!important}
+/* heading, then a breath, then the text; every column starts on the same line */
+.pr h2+p,.pr h2+div{margin-top:1.4rem!important}
+.pr :is([class*=__copy],[class*=__intro]):not([class*=scene]):not([class*=media]){padding-left:0!important}
+.pr:is([class*=-thesis],[class*=-arrival],[class*=-intro]) :is([class*=item],[class*=step],[class*=point],article):has(>strong,>h3){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;gap:.4rem clamp(1.2rem,3vw,3rem)!important;padding:clamp(1.3rem,2vw,2rem) 0!important;border-width:1px 0 0!important;border-style:solid!important}
+.pr:is([class*=-thesis],[class*=-arrival],[class*=-intro]) :is([class*=item],[class*=step],[class*=point],article)>strong{font:400 clamp(24px,2.1vw,36px)/1.12 'Fraunces',serif!important;text-wrap:balance}
+.pr:is([class*=-thesis],[class*=-arrival],[class*=-intro]) :is([class*=item],[class*=step],[class*=point],article)>:is(p,strong,h3){grid-column:auto!important;margin:0!important}
+.pr :is([class*=-grid],[class*=__grid],[class*=layout],[class*=-panel]){border-left:0!important;border-right:0!important}
+.pr p strong,.pr div>span+strong{font-weight:500!important}
+@media(max-width:860px){.pr:is([class*=-thesis],[class*=-arrival],[class*=-intro]) :is([class*=item],[class*=step],[class*=point],article):has(>strong,>h3){grid-template-columns:minmax(0,1fr)!important}}
+/* a photograph beside words keeps its margin */
+.pr[class*=-journey]:not([class*=-journeys]) [class*=__copy]{padding:clamp(1.4rem,3vw,3rem) 0 clamp(1.4rem,3vw,3rem) clamp(1.35rem,4vw,4rem)!important}
+.km-intro>div{padding:0!important;border:0!important}
+.km-intro [class*=point]>span:first-child{display:none!important}
+/* nights, ways in, things to know: headline first, then the full width */
+.pr:is([class*=-planning],[class*=-stay],[class*=-depth],[class*=-operational]){display:block!important}
+.pr:is([class*=-planning],[class*=-stay],[class*=-depth],[class*=-operational])>div+div{margin-top:clamp(2rem,3.5vw,3.5rem)!important;padding:0!important;max-width:none!important}
+.pr:is([class*=-planning],[class*=-stay],[class*=-depth],[class*=-operational])>div:first-child{padding:0!important;border:0!important;max-width:none!important}
+@media(max-width:860px){
+main>.pr:not([class*=-strip]):not([class*=-explore]):not([class*=-links]){display:block!important}
+.pr>div{max-width:none!important;border-right:0!important;border-left:0!important}
+.pr [class*=__copy]{position:static!important}
+.pr:is([class*=-thesis],[class*=-arrival],[class*=-intro],[class*=-compose])>div{padding:0!important}
+.pr:not([class*=-strip]):not([class*=-explore]):not([class*=-links])>div+div{margin-top:1.8rem!important}
+.pr[class*=-journey]:not([class*=-journeys]) [class*=__copy]{padding-left:0!important}
+main>.pr:is([class*=-strip],[class*=-explore],[class*=-links]){padding-inline:0!important}
+}
+.km-intro{column-gap:clamp(2rem,7vw,8rem)!important}
+#kmRoutePanel .km-route__summary{font-size:clamp(21px,1.7vw,26px)!important;line-height:1.35!important;font-weight:400!important}
+.km-operations>p,.km-operations>div>p:last-child,.km-operations [class*=note]{grid-column:1/-1!important;max-width:40em!important}
+.km-intro :is([class*=note],[class*=source],small){font-size:16px!important;color:inherit!important;opacity:.86!important}
+}

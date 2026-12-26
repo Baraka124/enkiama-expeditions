@@ -1576,6 +1576,9 @@ html{
 <script src="assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="assets/css/depth.css">
 <link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/place-day.css">
+<script src="assets/js/place-day.js" defer></script>
+<link rel="stylesheet" href="assets/css/place-rest.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -1674,7 +1677,7 @@ html{
   <div class="pl-note"><h2>There is no best route.</h2><p>There is a better and a worse one for you. We tell you which, before we talk about price or dates.</p></div>
 </section>
 
-<section class="km-strip">
+<section class="km-strip pr pr-light">
   <div class="km-strip__item"><span class="km-strip__label">Ways up</span><strong>7 routes</strong></div>
   <div class="km-strip__item"><span class="km-strip__label">Our pace</span><strong>7–9 mountain days</strong></div>
   <div class="km-strip__item"><span class="km-strip__label">Who climbs</span><strong>Private · couple · family · small group</strong></div>
@@ -1704,7 +1707,26 @@ html{
   <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="How many days would you give us on Kilimanjaro? We are">Ask how many days you need</a><details><summary>How this is worked out</summary><p>Air pressure follows the model atmosphere published by John West in 1996 for high mountains, which puts the summit at about half of sea level. The oxygen share of the air stays at 21 per cent; there is simply less air. It describes the mountain, not you: how a body answers to height differs from person to person, and this is not medical advice.</p></details></div>
 </section>
 
-<section class="km-intro">
+<!-- DAY_START (scripts/build_days.py) -->
+<section class="pd" id="day" data-scene="mountain" data-date="2027-08-20" data-lat="-3.33" data-lon="37.34" data-faces="north" data-rise="394" data-set="1115">
+  <canvas aria-hidden="true"></canvas>
+  <div class="pd-body">
+    <div class="pd-head"><h2>One day below the mountain.</h2><p>20 August, for those of you who are not climbing. Your knees will not come into it. Take the sun and move it.</p></div>
+    <ol class="pd-list">
+      <li class="pd-m"><time datetime="06:05">06:05</time><div><h3>Come outside. It is out.</h3><p>Kilimanjaro likes to show itself early, before the cloud. So we knock on your door. You will forgive us.</p></div></li>
+      <li class="pd-m"><time datetime="06:34">06:34</time><div><h3>The ice goes pink.</h3><p>It lasts a few minutes. Coffee can wait, and in any case you are about to find out how long coffee takes.</p></div></li>
+      <li class="pd-m"><time datetime="09:30">09:30</time><div><h3>One cup, from the tree.</h3><p>With a Chagga family in Kibosho. Pick it, pound it, roast it, drink it. It takes most of the morning, and you will never call it instant again.</p></div></li>
+      <li class="pd-m"><time datetime="12:45">12:45</time><div><h3>Lunch is bananas.</h3><p>Cooked, with meat, by somebody’s grandmother. Say yes to more. There will be more.</p></div></li>
+      <li class="pd-m"><time datetime="14:50">14:50</time><div><h3>A waterfall that ends conversations.</h3><p>Materuni, in the forest above the farms. You can swim. You will come out quickly.</p></div></li>
+      <li class="pd-m"><time datetime="17:20">17:20</time><div><h3>Back in Moshi.</h3><p>Baraka went to school here. Sit down, order something cold and watch the cloud.</p></div></li>
+      <li class="pd-m"><time datetime="18:35">18:35</time><div><h3>The curtain opens again.</h3><p>Often, about now. Somebody up there is putting on all the clothes they own.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="pd-after"><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like a day like this below Kilimanjaro, without climbing. We are">Ask for a day like this</a><details><summary>What is real here</summary><p>Sunrise and sunset are calculated for that date in Moshi. The mountain is often clear early and late, and in cloud between. It has not promised anything, and neither do we.</p></details></section>
+<!-- DAY_END -->
+
+<section class="km-intro pr pr-dark">
   <div class="km-intro__left"><p class="km-eye">How Enkiama thinks about the climb</p><h2>The route is only the first decision.</h2><p>Here you can compare time, routes, tents or huts, and what each one costs you. Guides, oxygen, medical kit and rescue are not listed yet, because we publish them only once we have checked them with the team that will take you.</p></div>
   <div class="km-intro__right">
     <div class="km-intro__point"><span>01</span><strong>Acclimatisation first</strong><p>We would rather sell you one more day than one less. More days help the body adjust. No route can promise how yours will.</p></div>
@@ -1714,7 +1736,7 @@ html{
   </div>
 </section>
 
-<section class="km-atlas" id="routes">
+<section class="km-atlas pr pr-light" id="routes">
   <div class="km-atlas__inner">
     <div class="km-atlas__head"><div><h2>Seven ways up. We would start with two of them.</h2></div><p>All seven are open. That does not mean we recommend all seven. Look at how each one climbs, how busy it gets, where you sleep and what you give up.</p></div>
     <section class="km-decision-ledger" aria-labelledby="kmDecisionTitle">
@@ -1736,7 +1758,7 @@ html{
   </div>
 </section>
 
-<section class="km-mountain-scenes" aria-label="Kilimanjaro mountain context">
+<section class="km-mountain-scenes pr pr-dark" aria-label="Kilimanjaro mountain context">
   <figure class="km-mountain-scene km-mountain-scene--highland">
     <div class="km-mountain-scene__media" aria-hidden="true"></div>
     <figcaption><span class="km-eye">Before the upper mountain</span><strong>The mountain starts long before the snow.</strong><p>Villages, coffee, a good night, a proper briefing. The days around the climb are part of it.</p></figcaption>
@@ -1747,7 +1769,7 @@ html{
   </figure>
 </section>
 
-<section class="km-products" id="formats">
+<section class="km-products pr pr-dark" id="formats">
   <div class="km-products__head"><div><p class="km-eye">Expedition format</p><h2>Who you climb with changes the climb.</h2></div><p>It changes the pace, the guide’s attention and who decides what. So we ask about people before we talk about routes.</p></div>
   <div class="km-products__grid">
     <div class="km-product"><span class="km-eye">Private</span><strong>Private ascent</strong><p>Your group and nobody else. The route, the pace and the days before and after are set around you.</p><small>Your route · your dates</small></div>
@@ -1757,7 +1779,7 @@ html{
   </div>
 </section>
 
-<section class="km-standards" id="standard">
+<section class="km-standards pr pr-light" id="standard">
   <div class="km-standards__copy"><p class="km-eye">Verification standard</p><h2>What we will not claim yet.</h2><p>Many companies print “expert guides” and “full safety equipment”. Ask for the list. Ours goes here when every line has been checked with the team on the mountain, and not a day sooner.</p></div>
   <div class="km-standards__grid">
     <div class="km-standard"><span class="km-standard__label">Safety</span><strong>Protocol before promise</strong><p>Guides, health checks, oxygen, medical kit, radios, the way down and the way out. We check each one before it appears here.</p></div>
@@ -1767,7 +1789,7 @@ html{
   </div>
 </section>
 
-<section class="km-operations" id="operations">
+<section class="km-operations pr pr-dark" id="operations">
   <div class="km-operations__head">
     <div>
       <h2>Six questions to ask anyone.</h2>
@@ -1791,7 +1813,7 @@ html{
 </section>
 
 
-<section class="km-composer" id="mountain-composer">
+<section class="km-composer pr pr-light" id="mountain-composer">
   <div class="km-composer__copy"><p class="km-eye">Route direction</p><h2>Four questions, one honest answer.</h2><p>It does not judge your fitness and it is not medical advice. It gives you two routes worth talking about.</p></div>
   <div class="km-composer__panel">
     <div class="km-question" data-key="days"><label>How many mountain days can you give it?</label><div class="km-options"><button data-v="7">7 days</button><button data-v="8">8 days</button><button data-v="9">9+ days</button></div></div>

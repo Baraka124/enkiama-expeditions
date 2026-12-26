@@ -270,6 +270,9 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <script src="assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="assets/css/depth.css">
 <link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/place-day.css">
+<script src="assets/js/place-day.js" defer></script>
+<link rel="stylesheet" href="assets/css/place-rest.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -368,7 +371,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div class="pl-note"><h2>One descent can be enough.</h2><p>With a second day, do not go down again. Walk Olmoti or Empakaai, visit Olduvai, or do nothing on the rim and watch the cloud come over.</p></div>
 </section>
 
-<section class="ng-strip">
+<section class="ng-strip pr pr-light">
   <div class="ng-strip__item"><span>Conservation area</span><strong>809,440 ha</strong></div>
   <div class="ng-strip__item"><span>Remember</span><strong>The crater is only part of it</strong></div>
   <div class="ng-strip__item"><span>Protected for</span><strong>Nature and history (UNESCO)</strong></div>
@@ -388,7 +391,26 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like a morning in the Ngorongoro Crater. We are">Ask for a morning in the crater</a><details><summary>How this is worked out</summary><p>We take the real position of the sun today over 3.17° south, 35.58° east, and the shadow of a 610 metre wall across a floor 19 km wide. The true rim is uneven, between about 400 and 610 metres, and cloud often sits on it at dawn, so treat the times as good to some minutes. The wall is drawn taller than life so you can see it.</p></details></div>
 </section>
 
-<section class="ng-thesis">
+<!-- DAY_START (scripts/build_days.py) -->
+<section class="pd" id="day" data-scene="crater" data-date="2027-01-08" data-lat="-3.17" data-lon="35.58" data-faces="south" data-rise="396" data-set="1134">
+  <canvas aria-hidden="true"></canvas>
+  <div class="pd-body">
+    <div class="pd-head"><h2>One morning at the bottom.</h2><p>8 January. First the floor, then the rim, and nobody in a hurry on either. Take the sun and move it.</p></div>
+    <ol class="pd-list">
+      <li class="pd-m"><time datetime="05:30">05:30</time><div><h3>Breakfast in a box.</h3><p>You will eat it later, at the bottom, and it will be the best boiled egg of your life.</p></div></li>
+      <li class="pd-m"><time datetime="06:00">06:00</time><div><h3>The barrier goes up.</h3><p>Third in the line is better than thirtieth. That is the whole reason for the hour, and we are sorry about it.</p></div></li>
+      <li class="pd-m"><time datetime="06:36">06:36</time><div><h3>The rim gets the sun first.</h3><p>Below it the floor is still grey and cold. The light comes down the wall slowly, and you drive down with it.</p></div></li>
+      <li class="pd-m"><time datetime="09:10">09:10</time><div><h3>Everything, in one look.</h3><p>Zebra, buffalo, elephants. Sometimes a rhinoceros, very far away. Good binoculars are worth more than a closer car.</p></div></li>
+      <li class="pd-m"><time datetime="12:10">12:10</time><div><h3>Up again, while the others have lunch.</h3><p>You have had the best hours. The floor can manage without you.</p></div></li>
+      <li class="pd-m"><time datetime="16:00">16:00</time><div><h3>Now walk, above it.</h3><p>With a ranger, along the highlands. From up here the crater looks empty. You know better.</p></div></li>
+      <li class="pd-m"><time datetime="18:54">18:54</time><div><h3>It belongs to them again.</h3><p>Everybody had to be out by six. You watch from the edge, with a blanket.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="pd-after"><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like a day like this at Ngorongoro. We are">Ask for a day like this</a><details><summary>What is real here</summary><p>Sunrise and sunset are calculated for that date. The gates open at 06:00 and everybody must be out by 18:00, by the <a href="https://www.ngorongorocrater.org/regulations.html" rel="noopener">rules of the conservation area</a>. Rules change, so we check them again before you go.</p></details></section>
+<!-- DAY_END -->
+
+<section class="ng-thesis pr pr-dark">
   <div class="ng-thesis__copy"><h2>Five places under one name.</h2><p>Yes, the animals. Also the forest, the walking, the bones, and the Maasai who are not here for your photographs.</p></div>
   <div class="ng-thesis__grid">
     <div class="ng-thesis__item"><span class="ng-kicker">Crater</span><strong>Close, and busy.</strong><p>You will see a great deal. So will everyone else.</p></div>
@@ -398,27 +420,27 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   </div>
 </section>
 
-<section class="ng-contexts" id="contexts">
+<section class="ng-contexts pr pr-light" id="contexts">
   <div class="ng-contexts__head"><div><h2>Choose your Ngorongoro.</h2></div><p>Each one shows what it adds, what it costs in time, and when we would choose it over a second trip to the floor.</p></div>
   <div class="ng-context-layout"><div class="ng-context-nav" id="ngContextNav"></div><article class="ng-context-panel" id="ngContextPanel" aria-live="polite"></article></div>
 </section>
 
-<section class="ng-routes">
+<section class="ng-routes pr pr-dark">
   <div class="ng-routes__head"><div><h2>Four ways it fits a journey.</h2></div><p>One full morning on the floor. Two or three nights in the highlands. The way into the Serengeti. Or the start of the road north.</p></div>
   <div class="ng-route-grid" id="ngRoutes"></div>
 </section>
 
-<section class="ng-planning">
+<section class="ng-planning pr pr-light">
   <div class="ng-planning__copy"><h2>Before you go down.</h2><p>It is crowded, it is cold early, it has rules, and it is somebody’s home. Plan for all four and it is wonderful.</p></div>
   <div class="ng-planning__grid" id="ngFactors"></div>
 </section>
 
-<section class="ng-journeys">
+<section class="ng-journeys pr pr-dark">
   <div class="ng-journeys__head"><div><h2>Two journeys that went down.</h2></div><p>One group left room around it. One couple came straight from Tarangire, for the contrast.</p></div>
   <div class="ng-journey-grid" id="ngJourneys"></div>
 </section>
 
-<section class="ng-compose" id="ngorongoro-composer">
+<section class="ng-compose pr pr-dark" id="ngorongoro-composer">
   <div class="ng-compose__copy"><h2>How much of it do you want?</h2><p>Three questions. The answer may be one morning, and that is fine.</p></div>
   <div class="ng-compose__panel">
     <div class="ng-q" data-k="time"><label>How much time can Ngorongoro have?</label><div class="ng-opts"><button data-v="1">1 night</button><button data-v="2">2 nights</button><button data-v="3">3+ nights</button></div></div>
@@ -430,7 +452,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 
 <section class="end end-dark"><h2>One morning or two nights? Tell us who is coming.</h2><div><a class="end-go" href="begin.html" data-talk data-talk-topic="We are thinking of Ngorongoro. We are">Write to Enkiama</a><p>The founder reads it and answers you himself, usually within a day. It commits you to nothing.</p></div></section>
 
-<section class="ng-explore">
+<section class="ng-explore pr pr-light">
   <a href="serengeti.html"><span>Onward west</span><strong>Serengeti →</strong></a>
   <a href="great-rift.html"><span>Onward north-east</span><strong>Great Rift &amp; Natron →</strong></a>
   <a href="manyara.html"><span>Rift edge</span><strong>Lake Manyara →</strong></a>

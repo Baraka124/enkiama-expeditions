@@ -270,6 +270,9 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <script src="assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="assets/css/depth.css">
 <link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/place-day.css">
+<script src="assets/js/place-day.js" defer></script>
+<link rel="stylesheet" href="assets/css/place-rest.css">
 </head>
 <body>
 <!-- ENKIAMA_HEADER_START -->
@@ -368,7 +371,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div class="pl-note"><h2>Do not chase a photograph.</h2><p>The herds may move. The rain may come early. The river may stay empty. Your trip should be good anyway, and that is our job, not theirs.</p></div>
 </section>
 
-<section class="sg-strip">
+<section class="sg-strip pr pr-light">
   <div class="sg-strip__item"><span>Park area</span><strong>14,763 km²</strong></div>
   <div class="sg-strip__item"><span>Places inside it</span><strong>5, all different</strong></div>
   <div class="sg-strip__item"><span>When</span><strong>All year, not only for the migration</strong></div>
@@ -388,7 +391,27 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We are thinking of the Serengeti in">Ask about your month</a><details><summary>How this is worked out</summary><p>About 1.3 million wildebeest, drawn as 1,300 dots. The pattern follows published GPS collar research: the southern plains in the wet season, west and north as it dries, the northern Serengeti and the Masai Mara until November. It is the usual year, not a forecast. Rain decides, and it changes its mind.</p></details></div>
 </section>
 
-<section class="sg-thesis">
+<!-- DAY_START (scripts/build_days.py) -->
+<section class="pd" id="day" data-scene="plain" data-date="2027-02-06" data-lat="-3.02" data-lon="35.0" data-faces="south" data-rise="408" data-set="1141">
+  <canvas aria-hidden="true"></canvas>
+  <div class="pd-body">
+    <div class="pd-head"><h2>One day on the short grass.</h2><p>6 February in the far south, when the calves are born. Take the sun and move it.</p></div>
+    <ol class="pd-list">
+      <li class="pd-m"><time datetime="05:40">05:40</time><div><h3>Coffee, standing up.</h3><p>The engine is warm. You are not, yet. This is what the jacket was for.</p></div></li>
+      <li class="pd-m"><time datetime="06:48">06:48</time><div><h3>The sun has nowhere to hide.</h3><p>The plain is so flat that the day simply arrives. Nobody says much. Somebody forgets to take the photograph.</p></div></li>
+      <li class="pd-m"><time datetime="08:10">08:10</time><div><h3>A calf finds its legs.</h3><p>It has a few minutes to learn. Everybody here knows that, including the hyenas.</p></div></li>
+      <li class="pd-m"><time datetime="10:20">10:20</time><div><h3>Breakfast on the bonnet.</h3><p>In an open place, with a view in every direction. It looks romantic. It is mostly so that we can see who is coming.</p></div></li>
+      <li class="pd-m"><time datetime="13:15">13:15</time><div><h3>Nothing moves, and that includes you.</h3><p>The far side of the plain is trembling in the heat. We leave these hours empty on purpose.</p></div></li>
+      <li class="pd-m"><time datetime="16:50">16:50</time><div><h3>Look where they are looking.</h3><p>Cheetahs hunt by day, and they like this grass. When a thousand heads turn the same way, so do we.</p></div></li>
+      <li class="pd-m"><time datetime="19:01">19:01</time><div><h3>The light goes. The noise does not.</h3><p>They grunt, all of them, all the time. You will hear it from your bed and miss it at home.</p></div></li>
+      <li class="pd-m"><time datetime="20:40">20:40</time><div><h3>Dinner, and no moon at all.</h3><p>We chose the date for that.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="pd-after"><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like a day like this on the southern plains. We are">Ask for a day like this</a><details><summary>What is real here</summary><p>Sunrise, sunset and the moon are calculated for that date at Ndutu. Most calves arrive in a few weeks around February, when the rain has been normal. The day itself is an example. Yours will be different, and probably better.</p></details></section>
+<!-- DAY_END -->
+
+<section class="sg-thesis pr pr-dark">
   <div class="sg-thesis__copy"><h2>The name stays the same. The safari does not.</h2><p>Where you sleep decides almost everything: what you can reach at first light, how long you sit in a car, and whether you are watching lions or waiting for wildebeest.</p></div>
   <div class="sg-thesis__grid">
     <div class="sg-thesis__item"><span class="sg-kicker">Region</span><strong>Sleep in the right place.</strong><p>The wrong side of the park is a long drive from the right one.</p></div>
@@ -398,28 +421,28 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   </div>
 </section>
 
-<section class="sg-regions" id="regions">
+<section class="sg-regions pr pr-light" id="regions">
   <div class="sg-regions__head"><div><h2>Five Serengetis.</h2></div><p>Choose one. You will see its best months, how busy it gets, and what you give up by sleeping there.</p></div>
   <div class="sg-region-layout"><div class="sg-region-nav" id="sgRegionNav"></div><article class="sg-region-panel" id="sgRegionPanel" aria-live="polite"></article></div>
 </section>
 
-<section class="sg-seasons" id="season">
+<section class="sg-seasons pr pr-dark" id="season">
   <div class="sg-seasons__head"><div><h2>Five seasons. No guarantees.</h2></div><p>The herds follow rain, grass and water. They have never seen our calendar.</p></div>
   <div class="sg-season-tabs" id="sgSeasonTabs"></div>
   <div class="sg-season-panel" id="sgSeasonPanel"></div>
 </section>
 
-<section class="sg-planning">
+<section class="sg-planning pr pr-light">
   <div class="sg-planning__copy"><h2>The mornings run out first.</h2><p>The costly mistake is rarely the camp. It is spending the best hour of the day on a road. So we plan the nights and the way in together.</p></div>
   <div class="sg-planning__body"><div class="sg-plan-grid" id="sgStayGrid"></div><div class="sg-access" id="sgAccess"></div></div>
 </section>
 
-<section class="sg-journeys">
+<section class="sg-journeys pr pr-dark">
   <div class="sg-journeys__head"><div><h2>Three journeys that went there.</h2></div><p>Real trips, real people. Five travellers who slowed down, a couple who built everything around it, and three travellers for whom it was one part of a first look at Tanzania.</p></div>
   <div class="sg-journey-grid" id="sgJourneys"></div>
 </section>
 
-<section class="sg-compose" id="serengeti-composer">
+<section class="sg-compose pr pr-dark" id="serengeti-composer">
   <div class="sg-compose__copy"><h2>Which Serengeti is yours?</h2><p>Four questions. The answer is where we would start, not a promise about animals.</p></div>
   <div class="sg-compose__panel">
     <div class="sg-q" data-k="period"><label>When are you travelling?</label><div class="sg-opts"><button data-v="jan-mar">Jan–Mar</button><button data-v="apr-may">Apr–May</button><button data-v="jun">June</button><button data-v="jul-oct">Jul–Oct</button><button data-v="nov-dec">Nov–Dec</button></div></div>
@@ -432,7 +455,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 
 <section class="end end-dark"><h2>Give us a month. We will tell you where to sleep.</h2><div><a class="end-go" href="begin.html" data-talk data-talk-topic="We are thinking of the Serengeti in">Write to Enkiama</a><p>The founder reads it and answers you himself, usually within a day. It commits you to nothing.</p></div></section>
 
-<section class="sg-explore">
+<section class="sg-explore pr pr-light">
   <a href="great-rift.html"><span>Approach from the north-east</span><strong>Great Rift &amp; Natron →</strong></a>
   <a href="ngorongoro.html"><span>Highlands</span><strong>Ngorongoro →</strong></a>
   <a href="tarangire.html"><span>Different wildlife rhythm</span><strong>Tarangire →</strong></a>
