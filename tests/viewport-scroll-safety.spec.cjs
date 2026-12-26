@@ -9,14 +9,6 @@ const surfaces = [
       '#season h2',
     ],
   },
-  {
-    path: 'tanzania.html',
-    headings: [
-      '.tz-atlas h2',
-      '.tz-section.light h2',
-      '.tz-section:not(.light) h2',
-    ],
-  },
 ];
 
 for (const surface of surfaces) {

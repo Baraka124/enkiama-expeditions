@@ -2,8 +2,7 @@
   <button class="eh-close" id="ehClose" aria-label="Close menu"><span>Close</span><span class="x"></span></button>
   <div class="mn-main">
     <nav class="mn-first" aria-label="Main">
-      <a href="tanzania.html">Tanzania</a>
-      <a href="parks.html">Wild Tanzania</a>
+      <a href="tanzania.html">Where to go</a>
       <a href="kilimanjaro.html">Climb Kilimanjaro</a>
       <a href="journeys.html">Journeys</a>
       <a href="together.html">Travel together</a>
@@ -71,6 +70,6 @@
     </div>
   </div>
   <nav class="mn-rest" aria-label="More">
-    <a href="album.html">The album</a><a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a>
+    <a href="album.html">The album</a><a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="care.html">Who looks after you</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a>
   </nav>
 </div>

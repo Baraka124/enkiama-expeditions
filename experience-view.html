@@ -3,1128 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enkiama View — Tanzania, in motion</title>
-<meta name="description" content="A cinematic Enkiama view of Tanzania through landscapes, operated journeys and the route logic that connects them.">
+<title>Tanzania in eight scenes, from night to evening: Enkiama Expeditions</title>
+<meta name="description" content="One day across Tanzania in eight photographs: the mountain before dawn, the Serengeti, the crater, Tarangire, Arusha, Natron, Mahale and the coast.">
 <link rel="canonical" href="https://enkiama.com/experience-view.html">
-<meta name="theme-color" content="#08100B">
+<meta name="theme-color" content="#0F1712">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enkiama Expeditions">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Tanzania in eight scenes, from night to evening: Enkiama Expeditions">
+<meta property="og:description" content="One day across Tanzania in eight photographs: the mountain before dawn, the Serengeti, the crater, Tarangire, Arusha, Natron, Mahale and the coast.">
+<meta property="og:url" content="https://enkiama.com/experience-view.html">
+<meta property="og:image" content="https://enkiama.com/assets/enkiama-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tanzania in eight scenes, from night to evening: Enkiama Expeditions">
+<meta name="twitter:description" content="One day across Tanzania in eight photographs: the mountain before dawn, the Serengeti, the crater, Tarangire, Arusha, Natron, Mahale and the coast.">
+<meta name="twitter:image" content="https://enkiama.com/assets/enkiama-share.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Enkiama Expeditions">
+<meta name="publisher" content="Enkiama Expeditions">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="geo.region" content="TZ">
+<meta name="geo.placename" content="Tanzania">
+<meta name="ICBM" content="-6.369028, 34.888822">
 <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://enkiama.com/experience-view.html#webpage", "url": "https://enkiama.com/experience-view.html", "name": "Tanzania in eight scenes, from night to evening: Enkiama Expeditions", "description": "One day across Tanzania in eight photographs: the mountain before dawn, the Serengeti, the crater, Tarangire, Arusha, Natron, Mahale and the coast.", "isPartOf": {"@id": "https://enkiama.com/#website"}, "about": {"@id": "https://enkiama.com/#organization"}, "inLanguage": "en"}</script>
+<link rel="stylesheet" href="assets/css/voice.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/menu.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/talk.css">
+<link rel="stylesheet" href="assets/css/house.css">
+<link rel="stylesheet" href="assets/css/footer.css">
+<script src="assets/js/talk.js" defer></script>
+<script src="assets/js/house.js" defer></script>
 <style>
-:root{
-  --ink:#08100B;
-  --ink2:#0D1510;
-  --bone:#EDE6D6;
-  --earth:#BE9E68;
-  --sage:#7A9470;
-  --muted:rgba(237,230,214,.64);
-  --hair:rgba(237,230,214,.16);
-}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:var(--ink);overflow:hidden}
-body{font-family:'Instrument Sans',sans-serif;color:var(--bone);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-button{font:inherit}
-.ev{position:relative;width:100vw;height:100dvh;background:var(--ink);overflow:hidden;isolation:isolate}
-.ev-scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .9s ease;overflow:hidden;background:var(--ink)}
-.ev-scene.active{opacity:1;pointer-events:auto}
-.ev-media,.ev-media::after{position:absolute;inset:0}
-.ev-media{background-size:cover;background-position:center;transform:scale(1.045);transition:transform 11s cubic-bezier(.16,1,.3,1)}
-.ev-scene.active .ev-media{transform:scale(1)}
-.ev-media::after{content:'';background:
-linear-gradient(180deg,rgba(6,11,8,.16),rgba(6,11,8,.02) 34%,rgba(6,11,8,.76) 100%),
-linear-gradient(90deg,rgba(6,11,8,.58),rgba(6,11,8,.12) 48%,transparent 74%)}
-
-.ev-top{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(1.25rem,3vw,2.2rem) clamp(1.3rem,4vw,3.5rem)}
-.ev-logo img{height:clamp(34px,4vw,48px);display:block;width:auto}
-.ev-top-right{display:flex;align-items:center;gap:1rem}
-.ev-mode{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,230,214,.42)}
-.ev-exit{font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(237,230,214,.7)}
-.ev-exit::after{content:' ×';color:var(--earth);font-size:17px}
-
-.ev-copy{position:absolute;z-index:8;left:clamp(1.4rem,7vw,7rem);bottom:clamp(7.2rem,14vh,10.5rem);max-width:min(860px,78vw)}
-.ev-kicker{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--earth);margin:0 0 1rem}
-.ev-title{font-family:'Fraunces',serif;font-size:clamp(44px,7.2vw,104px);font-weight:300;line-height:.92;letter-spacing:-.04em;max-width:10.5ch;margin:0;text-wrap:balance}
-.ev-title em{font-style:italic;color:var(--earth)}
-.ev-note{max-width:52ch;margin:1.4rem 0 0;font-size:clamp(13px,1.12vw,16px);line-height:1.74;color:var(--muted)}
-.ev-route{display:none;margin:1.35rem 0 0;padding-top:1rem;border-top:1px solid var(--hair);max-width:70ch;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,230,214,.72)}
-.ev-route.visible{display:block}
-.ev-evidence{display:none;gap:.7rem 1.2rem;flex-wrap:wrap;margin-top:1rem}
-.ev-evidence.visible{display:flex}
-.ev-chip{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(237,230,214,.5)}
-.ev-chip b{font-family:'Fraunces',serif;font-size:18px;font-weight:300;letter-spacing:0;text-transform:none;color:var(--bone);margin-right:.3rem}
-.ev-link{display:none;width:max-content;margin-top:1.45rem;text-decoration:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid rgba(190,158,104,.52);padding-bottom:.35rem}
-.ev-link.visible{display:inline-block}
-
-/* Quiet opening / closing */
-.ev-scene.quiet{background:#070d09}
-.ev-scene.quiet .ev-copy{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);text-align:center;max-width:min(900px,84vw)}
-.ev-scene.quiet .ev-title{margin-inline:auto;max-width:12ch}
-.ev-scene.quiet .ev-note{margin-inline:auto;max-width:44ch}
-.ev-scene.quiet .ev-kicker{opacity:.72}
-.ev-scene.quiet::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(45,64,48,.16),transparent 44%)}
-
-/* Full bleed A-grade landscape */
-.ev-scene.full .ev-copy{max-width:min(760px,70vw)}
-.ev-scene.full .ev-title{max-width:9ch}
-
-/* Editorial framed image for B-grade / documentary */
-.ev-scene.frame{background:linear-gradient(155deg,#111913,#070c09)}
-.ev-scene.frame .ev-media{inset:9% 9% 10%;transform:scale(1.015);box-shadow:0 0 0 1px rgba(237,230,214,.12),0 30px 100px rgba(0,0,0,.38)}
-.ev-scene.frame.active .ev-media{transform:scale(1)}
-.ev-scene.frame .ev-media::after{background:linear-gradient(180deg,rgba(6,11,8,.08),rgba(6,11,8,.15) 60%,rgba(6,11,8,.6))}
-.ev-scene.frame .ev-copy{left:clamp(1.4rem,6vw,6rem);bottom:clamp(6.8rem,12vh,9rem);max-width:min(620px,54vw)}
-.ev-frame-label{position:absolute;z-index:6;right:9%;bottom:5.5%;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,230,214,.48)}
-
-/* Route atlas */
-.ev-scene.route{background:#0B120D}
-.ev-scene.route .ev-media::after{background:linear-gradient(90deg,rgba(7,12,9,.82),rgba(7,12,9,.2) 50%,rgba(7,12,9,.44))}
-.ev-atlas{position:absolute;z-index:5;left:8%;right:8%;bottom:11%;height:23%}
-.ev-atlas svg{width:100%;height:100%;overflow:visible}
-.ev-atlas path{fill:none;stroke:rgba(190,158,104,.7);stroke-width:1.25;stroke-dasharray:7 8;vector-effect:non-scaling-stroke}
-.ev-atlas circle{fill:#BE9E68}
-.ev-atlas text{fill:rgba(237,230,214,.62);font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-family:'Instrument Sans',sans-serif}
-.ev-scene.route .ev-copy{bottom:clamp(10.5rem,20vh,14rem);max-width:min(700px,68vw)}
-
-/* Documentary contact sheet */
-.ev-scene.sheet{background:#0a110c}
-.ev-contact{position:absolute;z-index:2;inset:9% 8% 13%;display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr 1fr;gap:10px}
-.ev-contact figure{margin:0;position:relative;overflow:hidden;background:#111913}
-.ev-contact figure:first-child{grid-row:1 / span 2}
-.ev-contact img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02)}
-.ev-contact figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,8,.03),rgba(6,11,8,.36))}
-.ev-contact figcaption{position:absolute;z-index:2;left:.8rem;bottom:.7rem;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:rgba(237,230,214,.72)}
-.ev-scene.sheet .ev-copy{left:auto;right:8%;bottom:5.3%;max-width:44vw;text-align:right}
-.ev-scene.sheet .ev-title{max-width:11ch;margin-left:auto}
-.ev-scene.sheet .ev-note{margin-left:auto}
-
-/* Split transition */
-.ev-scene.split .ev-media{clip-path:polygon(0 0,61% 0,52% 100%,0 100%)}
-.ev-scene.split::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 52%,rgba(7,12,9,.86) 66% 100%)}
-.ev-scene.split .ev-copy{left:auto;right:clamp(2rem,7vw,7rem);max-width:min(530px,38vw);bottom:clamp(7rem,14vh,10rem)}
-
-/* Navigation / progress */
-.ev-chapter{position:absolute;z-index:10;left:clamp(1.2rem,3vw,2.5rem);top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:rgba(237,230,214,.32);white-space:nowrap}
-.ev-number{position:absolute;z-index:4;right:clamp(1rem,3vw,2.4rem);bottom:clamp(7rem,14vh,10rem);font-family:'Fraunces',serif;font-size:clamp(68px,11vw,160px);font-style:italic;line-height:.8;color:rgba(237,230,214,.045);user-select:none}
-.ev-rail{position:absolute;z-index:20;left:clamp(1.4rem,7vw,7rem);right:clamp(1.4rem,7vw,7rem);bottom:clamp(1.4rem,3vw,2.4rem);display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end}
-.ev-progress{height:1px;background:rgba(237,230,214,.16);overflow:hidden;position:relative}
-.ev-progress span{position:absolute;inset:0 auto 0 0;width:0;background:var(--earth)}
-.ev-progress span.run{animation:evProgress var(--ev-scene-duration,10s) linear forwards}
-@keyframes evProgress{from{width:0}to{width:100%}}
-.ev-meta{display:flex;gap:1rem;align-items:center;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:rgba(237,230,214,.46)}
-.ev-index{color:var(--earth)}
-.ev-controls{position:absolute;z-index:21;right:clamp(1.4rem,4vw,3.5rem);bottom:clamp(4.5rem,8vh,6.2rem);display:flex;gap:.45rem;opacity:.5;transition:opacity .25s}
-.ev:hover .ev-controls,.ev:focus-within .ev-controls{opacity:1}
-.ev-btn{width:38px;height:38px;border:1px solid rgba(237,230,214,.18);border-radius:50%;background:rgba(7,12,9,.22);color:var(--bone);display:grid;place-items:center;cursor:pointer;font-size:14px;backdrop-filter:blur(5px)}
-.ev-btn:hover{border-color:rgba(190,158,104,.7);color:var(--earth)}
-
-/* scene-specific media */
-.s2 .ev-media{background-image:url('assets/images/kilimanjaro.jpg');background-position:center 47%}
-.s3 .ev-media{background-image:url('assets/serengeti.jpg');background-position:center 52%}
-.s4 .ev-media{background-image:url('assets/images/ngorongoro.webp');background-position:center 55%}
-.s5 .ev-media{background-image:url('assets/zanzibar.jpg');background-position:center 58%}
-
-
-
-/* Phase 4 · layout hardening */
-.ev{
-  --safe-top:clamp(5.8rem,11vh,8.2rem);
-  --safe-bottom:clamp(6.4rem,12vh,8.6rem);
-  --safe-x:clamp(1.4rem,7vw,7rem);
-}
-.ev-copy{top:auto;max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom));overflow:visible}
-.ev-title{font-size:clamp(42px,6.6vw,94px)}
-.ev-note{max-width:48ch}
-.ev-number{pointer-events:none}
-.ev-controls{bottom:calc(var(--safe-bottom) - 1.2rem)}
-.ev-rail{bottom:clamp(1rem,2.4vw,2rem)}
-.ev-progress{min-width:0}
-.ev.drawer-open .ev-controls,.ev.drawer-open .ev-rail{opacity:.14;pointer-events:none}
-.ev.drawer-open .ev-scene.active{filter:saturate(.82) brightness(.72)}
-.ev-scene.active{transition:opacity .9s ease,filter .35s ease}
-
-/* contact sheet owns upper field; copy owns lower field */
-.ev-scene.sheet .ev-contact{inset:var(--safe-top) 8% 36%}
-.ev-scene.sheet .ev-copy{
-  left:8%;right:8%;bottom:var(--safe-bottom);max-width:none;text-align:left;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.68fr);column-gap:clamp(2rem,5vw,5rem);align-items:end
-}
-.ev-scene.sheet .ev-kicker,.ev-scene.sheet .ev-title{grid-column:1}
-.ev-scene.sheet .ev-note,.ev-scene.sheet .ev-route,.ev-scene.sheet .ev-evidence,.ev-scene.sheet .ev-link,.ev-scene.sheet .ev-field-open{grid-column:2;margin-left:0}
-.ev-scene.sheet .ev-title{margin-left:0;max-width:10ch}
-.ev-scene.sheet .ev-note{margin-top:0;max-width:42ch}
-
-/* route composition reserves a clean lower intelligence band */
-.ev-scene.route .ev-copy{bottom:clamp(13.5rem,24vh,17rem);max-width:min(690px,62vw)}
-.ev-scene.route .ev-atlas{left:var(--safe-x);right:var(--safe-x);bottom:var(--safe-bottom);height:clamp(70px,11vh,110px)}
-.ev-scene.route .ev-number{display:none}
-
-/* framed media never collides with copy */
-.ev-scene.frame .ev-media{inset:var(--safe-top) 8% 30%}
-.ev-scene.frame .ev-copy{bottom:var(--safe-bottom);max-width:min(660px,64vw)}
-.ev-frame-label{right:8%;bottom:calc(var(--safe-bottom) + .3rem)}
-
-/* split copy gets a real text column */
-.ev-scene.split .ev-media{clip-path:polygon(0 0,57% 0,49% 100%,0 100%)}
-.ev-scene.split::after{background:linear-gradient(90deg,transparent 0 48%,rgba(7,12,9,.6) 55%,rgba(7,12,9,.94) 68% 100%)}
-.ev-scene.split .ev-copy{right:var(--safe-x);bottom:var(--safe-bottom);max-width:min(500px,36vw)}
-
-/* header collision prevention */
-.ev-top{gap:1.5rem}
-.ev-top-right{min-width:0;flex-wrap:wrap;justify-content:flex-end}
-.ev-live-open,.ev-exit{white-space:nowrap}
-
-/* drawers behave like modal editorial surfaces */
-.ev-live-panel,.ev-field{overscroll-behavior:contain;box-shadow:-30px 0 90px rgba(0,0,0,.34)}
-.ev-live-panel[aria-hidden="true"],.ev-field[aria-hidden="true"]{visibility:hidden}
-.ev-live-panel.open,.ev-field.open{visibility:visible}
-.ev-panel-scrim{position:absolute;z-index:35;inset:0;background:rgba(4,8,6,.44);opacity:0;pointer-events:none;transition:opacity .35s ease}
-.ev.drawer-open .ev-panel-scrim{opacity:1;pointer-events:auto}
-
-@media(max-width:900px){
-  .ev{--safe-top:5.8rem;--safe-bottom:6.2rem}
-  .ev-title{font-size:clamp(40px,8.6vw,72px)}
-  .ev-scene.sheet .ev-contact{inset:5.8rem 1.4rem 44%}
-  .ev-scene.sheet .ev-copy{left:1.4rem;right:1.4rem;bottom:6.4rem;display:block;max-width:620px}
-  .ev-scene.sheet .ev-note{margin-top:1rem}
-  .ev-scene.route .ev-copy{bottom:12.5rem;max-width:76vw}
-  .ev-scene.route .ev-atlas{bottom:6.8rem;height:80px}
-  .ev-scene.split .ev-copy{max-width:44vw}
-}
-@media(max-width:760px){
-  .ev{--safe-top:5.1rem;--safe-bottom:5.6rem}
-  .ev-top{padding:1rem 1.15rem}
-  .ev-logo img{height:34px}
-  .ev-top-right{gap:.65rem}
-  .ev-live-open{order:1}
-  .ev-exit{order:2}
-  .ev-copy,.ev-scene.full .ev-copy,.ev-scene.frame .ev-copy,.ev-scene.route .ev-copy,.ev-scene.split .ev-copy,.ev-scene.sheet .ev-copy{
-    left:1.2rem;right:1.2rem;bottom:6.15rem;max-height:calc(100dvh - 12rem);overflow:hidden
-  }
-  .ev-title{font-size:clamp(36px,11.2vw,58px);line-height:.94;max-width:10ch}
-  .ev-note{font-size:12.5px;line-height:1.56;max-width:33ch;margin-top:.9rem}
-  .ev-kicker{font-size:8px;margin-bottom:.65rem}
-  .ev-route{font-size:8.5px;margin-top:.8rem;padding-top:.65rem}
-  .ev-evidence{margin-top:.65rem;gap:.4rem .7rem}
-  .ev-chip{font-size:8px}.ev-chip b{font-size:15px}
-  .ev-link{margin-top:.8rem;font-size:8.5px}
-  .ev-field-open{margin-top:.7rem;font-size:8.5px}
-  .ev-scene.sheet .ev-contact{inset:5.2rem 1rem 47%;gap:6px}
-  .ev-contact figcaption{font-size:7px;left:.5rem;bottom:.45rem}
-  .ev-scene.sheet .ev-copy{bottom:6.1rem}
-  .ev-scene.frame .ev-media{inset:5.3rem 1rem 43%}
-  .ev-frame-label{display:none}
-  .ev-scene.route .ev-copy{bottom:10.4rem;max-height:calc(100dvh - 15.7rem)}
-  .ev-scene.route .ev-atlas{left:1.2rem;right:1.2rem;bottom:6.25rem;height:54px}
-  .ev-scene.split .ev-media{clip-path:none;inset:0 0 42%}
-  .ev-scene.split::after{background:linear-gradient(180deg,rgba(6,11,8,.04) 0 42%,rgba(6,11,8,.9) 62% 100%)}
-  .ev-scene.split .ev-copy{max-width:none}
-  .ev-number{display:none}
-  .ev-controls{bottom:3.9rem;right:1rem}
-  .ev-btn{width:34px;height:34px}
-  .ev-rail{left:1.2rem;right:1.2rem;bottom:1rem}
-}
-@media(max-height:650px) and (min-width:761px){
-  .ev{--safe-top:5.2rem;--safe-bottom:5.3rem}
-  .ev-title{font-size:clamp(38px,5.5vw,68px)}
-  .ev-note{font-size:12px;line-height:1.55;margin-top:.8rem}
-  .ev-scene.route .ev-copy{bottom:10.5rem}
-  .ev-scene.route .ev-atlas{height:58px}
-}
-
-
-.ev-live-intro{padding:1.5rem;border-bottom:1px solid rgba(237,230,214,.08)}
-.ev-live-intro strong{display:block;font-family:'Fraunces',serif;font-size:28px;font-weight:300;line-height:1.1;max-width:12ch}
-.ev-live-intro p{margin:.7rem 0 0;font-size:11px;line-height:1.65;color:rgba(237,230,214,.56);max-width:38ch}
-.ev-live-tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.85rem 1.5rem;border-bottom:1px solid rgba(237,230,214,.08);scrollbar-width:none}
-.ev-live-tabs::-webkit-scrollbar{display:none}
-.ev-live-tabs button{flex:0 0 auto;border:1px solid rgba(237,230,214,.12);background:transparent;color:rgba(237,230,214,.58);padding:.55rem .7rem;font-size:8px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.ev-live-tabs button.active{background:var(--bone);color:var(--ink);border-color:var(--bone)}
-.ev-live-panel__channels{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
-.ev-live-channel{padding:1rem 1.2rem;border-right:1px solid rgba(237,230,214,.08);border-bottom:1px solid rgba(237,230,214,.08)}
-.ev-live-channel:nth-child(2n){border-right:0}
-.ev-live-channel strong{font-size:18px}
-.ev-live-channel span{font-size:10px}
-.ev-live-story{padding:1.1rem 0;border-bottom:1px solid rgba(237,230,214,.08)}
-.ev-live-story>a{display:block;text-decoration:none;padding:0}
-.ev-live-story>button{margin-top:.7rem;border:0;background:none;padding:0;color:var(--earth);font-size:8px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
-.ev-live-empty{padding:1.2rem 0}
-.ev-live-empty strong{display:block;font-family:'Fraunces',serif;font-size:22px;font-weight:300}
-.ev-live-empty span{display:block;margin-top:.4rem;font-size:10px;line-height:1.6;color:rgba(237,230,214,.5)}
-
-/* Phase 3 · Enkiama Live surfaces */
-.ev-live-open,.ev-field-open{border:0;background:none;color:rgba(237,230,214,.72);font:inherit;font-size:9px;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;padding:.45rem 0}
-.ev-live-open{border-bottom:1px solid rgba(190,158,104,.35)}
-.ev-field-open{display:none;margin-top:1rem;color:var(--earth)}
-.ev-field-open.visible{display:inline-block}
-.ev-live-panel,.ev-field{position:absolute;z-index:40;top:0;right:0;height:100%;width:min(480px,92vw);background:rgba(9,15,11,.975);backdrop-filter:blur(16px);border-left:1px solid rgba(237,230,214,.11);transform:translateX(102%);transition:transform .55s cubic-bezier(.16,1,.3,1);overflow:auto}
-.ev-live-panel.open,.ev-field.open{transform:translateX(0)}
-.ev-live-panel__head,.ev-field__head{position:sticky;top:0;z-index:2;background:rgba(9,15,11,.96);display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.5rem;border-bottom:1px solid rgba(237,230,214,.1);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--earth)}
-.ev-live-panel__head button,.ev-field__head button{border:0;background:none;color:var(--bone);font-size:20px;cursor:pointer}
-.ev-live-panel__channels{padding:1rem 1.5rem;border-bottom:1px solid rgba(237,230,214,.1)}
-.ev-live-channel{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(237,230,214,.08);padding:1rem 0;color:var(--bone);cursor:default}
-.ev-live-channel:last-child{border-bottom:0}
-.ev-live-channel strong{display:block;font-family:'Fraunces',serif;font-size:22px;font-weight:300}
-.ev-live-channel span{display:block;margin-top:.35rem;font-size:11px;line-height:1.6;color:rgba(237,230,214,.55)}
-.ev-live-panel__stories{padding:1.2rem 1.5rem}
-.ev-live-panel__stories a{display:block;text-decoration:none;padding:1.1rem 0;border-bottom:1px solid rgba(237,230,214,.08)}
-.ev-live-panel__stories span{display:block;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--earth)}
-.ev-live-panel__stories strong{display:block;font-family:'Fraunces',serif;font-size:24px;font-weight:300;margin:.4rem 0}
-.ev-live-panel__stories small{display:block;font-size:10px;line-height:1.6;color:rgba(237,230,214,.5)}
-.ev-field__items{padding:1rem 1.5rem 2rem}
-.ev-field__items article{padding:1.25rem 0;border-bottom:1px solid rgba(237,230,214,.08)}
-.ev-field__items article span{font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--earth)}
-.ev-field__items article strong{display:block;font-family:'Fraunces',serif;font-size:26px;font-weight:300;margin:.45rem 0}
-.ev-field__items article p{font-size:12px;line-height:1.7;color:rgba(237,230,214,.62);margin:0}
-@media(max-width:760px){.ev-live-panel,.ev-field{width:100vw}.ev-live-open{font-size:8px}}
-
-/* Phase 5 · final Live cascade */
-.ev-live-panel__channels{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;border-bottom:1px solid rgba(237,230,214,.1)}
-.ev-live-channel{display:block;width:auto;text-align:left;background:none;border:0;border-right:1px solid rgba(237,230,214,.08);border-bottom:1px solid rgba(237,230,214,.08);padding:1rem 1.2rem;color:var(--bone);cursor:default}
-.ev-live-channel:nth-child(2n){border-right:0}
-.ev-live-channel:last-child{border-bottom:1px solid rgba(237,230,214,.08)}
-.ev-live-channel strong{font-size:18px}
-.ev-live-channel span{font-size:10px;line-height:1.55}
-.ev-live-panel__stories a{padding:0;border-bottom:0}
-@media(max-width:520px){
-  .ev-live-panel__channels{grid-template-columns:1fr}
-  .ev-live-channel{border-right:0}
-}
-
-
-@media(max-width:760px){
-  .ev-mode{display:none}
-  .ev-copy,.ev-scene.full .ev-copy,.ev-scene.frame .ev-copy,.ev-scene.route .ev-copy,.ev-scene.split .ev-copy,.ev-scene.sheet .ev-copy{left:1.3rem;right:1.3rem;bottom:7rem;max-width:none;text-align:left;transform:none}
-  .ev-scene.quiet .ev-copy{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:calc(100% - 2.6rem)}
-  .ev-title{font-size:clamp(40px,12vw,66px);max-width:10ch}
-  .ev-note{max-width:34ch;line-height:1.62}
-  .ev-contact{inset:10% 1rem 30%;grid-template-columns:1fr 1fr;grid-template-rows:1.2fr .8fr}
-  .ev-contact figure:first-child{grid-column:1 / span 2;grid-row:auto}
-  .ev-scene.sheet .ev-copy{bottom:6.8rem}
-  .ev-scene.frame .ev-media{inset:9% 1rem 27%}
-  .ev-frame-label{right:1rem;bottom:25%}
-  .ev-scene.split .ev-media{clip-path:none}
-  .ev-scene.split::after{background:linear-gradient(180deg,rgba(6,11,8,.06),rgba(6,11,8,.75))}
-  .ev-atlas{left:1.5rem;right:1.5rem;bottom:20%;height:16%}
-  .ev-chapter{display:none}
-  .ev-number{right:.6rem;bottom:7.8rem;font-size:26vw}
-  .ev-controls{right:1rem;bottom:4.5rem;opacity:.9}
-  .ev-rail{left:1.3rem;right:1.3rem;grid-template-columns:1fr}
-  .ev-meta{display:none}
-}
-@media(max-height:700px) and (min-width:761px){
-  .ev-copy{bottom:5.8rem}
-  .ev-title{font-size:clamp(42px,6.7vw,82px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .ev-scene{transition:opacity .3s}
-  .ev-media{transform:none!important;transition:none!important}
-  .ev-progress span.run{animation:none;width:100%}
-}
-</style>
-
-<style id="phase12-experience-view">
-/* Phase 1.2 · controlled journey viewer */
-.ev-top{position:fixed!important;background:linear-gradient(180deg,rgba(7,13,9,.72),rgba(7,13,9,0))!important}
-.ev-top-right{gap:1.2rem!important}
-.ev-mode{color:rgba(237,230,214,.62)!important}
-.ev-copy{max-width:min(760px,72vw)!important}
-.ev-title{font-size:clamp(46px,6.3vw,92px)!important;line-height:.94!important}
-.ev-note{max-width:48ch!important}
-.ev-controls{
-  position:fixed!important;right:clamp(1.2rem,3vw,2.5rem)!important;bottom:clamp(1.2rem,3vw,2.5rem)!important;
-  display:flex!important;gap:0!important;border:1px solid rgba(237,230,214,.16)!important;background:rgba(7,13,9,.56)!important;backdrop-filter:blur(10px)!important
-}
-.ev-btn{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.ev-btn+.ev-btn{border-left:1px solid rgba(237,230,214,.12)!important}
-.ev-rail{position:fixed!important;left:clamp(1.2rem,3vw,2.5rem)!important;right:clamp(8.5rem,14vw,13rem)!important;bottom:clamp(1.2rem,3vw,2.5rem)!important}
-.ev-progress{height:1px!important;background:rgba(237,230,214,.14)!important}
-.ev-progress span{background:#be9e68!important}
-.ev-meta{font-size:9px!important;letter-spacing:.12em!important}
-.ev-live-open,.ev-field-open{border:0!important;border-bottom:1px solid rgba(190,158,104,.40)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-@media(max-width:760px){
-  .ev-copy{left:1.3rem!important;right:1.3rem!important;max-width:none!important;bottom:8rem!important}
-  .ev-title{font-size:clamp(42px,12vw,64px)!important}
-  .ev-mode{display:none!important}
-  .ev-rail{right:1.3rem!important;bottom:5.3rem!important}
-  .ev-controls{right:1.3rem!important;bottom:1.1rem!important}
-}
-</style>
-
-<style id="phase7-experience-view">
-/* PHASE 7 · EXPERIENCE VIEW AS CLIENT-FACING SYSTEM */
-.ev{background:#08100b}
-.ev-top{border-bottom:1px solid rgba(237,230,214,.08);background:linear-gradient(180deg,rgba(8,16,11,.72),rgba(8,16,11,0))}
-.ev-mode{color:rgba(237,230,214,.6)!important}
-.ev-copy{max-width:min(760px,68vw)!important}
-.ev-title{font-size:clamp(42px,6.2vw,88px)!important;max-width:9.5ch!important}
-.ev-note{max-width:44ch!important}
-.ev-controls{opacity:.78!important}
-.ev-btn{border-radius:0!important;background:rgba(8,16,11,.48)!important;width:36px!important;height:36px!important}
-.ev-rail{grid-template-columns:minmax(0,1fr) auto!important}
-.ev-progress{background:rgba(237,230,214,.10)!important}
-.ev-scene.frame .ev-media{box-shadow:none!important;border:1px solid rgba(237,230,214,.10)}
-.ev-contact{gap:1px!important;background:rgba(237,230,214,.08)!important}
-.ev-contact figure{border:0!important}
-.ev-live-panel,.ev-field{width:min(520px,94vw)!important;background:#0b120d!important;backdrop-filter:none!important}
-.ev-live-panel__head,.ev-field__head{background:#0b120d!important}
-.ev-live-channel{padding:1.2rem 0!important}
-.ev-field__items article{padding:1.4rem 0!important}
-.ev-scene.split .ev-media{clip-path:polygon(0 0,60% 0,52% 100%,0 100%)!important}
-.ev-scene.split::after{background:linear-gradient(90deg,transparent 0 48%,rgba(7,12,9,.62) 56%,rgba(7,12,9,.97) 72% 100%)!important}
-.ev-frame-label{letter-spacing:.12em!important}
-@media(max-width:760px){
-  .ev-copy,.ev-scene.full .ev-copy,.ev-scene.frame .ev-copy,.ev-scene.route .ev-copy,.ev-scene.split .ev-copy,.ev-scene.sheet .ev-copy{overflow:visible!important}
-  .ev-note{max-width:30ch!important}
-  .ev-controls{opacity:1!important}
-}
-</style>
-<style id="phase19-interaction-focus">
-/* Phase 19 · controls remain legible for keyboard users without adding card chrome. */
-.ev a:focus-visible,
-.ev button:focus-visible{
-  outline:1px solid #BE9E68!important;
-  outline-offset:4px;
-}
-@media(prefers-reduced-motion:reduce){
-  .ev-scene{transition:none!important}
-  .ev-progress span{animation:none!important;transition:none!important}
-}
-</style>
-<style id="phase24d-journey-view-cinematic-refinement">
-/* Phase 24D · final cinematic authority layer.
-   Keep the viewer immersive, legible and calm; avoid card chrome. */
-.ev-scene{transition:opacity 1.15s cubic-bezier(.22,.61,.36,1)!important}
-.ev-media{transform:scale(1.028)!important;transition:transform 15s cubic-bezier(.16,1,.3,1)!important}
-.ev-scene.active .ev-media{transform:scale(1)!important}
-.ev-copy{
-  transition:opacity .46s ease,transform .62s cubic-bezier(.16,1,.3,1);
-  transform:translateY(0);
-  will-change:opacity,transform;
-}
-.ev-copy.is-changing{opacity:.12;transform:translateY(9px)}
-.ev-top{
-  border-bottom:0!important;
-  background:linear-gradient(180deg,rgba(7,13,9,.82) 0%,rgba(7,13,9,.36) 54%,rgba(7,13,9,0) 100%)!important;
-}
-.ev-controls{
-  opacity:.9!important;
-  background:rgba(7,13,9,.48)!important;
-  border-color:rgba(237,230,214,.13)!important;
-}
-.ev-btn{color:rgba(237,230,214,.84)!important}
-.ev-btn:hover,.ev-btn:focus-visible{color:var(--earth)!important;background:rgba(237,230,214,.035)!important}
-.ev-rail{align-items:center!important}
-.ev-progress{background:rgba(237,230,214,.12)!important}
-.ev-meta{color:rgba(237,230,214,.52)!important}
-
-/* A composition entered from Compose should feel owned by the traveller,
-   without turning the cinematic viewer into another form or dashboard. */
-.ev.composed-mode .ev-scene.quiet.active{
-  background:
-    radial-gradient(ellipse at 34% 44%,rgba(122,148,112,.12),transparent 42%),
-    radial-gradient(ellipse at 68% 62%,rgba(190,158,104,.07),transparent 36%),
-    #070d09;
-}
-.ev.composed-mode .ev-scene.quiet .ev-copy{max-width:min(980px,88vw)}
-.ev.composed-mode .ev-route{
-  max-width:78ch;
-  margin-top:1.6rem;
-  padding-top:1.15rem;
-  font-size:10px;
-  line-height:1.7;
-  letter-spacing:.11em;
-  color:rgba(237,230,214,.78);
-}
-.ev.composed-mode .ev-evidence{margin-top:1.15rem;gap:.8rem 1.5rem}
-.ev.composed-mode .ev-chip{color:rgba(237,230,214,.58)}
-.ev.composed-mode .ev-chip b{font-size:20px}
-.ev.composed-mode .ev-mode{color:rgba(190,158,104,.86)!important}
-.ev-route-director{
-  position:absolute;z-index:6;left:var(--safe-x);right:var(--safe-x);bottom:var(--safe-bottom);
-  display:none;align-items:center;gap:0;min-height:56px;border-top:1px solid rgba(237,230,214,.13);
-}
-.ev.composed-mode .ev-scene.route .ev-atlas{display:none}
-.ev.composed-mode .ev-scene.route .ev-route-director{display:flex}
-.ev-route-stop{position:relative;flex:1 1 0;padding-top:1rem;min-width:0}
-.ev-route-stop::before{content:'';position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--earth)}
-.ev-route-stop:not(:last-child)::after{content:'';position:absolute;left:7px;right:0;top:-1px;height:1px;background:linear-gradient(90deg,rgba(190,158,104,.72),rgba(190,158,104,.24))}
-.ev-route-stop span{display:block;padding-right:.7rem;font-size:8px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,230,214,.64);white-space:normal}
-.ev-scene[data-orchestrated="true"] .ev-number{opacity:.7}
-
-@media(max-width:760px){
-  .ev-scene{transition-duration:.82s!important}
-  .ev-media{transition-duration:11s!important}
-  .ev-copy.is-changing{transform:translateY(6px)}
-  .ev-controls{opacity:1!important}
-  .ev.composed-mode .ev-scene.quiet .ev-copy{width:calc(100% - 2.6rem);max-width:none}
-  .ev.composed-mode .ev-route{font-size:8.5px;line-height:1.55;margin-top:1rem;padding-top:.75rem}
-  .ev.composed-mode .ev-evidence{gap:.4rem .8rem;margin-top:.7rem}
-  .ev.composed-mode .ev-chip b{font-size:15px}
-}
-@media(prefers-reduced-motion:reduce){
-  .ev-scene,.ev-media,.ev-copy{transition:none!important;transform:none!important}
-  .ev-copy.is-changing{opacity:1!important}
-}
-</style>
-<style id="phase24f-cinematic-interaction">
-/* Phase 24F · interaction should appear on intent, then recede again. */
-.ev-top,.ev-controls,.ev-rail,.ev-chapter{
-  transition:opacity .55s ease,filter .55s ease!important;
-}
-.ev.chrome-idle:not(:focus-within) .ev-top{opacity:.34}
-.ev.chrome-idle:not(:focus-within) .ev-controls{opacity:.12!important}
-.ev.chrome-idle:not(:focus-within) .ev-rail{opacity:.18}
-.ev.chrome-idle:not(:focus-within) .ev-chapter{opacity:.16}
-.ev.chrome-idle:not(:focus-within) .ev-copy{filter:saturate(1.02)}
-.ev-copy>.ev-kicker,
-.ev-copy>.ev-title,
-.ev-copy>.ev-note,
-.ev-copy>.ev-route,
-.ev-copy>.ev-evidence,
-.ev-copy>.ev-link,
-.ev-copy>.ev-field-open{
-  transition:opacity .48s ease,transform .64s cubic-bezier(.16,1,.3,1);
-}
-.ev-copy.is-entering>.ev-kicker,
-.ev-copy.is-entering>.ev-title,
-.ev-copy.is-entering>.ev-note,
-.ev-copy.is-entering>.ev-route,
-.ev-copy.is-entering>.ev-evidence,
-.ev-copy.is-entering>.ev-link,
-.ev-copy.is-entering>.ev-field-open{
-  opacity:0!important;
-  transform:translateY(10px);
-}
-.ev-copy>.ev-kicker{transition-delay:0ms}
-.ev-copy>.ev-title{transition-delay:55ms}
-.ev-copy>.ev-note{transition-delay:120ms}
-.ev-copy>.ev-route,.ev-copy>.ev-evidence{transition-delay:185ms}
-.ev-copy>.ev-link,.ev-copy>.ev-field-open{transition-delay:240ms}
-
-/* The composed route arrives progressively rather than as a finished diagram. */
-.ev-route-stop::before{
-  transform:scale(.45);opacity:0;
-  transition:transform .52s cubic-bezier(.16,1,.3,1),opacity .36s ease;
-  transition-delay:calc(var(--route-i,0) * 115ms);
-}
-.ev-route-stop:not(:last-child)::after{
-  transform:scaleX(0);transform-origin:left center;
-  transition:transform .8s cubic-bezier(.16,1,.3,1);
-  transition-delay:calc(90ms + (var(--route-i,0) * 115ms));
-}
-.ev-route-stop span{
-  opacity:0;transform:translateY(5px);
-  transition:opacity .44s ease,transform .55s cubic-bezier(.16,1,.3,1);
-  transition-delay:calc(170ms + (var(--route-i,0) * 115ms));
-}
-.ev-route-director.route-drawing .ev-route-stop::before{transform:scale(1);opacity:1}
-.ev-route-director.route-drawing .ev-route-stop:not(:last-child)::after{transform:scaleX(1)}
-.ev-route-director.route-drawing .ev-route-stop span{opacity:1;transform:none}
-
-@media(max-width:760px){
-  .ev.chrome-idle:not(:focus-within) .ev-top{opacity:.42}
-  .ev.chrome-idle:not(:focus-within) .ev-controls{opacity:.08!important}
-  .ev.chrome-idle:not(:focus-within) .ev-rail{opacity:.14}
-  .ev-copy.is-entering>.ev-kicker,
-  .ev-copy.is-entering>.ev-title,
-  .ev-copy.is-entering>.ev-note,
-  .ev-copy.is-entering>.ev-route,
-  .ev-copy.is-entering>.ev-evidence,
-  .ev-copy.is-entering>.ev-link,
-  .ev-copy.is-entering>.ev-field-open{transform:translateY(7px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .ev-top,.ev-controls,.ev-rail,.ev-chapter,
-  .ev-copy>*,
-  .ev-route-stop::before,.ev-route-stop::after,.ev-route-stop span{
-    transition:none!important;
-  }
-  .ev-copy.is-entering>*{opacity:1!important;transform:none!important}
-  .ev-route-stop::before{transform:scale(1)!important;opacity:1!important}
-  .ev-route-stop:not(:last-child)::after{transform:scaleX(1)!important}
-  .ev-route-stop span{opacity:1!important;transform:none!important}
-}
-</style>
-<style id="phase24g-immersion-qa">
-/* Phase 24G · viewing-condition hardening. No new visual language. */
-.ev-copy{pointer-events:none}
-.ev-copy a,.ev-copy button{pointer-events:auto}
-
-/* Route intelligence must never fight the transport chrome. */
-.ev-route-director{
-  max-width:100%;
-  min-width:0;
-}
-.ev-route-stop{min-width:0}
-.ev-route-stop span{
-  overflow-wrap:anywhere;
-  hyphens:auto;
-}
-
-/* Coarse pointers need real touch targets even while the chrome stays visually quiet. */
-@media(pointer:coarse){
-  .ev-btn{width:44px!important;height:44px!important}
-  .ev-live-open,.ev-exit,.ev-link,.ev-field-open{min-height:44px;display:inline-flex;align-items:center}
-}
-
-/* Narrow portrait: keep the route as a scrollable intelligence strip above progress,
-   not a compressed row of unreadable labels. */
-@media(max-width:760px) and (orientation:portrait){
-  .ev-route-director{
-    left:1.3rem;right:1.3rem;bottom:6.9rem;
-    min-height:46px;overflow-x:auto;overflow-y:hidden;
-    overscroll-behavior-inline:contain;scrollbar-width:none;
-    touch-action:pan-x;
-  }
-  .ev-route-director::-webkit-scrollbar{display:none}
-  .ev-route-stop{flex:0 0 clamp(100px,31vw,132px);padding-top:.8rem}
-  .ev-route-stop span{font-size:7.5px;line-height:1.35;padding-right:.65rem}
-  .ev-scene.route .ev-copy{
-    bottom:11.25rem!important;
-    max-height:calc(100dvh - 16.2rem)!important;
-  }
-}
-
-/* Short laptop windows need reduced vertical appetite, not smaller everything. */
-@media(max-height:680px) and (min-width:761px){
-  .ev{--safe-top:4.7rem;--safe-bottom:4.6rem}
-  .ev-top{padding:.8rem 1.4rem!important}
-  .ev-logo img{height:32px!important}
-  .ev-copy,.ev-scene.full .ev-copy,.ev-scene.frame .ev-copy,
-  .ev-scene.route .ev-copy,.ev-scene.split .ev-copy,.ev-scene.sheet .ev-copy{
-    bottom:5.25rem!important;
-    max-height:calc(100dvh - 9.7rem)!important;
-  }
-  .ev-title{font-size:clamp(34px,5vw,62px)!important;line-height:.94!important}
-  .ev-note{font-size:11.5px!important;line-height:1.5!important;margin-top:.65rem!important}
-  .ev-kicker{font-size:8px!important;margin-bottom:.6rem!important}
-  .ev-route{margin-top:.65rem!important;padding-top:.55rem!important}
-  .ev-evidence{margin-top:.55rem!important}
-  .ev-scene.route .ev-copy{bottom:8.9rem!important}
-  .ev-route-director{bottom:4.8rem;min-height:42px}
-  .ev-route-stop{padding-top:.65rem}
-  .ev-route-stop span{font-size:7px;line-height:1.3}
-  .ev-scene.sheet .ev-contact{inset:4.8rem 7% 34%}
-  .ev-scene.frame .ev-media{inset:4.8rem 7% 31%}
-}
-
-/* Phone / small-tablet landscape is a lateral composition:
-   reading field left, media / route intelligence right. */
-@media(max-width:900px) and (max-height:520px) and (orientation:landscape){
-  .ev{--safe-top:3.65rem;--safe-bottom:3.7rem}
-  .ev-top{padding:.55rem 1rem!important}
-  .ev-logo img{height:28px!important}
-  .ev-top-right{gap:.55rem!important}
-  .ev-live-open,.ev-exit{font-size:7.5px!important}
-  .ev-copy,.ev-scene.full .ev-copy,.ev-scene.frame .ev-copy,
-  .ev-scene.route .ev-copy,.ev-scene.split .ev-copy,.ev-scene.sheet .ev-copy{
-    left:1rem!important;right:auto!important;bottom:3.95rem!important;
-    width:47vw!important;max-width:47vw!important;
-    max-height:calc(100dvh - 7rem)!important;overflow:visible!important;
-    text-align:left!important;transform:none!important;
-  }
-  .ev-scene.quiet .ev-copy{
-    left:1rem!important;right:auto!important;top:50%!important;bottom:auto!important;
-    width:min(560px,62vw)!important;max-width:min(560px,62vw)!important;
-    transform:translateY(-50%)!important;text-align:left!important;
-  }
-  .ev-title{font-size:clamp(30px,5vw,44px)!important;line-height:.93!important;max-width:9.5ch!important}
-  .ev-note{font-size:10.5px!important;line-height:1.45!important;max-width:38ch!important;margin-top:.5rem!important}
-  .ev-kicker{font-size:7px!important;margin-bottom:.45rem!important}
-  .ev-route{font-size:7px!important;margin-top:.5rem!important;padding-top:.45rem!important}
-  .ev-evidence{margin-top:.45rem!important;gap:.3rem .55rem!important}
-  .ev-chip{font-size:7px!important}.ev-chip b{font-size:13px!important}
-  .ev-link,.ev-field-open{font-size:7.5px!important;margin-top:.5rem!important}
-
-  .ev-scene.sheet .ev-contact{
-    inset:3.8rem 1rem 3.8rem 53%;
-    grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
-  }
-  .ev-scene.frame .ev-media{inset:3.8rem 1rem 3.8rem 53%}
-  .ev-scene.split .ev-media{inset:0 0 0 49%!important;clip-path:none!important}
-  .ev-scene.split::after{
-    background:linear-gradient(90deg,rgba(7,12,9,.97) 0 48%,rgba(7,12,9,.55) 58%,rgba(7,12,9,.06) 100%)!important
-  }
-  .ev-scene.route .ev-media{background-position:center 54%}
-  .ev-route-director{
-    left:53%;right:1rem;bottom:3.95rem;min-height:40px;
-    overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;
-    touch-action:pan-x;
-  }
-  .ev-route-director::-webkit-scrollbar{display:none}
-  .ev-route-stop{flex:0 0 clamp(88px,15vw,116px);padding-top:.6rem}
-  .ev-route-stop span{font-size:6.5px;line-height:1.25}
-  .ev-controls{right:1rem!important;bottom:.65rem!important}
-  .ev-btn{width:36px!important;height:36px!important}
-  .ev-rail{left:1rem!important;right:8.6rem!important;bottom:.82rem!important}
-  .ev-chapter,.ev-number,.ev-frame-label{display:none!important}
-}
-
-/* Do not let long route labels create page-level overflow. */
-html,body,.ev{max-width:100%;overscroll-behavior:none}
-@media(prefers-reduced-motion:reduce){
-  .ev-route-director{scroll-behavior:auto!important}
-}
+/* one day across the country: each photograph slides over the one before */
+.hs section.sc8{position:sticky;top:0;height:100svh;padding:0;overflow:hidden;background:#12211a;color:#fbf3e2;isolation:isolate}
+.sc8 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.sc8::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,20,16,.5),rgba(12,20,16,0) 26%,rgba(12,20,16,.1) 48%,rgba(12,20,16,.86))}
+.sc8 div{position:absolute;inset:auto clamp(1.35rem,4vw,4rem) clamp(2rem,6svh,4.4rem)}.sc8 p{margin:1rem 0 0;max-width:28em;font-size:clamp(19px,1.6vw,25px);line-height:1.45}
+.sc8 a{display:inline-flex;align-items:center;min-height:46px;margin-top:.6rem;color:inherit;font-size:18px;text-underline-offset:.3em}
+.ev8-end{position:relative}
+@layer enk-premium{.hs .sc8 h1{margin:0 0 1.2rem!important;font:400 clamp(20px,1.6vw,26px)/1.3 'Fraunces',serif!important;letter-spacing:0!important}.hs .sc8 h2{margin:0!important;max-width:11em;font:400 clamp(42px,6.6vw,118px)/.98 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;text-wrap:balance}}
 </style>
 </head>
-<body>
-<main class="ev" aria-label="Enkiama View">
+<body data-page="experience-view">
+<a href="#main" class="skip-link" id="skipLink">Skip to content</a>
+<!-- ENKIAMA_HEADER_START -->
 
-  <section class="ev-scene quiet active"
-    data-scene-role="opening"
-    data-chapter="Act I · Tanzania"
-    data-kicker="Enkiama · Tanzania"
-    data-title="You are not choosing <em>a safari.</em>"
-    data-note="You are deciding how to cross Tanzania."
-    data-meta="Opening"></section>
+<div class="eh-bar" id="ehBar">
+  <a href="index.html" class="eh-logo" aria-label="Enkiama — home"><img src="assets/logo-header.png" alt="Enkiama Tanzania"></a>
+  <button class="eh-trigger" id="ehTrigger" aria-expanded="false" aria-controls="ehOverlay"><span>Menu</span><span class="eh-mark"><span></span><span></span></span></button>
+</div>
 
-  <section class="ev-scene full s2"
-    data-scene-role="place"
-    data-chapter="Act II · We are here"
-    data-kicker="Based in Tanzania · journeys shaped here"
-    data-title="Start with the country, not the <em>checklist.</em>"
-    data-note="Mountain, wildlife, people, Rift landscapes and coast behave differently through the year. The route only works when those worlds are sequenced around the people travelling."
-    data-meta="Local operation"
-    data-link="tanzania.html"
-    data-link-label="Explore Tanzania">
-    <div class="ev-media" aria-hidden="true"></div>
-  </section>
-
-  <section class="ev-scene sheet"
-    data-scene-role="human"
-    data-chapter="Act III · Human scale"
-    data-kicker="People · place · ordinary moments"
-    data-title="The landscape is only part of the <em>journey.</em>"
-    data-note="Family hospitality, a guide who knows the road, a camp arrival, a conversation over coffee — these are not extras around the safari. They are part of how the trip is actually experienced."
-    data-meta="Documentary moments">
-    <div class="ev-contact" aria-hidden="true">
-      <figure><img src="assets/images/kibosho-family.jpg" alt=""><figcaption>Kibosho · Kilimanjaro highlands</figcaption></figure>
-      <figure><img src="assets/images/camp-arrival.jpg" alt=""><figcaption>Arrival · on the road</figcaption></figure>
-      <figure><img src="assets/images/enkiama-car.webp" alt=""><figcaption>Our car, on the way into the Serengeti</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="ev-scene route s3"
-    data-scene-role="route"
-    data-chapter="Act IV · Operated"
-    data-kicker="Operated · July 2026 · 5 travellers"
-    data-title="One journey. Four different <em>rhythms.</em>"
-    data-note="Mountain culture, safari, Rift landscape and coast were composed as one route rather than four separate products."
-    data-route="Kilimanjaro → Tarangire → Ngorongoro → Serengeti → Zanzibar"
-    data-evidence="13|nights;5|travellers;4|journey worlds"
-    data-link="journeys.html"
-    data-link-label="See journeys that happened"
-    data-meta="Operated evidence">
-    <div class="ev-media" aria-hidden="true"></div>
-    <div class="ev-atlas" aria-hidden="true">
-      <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
-        <path d="M30,83 C170,24 270,28 365,60 S565,100 690,69 S835,40 968,27"></path>
-        <circle cx="30" cy="83" r="4"></circle>
-        <circle cx="255" cy="38" r="4"></circle>
-        <circle cx="445" cy="82" r="4"></circle>
-        <circle cx="690" cy="69" r="4"></circle>
-        <circle cx="968" cy="27" r="4"></circle>
-        <text x="28" y="108">Kilimanjaro</text>
-        <text x="218" y="20">Tarangire</text>
-        <text x="405" y="108">Ngorongoro</text>
-        <text x="660" y="48">Serengeti</text>
-        <text x="918" y="16">Zanzibar</text>
+<div class="eh-overlay mn" id="ehOverlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="eh-close" id="ehClose" aria-label="Close menu"><span>Close</span><span class="x"></span></button>
+  <div class="mn-main">
+    <nav class="mn-first" aria-label="Main">
+      <a href="tanzania.html">Where to go</a>
+      <a href="kilimanjaro.html">Climb Kilimanjaro</a>
+      <a href="journeys.html">Journeys</a>
+      <a href="together.html">Travel together</a>
+      <a href="compose.html">Compose a journey</a>
+      <a href="family.html">The family</a>
+      <p class="mn-act"><a class="mn-begin" href="begin.html">Begin a journey</a><a class="mn-wa" href="begin.html" data-talk>Write to us</a></p>
+    </nav>
+    <nav class="mn-places" aria-label="Places">
+      <h2>North</h2>
+      <ul>
+        <li><a href="kilimanjaro.html" data-place="kilimanjaro">Kilimanjaro</a></li>
+        <li><a href="arusha.html" data-place="arusha">Arusha</a></li>
+        <li><a href="tarangire.html" data-place="tarangire">Tarangire</a></li>
+        <li><a href="manyara.html" data-place="manyara">Lake Manyara</a></li>
+        <li><a href="ngorongoro.html" data-place="ngorongoro">Ngorongoro</a></li>
+        <li><a href="great-rift.html" data-place="great-rift">The Great Rift</a></li>
+        <li><a href="serengeti.html" data-place="serengeti">Serengeti</a></li>
+      </ul>
+      <h2>South and west</h2>
+      <ul>
+        <li><a href="ruaha.html" data-place="ruaha">Ruaha</a></li>
+        <li><a href="nyerere.html" data-place="nyerere">Nyerere</a></li>
+        <li><a href="mahale.html" data-place="mahale">Mahale</a></li>
+      </ul>
+      <h2>Coast</h2>
+      <ul>
+        <li><a href="zanzibar.html" data-place="zanzibar">Zanzibar</a></li>
+        <li><a href="stonetown.html" data-place="stonetown">Stone Town</a></li>
+      </ul>
+    </nav>
+    <div class="mn-map" aria-hidden="true">
+      <svg viewBox="0 0 1000 968" focusable="false">
+        <defs><clipPath id="mnTz"><path id="mnBorder" d="M325.4,753.1L313.5,747.0L310.6,746.9L309.7,744.2L307.2,742.4L290.2,739.9L285.1,732.0L282.0,729.8L265.3,729.0L256.8,722.8L253.3,723.3L247.7,721.2L243.3,723.6L239.5,722.7L237.6,719.2L237.6,714.8L239.5,711.2L226.2,707.7L219.6,710.2L216.2,709.6L205.8,700.4L204.5,691.2L196.3,685.7L190.0,684.2L188.5,680.9L180.3,684.2L175.5,680.3L173.3,680.3L168.0,683.4L164.2,683.4L153.8,677.6L147.8,671.4L142.5,663.4L138.1,654.6L133.7,638.4L127.4,622.8L108.5,593.7L102.2,568.6L95.9,554.3L77.9,531.6L71.0,525.8L58.7,519.5L44.2,507.6L37.9,492.5L29.4,480.7L24.1,453.4L26.0,447.8L35.1,433.9L36.0,427.3L34.5,419.8L26.0,399.6L22.5,385.5L15.6,372.9L10.9,358.2L10.5,350.7L17.5,328.9L17.8,316.8L38.3,316.5L46.8,318.0L51.2,310.2L52.4,309.3L56.5,309.9L70.4,301.1L74.5,293.1L83.0,284.9L89.3,269.3L94.0,264.5L97.1,258.7L99.3,257.3L103.4,258.6L102.5,251.2L106.9,243.9L107.8,237.8L111.0,234.4L114.5,234.2L114.5,233.2L117.6,232.3L125.8,226.1L126.1,223.8L122.6,222.0L126.1,218.5L132.4,215.8L133.0,213.9L135.6,215.1L140.0,213.4L142.8,204.4L142.8,202.1L140.9,200.1L141.5,198.0L138.1,193.4L142.2,187.3L134.0,188.6L129.9,186.5L125.8,187.0L125.2,184.6L117.0,180.3L112.6,184.3L111.3,180.7L106.3,176.1L109.1,170.0L109.4,166.5L115.7,158.3L108.8,161.1L106.0,160.2L106.3,158.0L110.0,153.8L114.5,142.0L118.6,136.5L120.1,135.4L125.8,136.2L128.9,132.1L136.5,134.7L143.1,131.5L144.4,128.1L143.7,122.2L147.5,108.5L144.7,103.3L141.5,102.9L142.2,95.4L139.6,95.0L142.2,92.6L141.5,91.0L143.1,86.8L142.2,82.4L143.1,80.0L142.2,77.9L142.8,65.4L140.6,66.3L139.3,65.3L137.1,59.3L134.0,55.2L134.6,48.9L125.2,45.5L118.6,41.2L118.6,37.2L114.8,28.1L110.7,26.3L111.3,23.5L109.7,20.8L111.9,18.5L114.8,19.7L121.7,18.8L125.8,19.7L130.2,15.3L138.1,11.9L142.5,13.4L419.9,13.4L419.9,15.8L421.2,16.5L424.3,16.7L738.6,193.2L740.2,195.4L743.6,216.8L741.1,217.7L740.8,220.6L737.0,221.7L732.9,226.5L732.9,228.4L735.4,230.1L734.8,234.4L740.8,234.2L744.3,235.6L749.6,246.9L875.9,337.8L876.2,343.1L872.1,345.8L876.2,347.2L875.9,352.5L871.5,359.8L871.5,351.9L868.6,358.0L866.8,357.9L868.3,360.2L868.6,366.9L865.8,367.2L864.6,369.4L864.6,370.6L868.6,369.4L869.6,373.6L865.5,377.9L860.8,386.2L862.4,386.2L863.6,384.5L864.2,385.5L859.5,398.6L855.7,402.0L857.0,404.8L856.1,409.6L850.4,419.4L847.6,421.3L848.8,421.8L848.2,427.7L842.5,436.9L841.6,446.6L839.7,449.7L837.8,458.0L841.3,465.1L844.7,467.7L845.3,471.5L843.5,476.7L844.4,483.9L848.8,488.8L849.8,491.6L854.2,494.9L860.5,495.8L856.4,492.9L860.8,494.6L875.9,509.7L878.7,517.6L880.3,518.6L881.9,517.2L881.9,526.2L883.4,528.0L882.8,524.9L888.2,527.1L897.9,528.7L905.8,541.2L904.5,543.2L905.2,551.6L903.9,551.5L900.8,556.8L898.9,554.4L895.1,557.1L893.5,562.3L889.4,565.1L889.4,568.3L886.0,568.4L888.2,573.8L886.3,578.5L883.8,580.6L881.2,593.7L883.1,601.9L882.2,604.4L883.8,607.5L879.4,613.6L883.8,610.9L886.0,605.1L888.5,608.7L886.9,610.0L892.0,609.9L896.0,614.5L894.2,620.6L895.4,628.6L897.3,627.4L897.0,630.1L888.8,647.5L886.9,647.5L887.5,653.4L886.6,652.8L886.0,655.2L882.8,652.8L883.8,655.2L881.9,656.4L884.1,663.4L883.4,671.2L883.8,673.6L888.5,680.9L888.2,692.0L895.7,695.6L896.7,700.1L899.8,702.0L902.7,707.7L905.8,710.3L902.7,710.5L896.7,704.8L892.9,705.7L891.3,708.2L897.9,708.2L896.4,710.6L900.1,711.8L899.5,716.7L900.8,717.6L900.1,721.0L901.4,721.6L900.8,728.2L907.1,725.3L913.7,733.8L914.0,736.5L912.4,739.9L914.0,742.1L913.4,749.7L911.2,752.1L907.1,752.8L906.8,756.5L910.5,755.9L911.2,754.6L914.0,756.4L914.0,758.9L916.8,761.7L918.4,768.1L920.6,770.4L920.0,773.2L922.2,775.9L922.5,779.4L918.1,782.7L923.1,783.1L927.9,792.2L925.6,794.9L923.1,794.6L926.3,798.4L919.7,801.0L920.6,805.9L917.8,809.0L920.0,808.5L924.1,803.6L929.4,804.4L937.3,808.2L942.7,816.9L943.3,824.6L944.9,822.2L943.6,816.7L946.4,816.9L956.2,820.0L955.6,824.7L956.5,827.0L954.9,827.9L955.2,829.1L958.7,829.9L960.0,827.7L965.0,831.3L965.6,828.9L968.2,828.9L962.2,826.5L965.0,822.8L971.6,829.6L975.1,836.8L981.7,836.5L982.0,834.7L979.2,832.6L982.0,831.6L983.9,835.6L980.8,839.8L983.0,839.8L981.7,843.6L983.0,847.0L975.7,854.6L966.6,858.9L958.7,867.2L945.5,876.6L934.8,881.2L926.0,887.3L900.8,892.4L882.2,906.8L878.1,908.6L868.3,905.4L862.7,907.4L848.2,908.0L836.2,916.4L832.4,915.8L827.1,917.5L812.9,929.7L800.3,924.7L792.1,917.6L788.0,917.0L784.3,918.2L779.8,915.1L764.4,918.2L758.1,922.1L753.4,935.6L754.3,939.0L752.8,941.1L738.9,949.1L732.3,949.9L726.3,952.4L723.5,956.5L719.7,956.8L712.1,953.1L705.8,954.6L694.8,952.5L688.5,948.5L685.1,942.9L682.2,944.7L674.0,945.4L666.5,943.6L658.3,953.1L653.3,956.0L644.1,957.6L639.7,956.1L638.1,953.1L627.7,953.1L620.5,955.5L615.8,954.3L612.3,954.9L610.4,952.7L609.5,944.1L596.9,937.7L592.2,937.4L592.2,933.8L589.6,931.4L579.6,929.7L574.2,935.0L568.2,936.8L568.9,938.7L564.8,944.1L557.8,946.4L554.1,945.6L553.7,947.2L550.6,944.4L545.9,945.3L544.3,943.9L504.3,943.6L504.0,937.1L497.4,926.2L489.8,922.4L486.4,923.0L484.5,919.3L486.0,917.6L483.5,915.5L482.3,911.1L479.4,909.4L473.4,902.2L472.2,892.4L476.6,884.6L477.2,872.9L478.8,870.2L476.6,867.5L477.5,863.8L474.4,856.5L472.5,856.1L470.6,852.7L471.9,847.6L469.4,841.2L471.2,830.7L465.9,813.6L466.8,809.0L462.1,800.5L448.9,784.9L447.6,780.5L445.1,779.6L426.8,762.0L420.9,759.2L415.2,765.6L416.8,769.5L415.8,775.3L412.0,780.3L407.9,776.2L396.6,768.6L389.4,771.0L381.2,769.5L374.6,772.1L370.8,771.8L367.6,770.4L363.5,764.0L357.2,760.0L354.1,761.3L350.0,760.7L347.5,762.2L341.5,760.1L330.2,750.7ZM935.7,597.2L937.0,598.7L935.4,607.5L929.1,621.6L925.6,620.9L923.1,621.8L920.6,626.8L915.6,628.6L912.4,628.0L908.6,624.4L911.5,623.8L912.4,621.8L917.8,617.8L919.7,612.6L928.5,610.6L925.0,609.4L931.0,606.2ZM904.9,481.5L907.4,486.4L907.1,490.3L904.9,492.9L901.7,494.0L898.6,492.9L896.0,490.3L893.5,479.7L891.6,480.3L892.9,485.7L890.1,485.2L890.1,482.1L885.0,475.4L883.4,474.2L882.2,475.0L882.8,476.7L881.9,476.0L881.2,477.3L881.9,480.6L874.6,472.6L872.7,467.1L875.9,463.2L873.4,452.7L874.0,444.8L874.6,444.0L875.6,446.0L881.9,439.3L883.1,430.1L884.7,428.4L888.5,435.9L888.2,444.0L889.7,450.6L892.6,457.4L895.1,459.2L894.2,464.0L895.4,467.1L893.5,470.0L895.7,470.0L897.3,471.8L897.9,469.8L901.1,470.5L900.8,464.1L903.3,468.6ZM913.4,401.7L914.0,395.0L918.4,395.3L915.3,390.4L920.0,390.7L920.6,389.8L917.8,388.0L922.5,387.4L924.1,388.3L925.6,386.2L921.6,386.4L917.8,383.9L915.6,384.0L914.0,381.9L922.5,383.3L922.2,379.4L920.0,380.1L920.3,377.2L917.8,377.3L918.4,372.1L920.3,372.6L920.6,371.5L916.5,369.2L918.4,366.3L917.1,366.9L916.8,364.1L919.7,364.5L920.0,363.2L916.5,360.4L917.1,355.5L919.7,359.2L921.6,357.3L927.9,361.7L929.1,364.7L929.4,361.4L930.4,360.4L931.0,362.2L931.6,360.7L931.9,356.2L933.2,357.0L934.1,364.1L930.4,367.5L930.4,376.9L931.3,376.9L931.3,374.8L932.6,375.2L931.9,387.4L926.9,401.0L926.0,401.2L925.6,398.9L924.1,403.2L920.9,405.1L921.9,403.2L919.0,404.2L918.4,403.2L914.0,402.9ZM922.2,628.7L926.9,628.6L927.2,629.8L920.3,637.4L918.7,637.2L918.7,633.5ZM877.2,432.9L878.1,440.5L875.9,440.8L875.9,433.6ZM907.7,399.9L911.5,404.1L914.3,404.8L914.9,407.0L911.2,406.0L907.1,401.0Z"/></clipPath></defs>
+        <g clip-path="url(#mnTz)">
+          <rect width="1000" height="968" fill="#1c3325"/>
+          <image class="mn-img on" data-img="default" data-href="assets/images/w/hero-serengeti-1100-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="kilimanjaro" data-href="assets/images/w/kilimanjaro-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="arusha" data-href="assets/images/w/arusha-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="tarangire" data-href="assets/images/w/tarangire-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="manyara" data-href="assets/images/w/manyara-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="ngorongoro" data-href="assets/images/w/ngorongoro-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="great-rift" data-href="assets/images/w/great-rift-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="serengeti" data-href="assets/images/w/serengeti-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="ruaha" data-href="assets/images/w/ruaha-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="nyerere" data-href="assets/images/w/nyerere-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="mahale" data-href="assets/images/w/mahale-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="zanzibar" data-href="assets/images/w/a-zanzibar-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="stonetown" data-href="assets/images/w/stonetown-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+        <use href="#mnBorder" class="mn-edge"/>
+        <g class="mn-pin" data-place="kilimanjaro" data-name="Kilimanjaro" data-line="Africa’s highest mountain, and the coffee country below it." transform="translate(713 195)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="arusha" data-name="Arusha" data-line="A working city under Mount Meru, where the northern road begins." transform="translate(655 223)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="tarangire" data-name="Tarangire" data-line="Elephants, baobabs and a river that holds the dry season together." transform="translate(595 273)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="manyara" data-name="Lake Manyara" data-line="Forest, lake and flamingos beneath the Rift wall." transform="translate(580 242)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="ngorongoro" data-name="Ngorongoro" data-line="Wildlife all year on the floor of a collapsed volcano." transform="translate(558 207)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="great-rift" data-name="The Great Rift" data-line="Lake Natron, Ol Doinyo Lengai and the volcanic north." transform="translate(595 138)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="serengeti" data-name="Serengeti" data-line="Open plains that change with the rain and the herds." transform="translate(492 130)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="ruaha" data-name="Ruaha" data-line="Big, dry, far from the crowds." transform="translate(499 603)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="nyerere" data-name="Nyerere" data-line="Boats, hippos and elephants on the Rufiji." transform="translate(787 607)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="mahale" data-name="Mahale" data-line="Chimpanzee forest on the shore of Lake Tanganyika." transform="translate(57 471)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="zanzibar" data-name="Zanzibar" data-line="Reef, warm water and slow days at the end of the road." transform="translate(886 449)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="stonetown" data-name="Stone Town" data-line="Carved doors, narrow streets and the history of a trading port." transform="translate(874 468)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
       </svg>
+      <p class="mn-cap"><b id="mnName">Tanzania</b><span id="mnLine">Choose a place to see it.</span></p>
     </div>
-    <div class="ev-route-director" id="evRouteDirector" aria-hidden="true"></div>
-  </section>
-
-  <section class="ev-scene split s4"
-    data-scene-role="intelligence"
-    data-chapter="Act V · The country changes"
-    data-kicker="Season · distance · pace"
-    data-title="The same Tanzania does not exist <em>every month.</em>"
-    data-note="Rain, wildlife movement, altitude, road time and ocean conditions change what belongs together. Good planning is often deciding what not to force into the route."
-    data-link="parks.html"
-    data-link-label="Compare landscapes"
-    data-meta="Route intelligence">
-    <div class="ev-media" aria-hidden="true"></div>
-  </section>
-
-  <section class="ev-scene frame"
-    data-scene-role="coast-transition"
-    data-chapter="Act VI · Coast"
-    data-kicker="Stone Town · then the Indian Ocean"
-    data-title="The journey can change <em>tempo.</em>"
-    data-note="City, history and coast should feel like a new chapter, not an automatic beach extension after safari."
-    data-route="Stone Town → coast"
-    data-link="zanzibar.html"
-    data-link-label="Explore Zanzibar"
-    data-meta="Coast transition">
-    <div class="ev-media" style="background-image:url('assets/images/stonetown.jpg');background-position:center 50%" aria-hidden="true"></div>
-    <div class="ev-frame-label">Documentary frame · lower-resolution source used intentionally</div>
-  </section>
-
-  <section class="ev-scene full s5"
-    data-scene-role="coast-exhale"
-    data-chapter="Act VII · Exhale"
-    data-kicker="Indian Ocean · final rhythm"
-    data-title="Then the journey <em>exhales.</em>"
-    data-note="The coast earns its place when it changes the ending of the trip."
-    data-meta="Zanzibar">
-    <div class="ev-media" aria-hidden="true"></div>
-  </section>
-
-  <section class="ev-scene quiet"
-    data-scene-role="close"
-    data-chapter="Close · Begin"
-    data-kicker="Enkiama · one group at a time"
-    data-title="Tell us when you are <em>coming.</em>"
-    data-note="Dates, people and what is drawing you to Tanzania are enough to begin. The route comes after."
-    data-link="begin.html"
-    data-link-label="Begin a conversation"
-    data-meta="Enkiama"></section>
-
-  <header class="ev-top">
-    <a class="ev-logo" href="index.html" aria-label="Back to Enkiama"><img src="assets/logo-header.png" alt="Enkiama Tanzania"></a>
-    <div class="ev-top-right">
-      <button class="ev-live-open" id="evLiveOpen" type="button">Enkiama Live</button>
-      <span class="ev-mode" id="evMode">Journey view</span>
-      <a class="ev-exit" id="evExit" href="index.html">Exit</a>
-    </div>
-  </header>
-
-  <div class="ev-chapter" id="evChapter">Act I · Tanzania</div>
-  <div class="ev-number" id="evNumber" aria-hidden="true">01</div>
-
-  <section class="ev-copy" aria-live="polite">
-    <p class="ev-kicker" id="evKicker">Enkiama · Tanzania</p>
-    <h1 class="ev-title" id="evTitle">You are not choosing <em>a safari.</em></h1>
-    <p class="ev-note" id="evNote">You are deciding how to cross Tanzania.</p>
-    <p class="ev-route" id="evRoute"></p>
-    <div class="ev-evidence" id="evEvidence"></div>
-    <a class="ev-link" id="evLink"></a>
-    <button class="ev-field-open" id="evFieldOpen" type="button">Open field guide →</button>
-  </section>
-
-  <div class="ev-controls" aria-label="View controls">
-    <button class="ev-btn" id="evPrev" aria-label="Previous scene">←</button>
-    <button class="ev-btn" id="evPause" aria-label="Play view">▶</button>
-    <button class="ev-btn" id="evNext" aria-label="Next scene">→</button>
   </div>
+  <nav class="mn-rest" aria-label="More">
+    <a href="album.html">The album</a><a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="care.html">Who looks after you</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a>
+  </nav>
+</div>
+<script src="assets/js/header.js"></script>
 
-  <div class="ev-rail">
-    <div class="ev-progress"><span id="evProgress" class="run"></span></div>
-    <div class="ev-meta"><span class="ev-index" id="evIndex">01 / 08</span><span id="evMeta">Opening</span></div>
-  </div>
-  <div class="ev-panel-scrim" id="evPanelScrim" aria-hidden="true"></div>
-  <aside class="ev-live-panel" id="evLivePanel" aria-label="Enkiama Live index" aria-hidden="true"></aside>
-  <aside class="ev-field" id="evFieldGuide" aria-label="Field guide" aria-hidden="true"></aside>
+<script src="assets/js/menu.js" defer></script>
+<!-- ENKIAMA_HEADER_END -->
+<main id="main" class="hs ev8" tabindex="-1">
+<section class="sc8"><img src="assets/images/album/kili-stars.webp" srcset="assets/images/album/kili-stars-s.webp 700w, assets/images/album/kili-stars.webp 1700w" sizes="100vw" width="1700" height="1129" alt="" style="object-position:50% 60%" decoding="async" fetchpriority=high><div><h1>Tanzania in eight scenes.</h1><h2>Kilimanjaro, before anyone is awake.</h2><p>One lamp, and more stars than you remember.</p><a href="kilimanjaro.html">The mountain</a></div></section>
+<section class="sc8"><img src="assets/images/album/acacia-sunrise.webp" srcset="assets/images/album/acacia-sunrise-s.webp 700w, assets/images/album/acacia-sunrise.webp 1700w" sizes="100vw" width="1700" height="1275" alt="" style="object-position:50% 50%" decoding="async" loading=lazy><div><h2>The Serengeti, at first light.</h2><p>The coffee is hot. Nobody has asked you anything yet.</p><a href="serengeti.html">The Serengeti</a></div></section>
+<section class="sc8"><img src="assets/images/album/crater-red-road.webp" srcset="assets/images/album/crater-red-road-s.webp 700w, assets/images/album/crater-red-road.webp 1700w" sizes="100vw" width="1700" height="1116" alt="" style="object-position:50% 60%" decoding="async" loading=lazy><div><h2>Ngorongoro, on the way down.</h2><p>Six hundred metres down, and you are standing inside a volcano.</p><a href="ngorongoro.html">The crater</a></div></section>
+<section class="sc8"><img src="assets/images/album/baobab-elephants.webp" srcset="assets/images/album/baobab-elephants-s.webp 700w, assets/images/album/baobab-elephants.webp 1329w" sizes="100vw" width="1329" height="1700" alt="" style="object-position:50% 78%" decoding="async" loading=lazy><div><h2>Tarangire, late in the morning.</h2><p>The tree was here first. The elephants have not forgotten.</p><a href="tarangire.html">Tarangire</a></div></section>
+<section class="sc8"><img src="assets/images/album/kilombero-market.webp" srcset="assets/images/album/kilombero-market-s.webp 700w, assets/images/album/kilombero-market.webp 1700w" sizes="100vw" width="1700" height="1133" alt="" style="object-position:50% 60%" decoding="async" loading=lazy><div><h2>Arusha, at midday.</h2><p>Tonight’s dinner is being chosen, and argued about.</p><a href="arusha.html">Arusha</a></div></section>
+<section class="sc8"><img src="assets/images/album/lengai-lake.webp" srcset="assets/images/album/lengai-lake-s.webp 700w, assets/images/album/lengai-lake.webp 800w" sizes="100vw" width="800" height="530" alt="" style="object-position:50% 60%" decoding="async" loading=lazy><div><h2>Lake Natron, in the heat.</h2><p>The water would burn your feet. The flamingos find it quiet.</p><a href="great-rift.html">The Rift Valley</a></div></section>
+<section class="sc8"><img src="assets/images/album/mahale-shore.webp" srcset="assets/images/album/mahale-shore-s.webp 700w, assets/images/album/mahale-shore.webp 848w" sizes="100vw" width="848" height="636" alt="" style="object-position:50% 60%" decoding="async" loading=lazy><div><h2>Mahale, in the afternoon.</h2><p>No road comes here. You arrive by boat, and then you walk.</p><a href="mahale.html">Mahale</a></div></section>
+<section class="sc8"><img src="assets/images/album/zanzibar-gold.webp" srcset="assets/images/album/zanzibar-gold-s.webp 700w, assets/images/album/zanzibar-gold.webp 1133w" sizes="100vw" width="1133" height="1700" alt="" style="object-position:50% 60%" decoding="async" loading=lazy><div><h2>Zanzibar, when the day is over.</h2><p>The boats stay where they are, and so do you.</p><a href="zanzibar.html">The coast</a></div></section>
+<section class="hs-sand ev8-end"><div class="hs-ask"><h2>Which one did you stop at?</h2><a class="hs-btn" href="begin.html" data-talk data-talk-topic="The scene that stopped me was">Tell Enkiama</a></div></section>
 </main>
-
-<script src="assets/js/enkiama-live.js"></script>
-<script src="assets/js/journey-draft.js"></script>
-<script>
-(function(){
-  var scenes=[];
-  function refreshScenes(){scenes=[].slice.call(document.querySelectorAll('.ev-scene')).filter(function(scene){return !scene.hidden;});}
-  var kicker=document.getElementById('evKicker');
-  var title=document.getElementById('evTitle');
-  var note=document.getElementById('evNote');
-  var route=document.getElementById('evRoute');
-  var evidence=document.getElementById('evEvidence');
-  var chapter=document.getElementById('evChapter');
-  var number=document.getElementById('evNumber');
-  var link=document.getElementById('evLink');
-  var index=document.getElementById('evIndex');
-  var meta=document.getElementById('evMeta');
-  var progress=document.getElementById('evProgress');
-  var pause=document.getElementById('evPause');
-  var fieldOpen=document.getElementById('evFieldOpen');
-  var evMode=document.getElementById('evMode');
-  var evExit=document.getElementById('evExit');
-  var returnHref='index.html';
-  var interval=10000;
-  var composeState=null;
-  var fromCompose=new URLSearchParams(location.search).get('from')==='compose';
-  if(fromCompose){
-    if(window.EnkiamaJourneyDraft)composeState=window.EnkiamaJourneyDraft.read();
-    else try{composeState=JSON.parse(sessionStorage.getItem('enkiama.composition')||'null');}catch(e){composeState=null;}
-  }
-  if(composeState&&Array.isArray(composeState.route)&&composeState.route.length){
-    document.querySelector('.ev')?.classList.add('composed-mode');
-    var firstScene=document.querySelector('.ev-scene');
-    var closeScene=document.querySelector('.ev-scene:last-of-type');
-    var pull=(composeState.preferences&&composeState.preferences.pull)||'all';
-    var composedTitles={
-      stillness:'A first route with more <em>space.</em>',
-      spectacle:'A first route led by <em>wildlife.</em>',
-      people:'A first route that begins with <em>people.</em>',
-      all:'A broader first <em>arc.</em>'
-    };
-    firstScene.dataset.chapter='Your composition · First shape';
-    firstScene.dataset.kicker='Composed from your choices';
-    firstScene.dataset.title=composedTitles[pull]||composedTitles.all;
-    firstScene.dataset.note='This is the direction you just shaped — not a fixed itinerary. Move through the view, then return to refine the route or continue the conversation.';
-    firstScene.dataset.route=composeState.route.join(' → ');
-    if(composeState.labels){
-      firstScene.dataset.evidence=[
-        (composeState.labels.time||'Open')+'|time',
-        (composeState.labels.pace||'Open')+'|pace',
-        (composeState.labels.who||'Open')+'|travelling'
-      ].join(';');
-    }
-    firstScene.dataset.meta='Your first composition';
-
-    var preferences=composeState.preferences||{};
-    var coastChoice=preferences.coast||'maybe';
-    var routeScene=document.querySelector('.ev-scene[data-scene-role="route"]');
-    var routeDirector=document.getElementById('evRouteDirector');
-    if(routeScene){
-      routeScene.dataset.chapter='Your route · First movement';
-      routeScene.dataset.kicker='Composed from your route';
-      routeScene.dataset.title='A sequence shaped around <em>your choices.</em>';
-      routeScene.dataset.note='The order is provisional, but the geography now reflects the direction you composed rather than a generic Tanzania circuit.';
-      routeScene.dataset.route=composeState.route.join(' → ');
-      routeScene.dataset.meta='Your route';
-      routeScene.dataset.orchestrated='true';
-    }
-    if(routeDirector){
-      routeDirector.innerHTML=composeState.route.map(function(stop,idx){
-        var clean=String(stop).replace(/\s*\(option\)\s*/i,'');
-        return '<div class="ev-route-stop" style="--route-i:'+idx+'"><span>'+clean+'</span></div>';
-      }).join('');
-    }
-
-    var roleMap={};
-    document.querySelectorAll('.ev-scene[data-scene-role]').forEach(function(scene){roleMap[scene.dataset.sceneRole]=scene;});
-    var orders={
-      people:['opening','human','place','route','intelligence'],
-      spectacle:['opening','route','intelligence','place','human'],
-      stillness:['opening','place','intelligence','route','human'],
-      all:['opening','place','human','route','intelligence']
-    };
-    var order=(orders[pull]||orders.all).slice();
-
-    /* Short journeys stay concentrated. Keep the traveller's stated priority,
-       but remove one secondary editorial chapter rather than rushing every scene. */
-    if(preferences.time==='short'){
-      if(pull==='people') order=order.filter(function(role){return role!=='intelligence';});
-      else order=order.filter(function(role){return role!=='human';});
-    }
-
-    if(coastChoice==='yes'){
-      order.push('coast-transition','coast-exhale');
-    }else if(coastChoice==='maybe'){
-      order.push('coast-transition');
-    }
-    order.push('close');
-
-    Object.keys(roleMap).forEach(function(role){
-      roleMap[role].hidden=order.indexOf(role)===-1;
-    });
-    var sceneHost=document.querySelector('.ev');
-    order.forEach(function(role){
-      if(roleMap[role]) sceneHost.insertBefore(roleMap[role], document.querySelector('.ev-top'));
-    });
-
-    if(preferences.pace==='slow') interval=12500;
-    else if(preferences.pace==='full') interval=8200;
-    else interval=10000;
-
-    if(closeScene&&composeState.message){
-      closeScene.dataset.link='begin.html?draft=1';
-      closeScene.dataset.linkLabel='Continue this conversation';
-    }
-    returnHref='compose.html#cmpResult';
-    if(evMode)evMode.textContent='Your journey view';
-    if(evExit){evExit.href=returnHref;evExit.textContent='Back to composition';}
-  }
-  var current=0,timer=null,paused=true,drawerPaused=false;
-  var viewer=document.querySelector('.ev');
-  var chromeTimer=null,wheelResetTimer=null,wheelAccumulator=0,lastWheelNav=0,touchStart=null;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function revealChrome(){
-    if(!viewer)return;
-    viewer.classList.remove('chrome-idle');
-    clearTimeout(chromeTimer);
-    if(!drawerPaused) chromeTimer=setTimeout(function(){viewer.classList.add('chrome-idle');},2800);
-  }
-
-  function navigateByIntent(direction){
-    show(current+(direction>0?1:-1));
-    schedule();
-    revealChrome();
-  }
-
-  function restartProgress(){
-    progress.classList.remove('run');
-    progress.style.setProperty('--ev-scene-duration',(sceneDelay()/1000)+'s');
-    void progress.offsetWidth;
-    if(!paused&&!drawerPaused&&!reduce) progress.classList.add('run');
-  }
-
-  function setEvidence(raw){
-    evidence.innerHTML='';
-    evidence.classList.remove('visible');
-    if(!raw) return;
-    raw.split(';').forEach(function(item){
-      var p=item.split('|');
-      if(p.length<2) return;
-      var el=document.createElement('span');
-      el.className='ev-chip';
-      el.innerHTML='<b>'+p[0]+'</b>'+p[1];
-      evidence.appendChild(el);
-    });
-    if(evidence.children.length) evidence.classList.add('visible');
-  }
-
-  function show(i){
-    refreshScenes();
-    if(!scenes.length) return;
-    current=(i+scenes.length)%scenes.length;
-    var copy=document.querySelector('.ev-copy');
-    if(copy)copy.classList.add('is-changing','is-entering');
-    var routeDirector=document.getElementById('evRouteDirector');
-    if(routeDirector)routeDirector.classList.remove('route-drawing');
-    scenes.forEach(function(scene,n){scene.classList.toggle('active',n===current);});
-    var s=scenes[current];
-    kicker.textContent=s.dataset.kicker||'';
-    title.innerHTML=s.dataset.title||'';
-    note.textContent=s.dataset.note||'';
-    chapter.textContent=s.dataset.chapter||'';
-    number.textContent=String(current+1).padStart(2,'0');
-    index.textContent=String(current+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
-    meta.textContent=s.dataset.meta||'Enkiama';
-    if(fieldOpen){
-      if(s.dataset.fieldGuide){
-        fieldOpen.classList.add('visible');
-        fieldOpen.setAttribute('data-field-guide',s.dataset.fieldGuide);
-      }else{
-        fieldOpen.classList.remove('visible');
-        fieldOpen.removeAttribute('data-field-guide');
-      }
-    }
-
-    if(s.dataset.route){
-      route.textContent=s.dataset.route;
-      route.classList.add('visible');
-    }else{
-      route.textContent='';
-      route.classList.remove('visible');
-    }
-
-    setEvidence(s.dataset.evidence||'');
-
-    if(s.dataset.link){
-      link.href=s.dataset.link;
-      link.textContent=(s.dataset.linkLabel||'Open')+' →';
-      link.classList.add('visible');
-    }else{
-      link.removeAttribute('href');
-      link.textContent='';
-      link.classList.remove('visible');
-    }
-    restartProgress();
-    if(copy){
-      window.setTimeout(function(){copy.classList.remove('is-changing');},70);
-      window.setTimeout(function(){copy.classList.remove('is-entering');},105);
-    }
-    if(routeDirector&&s.dataset.sceneRole==='route'&&!reduce){
-      window.setTimeout(function(){routeDirector.classList.add('route-drawing');},180);
-    }else if(routeDirector&&s.dataset.sceneRole==='route'){
-      routeDirector.classList.add('route-drawing');
-    }
-  }
-
-  function sceneDelay(){
-    var active=scenes[current];
-    var role=active&&active.dataset.sceneRole;
-    if(role==='coast-exhale') return Math.round(interval*1.28);
-    if(role==='opening'||role==='close') return Math.round(interval*1.12);
-    return interval;
-  }
-  function schedule(){
-    clearTimeout(timer);
-    if(!paused&&!drawerPaused&&!reduce) timer=setTimeout(function(){show(current+1);schedule();},sceneDelay());
-  }
-
-  document.getElementById('evPrev').addEventListener('click',function(){navigateByIntent(-1);});
-  document.getElementById('evNext').addEventListener('click',function(){navigateByIntent(1);});
-  pause.addEventListener('click',function(){
-    paused=!paused;
-    pause.textContent=paused?'▶':'Ⅱ';
-    pause.setAttribute('aria-label',paused?'Play view':'Pause view');
-    if(paused){clearTimeout(timer);progress.classList.remove('run');}
-    else{restartProgress();schedule();}
-  });
-
-  document.addEventListener('keydown',function(e){
-    revealChrome();
-    if(drawerPaused)return;
-    var interactive=e.target&&e.target.closest&&e.target.closest('a,button,input,textarea,select');
-    if(e.key==='ArrowRight')navigateByIntent(1);
-    if(e.key==='ArrowLeft')navigateByIntent(-1);
-    if(e.key===' '&&!interactive){e.preventDefault();pause.click();}
-    if(e.key==='Escape') location.href=returnHref;
-  });
-
-  if(viewer){
-    viewer.addEventListener('pointermove',revealChrome,{passive:true});
-    viewer.addEventListener('pointerdown',revealChrome,{passive:true});
-    viewer.addEventListener('touchstart',function(e){
-      revealChrome();
-      if(drawerPaused||!e.touches||!e.touches[0]||e.target.closest('.ev-live-panel,.ev-field,.ev-route-director'))return;
-      touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};
-    },{passive:true});
-    viewer.addEventListener('touchend',function(e){
-      if(!touchStart||drawerPaused||!e.changedTouches||!e.changedTouches[0]){touchStart=null;return;}
-      var dx=e.changedTouches[0].clientX-touchStart.x;
-      var dy=e.changedTouches[0].clientY-touchStart.y;
-      var elapsed=Date.now()-touchStart.t;
-      touchStart=null;
-      if(elapsed>850||Math.abs(dx)<56||Math.abs(dx)<Math.abs(dy)*1.08)return;
-      navigateByIntent(dx<0?1:-1);
-    },{passive:true});
-    viewer.addEventListener('wheel',function(e){
-      revealChrome();
-      if(drawerPaused||e.ctrlKey||e.target.closest('.ev-live-panel,.ev-field,.ev-route-director'))return;
-      var delta=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
-      if(!delta)return;
-      wheelAccumulator+=delta;
-      clearTimeout(wheelResetTimer);
-      wheelResetTimer=setTimeout(function(){wheelAccumulator=0;},170);
-      var now=Date.now();
-      if(now-lastWheelNav<780||Math.abs(wheelAccumulator)<90)return;
-      if(e.cancelable)e.preventDefault();
-      lastWheelNav=now;
-      var direction=wheelAccumulator>0?1:-1;
-      wheelAccumulator=0;
-      navigateByIntent(direction);
-    },{passive:false});
-  }
-
-  revealChrome();
-  refreshScenes();
-  show(0);
-  schedule();
-
-  document.addEventListener('enkiama-live-drawer',function(e){
-    drawerPaused=!!(e.detail&&e.detail.open);
-    revealChrome();
-    if(drawerPaused){
-      clearTimeout(timer);
-      progress.classList.remove('run');
-    }else{
-      restartProgress();
-      schedule();
-    }
-  });
-
-  document.addEventListener('enkiama-live-ready',function(){
-    refreshScenes();
-    current=0;
-    show(0);
-    schedule();
-  });
-})();
-</script>
+<footer class="ef">
+  <div class="ef-top">
+    <a class="ef-logo" href="index.html" aria-label="Enkiama, home"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" width="160" height="46" loading="lazy"></a>
+    <a class="ef-write" href="begin.html" data-talk>Write to us</a>
+  </div>
+  <nav class="ef-down" aria-label="Places, from the mountain to the sea">
+    <svg viewBox="0 0 1200 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60.0C30,48.0 38,18.0 50,14.0C92,14 108,60 150,60C192,60 208,73.5 250,73.5C292,73.5 308,75.3 350,75.3C392,75.3 408,81.3 450,81.3C492,81.3 508,83.4 550,83.4C592,83.4 608,84.2 650,84.2C692,84.2 708,88.4 750,88.4C792,88.4 808,92.5 850,92.5C892,92.5 908,109.7 950,109.7C992,109.7 1008,116.7 1050,116.7C1092,116.7 1108,118 1150,118L1200,118.0"/></svg>
+    <ul>
+      <li style="--n:0.111"><a href="kilimanjaro.html">Kilimanjaro</a><span>5,895 m</span></li>
+      <li style="--n:0.476"><a href="ngorongoro.html">Ngorongoro</a><span>2,300 m</span></li>
+      <li style="--n:0.583"><a href="serengeti.html">Serengeti</a><span>1,500 m</span></li>
+      <li style="--n:0.598"><a href="arusha.html">Arusha</a><span>1,400 m</span></li>
+      <li style="--n:0.645"><a href="tarangire.html">Tarangire</a><span>1,100 m</span></li>
+      <li style="--n:0.662"><a href="ruaha.html">Ruaha</a><span>1,000 m</span></li>
+      <li style="--n:0.668"><a href="manyara.html">Lake Manyara</a><span>960 m</span></li>
+      <li style="--n:0.702"><a href="mahale.html">Mahale</a><span>775 m</span></li>
+      <li style="--n:0.734"><a href="great-rift.html">The Great Rift</a><span>610 m</span></li>
+      <li style="--n:0.871"><a href="nyerere.html">Nyerere</a><span>100 m</span></li>
+      <li style="--n:0.926"><a href="stonetown.html">Stone Town</a><span>0 m</span></li>
+      <li style="--n:0.937"><a href="zanzibar.html">Zanzibar</a><span>0 m</span></li>
+    </ul>
+  </nav>
+  <nav class="ef-cols" aria-label="All pages">
+    <div><h2>Decide</h2><ul><li><a href="tanzania.html">Where to go, by month</a></li><li><a href="journeys.html">Four ways to travel</a></li><li><a href="compose.html">Draw your own</a></li><li><a href="experience-view.html">Tanzania in eight scenes</a></li><li><a href="album.html">The album</a></li></ul></div>
+    <div><h2>Climb</h2><ul><li><a href="kilimanjaro-nights.html">Night by night</a></li><li><a href="kilimanjaro-ready.html">Getting ready</a></li><li><a href="kilimanjaro-park.html">Without the summit</a></li><li><a href="climb-together.html">Climb with others</a></li></ul></div>
+    <div><h2>Come together</h2><ul><li><a href="together.html">Four ways to share it</a></li><li><a href="summer.html">Summer with the founder</a></li><li><a href="your-group.html">Bring your own group</a></li><li><a href="companions.html">Journeys with a free place</a></li></ul></div>
+    <div><h2>Know us</h2><ul><li><a href="why.html">Why Enkiama</a></li><li><a href="family.html">The family</a></li><li><a href="how.html">How we work</a></li><li><a href="care.html">Who looks after you</a></li><li><a href="stories.html">Journeys that happened</a></li><li><a href="partners.html">Where you sleep</a></li><li><a href="foundation.html">The Mereu Foundation</a></li></ul></div>
+    <div><h2>Before you leave</h2><ul><li><a href="practical.html">Papers, health, packing</a></li><li><a href="faq.html">Questions</a></li><li><a href="terms.html">How booking works</a></li><li><a href="society-and-culture.html">People live here</a></li><li><a href="notes.html">Things we checked</a></li><li><a href="barua.html">When you are back</a></li></ul></div>
+  </nav>
+  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span><a href="privacy.html">Privacy</a><a href="photographs.html">Photographs</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a></span></p>
+</footer>
+<script src="assets/js/enkiama.js" defer></script>
 </body>
 </html>

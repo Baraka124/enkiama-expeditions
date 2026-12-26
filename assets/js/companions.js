@@ -15,9 +15,8 @@
       (j.languages||[]).length&&'They speak '+j.languages.join(' and ')].filter(Boolean);
   }
   function paint(open){
-    if(!open.length){
-      grid.innerHTML='<p>No journey has a free place today. Tell us you would like company, and we will write to you if one opens.</p>'; return;
-    }
+    var sec=document.getElementById('ojOpen');if(sec)sec.hidden=!open.length;
+    if(!open.length)return;
     grid.innerHTML='<ul class="hs-rows">'+open.map(function(j){
       return '<li id="journey-'+esc(j.slug||j.id)+'"><h3>'+esc(j.name)+'</h3><div><p>'+facts(j).map(esc).join('. ')+'.</p>'
         +[j.for_whom,j.description,(j.route||[]).join(', ')].filter(Boolean).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')

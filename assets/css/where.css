@@ -1,0 +1,37 @@
+/* Where should you go: the country lit by a month and a few wishes */
+.hs section.wg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;padding:0;background:#12211a;color:#fbf3e2}
+.wg-map{position:sticky;top:0;height:100svh;padding:6.4rem 1rem 1.5rem;background:#0d1914;overflow:hidden}
+.wg-side{padding:8rem clamp(1.35rem,4vw,4rem) 4rem}
+@layer enk-premium{.hs .wg h1{margin:0!important;font:400 clamp(44px,4.6vw,84px)/.96 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;color:#fbf3e2!important}.hs .wg h2{margin:0!important;font:400 23px/1.2 'Fraunces',serif!important;letter-spacing:-.01em!important}}
+.wg-lead{margin:1rem 0 0;font-size:clamp(18px,1.35vw,21px);line-height:1.45}
+.wg-month{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(251,243,226,.3)}
+.wg-month output{font:400 clamp(38px,3.6vw,62px)/1 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.03em;color:#e6cf9f}
+.wg-month p{min-height:3em;margin:.5rem 0 .3rem;font-size:18px;line-height:1.45}
+.wg-month input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.wg-month input::-webkit-slider-runnable-track{height:1px;background:#fbf3e2}.wg-month input::-moz-range-track{height:1px;background:#fbf3e2}
+.wg-month input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#e6cf9f;border:0;box-shadow:0 0 0 7px rgba(230,207,159,.24)}
+.wg-month input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#e6cf9f;box-shadow:0 0 0 7px rgba(230,207,159,.24)}
+.wg-month input:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+.wg-ends{display:flex;justify-content:space-between;font-size:16px;color:rgba(251,243,226,.78)}
+.wg-wish{margin:1.7rem 0 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:.5rem .55rem}.wg-wish legend{padding:0;margin-bottom:.7rem;font:400 23px/1.2 'Fraunces',serif}
+.wg-wish label{position:relative;cursor:pointer}.wg-wish input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wg-wish span{display:flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid rgba(251,243,226,.45);font-size:17px;transition:background .2s,color .2s}
+.wg-wish input:checked+span{background:#e6cf9f;border-color:#e6cf9f;color:#12211a}.wg-wish input:focus-visible+span{outline:2px solid #fbf3e2;outline-offset:3px}
+.wg-answer{margin-top:1.9rem}.wg-answer ol{list-style:none;margin:.9rem 0 0;padding:0}.wg-answer li{border-top:1px solid rgba(251,243,226,.3)}
+.wg-answer a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:1.2rem;align-items:center;padding:.9rem 0;color:inherit;text-decoration:none}
+.wg-answer img{display:block;width:120px;height:90px;object-fit:cover}.wg-answer h3{margin:0;font:400 25px/1.1 'Fraunces',serif;letter-spacing:-.015em}.wg-answer a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.wg-answer p{margin:.25rem 0 0;font-size:17px;line-height:1.4}.wg-answer .wg-n{font-size:16px;color:rgba(251,243,226,.75)}
+.wg-do{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;margin:1.6rem 0 0}.wg .wg-draw{color:inherit;text-underline-offset:.3em;min-height:44px;display:inline-flex;align-items:center}
+/* pins: brighter when the month is right */
+.wg-pin{cursor:pointer;outline:0}.wg-pin circle{transition:r .45s cubic-bezier(.2,.8,.2,1),opacity .45s,fill .45s}
+.wg-pin .hit{r:calc(var(--u)*20px);fill:transparent}.wg-pin .dot{r:calc(var(--u)*6px);fill:#e6cf9f;stroke:#0d1914;stroke-width:calc(var(--u)*1.5px)}
+.wg-pin .glow{r:calc(var(--u)*0px);fill:#f2c56f;opacity:0}
+.wg-pin[data-mark="4"] .glow{r:calc(var(--u)*26px);opacity:.42}.wg-pin[data-mark="3"] .glow{r:calc(var(--u)*17px);opacity:.3}
+.wg-pin[data-mark="2"] .dot{fill:#a89c7e;r:calc(var(--u)*5px)}.wg-pin[data-mark="1"] .dot{fill:#5d6b60;r:calc(var(--u)*4px)}
+.wg-pin text{font:400 17px 'Fraunces',serif;font-size:calc(var(--u)*17px);fill:#fbf3e2;paint-order:stroke;stroke:#22392b;stroke-width:calc(var(--u)*4px);stroke-linejoin:round;transition:opacity .35s}
+.wg-pin text.r{transform:translate(calc(var(--u)*13px),calc(var(--u)*6px))}.wg-pin text.l{transform:translate(calc(var(--u)*-13px),calc(var(--u)*6px))}
+.wg-pin text.b{transform:translate(calc(var(--u)*9px),calc(var(--u)*19px))}.wg-pin text.c{transform:translate(calc(var(--u)*11px),calc(var(--u)*19px))}.wg-map .tm-name{opacity:0}
+.wg-pin[data-mark="1"] text{opacity:.7}.wg-pin.off{opacity:.42}.wg-pin.top .dot{r:calc(var(--u)*8px);fill:#fff8e6}.wg-pin.top text{font-size:calc(var(--u)*20px)}
+.wg-pin:is(:hover,:focus-visible) .dot{r:calc(var(--u)*10px)}.wg-pin:focus-visible text{text-decoration:underline}
+@media(max-width:960px){.wg-pin[data-mark="4"] .glow{r:calc(var(--u)*17px)}.wg-pin[data-mark="3"] .glow{r:calc(var(--u)*11px)}.hs section.wg{grid-template-columns:minmax(0,1fr)}.wg-map{height:46svh;padding:5.2rem .6rem .4rem;z-index:3;border-bottom:1px solid rgba(251,243,226,.3)}.wg-side{padding:1.8rem 1.35rem 3.5rem}.wg-pin text{opacity:0}.wg-pin.top text{opacity:1;font-size:calc(var(--u)*17px)}.wg-answer a{grid-template-columns:96px minmax(0,1fr);gap:1rem}.wg-answer img{width:96px;height:84px}}
+@media(prefers-reduced-motion:reduce){.wg-pin circle,.wg-pin text{transition:none}}

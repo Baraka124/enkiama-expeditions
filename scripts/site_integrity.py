@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_HTML = {
     "admin.html",
     "reflections.html",  # moved to barua.html
+    "parks.html",  # moved to tanzania.html
     "desk.html",  # the short address of admin.html
 }
 REQUIRED_META_EXEMPT = {
@@ -29,8 +30,6 @@ EXPOSED_NUMBER = re.compile(r"659[\s.-]?447[\s.-]?627")
 # These are intentionally self-contained story / client dossier surfaces with
 # their own navigation grammar rather than the shared public-site shell.
 SHARED_CHROME_EXEMPT = {
-    "experience-view.html",
-    "journey.html",
     "kilimanjaro-route.html",
 }
 
@@ -39,14 +38,13 @@ SHARED_CHROME_EXEMPT = {
 REQUIRED_DESIGN_MARKERS = {
     # Phase 1/2 — homepage media hierarchy.
     "index.html": ('id="paper"', 'id="phase1-media-karibu"', 'id="phase2-home-media-hierarchy"'),
-    "parks.html": ('class="hs', 'assets/css/house.css'),
     "companions.html": ('class="hs', 'assets/css/house.css'),
 
     # Phase 3 — Journeys editorial/media rollout.
     "journeys.html": ('class="hs', 'assets/css/house.css'),
 
     # Phase 4/5 — destination ecosystem.
-    "tanzania.html": ('id="phase4-tanzania-atlas"',),
+    "tanzania.html": ('class="hs', 'assets/css/where.css'),
     "serengeti.html": ('id="phase4-serengeti-motion"',),
     "ngorongoro.html": ('id="phase4-ngorongoro-descent"',),
     "tarangire.html": ('id="phase4-tarangire-river"',),
@@ -68,8 +66,8 @@ REQUIRED_DESIGN_MARKERS = {
     "why.html": ('class="hs"', 'assets/css/house.css'),
 
     # Phase 7 — client-facing dossier interfaces.
-    "experience-view.html": ('id="phase7-experience-view"',),
-    "journey.html": ('id="phase7-private-journey"', 'class="journey-state journey-state--loading"', 'class="journey-state journey-state--notfound"'),
+    "experience-view.html": ('class="hs', 'assets/css/house.css'),
+    "journey.html": ('journey-state--loading', 'journey-state--notfound'),
     "kilimanjaro-route.html": ('id="phase7-route-dossier"',),
 
     # Conversion and Phase 8 utility treatments.

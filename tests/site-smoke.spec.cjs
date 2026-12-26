@@ -5,6 +5,7 @@ const allPages = [
   'index.html',
   'journeys.html',
   'tanzania.html',
+  'care.html',
 
   // representative destination families
   'serengeti.html',
@@ -198,86 +199,6 @@ for (const viewport of viewports) {
           if (viewport.width > 860) {
             expect(step.x + step.width, 'questions and map must not overlap').toBeLessThanOrEqual(map.x + 1);
           }
-        }
-
-        if (path === 'experience-view.html') {
-          const composedMode = await page.evaluate(() => {
-            sessionStorage.setItem('enkiama.composition', JSON.stringify({
-              version: 1,
-              preferences: {pull:'stillness',time:'mid',season:'jun-oct',pace:'slow',coast:'yes',who:'couple'},
-              labels: {pull:'Space & quiet',time:'~10 days',season:'Jun–Oct',pace:'Slow',coast:'Coast: yes',who:'Two travellers'},
-              route: ['Tarangire','Ngorongoro','Serengeti','Zanzibar'],
-              message: 'A composed journey'
-            }));
-            return true;
-          });
-          expect(composedMode).toBe(true);
-          const composedURL = new URL('/experience-view.html?from=compose', page.url()).href;
-          await page.goto(composedURL, {waitUntil:'domcontentloaded'});
-          const state = await page.evaluate(() => ({
-            mode: document.getElementById('evMode')?.textContent?.trim(),
-            exitText: document.getElementById('evExit')?.textContent?.trim(),
-            exitHref: document.getElementById('evExit')?.getAttribute('href'),
-            route: document.getElementById('evRoute')?.textContent?.trim(),
-            title: document.getElementById('evTitle')?.textContent?.trim(),
-            composedClass: document.querySelector('.ev')?.classList.contains('composed-mode'),
-            controlsOpacity: getComputedStyle(document.querySelector('.ev-controls')).opacity,
-            sceneRoles: [...document.querySelectorAll('.ev-scene:not([hidden])')].map(el => el.dataset.sceneRole),
-            routeStops: [...document.querySelectorAll('#evRouteDirector .ev-route-stop span')].map(el => el.textContent.trim())
-          }));
-          expect(state.mode).toBe('Your journey view');
-          expect(state.exitText).toBe('Back to composition');
-          expect(state.exitHref).toBe('compose.html#cmpResult');
-          expect(state.route).toContain('Tarangire');
-          expect(state.route).toContain('Zanzibar');
-          expect(state.title).toContain('space');
-          expect(state.composedClass).toBe(true);
-          expect(Number(state.controlsOpacity)).toBeGreaterThanOrEqual(0.85);
-          expect(state.sceneRoles[0]).toBe('opening');
-          expect(state.sceneRoles).toContain('route');
-          expect(state.sceneRoles).toContain('coast-transition');
-          expect(state.sceneRoles).toContain('coast-exhale');
-          expect(state.sceneRoles[state.sceneRoles.length - 1]).toBe('close');
-          expect(state.routeStops).toEqual(['Tarangire','Ngorongoro','Serengeti','Zanzibar']);
-
-          await page.evaluate(() => {
-            sessionStorage.setItem('enkiama.composition', JSON.stringify({
-              version: 1,
-              preferences: {pull:'spectacle',time:'short',season:'jun-oct',pace:'full',coast:'no',who:'friends'},
-              labels: {pull:'Wildlife',time:'~1 week',season:'Jun–Oct',pace:'Active',coast:'Mainland only',who:'Friends'},
-              route: ['Serengeti','Ngorongoro'],
-              message: 'Mainland composition'
-            }));
-          });
-          await page.goto(composedURL, {waitUntil:'domcontentloaded'});
-          const noCoast = await page.evaluate(() => ({
-            roles: [...document.querySelectorAll('.ev-scene:not([hidden])')].map(el => el.dataset.sceneRole),
-            routeStops: [...document.querySelectorAll('#evRouteDirector .ev-route-stop span')].map(el => el.textContent.trim())
-          }));
-          expect(noCoast.roles).not.toContain('coast-transition');
-          expect(noCoast.roles).not.toContain('coast-exhale');
-          expect(noCoast.roles).not.toContain('human');
-          expect(noCoast.roles.slice(0,3)).toEqual(['opening','route','intelligence']);
-          expect(noCoast.routeStops).toEqual(['Serengeti','Ngorongoro']);
-
-          const interaction = await page.evaluate(async () => {
-            const viewer = document.querySelector('.ev');
-            viewer.classList.add('chrome-idle');
-            viewer.dispatchEvent(new PointerEvent('pointermove', {bubbles:true}));
-            const chromeRestored = !viewer.classList.contains('chrome-idle');
-            viewer.dispatchEvent(new WheelEvent('wheel', {deltaY:140,bubbles:true,cancelable:true}));
-            await new Promise(resolve => setTimeout(resolve, 260));
-            return {
-              chromeRestored,
-              activeRole: document.querySelector('.ev-scene.active')?.dataset.sceneRole,
-              routeDrawing: document.getElementById('evRouteDirector')?.classList.contains('route-drawing'),
-              indexText: document.getElementById('evIndex')?.textContent?.trim()
-            };
-          });
-          expect(interaction.chromeRestored).toBe(true);
-          expect(interaction.activeRole).toBe('route');
-          expect(interaction.routeDrawing).toBe(true);
-          expect(interaction.indexText).toMatch(/^02 \/ /);
         }
 
         if (path === 'begin.html') {

@@ -46,7 +46,7 @@ test('Kilimanjaro public page exposes altitude principles without partner claims
   await expect(page.getByText('Symptoms change the plan')).toBeVisible();
   await expect(page.getByText('Descent is a safety decision')).toBeVisible();
   await expect(page.getByText('Medical boundary')).toBeVisible();
-  await expect(page.getByText('Protocol before promise')).toBeVisible();
+  await expect(page.getByText('Who can stop the climb, and who walks down with whom?')).toBeVisible();
 
   const body = await page.locator('body').innerText();
   expect(body).not.toContain('pulse oximetry protocol');
@@ -63,7 +63,7 @@ test('Kilimanjaro altitude and safety copy remains contained at 390px', async ({
     viewport: window.innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
     intro: document.querySelector('.km-intro')?.getBoundingClientRect(),
-    standards: document.querySelector('.km-standards')?.getBoundingClientRect(),
+    standards: document.querySelector('.km-who')?.getBoundingClientRect(),
   }));
 
   expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport + 2);
@@ -97,10 +97,10 @@ test('Kilimanjaro flagship renders six inspectable operating dimensions', async 
   await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('#operations')).toBeVisible();
-  await expect(page.locator('#operations .km-operation')).toHaveCount(6);
+  await expect(page.locator('#operations li')).toHaveCount(6);
   await expect(page.getByText('Six questions to ask anyone.')).toBeVisible();
-  await expect(page.getByText('What does the climber actually sleep in and on?')).toBeVisible();
-  await expect(page.getByText('What actually changes when the climb is private?')).toBeVisible();
+  await expect(page.getByText('What do we sleep in, and on?')).toBeVisible();
+  await expect(page.getByText('Who can stop the climb, and who walks down with whom?')).toBeVisible();
 
   const body = await page.locator('body').innerText();
   expect(body).not.toContain('supplemental oxygen provided');

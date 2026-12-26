@@ -18,20 +18,6 @@ test.describe('Phase 30A · canonical journey draft contract', () => {
     expect(draft.preferences.pull).toBe('spectacle');
   });
 
-  test('Experience Preview reads the canonical draft', async ({ page }) => {
-    await page.goto('/compose.html',{waitUntil:'domcontentloaded'});
-    await page.evaluate(() => window.EnkiamaJourneyDraft.write({
-      source:'compose',
-      preferences:{pull:'people',time:'mid',season:'unsure',pace:'slow',coast:'maybe',who:'family'},
-      labels:{pull:'People & culture',time:'~10 days',season:'Timing open',pace:'Slow',coast:'Coast optional',who:'Family'},
-      route:['Arusha','Tarangire','Ngorongoro'],
-      message:'Family draft'
-    }));
-    await page.goto('/experience-view.html?from=compose',{waitUntil:'domcontentloaded'});
-    await expect(page.locator('.ev')).toHaveClass(/composed-mode/);
-    await expect(page.locator('.ev-scene[data-scene-role="opening"]')).toHaveAttribute('data-route',/Arusha.*Tarangire.*Ngorongoro/);
-  });
-
   test('legacy composition updates are promoted during migration', async ({ page }) => {
     await page.goto('/compose.html',{waitUntil:'domcontentloaded'});
     await page.evaluate(() => window.EnkiamaJourneyDraft.write({

@@ -22,7 +22,7 @@ for (const [width, height] of [[360, 640], [390, 844], [768, 1024], [1440, 900],
 
 test('no block of text is cut off or squeezed on phones', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const p of [...PLACES, 'tanzania', 'parks', 'journeys', 'society-and-culture', 'how', 'family', 'companions', 'why', 'partners']) {
+  for (const p of [...PLACES, 'tanzania', 'care', 'journeys', 'society-and-culture', 'how', 'family', 'companions', 'why', 'partners']) {
     await page.goto(`/${p}.html`, { waitUntil: 'domcontentloaded' });
     const bad = await page.evaluate(() => [...document.querySelectorAll('main :is(h1,h2,h3,p)')].filter(e => {
       if (!e.offsetHeight || e.textContent.trim().length < 40 || getComputedStyle(e).visibility === 'hidden') return false;

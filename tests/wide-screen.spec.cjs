@@ -12,9 +12,9 @@ const pages = {
     headline: '.hs-hero h1',
   },
   'tanzania.html': {
-    hero: '.tz-hero',
-    copy: '.tz-hero__copy',
-    headline: '.tz-hero__copy h1',
+    hero: '.wg-map',
+    copy: '.wg-lead',
+    headline: '.wg-side h1',
   },
   'family.html': {
     hero: '.hs-hero',

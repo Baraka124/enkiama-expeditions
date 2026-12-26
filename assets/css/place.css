@@ -32,3 +32,6 @@
 @media(prefers-reduced-motion:reduce){.pl-name{animation:none}}
 /* the first paragraph of every place opens like a printed page */
 @media(min-width:861px){.pl-lede::first-letter{float:left;font:400 3.05em/.78 'Fraunces',serif;font-variation-settings:'opsz' 144;padding:.06em .07em 0 0}}
+
+/* the first invitation, before the long read */
+.pl-intro .pl-ask{margin:1.8rem 0 0}.pl-intro--one .pl-ask{grid-column:1/-1}
