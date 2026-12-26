@@ -1640,6 +1640,20 @@
    "page": "serengeti",
    "say": "The gate. After this, no fences.",
    "light": 131
+  },
+  {
+   "id": "stonetown-arch",
+   "w": 365,
+   "h": 547,
+   "t": [
+    365,
+    547
+   ],
+   "s": "assets/images/album/stonetown-arch.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "An old arch in Stone Town, on the way home.",
+   "light": 129
   }
  ]
 }
