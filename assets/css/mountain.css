@@ -1,0 +1,54 @@
+/* Kilimanjaro as a service of its own: night by night, getting ready, the park without the summit */
+.mt-way{background:#0d1712;color:#f4eddf;padding:0 clamp(1.35rem,4vw,4rem);overflow-x:auto;scrollbar-width:none}.mt-way::-webkit-scrollbar{display:none}
+.mt-way ul{display:flex;gap:clamp(1.5rem,3.2vw,3.4rem);margin:0;padding:0;list-style:none}
+.mt-way a{display:flex;align-items:center;min-height:62px;color:#f4eddf;font:400 18px/1.2 'Fraunces',serif;white-space:nowrap;text-decoration:none}
+.mt-way a:hover,.mt-way a[aria-current]{text-decoration:underline;text-decoration-color:#e6cf9f;text-decoration-thickness:2px;text-underline-offset:.5em}
+.mt-way a:focus-visible,.mt :is(button,input):focus-visible,.mt-doors a:focus-visible{outline:2px solid #e6cf9f;outline-offset:3px}
+/* a full screen you move with your hand */
+.mt{position:relative;isolation:isolate;box-sizing:border-box;min-height:max(100svh,760px);display:flex;flex-direction:column;padding:clamp(5.6rem,12svh,8rem) clamp(1.35rem,4vw,4rem) clamp(1rem,2.4svh,1.6rem);overflow:hidden;background:#0d1712;color:#fbf3e2}
+.mt canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.mt-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem clamp(2rem,6vw,7rem);align-items:start}
+.mt-facts{display:flex;flex-wrap:wrap;gap:.7rem 2.6rem;margin:1.1rem 0 0}.mt-facts dt{font:400 16px/1.3 'Instrument Sans',sans-serif}.mt-facts dd{margin:.15rem 0 0;font:500 21px/1.2 'Instrument Sans',sans-serif}
+.mt-facts .far dd{color:#ffc79a}
+.mt-hand{margin-top:auto;padding-top:clamp(17rem,42svh,30rem)}
+.mt-hand input{--p:0%;appearance:none;-webkit-appearance:none;display:block;width:100%;height:46px;margin:0;background:none;cursor:grab}
+.mt-hand input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.36) var(--p))}
+.mt-hand input::-moz-range-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.36) var(--p))}
+.mt-hand input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15.5px;border:0;border-radius:50%;background:#e6cf9f;box-shadow:0 0 0 7px rgba(230,207,159,.25)}
+.mt-hand input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:#e6cf9f}
+.mt-ends{display:flex;justify-content:space-between;font:400 16px/1.4 'Instrument Sans',sans-serif}
+.mt-pick{display:flex;flex-wrap:wrap;gap:0 clamp(1.2rem,2.6vw,2.8rem);margin:.5rem 0 0}
+.mt-pick button{min-height:46px;padding:0;border:0;background:none;color:#fbf3e2;font:400 clamp(18px,1.4vw,21px)/1.2 'Fraunces',serif;cursor:pointer}
+.mt-pick button[aria-pressed=true]{text-decoration:underline;text-decoration-color:#e6cf9f;text-decoration-thickness:2px;text-underline-offset:.4em}
+/* seven climbs, side by side */
+.mt-seven{list-style:none;margin:clamp(2rem,4vw,4rem) 0 0;padding:0}
+.mt-seven li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(8rem,1.1fr) repeat(3,minmax(0,.8fr));gap:.6rem clamp(1rem,2.6vw,3rem);align-items:center;padding:1.2rem 0;border-top:1px solid rgba(15,23,18,.2)}
+.mt-seven svg{display:block;width:100%;height:64px;overflow:visible}.mt-seven path{fill:#1c3325}
+.mt-seven dl{margin:0}.mt-seven dt{font:400 16px/1.3 'Instrument Sans',sans-serif}.mt-seven dd{margin:.1rem 0 0;font:500 20px/1.2 'Instrument Sans',sans-serif}
+/* the bag on the scale */
+.mb{background:#e6cf9f;color:#0f1712}.mb-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.4rem clamp(2rem,6vw,7rem);align-items:start}
+.mb-row{margin:0;padding:.9rem 0 .4rem;border:0;border-top:1px solid rgba(15,23,18,.34)}.mb-row legend{float:left;width:100%;padding:0;font:400 17px/1.4 'Instrument Sans',sans-serif}
+.mb-opts{clear:both;display:flex;flex-wrap:wrap;gap:0 .4rem;margin-left:-1.2rem}.mb-opts label{position:relative;cursor:pointer}
+.mb-opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mb-opts span{position:relative;display:flex;align-items:center;min-height:46px;padding:0 1.2rem;font:400 clamp(19px,1.4vw,22px)/1.2 'Fraunces',serif}
+.mb-opts svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;clip-path:inset(-8px 101% -8px -8px)}
+.mb-opts path{fill:none;stroke:#8d3f1c;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.mb-opts input:checked+span svg{clip-path:inset(-8px);transition:clip-path .45s cubic-bezier(.4,.1,.3,1)}.mb-opts input:focus-visible+span{outline:2px solid #0f1712;outline-offset:-2px}
+.mb-scale{position:sticky;top:6rem}.mb-scale svg{display:block;width:min(100%,21rem);height:auto;margin:0 auto;overflow:visible}.mb-hang{transition:transform .7s cubic-bezier(.3,1.7,.5,1)}
+/* four doors on the main page */
+.mt-doors{background:#e6cf9f;color:#0f1712;padding:clamp(4.5rem,8vw,8rem) clamp(1.35rem,4vw,4rem)}
+.mt-doors ul{list-style:none;margin:clamp(2rem,4vw,4rem) 0 0;padding:0}.mt-doors li{border-top:1px solid rgba(15,23,18,.3)}
+.mt-doors a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.4rem clamp(1.5rem,5vw,6rem);align-items:baseline;padding:clamp(1.3rem,2.3vw,2.3rem) 0;color:inherit;text-decoration:none}
+@layer enk-premium{
+.mt h2{margin:0 0 .7rem!important;max-width:none!important;font:400 clamp(20px,1.7vw,26px)/1.3 'Fraunces',serif!important;letter-spacing:0!important;color:#fbf3e2!important}
+.mt .mt-big{margin:0!important;max-width:none!important;font:400 clamp(50px,7.4vw,124px)/.9 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.042em!important;color:#fbf3e2!important;text-wrap:balance}
+.mt .mt-say{margin:0!important;max-width:27em!important;font:400 clamp(20px,1.55vw,25px)/1.42 'Fraunces',serif!important;color:#fbf3e2!important}
+.mb .mb-kg{margin:1.6rem 0 0!important;font:400 clamp(64px,8vw,130px)/.86 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.04em!important}
+.mb .mb-say{margin:1rem 0 0!important;max-width:25em!important;font:400 clamp(20px,1.5vw,24px)/1.42 'Fraunces',serif!important}
+.mt-doors h2{margin:0!important;max-width:11em!important;font:400 clamp(40px,5.6vw,98px)/.96 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;color:#0f1712!important}
+.mt-doors h3{margin:0!important;font:400 clamp(28px,3vw,50px)/1.04 'Fraunces',serif!important;letter-spacing:-.02em!important;color:#0f1712!important}
+.mt-doors p{margin:0!important;max-width:32em!important;font:400 clamp(18px,1.4vw,22px)/1.5 'Instrument Sans',sans-serif!important;color:#0f1712!important}
+.mt-doors a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+}
+@media(max-width:860px){.mt-pick--routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mt-pick--routes button{font-size:17px;text-align:left}.mt-top,.mb-grid,.mt-doors a{grid-template-columns:minmax(0,1fr)}.mt-hand{padding-top:18rem}.mt-seven li{grid-template-columns:repeat(3,minmax(0,1fr))}.mt-seven h3,.mt-seven svg{grid-column:1/-1}.mb-scale{position:static}}
+@media(prefers-reduced-motion:reduce){.mb-hang,.mb-opts input:checked+span svg{transition:none}}

@@ -1,0 +1,11 @@
+/* One bird, and the shape of what it said */
+.bd-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:2.4rem clamp(2rem,5vw,6rem);align-items:center}
+.bd-pic{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}.bd-pic video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.bd :is(button):focus-visible{outline:2px solid #0f1712;outline-offset:4px}
+.bd-say{margin:1.4rem 0 0;max-width:30em;font:400 clamp(20px,1.55vw,25px)/1.45 'Fraunces',serif}
+.bd-call{--at:100%;position:relative;margin:clamp(1.4rem,3vw,2.6rem) 0 0;border-bottom:1px solid rgba(15,23,18,.4)}
+.bd-call img{display:block;width:100%;height:auto;clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.bd-call i{position:absolute;top:0;bottom:0;left:var(--at);width:2px;background:#8d3f1c;opacity:0}.bd.on .bd-call i{opacity:1}
+.bd-do{display:flex;flex-wrap:wrap;gap:.2rem 2.2rem;margin:.9rem 0 0}.bd-do button{min-height:46px;padding:0;border:0;background:none;color:#0f1712;font:400 clamp(20px,1.6vw,25px)/1.2 'Fraunces',serif;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em;cursor:pointer}
+.bd-note{margin:.8rem 0 0;max-width:36em;font-size:16px;line-height:1.5}
+@media(max-width:860px){.bd-grid{grid-template-columns:minmax(0,1fr)}}
