@@ -2,40 +2,35 @@
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* render open journeys — live from the database, with the
-     illustrative examples as a fallback if none are published yet */
+  /* render open journeys — live from the database */
   var grid = document.getElementById('ojGrid');
 
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function paint(open){
-  if (open.length === 0){
-    grid.innerHTML = '<p>No journey has a free place today. Tell us you would like company, and we will write to you if one opens.</p>';
-  } else {
-    grid.innerHTML = '<ul class="hs-rows">'+open.map(function(j){
-      return '<li><h3>'+esc(j.name)+'</h3><div><p>'+esc([j.season,j.seats].filter(Boolean).join('. '))+'</p><p>'+esc(j.desc)+'</p><p>'+j.route.map(esc).join(', ')+'</p>'
-        +'<p><a href="begin.html" data-talk data-talk-topic="'+esc('I would like to join '+j.name+'. ')+'">Ask about this journey</a></p></div></li>';
-    }).join('')+'</ul>';
+  function count(n,one,many){return n+' '+(n===1?one:many);}
+  function facts(j){
+    var when=j.starts_on?'From '+new Date(j.starts_on+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):j.season;
+    return [when, j.nights&&count(j.nights,'night','nights'),
+      j.travellers&&count(j.travellers,'person is going','people are going'),
+      j.places!=null?(j.places?count(j.places,'place is free','places are free'):'No place is free now'):j.seats,
+      (j.languages||[]).length&&'They speak '+j.languages.join(' and ')].filter(Boolean);
   }
+  function paint(open){
+    if(!open.length){
+      grid.innerHTML='<p>No journey has a free place today. Tell us you would like company, and we will write to you if one opens.</p>'; return;
+    }
+    grid.innerHTML='<ul class="hs-rows">'+open.map(function(j){
+      return '<li id="journey-'+esc(j.slug||j.id)+'"><h3>'+esc(j.name)+'</h3><div><p>'+facts(j).map(esc).join('. ')+'.</p>'
+        +[j.for_whom,j.description,(j.route||[]).join(', ')].filter(Boolean).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')
+        +'<p><a href="begin.html" data-talk data-talk-program="'+esc(j.program||'open')+'" data-talk-journey="'+esc(j.id)+'" data-talk-topic="'+esc('I would like to join '+j.name+'. ')+'">Ask about this journey</a></p></div></li>';
+    }).join('')+'</ul>';
+    /* a link sent to a friend lands on its own journey */
+    var mine=/^#journey-[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));
+    if(mine){mine.tabIndex=-1;mine.scrollIntoView({block:'center'});mine.focus({preventScroll:true});}
   }
 
   /* fetch what is genuinely open right now */
-  if (window.Enkiama) {
-    window.Enkiama.select('open_journeys','?status=eq.open&order=sort_order.asc,created_at.desc')
-      .then(function(rows){
-        if (rows && rows.length){
-          paint(rows.map(function(r){
-            return { season:r.season, name:r.name, forWhom:r.for_whom||'',
-                     seats:r.seats||'', desc:r.description||'',
-                     route:r.route||[], status:'open', updated:r.updated_at||r.created_at };
-          }));
-        } else {
-          paint([]);
-        }
-      })
-      .catch(function(){ paint([]); });
-  } else {
-    paint([]);
-  }
+  if(window.Enkiama) window.Enkiama.select('open_journeys','?status=eq.open&order=sort_order.asc,created_at.desc').then(function(r){paint(r||[]);}).catch(function(){paint([]);});
+  else paint([]);
 
   /* seeking-companions submit */
   var send = document.getElementById('scSend');

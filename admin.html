@@ -325,7 +325,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
     <button class="tab" data-view="enquiries">Enquiries <span class="count" id="cEnq" style="display:none"></span></button>
     <button class="tab" data-view="letters">Letters <span class="count" id="cLet" style="display:none"></span></button>
     <button class="tab" data-view="companions">Companions <span class="count" id="cCom" style="display:none"></span></button>
-    <button class="tab" data-view="journeys">Open journeys</button>
+    <button class="tab" data-view="journeys">Open journeys <span class="count" id="cInt" style="display:none"></span></button>
     <button class="tab" data-view="bookings">Bookings</button>
     <button class="tab" data-view="analytics">Analytics</button>
   </div>
@@ -419,10 +419,24 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
         <div class="field-mb"><label class="lbl" for="jFor">For whom</label><input class="in" id="jFor" placeholder="For unhurried travellers who came for the quiet."></div>
         <div class="field-mb"><label class="lbl" for="jDesc">Description</label><textarea class="in" id="jDesc"></textarea></div>
         <div class="field-mb"><label class="lbl" for="jRoute">Route (comma separated)</label><input class="in" id="jRoute" placeholder="Serengeti, Ngorongoro, a Chagga table"></div>
-        <button class="act go" id="jSave">Save journey</button>
+        <div class="form-row">
+          <div><label class="lbl" for="jProgram">Kind</label><select class="in" id="jProgram"><option value="group">a booked journey with free places</option><option value="climb">Kilimanjaro climb</option><option value="summer">summer with Baraka</option><option value="open">other</option></select></div>
+          <div><label class="lbl" for="jTravellers">Travellers so far</label><input class="in" id="jTravellers" type="number" min="0" max="40"></div>
+          <div><label class="lbl" for="jPlaces">Free places</label><input class="in" id="jPlaces" type="number" min="0" max="40"></div>
+        </div>
+        <div class="form-row">
+          <div><label class="lbl" for="jStarts">First day (optional)</label><input class="in" id="jStarts" type="date"></div>
+          <div><label class="lbl" for="jNights">Nights (optional)</label><input class="in" id="jNights" type="number" min="1" max="60"></div>
+          <div><label class="lbl" for="jLang">Languages (comma separated)</label><input class="in" id="jLang" placeholder="Spanish, English"></div>
+        </div>
+        <div class="field-mb"><label><input type="checkbox" id="jConsent"> Everyone already booked has agreed to share this journey, or nobody has booked yet</label></div>
+        <button class="act go" id="jSave">Save journey</button> <button class="act" id="jCancel" hidden>Stop editing</button>
       </div>
 
       <div id="jList"></div>
+      <h2 class="today-section-h" style="margin-top:2.4rem"><span class="eyebrow">Who asked to join</span></h2>
+      <p class="view-sub" style="margin-bottom:1.1rem">Only you can read this list. Speak to both sides before you introduce anyone.</p>
+      <div id="intList"></div>
     </div>
 
     <!-- BOOKINGS (client area) -->
@@ -559,7 +573,7 @@ document.addEventListener('click', e => {
   if(c) showView(c.dataset.goto);
 });
 
-async function loadAll(){ await loadLogs(); await Promise.all([loadEnquiries(), loadLetters(), loadCompanions(), loadJourneys(), loadBookings()]); renderToday(); }
+async function loadAll(){ await loadLogs(); await Promise.all([loadEnquiries(), loadLetters(), loadCompanions(), loadJourneys().then(loadInterest), loadBookings()]); renderToday(); }
 
 const OPERATOR = () => (window.__enkOperator || 'operator');
 /* Run a write and only report success if a row really changed.
@@ -597,7 +611,9 @@ function renderToday(){
   const pendCom  = COM.filter(x=>x.status==='pending');
   const stale    = ENQ.filter(x=>x.status!=='replied' && x.status!=='archived' && daysSince(x.created_at) >= 3);
 
+  const askJoin  = INT.filter(x=>x.status==='new');
   const bits = [];
+  if(askJoin.length) bits.push(`${askJoin.length} ${askJoin.length===1?'person asks':'people ask'} to join a journey`);
   if(newEnq.length)  bits.push(`${newEnq.length} new ${newEnq.length===1?'enquiry':'enquiries'}`);
   if(waiting.length) bits.push(`${waiting.length} ${waiting.length===1?'letter awaits':'letters await'} your blessing`);
   if(pendCom.length) bits.push(`${pendCom.length} companion ${pendCom.length===1?'journey':'journeys'} pending`);
@@ -613,6 +629,7 @@ function renderToday(){
     card(newEnq.length,  'new enquiries', 'to read', 'enquiries') +
     card(waiting.length, 'letters awaiting you', 'consented, unpublished', 'letters') +
     card(pendCom.length, 'companions pending', 'to review', 'companions') +
+    card(askJoin.length, 'asking to join', 'a shared journey', 'journeys') +
     card(ENQ.filter(x=>x.status==='replied').length, 'replied', 'this ledger', 'enquiries');
 
   $('todayAging').innerHTML = stale.length ? `
@@ -648,7 +665,7 @@ function renderToday(){
   }
 }
 
-let ENQ=[], LET=[], COM=[], LOGS=[], AUDIT=[];
+let ENQ=[], LET=[], COM=[], JOU=[], INT=[], jEditing=null, LOGS=[], AUDIT=[];
 
 async function loadLogs(){
   const [{ data: logs }, { data: audit }] = await Promise.all([
@@ -795,6 +812,7 @@ function paintCompanions(){
 async function loadJourneys(){
   const { data, error } = await sb.from('open_journeys').select('*').order('sort_order').order('created_at',{ascending:false});
   if(error){ $('jList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
+  JOU = data;
   $('jList').innerHTML = data.length ? data.map(d=>`
     <div class="card">
       <div class="card-top">
@@ -804,12 +822,54 @@ async function loadJourneys(){
       ${d.for_whom?`<div class="card-contact">${esc(d.for_whom)}</div>`:''}
       <div class="card-body">${esc(d.description)}</div>
       <div class="card-extra">${(d.route||[]).map(esc).join(' · ')} ${d.seats?' — '+esc(d.seats):''}</div>
+      <div class="card-extra">${[d.travellers!=null&&d.travellers+' travelling', d.places!=null&&d.places+' free', d.starts_on&&'from '+d.starts_on, d.nights&&d.nights+' nights', (d.languages||[]).join(', '), d.program==='summer'?'':d.consent_at?'agreed '+when(d.consent_at):'agreement not recorded'].filter(Boolean).map(esc).join(' · ')}</div>
       <div class="card-acts">
+        <button class="act" data-jedit="${d.id}">Edit</button>
+        ${d.status==='open'?`<button class="act" data-bkcopy="${esc(location.origin+'/companions.html#journey-'+(d.slug||d.id))}">Copy its link</button>`:''}
         ${d.status!=='open'?`<button class="act go" data-j="${d.id}" data-to="open">Publish</button>`:''}
         ${d.status==='open'?`<button class="act no" data-j="${d.id}" data-to="closed">Close</button>`:''}
         <button class="act no" data-jdel="${d.id}">Delete</button>
       </div>
     </div>`).join('') : emptyState('journeys', false);
+}
+
+async function loadInterest(){
+  const { data, error } = await sb.from('journey_interest').select('*').order('created_at',{ascending:false});
+  if(error){ $('intList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
+  INT = data;
+  const n = data.filter(d=>d.status==='new').length, b=$('cInt');
+  b.textContent = n||''; b.style.display = n?'inline-flex':'none';
+  const kind = {summer:'Summer with Baraka',climb:'Kilimanjaro climb',group:'A small group',open:'A shared journey'};
+  $('intList').innerHTML = data.length ? data.map(d=>{
+    const j = JOU.find(x=>x.id===d.journey_id);
+    return `
+    <div class="card">
+      <div class="card-top">
+        <span class="card-name">${esc(d.name)||'Someone'}</span>
+        <span class="card-meta"><span class="pill ${d.status==='new'?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
+      </div>
+      <div class="card-contact">${esc(d.contact)}</div>
+      <div class="card-extra">${esc(j?j.name:kind[d.program])}</div>
+      <div class="card-body">${esc(d.words)}</div>
+      <div class="card-acts">
+        ${replyBtn(d.contact,'Travelling together with Enkiama')}
+        ${['called','waiting','joined','declined'].filter(s=>s!==d.status).map(s=>`<button class="act" data-int="${d.id}" data-to="${s}">Mark ${s}</button>`).join('')}
+        <button class="act no" data-intdel="${d.id}">Delete</button>
+      </div>
+      <div class="note-wrap">
+        <span class="note-lbl">Private note<span class="saved" id="s-${d.id}">saved</span></span>
+        <textarea class="note-in" data-note="journey_interest" data-id="${d.id}" placeholder="A note only you will see…">${esc(d.notes)}</textarea>
+      </div>
+    </div>`;}).join('') : '<div class="empty">Nobody has asked yet. Letters from the shared journeys and the group pages arrive here.</div>';
+}
+
+const jForm = {season:'jSeason',name:'jName',for_whom:'jFor',description:'jDesc',seats:'jSeats',travellers:'jTravellers',places:'jPlaces',starts_on:'jStarts',nights:'jNights'};
+function jFill(d){
+  jEditing = d ? d.id : null; d = d || {};
+  Object.entries(jForm).forEach(([k,i])=>$(i).value = d[k]==null?'':d[k]);
+  $('jRoute').value=(d.route||[]).join(', '); $('jLang').value=(d.languages||[]).join(', ');
+  $('jStatus').value=d.status||'draft'; $('jProgram').value=d.program||'group'; $('jConsent').checked=!!d.consent_at;
+  $('jSave').textContent=jEditing?'Save changes':'Save journey'; $('jCancel').hidden=!jEditing;
 }
 
 let BOOK=[];
@@ -853,7 +913,19 @@ document.addEventListener('click', async e => {
   if(b.dataset.enq){ if(!await write(sb.from('enquiries').update({status:b.dataset.to}).eq('id',b.dataset.enq))) return; audit('enquiry→'+b.dataset.to,'enquiries',b.dataset.enq); toast('Updated'); await loadEnquiries(); renderToday(); }
   if(b.dataset.let){ if(!await write(sb.from('letters').update({status:b.dataset.to}).eq('id',b.dataset.let))) return; audit('letter→'+b.dataset.to,'letters',b.dataset.let); toast(b.dataset.to==='approved'?'Letter approved — now public':'Updated'); await loadLetters(); renderToday(); }
   if(b.dataset.com){ if(!await write(sb.from('companions').update({status:b.dataset.to}).eq('id',b.dataset.com))) return; audit('companion→'+b.dataset.to,'companions',b.dataset.com); toast('Updated'); await loadCompanions(); renderToday(); }
-  if(b.dataset.j)  { if(!await write(sb.from('open_journeys').update({status:b.dataset.to}).eq('id',b.dataset.j))) return; audit('journey→'+b.dataset.to,'open_journeys',b.dataset.j); toast('Updated'); loadJourneys(); }
+  if(b.dataset.int){ if(!await write(sb.from('journey_interest').update({status:b.dataset.to}).eq('id',b.dataset.int))) return; audit('interest→'+b.dataset.to,'journey_interest',b.dataset.int); toast('Updated'); await loadInterest(); renderToday(); }
+  if(b.dataset.intdel){
+    if(!confirm('Delete this request permanently?')) return;
+    if(!await write(sb.from('journey_interest').delete().eq('id',b.dataset.intdel))) return; audit('interest deleted','journey_interest',b.dataset.intdel); toast('Deleted'); await loadInterest(); renderToday();
+  }
+  if(b.dataset.jedit){ jFill(JOU.find(x=>x.id===b.dataset.jedit)); $('jName').focus(); $('jName').scrollIntoView({block:'center'}); }
+  if(b.dataset.j)  {
+    const j = JOU.find(x=>x.id===b.dataset.j), change = {status:b.dataset.to};
+    if(change.status==='open' && j && j.program!=='summer' && !j.consent_at){
+      if(!confirm('Has everyone already booked agreed to share this journey? Press OK only if they have, or if nobody has booked yet.')) return;
+      change.consent_at = new Date().toISOString();
+    }
+    if(!await write(sb.from('open_journeys').update(change).eq('id',b.dataset.j))) return; audit('journey→'+b.dataset.to,'open_journeys',b.dataset.j); toast('Updated'); loadJourneys(); }
   if(b.dataset.jdel){
     if(!confirm('Delete this journey permanently?')) return;
     if(!await write(sb.from('open_journeys').delete().eq('id',b.dataset.jdel))) return; audit('journey deleted','open_journeys',b.dataset.jdel); toast('Deleted'); loadJourneys();
@@ -895,12 +967,22 @@ $('jSave').addEventListener('click', async () => {
     seats:$('jSeats').value.trim(), status:$('jStatus').value,
     route:$('jRoute').value.split(',').map(s=>s.trim()).filter(Boolean)
   };
+  const num = i => $(i).value.trim()===''?null:Number($(i).value);
+  const old = JOU.find(x=>x.id===jEditing);
+  Object.assign(row, { program:$('jProgram').value, travellers:num('jTravellers'), places:num('jPlaces'), nights:num('jNights'), starts_on:$('jStarts').value||null,
+    languages:$('jLang').value.split(',').map(s=>s.trim()).filter(Boolean),
+    consent_at:$('jConsent').checked ? (old&&old.consent_at || new Date().toISOString()) : null });
+  if(!old || !old.slug) row.slug = (row.name.normalize('NFD').replace(/[^\w\s-]/g,'').trim().toLowerCase().replace(/[\s_-]+/g,'-').slice(0,50)||'journey')+'-'+Math.random().toString(36).slice(2,6);
+  if(row.status==='open' && row.program!=='summer' && !row.consent_at){ toast('Tick the agreement first, or save it as a draft'); return; }
   if(!row.name || !row.season){ toast('Season and name are required'); return; }
-  const { error } = await sb.from('open_journeys').insert(row);
-  if(error){ toast('Error: '+error.message); return; }
-  ['jSeason','jName','jFor','jDesc','jSeats','jRoute'].forEach(i=>$(i).value='');
+  if(!await write(jEditing ? sb.from('open_journeys').update(row).eq('id',jEditing) : sb.from('open_journeys').insert(row))) return;
+  audit(jEditing?'journey edited':'journey created','open_journeys',jEditing,row.name);
+  jFill(null);
   toast('Journey saved'); loadJourneys();
 });
+
+$('jCancel').addEventListener('click', () => jFill(null));
+jFill(null);
 
 const bkSaveBtn = $('bkSave');
 if(bkSaveBtn) bkSaveBtn.addEventListener('click', async () => {
@@ -972,7 +1054,7 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
   const original = backupBtn.textContent;
   backupBtn.textContent = 'Gathering everything…';
   try {
-    const tables = ['enquiries','letters','companions','open_journeys','bookings','contact_log','admin_audit','page_views'];
+    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','contact_log','admin_audit','page_views'];
     const failed = [];
     const dump = { exported_at: new Date().toISOString(), by: OPERATOR(), data: {} };
     for (const t of tables) {

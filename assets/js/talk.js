@@ -1,5 +1,6 @@
 /* The contact panel. One place on the site to write to Enkiama.
      data-talk            opens the panel  (data-talk-topic pre-fills the first words)
+     data-talk-program    the letter asks to join a shared journey (data-talk-journey says which one)
      data-wa              opens WhatsApp   (data-wa-text pre-fills the message)
    Both kinds of link point to begin.html, so they still lead somewhere without this script.
    The number is kept here only: no page, link or structured data carries it. */
@@ -11,7 +12,7 @@
     var w=window.open('https://wa.me/'+line.join('')+(text?'?text='+encodeURIComponent(String(text).slice(0,1800)):''),'_blank');
     if(w) try{w.opener=null;}catch(e){}
   }
-  var KEY='enkiama.talk',box,form,last,context=null,kept={};
+  var KEY='enkiama.talk',box,form,last,context=null,ask=null,kept={};
   try{kept=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{};}catch(e){}
   function $(q){return box.querySelector(q);}
   var ASK={
@@ -78,6 +79,8 @@
   function open(topic,from){
     if(!box) build();
     last=from||document.activeElement;
+    ask=from&&from.getAttribute&&from.getAttribute('data-talk-program')?{program:from.getAttribute('data-talk-program'),journey_id:from.getAttribute('data-talk-journey')||null}:null;
+    $('#tkMsg').maxLength=ask?2000:4000;
     var menu=document.getElementById('ehOverlay');
     if(menu&&menu.classList.contains('open')){var c=document.getElementById('ehClose');if(c) c.click();last=document.getElementById('ehTrigger');}
     form.hidden=false;$('.tk-top').hidden=false;$('.tk-now').hidden=false;$('.tk-done').hidden=true;$('#tkErr').textContent='';
@@ -102,8 +105,10 @@
     if(window.Enkiama&&window.Enkiama.isBot&&window.Enkiama.isBot(form)) return done(name,by,to);
     var word={whatsapp:'WhatsApp',email:'email',call:'phone call'}[by],page=document.title.split(/\s[\u2014|\u00b7]\s/)[0].trim();
     var row={name:name||null,contact:to,message:msg+'\n\nAnswer by: '+word,composed_journey:[context&&context.text,'Written from: '+page].filter(Boolean).join('\n\n'),source_page:'begin'};
+    var table='enquiries';
+    if(ask){table='journey_interest';row={program:ask.program,journey_id:ask.journey_id,name:row.name,contact:to,words:[row.message,context&&context.text].filter(Boolean).join('\n\n').slice(0,3000)};}
     b.disabled=true;b.textContent=T('Sending\u2026');$('#tkErr').textContent='';
-    Promise.resolve().then(function(){return window.Enkiama.insert('enquiries',row);}).then(function(r){
+    Promise.resolve().then(function(){return window.Enkiama.insert(table,row);}).then(function(r){
       if(!r.ok) throw new Error('not saved');
       $('#tkMsg').value='';keep();done(name,by,to);
     }).catch(function(){
