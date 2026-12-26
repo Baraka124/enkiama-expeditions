@@ -138,6 +138,21 @@
       var room=o.room||[.12,.14,.88,.86];
       go.to=function(i){playId++;ride.classList.remove('on');masks.forEach(function(m,n){m.style.strokeDashoffset=n<i?0:1;});dots.forEach(function(x,n){x.classList.toggle('in',n<=i);});reach(i);camera(near([pts[i]],room,300),1100);};
       go.all=function(){playId++;ride.classList.remove('on');masks.forEach(function(m){m.style.strokeDashoffset=0;});dots.forEach(function(x){x.classList.add('in');x.classList.remove('here');});camera(near(pts,o.end_room||room,420),1600);};
+      /* by hand: p is a place on the route. 2.5 is half way between the third stop and the fourth; one past the last stop shows the whole route */
+      go.at=function(p){
+        var last=pts.length-1,i=Math.max(0,Math.min(last,Math.floor(p))),k=Math.max(0,Math.min(1,p-i)),a=near([pts[i]],room,o.least||300);
+        masks.forEach(function(m,n){m.style.strokeDashoffset=1.01*(1-Math.max(0,Math.min(1,p-n)));});
+        dots.forEach(function(x,n){x.classList.toggle('in',n<=p+.01);x.classList.toggle('here',Math.abs(n-p)<.03);});
+        if(i===last){var all=near(pts,o.end_room||room,420);frame(a.map(function(v,n){return v+(all[n]-v)*k;}));ride.classList.remove('on');return;}
+        var both=near([pts[i],pts[i+1]],room,260),b=near([pts[i+1]],room,o.least||300);
+        frame(a.map(function(v,n){return v*(1-k)*(1-k)+2*both[n]*k*(1-k)+b[n]*k*k;}));
+        ride.classList.toggle('on',k>.01&&k<.99);
+        var m=masks[i],l=m.getTotalLength(),q=m.getPointAtLength(l*k),f=m.getPointAtLength(Math.max(0,l*k-1)),g=m.getPointAtLength(Math.min(l,l*k+1)),air=trip.stops[i+1].move.mode==='air';
+        rideShape.setAttribute('d',air?PLANE:CAR);
+        ride.setAttribute('transform','translate('+q.x+','+q.y+')');
+        rideShape.setAttribute('transform',air?'rotate('+Math.atan2(g.y-f.y,g.x-f.x)*180/Math.PI+')':'scale('+(g.x<f.x?-1:1)+',1)');
+      };
+      if(o.hand){camId++;go.at(0);return;}
       if(o.follow&&!calm&&!o.still){
         var legs=masks.map(function(m){return m.getTotalLength();}),i=0,phase='wait',t1=null,first=near([pts[0]],room,300);
         camera(first,2200);

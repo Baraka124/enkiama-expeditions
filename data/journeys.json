@@ -1,305 +1,589 @@
 {
-  "version": 1,
-  "updated_at": "2026-10-06",
-  "journeys": [
+ "version": 2,
+ "updated_at": "2026-12-26",
+ "journeys": [
+  {
+   "slug": "july-five-travellers-2026",
+   "status": "operated",
+   "featured": true,
+   "title": "Five travellers, and a lake nobody expected",
+   "party_label": "5 travellers, 13 nights",
+   "summary": "Five people of different ages who wanted animals, but also wanted to talk to each other. They started below Kilimanjaro, crossed the parks, and ended at Lake Natron.",
+   "match_profile": {
+    "pull": [
+     "all",
+     "people"
+    ],
+    "time": [
+     "long"
+    ],
+    "season": [
+     "jun-oct"
+    ],
+    "pace": [
+     "slow",
+     "balanced"
+    ],
+    "coast": [
+     "no",
+     "maybe"
+    ],
+    "who": [
+     "friends",
+     "family"
+    ]
+   },
+   "chapters": [
     {
-      "slug": "july-five-travellers-2026",
-      "status": "operated",
-      "featured": true,
-      "title": "Five travellers, one slower rhythm",
-      "subtitle": "Kilimanjaro country, the northern circuit and Lake Natron",
-      "period_label": "July 2026",
-      "party_label": "5 travellers",
-      "duration_label": "Around two weeks",
-      "hero_image": "assets/images/hero-dawn.webp",
-      "summary": "A multi-generational group wanted wildlife, culture and time together without turning every day into a transfer. The route began around Kilimanjaro and Kibosho, moved through Tarangire, Ngorongoro and the Serengeti, and finished with Maasai country and Lake Natron.",
-      "why_it_worked": "The journey was paced around the group rather than around the maximum number of places. Early wildlife starts were balanced with lodge time, slower cultural days and enough flexibility for the group to develop its own rhythm.",
-      "route": [
-        "Moshi",
-        "Kibosho",
-        "Tarangire",
-        "Ngorongoro",
-        "Serengeti",
-        "Maasai country",
-        "Lake Natron"
-      ],
-      "match_profile": {
-        "pull": [
-          "all",
-          "people"
-        ],
-        "time": [
-          "long"
-        ],
-        "season": [
-          "jun-oct"
-        ],
-        "pace": [
-          "slow",
-          "balanced"
-        ],
-        "coast": [
-          "no",
-          "maybe"
-        ],
-        "who": [
-          "friends",
-          "family"
-        ]
-      },
-      "chapters": [
-        {
-          "order": 1,
-          "day_label": "Opening days",
-          "place": "Moshi & Kilimanjaro",
-          "title": "Arrive before the safari begins",
-          "image": "assets/images/kilimanjaro.jpg",
-          "narrative": "The first days stayed close to Kilimanjaro: waterfall walks, time around the mountain and a comfortable lodge base. The point was not to rush straight from the airport into a game drive.",
-          "fact": "Kilimanjaro rises to 5,895 metres, but the mountain can shape a journey without anyone attempting the summit."
-        },
-        {
-          "order": 2,
-          "day_label": "Kibosho",
-          "place": "Chagga country",
-          "title": "Coffee, village life and a different pace",
-          "image": "assets/images/kibosho-family.jpg",
-          "narrative": "In Kibosho the group spent time around Chagga culture and coffee-making. This was deliberately a human day: less distance, more conversation and a chance to experience the mountain region as a lived place.",
-          "fact": "Coffee has been part of the Kilimanjaro highlands for generations and remains closely tied to Chagga farming life."
-        },
-        {
-          "order": 3,
-          "day_label": "Safari begins",
-          "place": "Tarangire",
-          "title": "Baobabs, elephants and the first long wildlife day",
-          "image": "assets/images/tarangire.jpg",
-          "narrative": "Tarangire opened the safari chapter. The group could spend a full day watching rather than collecting sightings, then return to a lodge with enough time left to enjoy where they were staying.",
-          "fact": "Tarangire is especially associated with baobab landscapes and large elephant concentrations during the dry season."
-        },
-        {
-          "order": 4,
-          "day_label": "Crater country",
-          "place": "Ngorongoro",
-          "title": "A completely different geography",
-          "image": "assets/images/ngorongoro.webp",
-          "narrative": "Ngorongoro compressed a great deal of wildlife into one dramatic landscape. Because the route had not been overfilled, the crater could remain a distinct chapter rather than another stop squeezed between drives.",
-          "fact": "Ngorongoro is one of the world's largest intact volcanic calderas and supports wildlife year-round."
-        },
-        {
-          "order": 5,
-          "day_label": "Two nights",
-          "place": "Serengeti",
-          "title": "Enough time to wake up inside the plain",
-          "image": "assets/images/serengeti.jpg",
-          "narrative": "Two nights changed the Serengeti from a drive-through destination into somewhere the group could settle into. Early starts mattered, but so did music in the vehicle, jokes between sightings and the growing ease of travelling together.",
-          "fact": "The Serengeti ecosystem extends far beyond the national park boundary and changes character dramatically with season and rainfall."
-        },
-        {
-          "order": 6,
-          "day_label": "Final inland chapter",
-          "place": "Maasai country",
-          "title": "A visit that ended around the fire",
-          "image": "assets/images/maasai.jpg",
-          "narrative": "The community visit was allowed to become a longer encounter rather than a timed photo stop. The day ended with a shared barbecue and conversation before the route continued north.",
-          "fact": "Northern Tanzania is home to many Maasai communities whose pastoral traditions remain closely connected to cattle, land and seasonal movement."
-        },
-        {
-          "order": 7,
-          "day_label": "Unexpected highlight",
-          "place": "Lake Natron",
-          "title": "The place that was not supposed to be the headline",
-          "image": "assets/images/great-rift.jpg",
-          "narrative": "Lake Natron became one of the strongest memories of the journey. Its remoteness, Rift Valley landscape and slower final rhythm gave the trip an ending that felt very different from the classic safari circuit.",
-          "fact": "Lake Natron is highly alkaline and is one of the most important breeding areas for lesser flamingos in East Africa."
-        }
-      ]
+     "stop": 0,
+     "day_label": "The first days",
+     "place": "Moshi",
+     "title": "Waterfalls before animals",
+     "narrative": "The first days were for the mountain, not for driving. They walked to waterfalls and came back to a good bed. The safari could wait.",
+     "fact": "Kilimanjaro is 5,895 metres high. Most people who enjoy it never climb it.",
+     "photos": [
+      {
+       "src": "assets/images/living/materuni.webp",
+       "alt": "A tall waterfall between green walls of forest",
+       "caption": "Materuni, above Moshi",
+       "focus": "50% 50%"
+      }
+     ]
     },
     {
-      "slug": "couple-northern-tanzania-zanzibar",
-      "status": "operated",
-      "featured": true,
-      "title": "From Kilimanjaro to the Indian Ocean",
-      "subtitle": "A couple's journey through mountain country, safari and Zanzibar",
-      "period_label": "October 2025",
-      "party_label": "2 travellers",
-      "duration_label": "Multi-region journey",
-      "hero_image": "assets/images/zanzibar.jpg",
-      "summary": "A couple from Spain began around Kilimanjaro with waterfalls, the mountain base and geothermal hot springs, then travelled through Tarangire, Ngorongoro and two nights in the Serengeti before ending in Stone Town and Nungwi.",
-      "why_it_worked": "The route used contrast deliberately: active mainland days first, then a complete change of tempo on Zanzibar. The coast was part of the composition, not an automatic safari extension.",
-      "route": [
-        "Kilimanjaro",
-        "Hot springs",
-        "Tarangire",
-        "Ngorongoro",
-        "Serengeti",
-        "Stone Town",
-        "Nungwi"
-      ],
-      "match_profile": {
-        "pull": [
-          "all",
-          "spectacle"
-        ],
-        "time": [
-          "mid",
-          "long"
-        ],
-        "season": [
-          "jan-mar",
-          "jun-oct",
-          "nov-dec",
-          "unsure"
-        ],
-        "pace": [
-          "balanced"
-        ],
-        "coast": [
-          "yes"
-        ],
-        "who": [
-          "couple"
-        ]
-      },
-      "chapters": [
-        {
-          "order": 1,
-          "day_label": "Opening",
-          "place": "Kilimanjaro",
-          "title": "Mountain first, without climbing it",
-          "image": "assets/images/kilimanjaro.jpg",
-          "narrative": "Waterfalls, the lower mountain and time around Moshi gave the journey an opening that was active but not rushed.",
-          "fact": "Kilimanjaro can be experienced through its foothills, forest and surrounding communities without a summit itinerary."
-        },
-        {
-          "order": 2,
-          "day_label": "Before safari",
-          "place": "Geothermal springs",
-          "title": "A day built around water",
-          "image": "assets/images/arusha.jpg",
-          "narrative": "A geothermal spring day created a softer transition before the wildlife circuit began.",
-          "fact": "The Kilimanjaro–Arusha region contains geothermal springs fed by underground water systems associated with the volcanic landscape."
-        },
-        {
-          "order": 3,
-          "day_label": "Northern circuit",
-          "place": "Tarangire & Ngorongoro",
-          "title": "Two safari landscapes that feel nothing alike",
-          "image": "assets/images/ngorongoro.jpg",
-          "narrative": "Tarangire's river, elephants and baobabs were followed by the enclosed scale of Ngorongoro Crater.",
-          "fact": "The northern safari circuit works partly because major landscapes can change dramatically within relatively short distances."
-        },
-        {
-          "order": 4,
-          "day_label": "Two nights",
-          "place": "Serengeti",
-          "title": "The wildlife centre of the journey",
-          "image": "assets/images/serengeti.jpg",
-          "narrative": "Two nights allowed the couple to experience morning and evening wildlife rhythms rather than treating the Serengeti as a single long drive.",
-          "fact": "Wildlife activity often changes substantially between the cool early hours, midday heat and late afternoon."
-        },
-        {
-          "order": 5,
-          "day_label": "Coast",
-          "place": "Stone Town",
-          "title": "History before the beach",
-          "image": "assets/images/stonetown.jpg",
-          "narrative": "Stone Town gave the Zanzibar chapter an urban and historical beginning before the route moved north.",
-          "fact": "Stone Town is a UNESCO World Heritage Site shaped by centuries of African, Arab, Indian and European exchange."
-        },
-        {
-          "order": 6,
-          "day_label": "Final days",
-          "place": "Nungwi",
-          "title": "Nothing left to prove",
-          "image": "assets/images/zanzibar.jpg",
-          "narrative": "The final days were intentionally quieter: sea, rest and enough time for the journey to end gradually.",
-          "fact": "Northern Zanzibar has smaller tidal changes than many parts of the island, which strongly influences how beach days feel."
-        }
-      ]
+     "stop": 0,
+     "day_label": "Still below the mountain",
+     "place": "Kibosho",
+     "title": "Coffee, made slowly",
+     "narrative": "A day with Chagga people in Kibosho, learning how they make their coffee. Not much distance, and a lot of conversation.",
+     "fact": "Missionaries brought coffee to these slopes at the end of the nineteenth century. Chagga families still grow it, in the shade of their banana trees.",
+     "photos": []
     },
     {
-      "slug": "hakuna-matata-three-travellers",
-      "status": "operated",
-      "featured": false,
-      "title": "Three travellers, more than safari",
-      "subtitle": "Kilimanjaro region, northern parks and cultural encounters",
-      "period_label": "Operated journey",
-      "party_label": "3 travellers",
-      "duration_label": "Multi-world journey",
-      "hero_image": "assets/images/culture-table.jpg",
-      "summary": "The Hakuna Matata group spent their first days around Kilimanjaro with waterfalls, local visits and mountain views before moving into Arusha, Tarangire, Serengeti and Lake Manyara, with time for Maasai and other cultural encounters.",
-      "why_it_worked": "The group did not have to choose between safari and culture. The journey was arranged so the first part established place and people before the wildlife chapter became dominant.",
-      "route": [
-        "Kilimanjaro region",
-        "Arusha",
-        "Tarangire",
-        "Serengeti",
-        "Lake Manyara",
-        "Cultural visits"
-      ],
-      "match_profile": {
-        "pull": [
-          "people",
-          "all"
-        ],
-        "time": [
-          "mid",
-          "long"
-        ],
-        "season": [
-          "unsure",
-          "jun-oct",
-          "jan-mar",
-          "nov-dec"
-        ],
-        "pace": [
-          "balanced"
-        ],
-        "coast": [
-          "no",
-          "maybe"
-        ],
-        "who": [
-          "friends"
-        ]
+     "stop": 1,
+     "day_label": "The first park",
+     "place": "Tarangire",
+     "title": "A whole day, and no list",
+     "narrative": "They had one long day in Tarangire and used all of it. Then they went back to the lodge while there was still light to enjoy it.",
+     "fact": "In the dry season the river is the only water for a long way. The elephants know this, and so do we.",
+     "photos": [
+      {
+       "src": "assets/images/album/baobab-elephants.webp",
+       "alt": "Elephants at the water beside an old baobab",
+       "caption": "Tarangire",
+       "focus": "50% 62%"
+      }
+     ]
+    },
+    {
+     "stop": 2,
+     "day_label": "Down into the crater",
+     "place": "Ngorongoro",
+     "title": "Inside an old volcano",
+     "narrative": "The road goes down the wall, and the animals are already there. They had the day for the crater and nothing else.",
+     "fact": "The volcano fell in on itself more than two million years ago. The floor is about 260 square kilometres.",
+     "photos": [
+      {
+       "src": "assets/images/album/crater-car.webp",
+       "alt": "One safari car on the wide floor of the crater",
+       "caption": "Ngorongoro",
+       "focus": "50% 60%"
+      }
+     ]
+    },
+    {
+     "stop": 3,
+     "day_label": "Two nights",
+     "place": "The Serengeti",
+     "title": "Two mornings, not one",
+     "narrative": "They slept there twice, so they saw the plain wake up twice. There were elephants before breakfast and music in the car.",
+     "fact": "Serengeti comes from a Maasai word for a place where the land goes on for ever.",
+     "photos": [
+      {
+       "src": "assets/images/morning-0640.webp",
+       "alt": "Elephants under a bare tree at first light",
+       "caption": "10 July 2026, 06:40. Taken on this journey",
+       "focus": "50% 50%"
       },
-      "chapters": [
-        {
-          "order": 1,
-          "day_label": "First days",
-          "place": "Kilimanjaro region",
-          "title": "Stay near the mountain long enough to notice it",
-          "image": "assets/images/hero-dawn.webp",
-          "narrative": "The group spent several days around Kilimanjaro without turning the mountain into a climbing objective. Waterfalls, social visits and a good hotel base set the tone.",
-          "fact": "The inhabited slopes of Kilimanjaro are as much a cultural landscape as a mountain landscape."
-        },
-        {
-          "order": 2,
-          "day_label": "Safari",
-          "place": "Tarangire & Serengeti",
-          "title": "The animals begin",
-          "image": "assets/images/serengeti.jpg",
-          "narrative": "Once the group moved into safari country, the pace changed: longer drives, wildlife observation and more time inside protected landscapes.",
-          "fact": "Tarangire and Serengeti complement each other because they differ in scale, vegetation and seasonal wildlife movement."
-        },
-        {
-          "order": 3,
-          "day_label": "Different landscape",
-          "place": "Lake Manyara",
-          "title": "Forest, escarpment and lake",
-          "image": "assets/images/manyara.jpg",
-          "narrative": "Lake Manyara added a smaller, greener landscape after the open plains.",
-          "fact": "Lake Manyara sits beneath the Rift Valley escarpment and combines groundwater forest, woodland and lake-edge habitats."
-        },
-        {
-          "order": 4,
-          "day_label": "Human thread",
-          "place": "Cultural encounters",
-          "title": "People remain part of the route",
-          "image": "assets/images/maasai.jpg",
-          "narrative": "Cultural visits were not isolated from the rest of the journey; they were part of how the group understood the places they were travelling through.",
-          "fact": "Northern Tanzania is culturally diverse, with Chagga, Maasai, Iraqw and many other communities living across the regions travellers pass through."
-        }
-      ]
+      {
+       "src": "assets/images/morning-0752.webp",
+       "alt": "Sun and dust behind a tree",
+       "caption": "The same morning, 07:52",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 4,
+     "day_label": "An afternoon that got longer",
+     "place": "Maasai country",
+     "title": "They stayed for dinner",
+     "narrative": "The visit was meant to be a visit. Then somebody lit a fire, and there was barbecue, and nobody was in a hurry to leave.",
+     "fact": "Cattle are still the centre of Maasai life here. Ask how many somebody has, and you are asking what is in his bank account. So we do not ask.",
+     "photos": [
+      {
+       "src": "assets/images/enkiama-guests-road.webp",
+       "alt": "Five travellers walking away down an empty road",
+       "caption": "Five of our travellers",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 5,
+     "day_label": "The end of the road",
+     "place": "Lake Natron",
+     "title": "The part they still talk about",
+     "narrative": "It is hot and far away, and it was not supposed to be the best part. It became one of the strongest memories of the whole journey.",
+     "fact": "The water is so salty that it can burn skin. That keeps other animals away, which is why the lesser flamingos of East Africa nest here.",
+     "photos": [
+      {
+       "src": "assets/images/album/lengai-lake.webp",
+       "alt": "Flamingos in a line below the Lengai volcano",
+       "caption": "Lengai, above Lake Natron",
+       "focus": "50% 50%"
+      }
+     ]
     }
-  ]
+   ],
+   "hero": {
+    "src": "assets/images/hero-dawn.webp",
+    "alt": "Elephants beside an acacia in the first light",
+    "caption": "",
+    "focus": "50% 46%"
+   },
+   "why": "We planned the days around the five of them, not around the number of places. Some mornings began before sunrise. Others did not.",
+   "stops": [
+    {
+     "name": "Kilimanjaro",
+     "lat": -3.33,
+     "lon": 37.33,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Tarangire",
+     "lat": -3.85,
+     "lon": 36.0,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Ngorongoro",
+     "lat": -3.2,
+     "lon": 35.55,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Serengeti",
+     "lat": -2.4,
+     "lon": 34.85,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Maasai country",
+     "lat": -3.25,
+     "lon": 35.98,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Lake Natron",
+     "lat": -2.55,
+     "lon": 36.03,
+     "move": {
+      "mode": "road"
+     }
+    }
+   ],
+   "subtitle": "Northern Tanzania, July 2026"
+  },
+  {
+   "slug": "couple-northern-tanzania-zanzibar",
+   "status": "operated",
+   "featured": true,
+   "title": "Two people, from warm springs to the sea",
+   "party_label": "2 travellers",
+   "summary": "A couple from Spain who wanted animals first, and then nothing at all. They spent the first part on the mainland and the last part by the sea.",
+   "match_profile": {
+    "pull": [
+     "all",
+     "spectacle"
+    ],
+    "time": [
+     "mid",
+     "long"
+    ],
+    "season": [
+     "jan-mar",
+     "jun-oct",
+     "nov-dec",
+     "unsure"
+    ],
+    "pace": [
+     "balanced"
+    ],
+    "coast": [
+     "yes"
+    ],
+    "who": [
+     "couple"
+    ]
+   },
+   "chapters": [
+    {
+     "stop": 0,
+     "day_label": "The first days",
+     "place": "Kilimanjaro",
+     "title": "The mountain, from below",
+     "narrative": "They saw waterfalls, the forest and the lower slopes. They did not climb it.",
+     "fact": "The forest on the lower slopes catches most of the rain. The farms, and the town of Moshi, live on it.",
+     "photos": [
+      {
+       "src": "assets/images/album/kili-forest.webp",
+       "alt": "A path through wet forest on the lower slopes",
+       "caption": "The forest on Kilimanjaro",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 0,
+     "day_label": "Before the safari",
+     "place": "The warm springs",
+     "title": "A day in the water",
+     "narrative": "A slow day before the early mornings began. The plan was to swim.",
+     "fact": "The water comes up through the rock under fig trees, in the middle of dry country. It is warm rather than hot.",
+     "photos": [
+      {
+       "src": "assets/images/album/kikuletwa-s.webp",
+       "alt": "Clear blue water under fig trees",
+       "caption": "Kikuletwa, south of Kilimanjaro",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 1,
+     "day_label": "The first park",
+     "place": "Tarangire",
+     "title": "Elephants, close",
+     "narrative": "The river, the baobabs and a great many elephants. It is a good park to start with, because you do not wait long.",
+     "fact": "A big baobab can be more than a thousand years old. Its trunk stores water for the dry months.",
+     "photos": [
+      {
+       "src": "assets/images/elephants-walking.webp",
+       "alt": "A line of elephants with calves crossing dry grass",
+       "caption": "From a traveller’s phone",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 2,
+     "day_label": "After that",
+     "place": "Ngorongoro",
+     "title": "Everything in one bowl",
+     "narrative": "After the open country, a place with walls. You can see across the whole crater, and the animals can see you.",
+     "fact": "The rim is above 2,200 metres. Bring a jacket, even in October.",
+     "photos": [
+      {
+       "src": "assets/images/album/crater-rim.webp",
+       "alt": "The crater floor in haze, seen from the rim",
+       "caption": "From the rim",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 3,
+     "day_label": "Two nights",
+     "place": "The Serengeti",
+     "title": "Early, and then late",
+     "narrative": "The animals move when it is cool. With two nights there, the couple could go out early, and go out again late.",
+     "fact": "Lions sleep up to twenty hours a day. Most lion photographs are photographs of a sleeping cat.",
+     "photos": [
+      {
+       "src": "assets/images/album/kopje-lion.webp",
+       "alt": "A lioness resting on large rocks",
+       "caption": "The Serengeti",
+       "focus": "50% 60%"
+      }
+     ]
+    },
+    {
+     "stop": 4,
+     "day_label": "Over the water",
+     "place": "Stone Town",
+     "title": "Walk first, swim later",
+     "narrative": "They had time in the old town before the beach. You will get lost there. Then you find the sea at the end of a lane.",
+     "fact": "Stone Town has been a World Heritage Site since 2000. Many of its carved doors are older than the houses they belong to.",
+     "photos": [
+      {
+       "src": "assets/images/album/stonetown-blue.webp",
+       "alt": "An old street in Stone Town early in the day",
+       "caption": "Stone Town, early",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 5,
+     "day_label": "The last days",
+     "place": "Nungwi",
+     "title": "Nothing, on purpose",
+     "narrative": "No plan and no alarm. The journey was allowed to end slowly.",
+     "fact": "On most of the island the sea walks away at low tide. In Nungwi the beach is steeper, so you can swim for most of the day.",
+     "photos": [
+      {
+       "src": "assets/images/album/nungwi-dhow-s.webp",
+       "alt": "A dhow on white sand in Nungwi",
+       "caption": "Nungwi",
+       "focus": "50% 50%"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "src": "assets/images/zanzibar.jpg",
+    "alt": "Boats at anchor in Zanzibar at sunset",
+    "caption": "",
+    "focus": "50% 58%"
+   },
+   "why": "The order was the idea. The early mornings came first and the beach came last. It does not work as well the other way round.",
+   "stops": [
+    {
+     "name": "Kilimanjaro",
+     "lat": -3.33,
+     "lon": 37.33,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Tarangire",
+     "lat": -3.85,
+     "lon": 36.0,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Ngorongoro",
+     "lat": -3.2,
+     "lon": 35.55,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Serengeti",
+     "lat": -2.4,
+     "lon": 34.85,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Stone Town",
+     "lat": -6.16,
+     "lon": 39.19,
+     "move": {
+      "mode": "air"
+     }
+    },
+    {
+     "name": "Nungwi",
+     "lat": -5.73,
+     "lon": 39.29,
+     "move": {
+      "mode": "road"
+     }
+    }
+   ],
+   "subtitle": "The north and Zanzibar, October 2025"
+  },
+  {
+   "slug": "hakuna-matata-three-travellers",
+   "status": "operated",
+   "featured": false,
+   "title": "Three travellers who wanted a bit of everything",
+   "party_label": "3 travellers",
+   "summary": "Three friends who did not want to choose between animals and people. They called themselves Hakuna Matata, so we knew what we were dealing with.",
+   "match_profile": {
+    "pull": [
+     "people",
+     "all"
+    ],
+    "time": [
+     "mid",
+     "long"
+    ],
+    "season": [
+     "unsure",
+     "jun-oct",
+     "jan-mar",
+     "nov-dec"
+    ],
+    "pace": [
+     "balanced"
+    ],
+    "coast": [
+     "no",
+     "maybe"
+    ],
+    "who": [
+     "friends"
+    ]
+   },
+   "chapters": [
+    {
+     "stop": 0,
+     "day_label": "The first days",
+     "place": "Below Kilimanjaro",
+     "title": "Long enough to see it",
+     "narrative": "The mountain hides in cloud for much of the day. They stayed several days, went to the waterfalls, visited people, and gave it time to come out.",
+     "fact": "Your best chance is early in the morning, or just before sunset.",
+     "photos": [
+      {
+       "src": "assets/images/album/kibo-cloud.webp",
+       "alt": "The top of Kilimanjaro with one white cloud",
+       "caption": "Kibo, on a clear day",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 1,
+     "day_label": "On the way",
+     "place": "Arusha",
+     "title": "The town in the middle",
+     "narrative": "Every safari in the north goes through Arusha. They gave it some time, which not everybody does.",
+     "fact": "Arusha is at 1,400 metres, under Mount Meru, so the evenings are cool.",
+     "photos": [
+      {
+       "src": "assets/images/arusha.jpg",
+       "alt": "Mount Meru above the trees",
+       "caption": "Mount Meru, above Arusha",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 2,
+     "day_label": "The first park",
+     "place": "Tarangire",
+     "title": "The animals begin",
+     "narrative": "The drives got longer and the car got quieter. That is normal. People stop talking when there is something to look at.",
+     "fact": "Elephants here live in families led by the oldest female. She decides where to go, and nobody argues.",
+     "photos": [
+      {
+       "src": "assets/images/tarangire.jpg",
+       "alt": "Elephants in the shade of a large acacia",
+       "caption": "",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 3,
+     "day_label": "The big one",
+     "place": "The Serengeti",
+     "title": "A lot of grass, and then",
+     "narrative": "You drive for an hour and see nothing. Then you see everything. It is hard to explain to people at home.",
+     "fact": "The park is almost 15,000 square kilometres. That is a little more than Montenegro.",
+     "photos": [
+      {
+       "src": "assets/images/album/cheetahs.webp",
+       "alt": "Two cheetahs almost hidden in dry grass",
+       "caption": "Two cheetahs, seen by our travellers",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": 4,
+     "day_label": "A smaller place",
+     "place": "Lake Manyara",
+     "title": "Forest again",
+     "narrative": "After the plain, trees. The park is narrow, between the wall of the Rift and the lake, and you can see it well in half a day.",
+     "fact": "The forest is green all year because water comes out of the bottom of the Rift wall.",
+     "photos": [
+      {
+       "src": "assets/images/album/lions-in-tree.webp",
+       "alt": "Lions asleep along the branches of a tree",
+       "caption": "Lions do climb. Nobody is quite sure why",
+       "focus": "50% 50%"
+      }
+     ]
+    },
+    {
+     "stop": null,
+     "day_label": "All the way through",
+     "place": "And the people",
+     "title": "Not a separate day",
+     "narrative": "They met people along the whole road, Maasai and others. It was not one stop called culture.",
+     "fact": "More than 120 peoples live in Tanzania. Swahili is what they speak to each other.",
+     "photos": []
+    }
+   ],
+   "hero": {
+    "src": "assets/images/album/acacia-sunset.webp",
+    "alt": "An acacia against the last light in the Serengeti",
+    "caption": "",
+    "focus": "50% 50%"
+   },
+   "why": "We put people first in the order. By the time they reached the parks, they already knew how to say good morning, and to whom.",
+   "stops": [
+    {
+     "name": "Kilimanjaro",
+     "lat": -3.33,
+     "lon": 37.33,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Arusha",
+     "lat": -3.37,
+     "lon": 36.68,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Tarangire",
+     "lat": -3.85,
+     "lon": 36.0,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Serengeti",
+     "lat": -2.4,
+     "lon": 34.85,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Lake Manyara",
+     "lat": -3.55,
+     "lon": 35.83,
+     "move": {
+      "mode": "road"
+     }
+    }
+   ],
+   "subtitle": "Kilimanjaro country and the northern parks"
+  }
+ ]
 }

@@ -90,16 +90,20 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:#f4eddf;-webkit-font
 /* a journey that happened */
 .tr-route{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 0;margin:clamp(2rem,4vw,4rem) 0 0;padding:1.2rem 0 0;border-top:4px solid #0f1712;font:400 clamp(20px,1.8vw,28px)/1.35 'Fraunces',serif}
 .tr-route li:not(:last-child)::after{content:"";display:inline-block;width:1.6em;height:1px;margin:0 .55em;vertical-align:.3em;background:currentColor}
-.tr-pics{display:grid}.tr-pics.tr-two{grid-template-columns:1.5fr 1fr;gap:6px}
-.tr-pics img{display:block;width:100%;height:min(82svh,56vw);object-fit:cover}
-.tr-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.4rem clamp(2rem,7vw,8rem);align-items:start;padding:clamp(2.4rem,4.5vw,5rem) clamp(1.35rem,4vw,4rem) clamp(4rem,7vw,8rem)}
-.tr-text p{max-width:32em;margin:1rem 0 0;font-size:clamp(18px,1.4vw,22px);line-height:1.5}.tr-text p.tr-when{margin:0 0 .5rem}.tr-text p.tr-fact{border-top:1px solid;padding-top:1rem;margin-top:1.6rem}
-.tr-ch.hs-dark{background:#12211a;color:#fbf3e2}
-@media(max-width:860px){.tr-text{grid-template-columns:minmax(0,1fr)}.tr-pics img{height:72vw}.tr-pics.tr-two{grid-template-columns:minmax(0,1fr)}}
+.tr-route a{display:inline-block;padding:.35rem 0;color:inherit;text-decoration:none}.tr-route a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+/* the map stays, the days go past it, and the car drives as you read */
+.tr-road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#12211a;color:#fbf3e2}
+.tr-map{position:sticky;top:0;height:100svh;overflow:hidden;background:#0d1914}
+.tr-ch{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:7rem clamp(1.35rem,4vw,4rem) 3rem;scroll-margin-top:0}
+@layer enk-premium{.hs .tr-ch h2{margin:0 0 1.1rem!important;line-height:1!important}}
+.tr-ch figure{margin:0 0 1.8rem}.tr-ch .tr-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tr-ch img{display:block;width:100%;height:min(46svh,34vw);object-fit:cover}.tr-ch .tr-two img{height:min(56svh,34vw)}
+.tr-ch figcaption{margin-top:.6rem;font-size:16px;line-height:1.4}
+.tr-ch p{max-width:32em;margin:.9rem 0 0;font-size:clamp(18px,1.35vw,21px);line-height:1.5}.tr-ch p.tr-when{margin:0 0 .4rem}.tr-ch p.tr-fact{border-top:1px solid rgba(251,243,226,.4);padding-top:.9rem;margin-top:1.3rem}
+@media(max-width:860px){.tr-road{display:block}.tr-map{top:0;height:44svh;z-index:2;border-bottom:1px solid rgba(251,243,226,.4)}.tr-ch{min-height:0;padding:2.4rem 1.35rem 5rem;scroll-margin-top:44svh}.tr-ch img{height:62vw}.tr-ch .tr-two img{height:72vw}}
 .hs section.hs-pic.ph{min-height:min(80svh,820px)}
 @media(max-width:860px){.hs section.hs-pic{min-height:76svh}.hs-pic::before{background:linear-gradient(180deg,rgba(12,20,16,.4),rgba(12,20,16,.05) 30%,rgba(12,20,16,.72) 58%,rgba(12,20,16,.94))}}
 .begin-conversion .ph-inner{max-width:800px}
-.tr-ch>.tr-text:first-child{padding-top:clamp(4rem,7vw,8rem)}
 
 /* the founder's letter: one sheet of good paper on a dark desk */
 .hs .lt{background:#12211a;padding:clamp(2.5rem,7vw,7rem) clamp(.8rem,4vw,4rem)}

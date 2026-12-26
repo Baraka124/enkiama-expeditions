@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/css/header.css">
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/house.css">
+<link rel="stylesheet" href="assets/css/trip.css">
 <link rel="stylesheet" href="assets/css/footer.css">
 <script src="assets/js/talk.js" defer></script>
 <script src="assets/js/house.js" defer></script>
@@ -114,8 +115,8 @@
 <noscript><section><p>This page needs JavaScript. <a href="stories.html">All the journeys that happened</a></p></section></noscript>
 <section id="tripError" hidden><h2>We could not find this journey.</h2><p class="hs-under">The link may be old. The others are still here: <a href="stories.html">journeys that happened</a>.</p></section>
 <div id="trip" hidden>
-<section><div class="hs-two"><h2 id="tripWho"></h2><div><p id="tripSummary"></p><p id="tripWhy"></p></div></div><ol class="tr-route" id="tripRoute" aria-label="The route"></ol></section>
-<div id="tripChapters"></div>
+<section><div class="hs-two"><h2 id="tripWho"></h2><div><p id="tripSummary"></p><p id="tripWhy"></p></div></div><ol class="tr-route" id="tripRoute" aria-label="The route. Choose a place to go to it."></ol></section>
+<div class="tr-road" id="tripRoad"><div class="tr-map" id="tripMap" aria-hidden="true"></div><div id="tripChapters"></div></div>
 <section id="relatedWrap" hidden><h2>Same country, other people.</h2><ul class="hs-rows" id="relatedGrid"></ul></section>
 <section class="hs-sand"><div class="hs-ask"><h2>What would you keep?</h2><a class="hs-btn" id="tripAsk" href="begin.html" data-talk data-talk-topic="From this journey we would keep">Write to Enkiama</a></div></section>
 </div>
@@ -158,6 +159,7 @@
 </footer>
 <script src="assets/js/enkiama.js" defer></script>
 <script src="assets/js/journey-repository.js" defer></script>
+<script src="assets/js/trip-map.js" defer></script>
 <script src="assets/js/trip.js" defer></script>
 </body>
 </html>

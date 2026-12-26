@@ -1,36 +1,64 @@
-/* trip.html: one real journey, told in order. Names are always left out. */
+/* trip.html: one real journey, told in order. Names are always left out.
+   The map stays beside the days; how far you have read is how far the car has driven. */
 (function(){
   var $=function(id){return document.getElementById(id);},slug=new URLSearchParams(location.search).get('slug')||'';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function fail(){$('tripError').hidden=false;$('tripTitle').textContent='Not this one.';}
-  function img(m){return '<img src="'+esc(m.src)+'" alt="'+esc(m.alt||'')+'" style="object-position:'+esc(m.focal_point||'50% 50%')+'" loading="lazy">';}
+  function pictures(L){
+    if(!L||!L.length)return '';
+    return '<div class="'+(L.length>1?'tr-two':'')+'">'+L.map(function(m){
+      return '<figure><img src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" style="object-position:'+esc(m.focus||'50% 50%')+'" loading="lazy" decoding="async">'+(m.caption?'<figcaption>'+esc(m.caption)+'</figcaption>':'')+'</figure>';
+    }).join('')+'</div>';
+  }
   function chapter(c,i){
-    var m=c.media||{};['primary','secondary'].forEach(function(k){if(m[k]&&m[k].source_type==='unconfirmed')m[k]=null;}); /* only photographs we can stand behind */
-    if(!m.primary){m.primary=m.secondary;m.secondary=null;}
-    var two=m.secondary&&m.secondary.src!==(m.primary||{}).src;
-    return '<article class="tr-ch'+(i%2?' hs-dark':'')+'" id="chapter-'+(i+1)+'">'
-      +(m.primary?'<div class="tr-pics'+(two?' tr-two':'')+'">'+img(m.primary)+(two?img(m.secondary):'')+'</div>':'')
-      +'<div class="tr-text"><div><p class="tr-when">'+esc(c.day_label||'')+'</p><h2>'+esc(c.place||'')+'</h2></div>'
-      +'<div><h3>'+esc(c.title||'')+'</h3><p>'+esc(c.narrative||'')+'</p>'+(c.fact?'<p class="tr-fact">'+esc(c.fact)+'</p>':'')+'</div></div></article>';
+    return '<article class="tr-ch" id="chapter-'+(i+1)+'">'+pictures(c.photos)
+      +'<p class="tr-when">'+esc(c.day_label)+'</p><h2>'+esc(c.place)+'</h2><h3>'+esc(c.title)+'</h3><p>'+esc(c.narrative)+'</p>'+(c.fact?'<p class="tr-fact">'+esc(c.fact)+'</p>':'')+'</article>';
+  }
+  function road(j){
+    if(!window.EnkiamaTripMap)return;
+    var map=new window.EnkiamaTripMap($('tripMap')),days=[].slice.call(document.querySelectorAll('.tr-ch')),calm=window.EnkiamaTripMap.calm;
+    var at=j.chapters.map(function(c){return c.stop==null?j.stops.length:c.stop;}),now=0,to=0,running=false;
+    map.draw({stops:j.stops},{hand:true,room:[.16,.2,.84,.86],least:330});
+    /* where the reader is: rest on each day, drive between two */
+    function read(){
+      var phone=innerWidth<=860,line=innerHeight*(phone?.66:.5);
+      var y=days.map(function(d){var r=d.getBoundingClientRect();return r.top+Math.min(r.height,innerHeight)*(phone?.16:.5);}),n=days.length-1;
+      if(line<=y[0])return at[0];
+      for(var i=0;i<n;i++)if(line<y[i+1]){
+        var k=Math.max(0,Math.min(1,((line-y[i])/(y[i+1]-y[i])-.22)/.56));
+        if(calm)k=Math.round(k);
+        return at[i]+(at[i+1]-at[i])*k;
+      }
+      return at[n];
+    }
+    function step(){
+      now+=(to-now)*(calm?1:.14);
+      if(Math.abs(to-now)<.002)now=to;
+      map.go.at(now);
+      if(now!==to)requestAnimationFrame(step);else running=false;
+    }
+    function go(){to=read();if(!running&&to!==now){running=true;requestAnimationFrame(step);}}
+    addEventListener('scroll',go,{passive:true});
+    addEventListener('resize',function(){map.go.at(now);go();});
+    go();
   }
   function render(j){
-    var h=(j.hero_media&&j.hero_media.primary)||{src:j.hero_image||'assets/images/hero-dawn.webp'};
     document.title=j.title+': Enkiama';
-    $('tripHero').src=h.src;$('tripHero').alt=h.alt||'';$('tripHero').style.objectPosition=h.focal_point||'50% 50%';
-    $('tripTitle').textContent=j.title;
-    $('tripSubtitle').textContent=[j.subtitle,j.period_label].filter(Boolean).join('. ')+'.';
-    $('tripWho').textContent=[j.party_label,/\d|week|night|day/i.test(j.duration_label||'')?j.duration_label:''].filter(Boolean).join(', ').replace(/, (\w)/g,function(_,c){return ', '+c.toLowerCase();})+'.';
-    $('tripSummary').textContent=j.summary||'';$('tripWhy').textContent=j.why_it_worked||'';
-    $('tripRoute').innerHTML=(j.route||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
-    $('tripChapters').innerHTML=(j.chapters||[]).map(chapter).join('');
+    $('tripHero').src=j.hero.src;$('tripHero').alt=j.hero.alt;$('tripHero').style.objectPosition=j.hero.focus;
+    $('tripTitle').textContent=j.title;$('tripSubtitle').textContent=j.subtitle+'.';
+    $('tripWho').textContent=j.party_label+'.';$('tripSummary').textContent=j.summary;$('tripWhy').textContent=j.why;
+    $('tripRoute').innerHTML=j.chapters.map(function(c,i){return '<li><a href="#chapter-'+(i+1)+'">'+esc(c.place)+'</a></li>';}).join('');
+    $('tripChapters').innerHTML=j.chapters.map(chapter).join('');
     $('tripAsk').setAttribute('data-talk-topic','We read \u201c'+j.title+'\u201d. We would keep');
     $('trip').hidden=false;
+    road(j);
+    var a=/^#chapter-\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(a)a.scrollIntoView();
     window.EnkiamaJourneys.related(j.slug,2).then(function(L){
       if(!L.length)return;
-      $('relatedGrid').innerHTML=L.map(function(x){return '<li><h3><a href="trip.html?slug='+encodeURIComponent(x.slug)+'">'+esc(x.title)+'</a></h3><div><p>'+esc(x.summary||x.subtitle||'')+'</p></div></li>';}).join('');
+      $('relatedGrid').innerHTML=L.map(function(x){return '<li><h3><a href="trip.html?slug='+encodeURIComponent(x.slug)+'">'+esc(x.title)+'</a></h3><div><p>'+esc(x.summary)+'</p></div></li>';}).join('');
       $('relatedWrap').hidden=false;
     });
   }
   if(!slug||!window.EnkiamaJourneys){fail();return;}
-  window.EnkiamaJourneys.getBySlug(slug).then(function(j){if(j)render(j);else fail();}).catch(fail);
+  window.EnkiamaJourneys.getBySlug(slug).then(function(j){if(j)render(j);else fail();}).catch(function(e){if(window.console)console.error(e);fail();});
 })();
