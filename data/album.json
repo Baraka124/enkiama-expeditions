@@ -1,0 +1,1645 @@
+{
+ "about": "The album, in order. s: small copy, f: large copy, g: group, light: mean brightness 0-255. Run scripts/build_album.py after a change.",
+ "photos": [
+  {
+   "id": "kili-forest",
+   "w": 1700,
+   "h": 1129,
+   "t": [
+    700,
+    465
+   ],
+   "s": "assets/images/album/kili-forest-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "The first day on Kilimanjaro is a forest. You hear water all the way.",
+   "light": 113
+  },
+  {
+   "id": "kili-groundsels",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/kili-groundsels-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Giant groundsels in the Barranco valley, each one older than you would guess.",
+   "light": 131
+  },
+  {
+   "id": "kili-ice",
+   "w": 1700,
+   "h": 1275,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/kili-ice-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "The Furtwängler Glacier, near the top. It is smaller every year.",
+   "light": 105
+  },
+  {
+   "id": "kili-camp-tent",
+   "w": 1700,
+   "h": 1127,
+   "t": [
+    700,
+    464
+   ],
+   "s": "assets/images/album/kili-camp-tent-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "The big tent is for eating. Somebody has already found a use for the ground.",
+   "light": 170
+  },
+  {
+   "id": "kili-stars",
+   "w": 1700,
+   "h": 1129,
+   "t": [
+    700,
+    465
+   ],
+   "s": "assets/images/album/kili-stars-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "One lamp inside, and the stars over the mountain.",
+   "light": 30
+  },
+  {
+   "id": "kopje-lion",
+   "w": 1700,
+   "h": 1134,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/kopje-lion-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "A lion on a kopje. The rock keeps the heat of the day, and the lion knows.",
+   "light": 116
+  },
+  {
+   "id": "hippo-pool",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    466
+   ],
+   "s": "assets/images/album/hippo-pool-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "A yawn, or a warning. We do not go closer to find out.",
+   "light": 161
+  },
+  {
+   "id": "mara-crossing",
+   "w": 1700,
+   "h": 956,
+   "t": [
+    700,
+    394
+   ],
+   "s": "assets/images/album/mara-crossing-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Out of the Mara river, on the Tanzanian side.",
+   "light": 135
+  },
+  {
+   "id": "lioness-plain",
+   "w": 1700,
+   "h": 956,
+   "t": [
+    700,
+    394
+   ],
+   "s": "assets/images/album/lioness-plain-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "She heard the car long before you saw her.",
+   "light": 170
+  },
+  {
+   "id": "lengai-crater",
+   "w": 1700,
+   "h": 958,
+   "t": [
+    700,
+    395
+   ],
+   "s": "assets/images/album/lengai-crater-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "The top of Ol Doinyo Lengai, with the haze of the Rift behind it.",
+   "light": 123
+  },
+  {
+   "id": "natron-flamingos",
+   "w": 1700,
+   "h": 956,
+   "t": [
+    700,
+    394
+   ],
+   "s": "assets/images/album/natron-flamingos-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Flamingos at Lake Natron. Most of the lesser flamingos of East Africa are born here.",
+   "light": 197
+  },
+  {
+   "id": "crater-rim",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/crater-rim-s.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "The crater from the rim, before anyone has said a word.",
+   "light": 145
+  },
+  {
+   "id": "baobab-elephants",
+   "w": 1329,
+   "h": 1700,
+   "t": [
+    547,
+    700
+   ],
+   "s": "assets/images/album/baobab-elephants-s.webp",
+   "g": "west",
+   "page": "tarangire",
+   "say": "Elephants under baobabs. The tree is hollowed by thirst, and still standing.",
+   "light": 116
+  },
+  {
+   "id": "mahale-chimpanzee",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/mahale-chimpanzee-s.webp",
+   "g": "west",
+   "page": "mahale",
+   "say": "A mother and her child in Mahale.",
+   "light": 74
+  },
+  {
+   "id": "tanganyika-boat",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/tanganyika-boat-s.webp",
+   "g": "west",
+   "page": "mahale",
+   "say": "On Lake Tanganyika. There is no road to Mahale, and this is why nobody minds.",
+   "light": 109
+  },
+  {
+   "id": "rufiji-crocodile",
+   "w": 1700,
+   "h": 620,
+   "t": [
+    700,
+    255
+   ],
+   "s": "assets/images/album/rufiji-crocodile-s.webp",
+   "g": "west",
+   "page": "nyerere",
+   "say": "On the bank of the Rufiji. It was here first.",
+   "light": 92
+  },
+  {
+   "id": "stonetown-lane",
+   "w": 1133,
+   "h": 1700,
+   "t": [
+    467,
+    700
+   ],
+   "s": "assets/images/album/stonetown-lane-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "A lane in Stone Town at the hour when the sun reaches the bottom.",
+   "light": 73
+  },
+  {
+   "id": "zanzibar-gold",
+   "w": 1133,
+   "h": 1700,
+   "t": [
+    467,
+    700
+   ],
+   "s": "assets/images/album/zanzibar-gold-s.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "Zanzibar. The boats stay where they are, and so do you.",
+   "light": 167
+  },
+  {
+   "id": "acacia-sunrise",
+   "w": 1700,
+   "h": 1275,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/acacia-sunrise-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Sunrise in the Serengeti.",
+   "light": 89
+  },
+  {
+   "id": "acacia-sunset",
+   "w": 1700,
+   "h": 963,
+   "t": [
+    700,
+    396
+   ],
+   "s": "assets/images/album/acacia-sunset-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "And the other end of the same day.",
+   "light": 110
+  },
+  {
+   "id": "crater-wildebeest",
+   "w": 1700,
+   "h": 1217,
+   "t": [
+    700,
+    501
+   ],
+   "s": "assets/images/album/crater-wildebeest-s.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "Wildebeest on the floor of the crater. They do not leave, because everything they need is here.",
+   "light": 158
+  },
+  {
+   "id": "rufiji-elephants",
+   "w": 1700,
+   "h": 1275,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/rufiji-elephants-s.webp",
+   "g": "west",
+   "page": "nyerere",
+   "say": "Elephants come down to the Rufiji to drink. You are in the boat.",
+   "light": 154
+  },
+  {
+   "id": "duluti-canoe",
+   "w": 828,
+   "h": 714,
+   "t": [
+    700,
+    604
+   ],
+   "s": "assets/images/album/duluti-canoe-s.webp",
+   "g": "towns",
+   "page": "arusha",
+   "say": "A canoe on Lake Duluti, a short drive from Arusha.",
+   "light": 164
+  },
+  {
+   "id": "kilombero-market",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/kilombero-market-s.webp",
+   "g": "towns",
+   "page": "arusha",
+   "say": "The vegetable side of Kilombero market, in Arusha.",
+   "light": 106
+  },
+  {
+   "id": "arusha-fruit",
+   "w": 1133,
+   "h": 1700,
+   "t": [
+    467,
+    700
+   ],
+   "s": "assets/images/album/arusha-fruit-s.webp",
+   "g": "towns",
+   "page": "arusha",
+   "say": "Bananas and avocados, chosen by someone who knows.",
+   "light": 76
+  },
+  {
+   "id": "forodhani-cook",
+   "w": 1700,
+   "h": 1275,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/forodhani-cook-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "Dinner by lamplight at Forodhani, Stone Town.",
+   "light": 83
+  },
+  {
+   "id": "forodhani-drink",
+   "w": 1024,
+   "h": 683,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/forodhani-drink-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "The same market, another night.",
+   "light": 124
+  },
+  {
+   "id": "stonetown-door",
+   "w": 1062,
+   "h": 1700,
+   "t": [
+    437,
+    700
+   ],
+   "s": "assets/images/album/stonetown-door-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "A carved door, and a small roof to keep the rain off it.",
+   "light": 155
+  },
+  {
+   "id": "flamingo-shore",
+   "w": 1700,
+   "h": 956,
+   "t": [
+    700,
+    394
+   ],
+   "s": "assets/images/album/flamingo-shore-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "A soda lake with its edge drawn in pink.",
+   "light": 89
+  },
+  {
+   "id": "zebra-line",
+   "w": 1593,
+   "h": 652,
+   "t": [
+    700,
+    287
+   ],
+   "s": "assets/images/album/zebra-line-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Zebras stand close together. It makes it hard to say where one ends.",
+   "light": 159
+  },
+  {
+   "id": "crater-car",
+   "w": 1600,
+   "h": 1067,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/crater-car-s.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "One car, and a great deal of crater.",
+   "light": 148
+  },
+  {
+   "id": "stonetown-blue",
+   "w": 1578,
+   "h": 1300,
+   "t": [
+    700,
+    577
+   ],
+   "s": "assets/images/album/stonetown-blue-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "Stone Town, early.",
+   "light": 91
+  },
+  {
+   "id": "tembo-door",
+   "w": 335,
+   "h": 597,
+   "t": [
+    335,
+    597
+   ],
+   "s": "assets/images/album/tembo-door.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "At the door of Tembo House.",
+   "light": 128
+  },
+  {
+   "id": "crater-sunrise",
+   "w": 612,
+   "h": 408,
+   "t": [
+    612,
+    408
+   ],
+   "s": "assets/images/album/crater-sunrise.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "Sunrise from the rim. Bring the jacket.",
+   "light": 99
+  },
+  {
+   "id": "giraffes-mist",
+   "w": 192,
+   "h": 128,
+   "t": [
+    192,
+    128
+   ],
+   "s": "assets/images/album/giraffes-mist.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "Two giraffes in the mist.",
+   "light": 97,
+   "small": true
+  },
+  {
+   "id": "lengai-above",
+   "w": 415,
+   "h": 332,
+   "t": [
+    415,
+    332
+   ],
+   "s": "assets/images/album/lengai-above.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Ol Doinyo Lengai from above.",
+   "light": 131
+  },
+  {
+   "id": "lioness-face",
+   "w": 1113,
+   "h": 742,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/lioness-face-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "She is not looking at the camera. She is looking at you.",
+   "light": 132
+  },
+  {
+   "id": "two-lions",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/two-lions-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Two lions, one road. They had the right of way.",
+   "light": 89
+  },
+  {
+   "id": "elephant-cloud",
+   "w": 903,
+   "h": 600,
+   "t": [
+    700,
+    465
+   ],
+   "s": "assets/images/album/elephant-cloud-s.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "One elephant under the crater wall, with the cloud coming over.",
+   "light": 133
+  },
+  {
+   "id": "lion-shade",
+   "w": 365,
+   "h": 273,
+   "t": [
+    365,
+    273
+   ],
+   "s": "assets/images/album/lion-shade.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Under the only tree for some distance.",
+   "light": 112
+  },
+  {
+   "id": "lioness-gold",
+   "w": 547,
+   "h": 365,
+   "t": [
+    547,
+    365
+   ],
+   "s": "assets/images/album/lioness-gold.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "The same colour as the grass, on purpose.",
+   "light": 175
+  },
+  {
+   "id": "stonetown-seafront",
+   "w": 750,
+   "h": 929,
+   "t": [
+    565,
+    700
+   ],
+   "s": "assets/images/album/stonetown-seafront-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "The seafront of Stone Town, from above.",
+   "light": 129
+  },
+  {
+   "id": "crater-red-road",
+   "w": 1700,
+   "h": 1116,
+   "t": [
+    700,
+    460
+   ],
+   "s": "assets/images/album/crater-red-road-s.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "The road across the floor, and the wall it came down.",
+   "light": 165
+  },
+  {
+   "id": "crater-mist",
+   "w": 1700,
+   "h": 768,
+   "t": [
+    700,
+    316
+   ],
+   "s": "assets/images/album/crater-mist-s.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "The rim, when it feels like it.",
+   "light": 162
+  },
+  {
+   "id": "ngome-kongwe",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/ngome-kongwe-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "Ngome Kongwe, the Old Fort, in Stone Town.",
+   "light": 93
+  },
+  {
+   "id": "lions-in-tree",
+   "w": 900,
+   "h": 600,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/lions-in-tree-s.webp",
+   "g": "seren",
+   "page": "manyara",
+   "say": "Nobody is quite sure why they do it. They look comfortable.",
+   "light": 115
+  },
+  {
+   "id": "lion-family",
+   "w": 600,
+   "h": 600,
+   "t": [
+    600,
+    600
+   ],
+   "s": "assets/images/album/lion-family.webp",
+   "g": "seren",
+   "page": "manyara",
+   "say": "A family, on a branch.",
+   "light": 150
+  },
+  {
+   "id": "dusk-road",
+   "w": 1134,
+   "h": 1700,
+   "t": [
+    467,
+    700
+   ],
+   "s": "assets/images/album/dusk-road-s.webp",
+   "g": "west",
+   "page": "tarangire",
+   "say": "The last river before camp.",
+   "light": 81
+  },
+  {
+   "id": "chimpanzee-green",
+   "w": 678,
+   "h": 452,
+   "t": [
+    678,
+    452
+   ],
+   "s": "assets/images/album/chimpanzee-green.webp",
+   "g": "west",
+   "page": "mahale",
+   "say": "High in the forest, with the small one holding on.",
+   "light": 99
+  },
+  {
+   "id": "flamingo-flight",
+   "w": 576,
+   "h": 381,
+   "t": [
+    576,
+    381
+   ],
+   "s": "assets/images/album/flamingo-flight.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Something moved, and they all left.",
+   "light": 118
+  },
+  {
+   "id": "lengai-plain",
+   "w": 1700,
+   "h": 1138,
+   "t": [
+    700,
+    469
+   ],
+   "s": "assets/images/album/lengai-plain-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Ol Doinyo Lengai, the mountain of God to the Maasai.",
+   "light": 96
+  },
+  {
+   "id": "natron-river",
+   "w": 495,
+   "h": 619,
+   "t": [
+    495,
+    619
+   ],
+   "s": "assets/images/album/natron-river.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "A river on its way to Lake Natron. Look for the person.",
+   "light": 133
+  },
+  {
+   "id": "lengai-lake",
+   "w": 800,
+   "h": 530,
+   "t": [
+    700,
+    464
+   ],
+   "s": "assets/images/album/lengai-lake-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Lengai and the lake, with a line of flamingos between them.",
+   "light": 102
+  },
+  {
+   "id": "mahale-shore",
+   "w": 848,
+   "h": 636,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/mahale-shore-s.webp",
+   "g": "west",
+   "page": "mahale",
+   "say": "The forest at Mahale comes down to the water.",
+   "light": 101
+  },
+  {
+   "id": "lengai-lava",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/lengai-lava-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Inside the crater of Lengai at night. Its lava is the coolest on earth, and still not cool.",
+   "light": 47
+  },
+  {
+   "id": "natron-morning",
+   "w": 780,
+   "h": 474,
+   "t": [
+    700,
+    425
+   ],
+   "s": "assets/images/album/natron-morning-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Natron in the morning.",
+   "light": 193
+  },
+  {
+   "id": "kibo-cloud",
+   "w": 1024,
+   "h": 700,
+   "t": [
+    700,
+    479
+   ],
+   "s": "assets/images/album/kibo-cloud-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro",
+   "say": "Kibo, close enough to see the ice.",
+   "light": 111
+  },
+  {
+   "id": "groundsels-fog",
+   "w": 576,
+   "h": 522,
+   "t": [
+    576,
+    522
+   ],
+   "s": "assets/images/album/groundsels-fog.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Two people, for scale.",
+   "light": 101
+  },
+  {
+   "id": "shira-walk",
+   "w": 285,
+   "h": 284,
+   "t": [
+    285,
+    284
+   ],
+   "s": "assets/images/album/shira-walk.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Across the plateau, with the mountain in front all day.",
+   "light": 93,
+   "small": true
+  },
+  {
+   "id": "kibo-from-above",
+   "w": 1024,
+   "h": 768,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/kibo-from-above-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-park",
+   "say": "The summit, from a plane.",
+   "light": 107
+  },
+  {
+   "id": "groundsel-field",
+   "w": 279,
+   "h": 279,
+   "t": [
+    279,
+    279
+   ],
+   "s": "assets/images/album/groundsel-field.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "A valley full of them.",
+   "light": 137,
+   "small": true
+  },
+  {
+   "id": "line-of-walkers",
+   "w": 366,
+   "h": 363,
+   "t": [
+    366,
+    363
+   ],
+   "s": "assets/images/album/line-of-walkers.webp",
+   "g": "kili",
+   "page": "climb-together",
+   "say": "Nobody overtakes. That is the point.",
+   "light": 108
+  },
+  {
+   "id": "barranco-wall",
+   "w": 452,
+   "h": 450,
+   "t": [
+    452,
+    450
+   ],
+   "s": "assets/images/album/barranco-wall.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Groundsels, everlastings, and the wall behind.",
+   "light": 110
+  },
+  {
+   "id": "porters-kibo",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/porters-kibo-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-ready",
+   "say": "Porters under Kibo. They left after you and will arrive before you.",
+   "light": 117
+  },
+  {
+   "id": "porters-heath",
+   "w": 366,
+   "h": 364,
+   "t": [
+    366,
+    364
+   ],
+   "s": "assets/images/album/porters-heath.webp",
+   "g": "kili",
+   "page": "kilimanjaro-ready",
+   "say": "Everything you will need this week, on the way up.",
+   "light": 133
+  },
+  {
+   "id": "hill-shadow",
+   "w": 307,
+   "h": 309,
+   "t": [
+    307,
+    309
+   ],
+   "s": "assets/images/album/hill-shadow.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Afternoon on the high ground.",
+   "light": 93
+  },
+  {
+   "id": "above-cloud",
+   "w": 452,
+   "h": 450,
+   "t": [
+    452,
+    450
+   ],
+   "s": "assets/images/album/above-cloud.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "The cloud stays below. You slept above it.",
+   "light": 111
+  },
+  {
+   "id": "groundsel-old",
+   "w": 336,
+   "h": 336,
+   "t": [
+    336,
+    336
+   ],
+   "s": "assets/images/album/groundsel-old.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "It keeps its dead leaves on, like a coat.",
+   "light": 103
+  },
+  {
+   "id": "kili-forest-porter",
+   "w": 1700,
+   "h": 1134,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/kili-forest-porter-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro-ready",
+   "say": "Look for the blue bag.",
+   "light": 78
+  },
+  {
+   "id": "kibo-stones",
+   "w": 678,
+   "h": 452,
+   "t": [
+    678,
+    452
+   ],
+   "s": "assets/images/album/kibo-stones.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Stones, cloud, ice.",
+   "light": 100
+  },
+  {
+   "id": "path-kibo",
+   "w": 181,
+   "h": 181,
+   "t": [
+    181,
+    181
+   ],
+   "s": "assets/images/album/path-kibo.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Walking in.",
+   "light": 85,
+   "small": true
+  },
+  {
+   "id": "ice-climber",
+   "w": 421,
+   "h": 422,
+   "t": [
+    421,
+    422
+   ],
+   "s": "assets/images/album/ice-climber.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "The ice, and one person who wanted a closer look.",
+   "light": 143
+  },
+  {
+   "id": "uhuru-sign",
+   "w": 425,
+   "h": 425,
+   "t": [
+    425,
+    425
+   ],
+   "s": "assets/images/album/uhuru-sign.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Uhuru Peak, 5,895 metres, with nobody in front of it. It does happen.",
+   "light": 173
+  },
+  {
+   "id": "ice-steps",
+   "w": 391,
+   "h": 391,
+   "t": [
+    391,
+    391
+   ],
+   "s": "assets/images/album/ice-steps.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Old ice standing on black sand.",
+   "light": 138
+  },
+  {
+   "id": "plains-far",
+   "w": 192,
+   "h": 128,
+   "t": [
+    192,
+    128
+   ],
+   "s": "assets/images/album/plains-far.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "A line of animals, very far away.",
+   "light": 125,
+   "small": true
+  },
+  {
+   "id": "camp-boulders",
+   "w": 452,
+   "h": 450,
+   "t": [
+    452,
+    450
+   ],
+   "s": "assets/images/album/camp-boulders.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Camp among the boulders.",
+   "light": 142
+  },
+  {
+   "id": "low-tide",
+   "w": 600,
+   "h": 478,
+   "t": [
+    600,
+    478
+   ],
+   "s": "assets/images/album/low-tide.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "The sea has left its handwriting.",
+   "light": 183
+  },
+  {
+   "id": "termite-lioness",
+   "w": 1700,
+   "h": 1136,
+   "t": [
+    700,
+    468
+   ],
+   "s": "assets/images/album/termite-lioness-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "A termite mound is the best seat on the plain.",
+   "light": 182
+  },
+  {
+   "id": "heath-kibo",
+   "w": 612,
+   "h": 407,
+   "t": [
+    612,
+    407
+   ],
+   "s": "assets/images/album/heath-kibo.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Heather, and the snow behind it.",
+   "light": 104
+  },
+  {
+   "id": "sandbank",
+   "w": 586,
+   "h": 471,
+   "t": [
+    586,
+    471
+   ],
+   "s": "assets/images/album/sandbank.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "Low water. You can walk a long way out.",
+   "light": 174
+  },
+  {
+   "id": "river-hippos",
+   "w": 553,
+   "h": 414,
+   "t": [
+    553,
+    414
+   ],
+   "s": "assets/images/album/river-hippos.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Four hippos that you can see.",
+   "light": 98
+  },
+  {
+   "id": "river-elephants",
+   "w": 192,
+   "h": 144,
+   "t": [
+    192,
+    144
+   ],
+   "s": "assets/images/album/river-elephants.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Crossing, in order of size.",
+   "light": 117,
+   "small": true
+  },
+  {
+   "id": "kili-camp-green",
+   "w": 303,
+   "h": 220,
+   "t": [
+    303,
+    220
+   ],
+   "s": "assets/images/album/kili-camp-green.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Home, for one night.",
+   "light": 121,
+   "small": true
+  },
+  {
+   "id": "river-evening",
+   "w": 600,
+   "h": 600,
+   "t": [
+    600,
+    600
+   ],
+   "s": "assets/images/album/river-evening.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "A river after rain.",
+   "light": 119
+  },
+  {
+   "id": "wildebeest-climb",
+   "w": 514,
+   "h": 387,
+   "t": [
+    514,
+    387
+   ],
+   "s": "assets/images/album/wildebeest-climb.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "And up the other bank.",
+   "light": 122
+  },
+  {
+   "id": "kopje-striped",
+   "w": 498,
+   "h": 400,
+   "t": [
+    498,
+    400
+   ],
+   "s": "assets/images/album/kopje-striped.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Rain painted the rock. It took a while.",
+   "light": 129
+  },
+  {
+   "id": "crossing-far",
+   "w": 244,
+   "h": 182,
+   "t": [
+    244,
+    182
+   ],
+   "s": "assets/images/album/crossing-far.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "The crossing, from the far bank.",
+   "light": 130,
+   "small": true
+  },
+  {
+   "id": "kopje-green",
+   "w": 499,
+   "h": 397,
+   "t": [
+    499,
+    397
+   ],
+   "s": "assets/images/album/kopje-green.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "A kopje after the rains.",
+   "light": 109
+  },
+  {
+   "id": "hippo-palms",
+   "w": 533,
+   "h": 399,
+   "t": [
+    533,
+    399
+   ],
+   "s": "assets/images/album/hippo-palms.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Those are not stones.",
+   "light": 113
+  },
+  {
+   "id": "crossing-jump",
+   "w": 596,
+   "h": 452,
+   "t": [
+    596,
+    452
+   ],
+   "s": "assets/images/album/crossing-jump.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "One goes, and then they all go.",
+   "light": 141
+  },
+  {
+   "id": "kopje-cloud",
+   "w": 499,
+   "h": 397,
+   "t": [
+    499,
+    397
+   ],
+   "s": "assets/images/album/kopje-cloud.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Some of the oldest rock you will ever lean on.",
+   "light": 147
+  },
+  {
+   "id": "cheetahs",
+   "w": 1600,
+   "h": 1200,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/cheetahs-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Two cheetahs, seen by our travellers. Yes, two.",
+   "light": 125
+  },
+  {
+   "id": "leopard-tree",
+   "w": 1200,
+   "h": 1600,
+   "t": [
+    525,
+    700
+   ],
+   "s": "assets/images/album/leopard-tree-s.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "A leopard, seen by our travellers. It takes most people a minute.",
+   "light": 103
+  },
+  {
+   "id": "kili-tent-dawn",
+   "w": 1600,
+   "h": 1067,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/kili-tent-dawn-s.webp",
+   "f": "assets/images/living/kili-tent-dawn.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Sunrise on the mountain, from the tent.",
+   "light": 122
+  },
+  {
+   "id": "kili-from-the-air",
+   "w": 715,
+   "h": 1001,
+   "t": [
+    500,
+    700
+   ],
+   "s": "assets/images/album/kili-from-the-air-s.webp",
+   "f": "assets/images/living/kili-from-the-air.webp",
+   "g": "kili",
+   "page": "kilimanjaro-park",
+   "say": "Ask for a window.",
+   "light": 170
+  },
+  {
+   "id": "kili-heather-path",
+   "w": 1600,
+   "h": 1064,
+   "t": [
+    700,
+    466
+   ],
+   "s": "assets/images/album/kili-heather-path-s.webp",
+   "f": "assets/images/living/kili-heather-path.webp",
+   "g": "kili",
+   "page": "kilimanjaro-ready",
+   "say": "The path through the heather, on the Rongai route.",
+   "light": 89
+  },
+  {
+   "id": "kili-walkers",
+   "w": 1600,
+   "h": 1064,
+   "t": [
+    700,
+    466
+   ],
+   "s": "assets/images/album/kili-walkers-s.webp",
+   "f": "assets/images/living/kili-walkers.webp",
+   "g": "kili",
+   "page": "climb-together",
+   "say": "Pole pole. Slowly.",
+   "light": 97
+  },
+  {
+   "id": "kili-summit-dawn",
+   "w": 1600,
+   "h": 1067,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/kili-summit-dawn-s.webp",
+   "f": "assets/images/living/kili-summit-dawn.webp",
+   "g": "kili",
+   "page": "kilimanjaro-nights",
+   "say": "Just below Uhuru Peak, a little after sunrise.",
+   "light": 153
+  },
+  {
+   "id": "crater-cloud",
+   "w": 1600,
+   "h": 1067,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/crater-cloud-s.webp",
+   "f": "assets/images/living/crater-cloud.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "The wall that pours.",
+   "light": 161
+  },
+  {
+   "id": "materuni",
+   "w": 1400,
+   "h": 1493,
+   "t": [
+    656,
+    700
+   ],
+   "s": "assets/images/album/materuni-s.webp",
+   "f": "assets/images/living/materuni.webp",
+   "g": "kili",
+   "page": "kilimanjaro-park",
+   "say": "Materuni, below the mountain.",
+   "light": 126
+  },
+  {
+   "id": "kikuletwa",
+   "w": 1800,
+   "h": 1200,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/kikuletwa-s.webp",
+   "f": "assets/images/living/kikuletwa.webp",
+   "g": "kili",
+   "page": "kilimanjaro-park",
+   "say": "The spring at Kikuletwa.",
+   "light": 68
+  },
+  {
+   "id": "chala",
+   "w": 1800,
+   "h": 1011,
+   "t": [
+    700,
+    393
+   ],
+   "s": "assets/images/album/chala-s.webp",
+   "f": "assets/images/living/chala.webp",
+   "g": "kili",
+   "page": "kilimanjaro-park",
+   "say": "Lake Chala, at the bottom of an old crater.",
+   "light": 115
+  },
+  {
+   "id": "duluti",
+   "w": 1800,
+   "h": 1350,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/duluti-s.webp",
+   "f": "assets/images/living/duluti.webp",
+   "g": "towns",
+   "page": "arusha",
+   "say": "Lake Duluti, waiting for somebody to row.",
+   "light": 132
+  },
+  {
+   "id": "arusha-giraffe",
+   "w": 1800,
+   "h": 1013,
+   "t": [
+    700,
+    394
+   ],
+   "s": "assets/images/album/arusha-giraffe-s.webp",
+   "f": "assets/images/living/arusha-giraffe.webp",
+   "g": "towns",
+   "page": "arusha",
+   "say": "You were noticed first.",
+   "light": 118
+  },
+  {
+   "id": "arusha-colobus",
+   "w": 1800,
+   "h": 1201,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/arusha-colobus-s.webp",
+   "f": "assets/images/living/arusha-colobus.webp",
+   "g": "towns",
+   "page": "arusha",
+   "say": "A colobus, between two trees.",
+   "light": 113
+  },
+  {
+   "id": "nungwi-boatyard",
+   "w": 1024,
+   "h": 683,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/living/nungwi-boatyard-700.webp",
+   "f": "assets/images/living/nungwi-boatyard.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "A dhow being built at Nungwi.",
+   "light": 93
+  },
+  {
+   "id": "nungwi-dhow",
+   "w": 1024,
+   "h": 689,
+   "t": [
+    700,
+    471
+   ],
+   "s": "assets/images/album/nungwi-dhow-s.webp",
+   "f": "assets/images/living/nungwi-dhow.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "And one that is finished.",
+   "light": 182
+  },
+  {
+   "id": "kendwa",
+   "w": 1800,
+   "h": 1350,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/kendwa-s.webp",
+   "f": "assets/images/living/kendwa.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "Kendwa.",
+   "light": 118
+  },
+  {
+   "id": "the-rock",
+   "w": 1800,
+   "h": 1195,
+   "t": [
+    700,
+    465
+   ],
+   "s": "assets/images/album/the-rock-s.webp",
+   "f": "assets/images/living/the-rock.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "Lunch, depending on the tide.",
+   "light": 167
+  },
+  {
+   "id": "stonetown",
+   "w": 1900,
+   "h": 1260,
+   "t": [
+    700,
+    464
+   ],
+   "s": "assets/images/album/stonetown-s.webp",
+   "f": "assets/images/places/stonetown.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "A door with its brass polished by hands.",
+   "light": 95
+  },
+  {
+   "id": "arusha",
+   "w": 2200,
+   "h": 1467,
+   "t": [
+    700,
+    467
+   ],
+   "s": "assets/images/album/arusha-s.webp",
+   "f": "assets/images/places/arusha.webp",
+   "g": "towns",
+   "page": "arusha",
+   "say": "Mount Meru, above Arusha.",
+   "light": 96
+  },
+  {
+   "id": "ruaha",
+   "w": 2200,
+   "h": 1463,
+   "t": [
+    700,
+    466
+   ],
+   "s": "assets/images/album/ruaha-s.webp",
+   "f": "assets/images/places/ruaha.webp",
+   "g": "west",
+   "page": "ruaha",
+   "say": "The Great Ruaha, in the month without water.",
+   "light": 160
+  },
+  {
+   "id": "enkiama-car",
+   "w": 600,
+   "h": 800,
+   "t": [
+    525,
+    700
+   ],
+   "s": "assets/images/album/enkiama-car-s.webp",
+   "f": "assets/images/enkiama-car.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "Our car, on its way into the Serengeti.",
+   "light": 143
+  },
+  {
+   "id": "enkiama-guests-road",
+   "w": 1600,
+   "h": 1200,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/enkiama-guests-road-s.webp",
+   "f": "assets/images/enkiama-guests-road.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Five of our travellers, and a road with nothing on it.",
+   "light": 139
+  },
+  {
+   "id": "serengeti-gate",
+   "w": 600,
+   "h": 800,
+   "t": [
+    525,
+    700
+   ],
+   "s": "assets/images/album/serengeti-gate-s.webp",
+   "f": "assets/images/serengeti-gate.webp",
+   "g": "seren",
+   "page": "serengeti",
+   "say": "The gate. After this, no fences.",
+   "light": 131
+  }
+ ]
+}

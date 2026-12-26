@@ -49,6 +49,7 @@
           <image class="mn-img" data-img="serengeti" data-href="assets/images/w/serengeti-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
           <image class="mn-img" data-img="ruaha" data-href="assets/images/w/ruaha-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
           <image class="mn-img" data-img="nyerere" data-href="assets/images/w/nyerere-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="mahale" data-href="assets/images/w/mahale-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
           <image class="mn-img" data-img="zanzibar" data-href="assets/images/w/a-zanzibar-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
           <image class="mn-img" data-img="stonetown" data-href="assets/images/w/stonetown-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
         </g>
@@ -70,6 +71,6 @@
     </div>
   </div>
   <nav class="mn-rest" aria-label="More">
-    <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a>
+    <a href="album.html">The album</a><a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a>
   </nav>
 </div>

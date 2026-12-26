@@ -15,6 +15,1123 @@
       "origin": "to-confirm",
       "note": "Looks computer-generated. Confirm, or replace with a real photograph."
     },
+    "assets/images/album/above-cloud.webp": {
+      "shows": "The cloud stays below. You slept above it.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/acacia-sunrise-s.webp": {
+      "shows": "Sunrise in the Serengeti.",
+      "origin": "licensed",
+      "by": "Daniel Zaas",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Acacia_tree_on_a_sunrise_safari_at_the_Serengeti_National_Park,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/acacia-sunrise.webp": {
+      "shows": "Sunrise in the Serengeti.",
+      "origin": "licensed",
+      "by": "Daniel Zaas",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Acacia_tree_on_a_sunrise_safari_at_the_Serengeti_National_Park,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/acacia-sunset-s.webp": {
+      "shows": "And the other end of the same day.",
+      "origin": "licensed",
+      "by": "Wolves201",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Serengeti_sunset_JF.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/acacia-sunset.webp": {
+      "shows": "And the other end of the same day.",
+      "origin": "licensed",
+      "by": "Wolves201",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Serengeti_sunset_JF.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/arusha-colobus-s.webp": {
+      "shows": "A black and white colobus in mid-jump, Arusha",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_guereza_(Colobus_guereza_caudatus)_jumping_Arusha.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/arusha-fruit-s.webp": {
+      "shows": "Bananas and avocados, chosen by someone who knows.",
+      "origin": "licensed",
+      "by": "Shamim mdoe",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:A_fruit_vendor_in_Arusha_Central_Market.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/arusha-fruit.webp": {
+      "shows": "Bananas and avocados, chosen by someone who knows.",
+      "origin": "licensed",
+      "by": "Shamim mdoe",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:A_fruit_vendor_in_Arusha_Central_Market.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/arusha-giraffe-s.webp": {
+      "shows": "A giraffe in Arusha National Park",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Giraffe,_Arusha_National_Park,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/arusha-s.webp": {
+      "shows": "Mount Meru above Arusha",
+      "origin": "licensed",
+      "by": "Arnold Tibaijuka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Meru_Arusha.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/baobab-elephants-s.webp": {
+      "shows": "Elephants under baobabs. The tree is hollowed by thirst, and still standing.",
+      "origin": "licensed",
+      "by": "Elliot PARIS",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/elephant-and-elephant-on-forest-during-daytime-Q3AXzPB5bCA",
+      "changes": "resized"
+    },
+    "assets/images/album/baobab-elephants.webp": {
+      "shows": "Elephants under baobabs. The tree is hollowed by thirst, and still standing.",
+      "origin": "licensed",
+      "by": "Elliot PARIS",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/elephant-and-elephant-on-forest-during-daytime-Q3AXzPB5bCA",
+      "changes": "resized"
+    },
+    "assets/images/album/barranco-wall.webp": {
+      "shows": "Groundsels, everlastings, and the wall behind.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/camp-boulders.webp": {
+      "shows": "Camp among the boulders.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/chala-s.webp": {
+      "shows": "Lake Chala and its crater wall, from the air",
+      "origin": "licensed",
+      "by": "Daniel Msirikale",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Chala_2.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/cheetahs-s.webp": {
+      "shows": "Two cheetahs, seen by our travellers. Yes, two.",
+      "origin": "enkiama"
+    },
+    "assets/images/album/cheetahs.webp": {
+      "shows": "Two cheetahs, seen by our travellers. Yes, two.",
+      "origin": "enkiama"
+    },
+    "assets/images/album/chimpanzee-green.webp": {
+      "shows": "High in the forest, with the small one holding on.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/crater-car-s.webp": {
+      "shows": "One car, and a great deal of crater.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/crater-car.webp": {
+      "shows": "One car, and a great deal of crater.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/crater-cloud-s.webp": {
+      "shows": "Cloud over the wall of the Ngorongoro Crater, wildebeest below",
+      "origin": "licensed",
+      "by": "Mariola Grobelska",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/mYiFarnp-ko"
+    },
+    "assets/images/album/crater-mist-s.webp": {
+      "shows": "The rim, when it feels like it.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026).",
+      "by": "Eric Blackmore Photography"
+    },
+    "assets/images/album/crater-mist.webp": {
+      "shows": "The rim, when it feels like it.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026).",
+      "by": "Eric Blackmore Photography"
+    },
+    "assets/images/album/crater-red-road-s.webp": {
+      "shows": "The road across the floor, and the wall it came down.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/crater-red-road.webp": {
+      "shows": "The road across the floor, and the wall it came down.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/crater-rim-s.webp": {
+      "shows": "The crater from the rim, before anyone has said a word.",
+      "origin": "licensed",
+      "by": "Zenith4237",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ngorongoro_Crater_(1).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/crater-rim.webp": {
+      "shows": "The crater from the rim, before anyone has said a word.",
+      "origin": "licensed",
+      "by": "Zenith4237",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ngorongoro_Crater_(1).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/crater-sunrise.webp": {
+      "shows": "Sunrise from the rim. Bring the jacket.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/crater-wildebeest-s.webp": {
+      "shows": "Wildebeest on the floor of the crater. They do not leave, because everything they need is here.",
+      "origin": "licensed",
+      "by": "TigerYan77777",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Wildebeest_Herd_(Gregg_Yan).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/crater-wildebeest.webp": {
+      "shows": "Wildebeest on the floor of the crater. They do not leave, because everything they need is here.",
+      "origin": "licensed",
+      "by": "TigerYan77777",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Wildebeest_Herd_(Gregg_Yan).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/crossing-far.webp": {
+      "shows": "The crossing, from the far bank.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/crossing-jump.webp": {
+      "shows": "One goes, and then they all go.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/duluti-canoe-s.webp": {
+      "shows": "A canoe on Lake Duluti, a short drive from Arusha.",
+      "origin": "licensed",
+      "by": "BrixL",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Duruti.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/duluti-canoe.webp": {
+      "shows": "A canoe on Lake Duluti, a short drive from Arusha.",
+      "origin": "licensed",
+      "by": "BrixL",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Duruti.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/duluti-s.webp": {
+      "shows": "Canoes at Lake Duluti, near Arusha",
+      "origin": "licensed",
+      "by": "Kessy Gift",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_duluti.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/dusk-road-s.webp": {
+      "shows": "The last river before camp.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/dusk-road.webp": {
+      "shows": "The last river before camp.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/elephant-cloud-s.webp": {
+      "shows": "One elephant under the crater wall, with the cloud coming over.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/elephant-cloud.webp": {
+      "shows": "One elephant under the crater wall, with the cloud coming over.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/enkiama-car-s.webp": {
+      "shows": "The Enkiama car leaving under acacias, plate hidden",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
+    },
+    "assets/images/album/enkiama-guests-road-s.webp": {
+      "shows": "Enkiama guests walking on a road, from behind",
+      "origin": "enkiama",
+      "note": "No faces visible."
+    },
+    "assets/images/album/flamingo-flight.webp": {
+      "shows": "Something moved, and they all left.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/flamingo-shore-s.webp": {
+      "shows": "A soda lake with its edge drawn in pink.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/flamingo-shore.webp": {
+      "shows": "A soda lake with its edge drawn in pink.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/forodhani-cook-s.webp": {
+      "shows": "Dinner by lamplight at Forodhani, Stone Town.",
+      "origin": "licensed",
+      "by": "Adam Jones",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Food_Vendor_in_Forodhani_Gardens_at_Night_-_Stone_Town_-_Zanzibar_-_Tanzania_(8868676141).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/forodhani-cook.webp": {
+      "shows": "Dinner by lamplight at Forodhani, Stone Town.",
+      "origin": "licensed",
+      "by": "Adam Jones",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Food_Vendor_in_Forodhani_Gardens_at_Night_-_Stone_Town_-_Zanzibar_-_Tanzania_(8868676141).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/forodhani-drink-s.webp": {
+      "shows": "The same market, another night.",
+      "origin": "licensed",
+      "by": "Hussein Simba",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Zanzibar_Night_Market_03.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/forodhani-drink.webp": {
+      "shows": "The same market, another night.",
+      "origin": "licensed",
+      "by": "Hussein Simba",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Zanzibar_Night_Market_03.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/giraffes-mist.webp": {
+      "shows": "Two giraffes in the mist.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/groundsel-field.webp": {
+      "shows": "A valley full of them.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/groundsel-old.webp": {
+      "shows": "It keeps its dead leaves on, like a coat.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/groundsels-fog.webp": {
+      "shows": "Two people, for scale.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/heath-kibo.webp": {
+      "shows": "Heather, and the snow behind it.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/hill-shadow.webp": {
+      "shows": "Afternoon on the high ground.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/hippo-palms.webp": {
+      "shows": "Those are not stones.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/hippo-pool-s.webp": {
+      "shows": "A yawn, or a warning. We do not go closer to find out.",
+      "origin": "licensed",
+      "by": "Yathin S Krishnappa",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_(Serengeti,_2009).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/hippo-pool.webp": {
+      "shows": "A yawn, or a warning. We do not go closer to find out.",
+      "origin": "licensed",
+      "by": "Yathin S Krishnappa",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_(Serengeti,_2009).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/ice-climber.webp": {
+      "shows": "The ice, and one person who wanted a closer look.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/ice-steps.webp": {
+      "shows": "Old ice standing on black sand.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kendwa-s.webp": {
+      "shows": "The beach at Kendwa",
+      "origin": "licensed",
+      "by": "Kibabe",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:KB_Beach.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kibo-cloud-s.webp": {
+      "shows": "Kibo, close enough to see the ice.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kibo-cloud.webp": {
+      "shows": "Kibo, close enough to see the ice.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kibo-from-above-s.webp": {
+      "shows": "The summit, from a plane.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kibo-from-above.webp": {
+      "shows": "The summit, from a plane.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kibo-stones.webp": {
+      "shows": "Stones, cloud, ice.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kikuletwa-s.webp": {
+      "shows": "The warm spring at Kikuletwa",
+      "origin": "licensed",
+      "by": "Daniel Msirikale",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kikuletwa_Hotspring.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-camp-green.webp": {
+      "shows": "Home, for one night.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kili-camp-tent-s.webp": {
+      "shows": "The big tent is for eating. Somebody has already found a use for the ground.",
+      "origin": "licensed",
+      "by": "Marina Zvada",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/camping-adventure-at-mount-kilimanjaro-base-camp-31168813/",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-camp-tent.webp": {
+      "shows": "The big tent is for eating. Somebody has already found a use for the ground.",
+      "origin": "licensed",
+      "by": "Marina Zvada",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/camping-adventure-at-mount-kilimanjaro-base-camp-31168813/",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-forest-porter-s.webp": {
+      "shows": "Look for the blue bag.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kili-forest-porter.webp": {
+      "shows": "Look for the blue bag.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kili-forest-s.webp": {
+      "shows": "The first day on Kilimanjaro is a forest. You hear water all the way.",
+      "origin": "licensed",
+      "by": "Jorge Láscar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lascar_Muddy_trail_and_dense_vegetation_-_Montane_rainforests_biome_(4460834130).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-forest.webp": {
+      "shows": "The first day on Kilimanjaro is a forest. You hear water all the way.",
+      "origin": "licensed",
+      "by": "Jorge Láscar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lascar_Muddy_trail_and_dense_vegetation_-_Montane_rainforests_biome_(4460834130).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-from-the-air-s.webp": {
+      "shows": "Kilimanjaro above the clouds, from a plane",
+      "origin": "licensed",
+      "by": "David Clode",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/3xJ9AeCwjTQ"
+    },
+    "assets/images/album/kili-groundsels-s.webp": {
+      "shows": "Giant groundsels in the Barranco valley, each one older than you would guess.",
+      "origin": "licensed",
+      "by": "Stig Nygaard",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Senecio_kilimanjari_Barranco_Campsite.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-groundsels.webp": {
+      "shows": "Giant groundsels in the Barranco valley, each one older than you would guess.",
+      "origin": "licensed",
+      "by": "Stig Nygaard",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Senecio_kilimanjari_Barranco_Campsite.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-heather-path-s.webp": {
+      "shows": "The Rongai route through heather, Kilimanjaro ahead",
+      "origin": "licensed",
+      "by": "Crispin Jones",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/ZulYpcsh2-w"
+    },
+    "assets/images/album/kili-ice-s.webp": {
+      "shows": "The Furtwängler Glacier, near the top. It is smaller every year.",
+      "origin": "licensed",
+      "by": "Chris 73",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Furtwanler_Glacier_Mt._Kilimanjaro.JPG",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-ice.webp": {
+      "shows": "The Furtwängler Glacier, near the top. It is smaller every year.",
+      "origin": "licensed",
+      "by": "Chris 73",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Furtwanler_Glacier_Mt._Kilimanjaro.JPG",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-stars-s.webp": {
+      "shows": "One lamp inside, and the stars over the mountain.",
+      "origin": "licensed",
+      "by": "Jorge Láscar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:%22ORANGE%22_-_The_stars,_the_Kilimanjaro_peak_and_the_camping_site_(5602117432).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-stars.webp": {
+      "shows": "One lamp inside, and the stars over the mountain.",
+      "origin": "licensed",
+      "by": "Jorge Láscar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:%22ORANGE%22_-_The_stars,_the_Kilimanjaro_peak_and_the_camping_site_(5602117432).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kili-summit-dawn-s.webp": {
+      "shows": "Sunrise just below Uhuru Peak, Mawenzi in the cloud",
+      "origin": "licensed",
+      "by": "Kristoffer Darj",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/QvUp9XXZgdc"
+    },
+    "assets/images/album/kili-tent-dawn-s.webp": {
+      "shows": "A tent below Kilimanjaro at sunrise",
+      "origin": "licensed",
+      "by": "Yoad Shejtman",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/S8IflvEHBFk"
+    },
+    "assets/images/album/kili-walkers-s.webp": {
+      "shows": "A line of walkers on the Rongai route",
+      "origin": "licensed",
+      "by": "Crispin Jones",
+      "license": "Unsplash License",
+      "source": "https://unsplash.com/photos/DDEBAl7ULAo"
+    },
+    "assets/images/album/kilombero-market-s.webp": {
+      "shows": "The vegetable side of Kilombero market, in Arusha.",
+      "origin": "licensed",
+      "by": "Adamshaha2030",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Busy_Vegetable_Section_at_Kilombero_Market.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kilombero-market.webp": {
+      "shows": "The vegetable side of Kilombero market, in Arusha.",
+      "origin": "licensed",
+      "by": "Adamshaha2030",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Busy_Vegetable_Section_at_Kilombero_Market.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/kopje-cloud.webp": {
+      "shows": "Some of the oldest rock you will ever lean on.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kopje-green.webp": {
+      "shows": "A kopje after the rains.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/kopje-lion-s.webp": {
+      "shows": "A lion on a kopje. The rock keeps the heat of the day, and the lion knows.",
+      "origin": "licensed",
+      "by": "Catherine Merlin",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/a-lion-rests-on-large-rocks-surrounded-by-greenery-bK6xEPWTRIk",
+      "changes": "resized"
+    },
+    "assets/images/album/kopje-lion.webp": {
+      "shows": "A lion on a kopje. The rock keeps the heat of the day, and the lion knows.",
+      "origin": "licensed",
+      "by": "Catherine Merlin",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/a-lion-rests-on-large-rocks-surrounded-by-greenery-bK6xEPWTRIk",
+      "changes": "resized"
+    },
+    "assets/images/album/kopje-striped.webp": {
+      "shows": "Rain painted the rock. It took a while.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lengai-above.webp": {
+      "shows": "Ol Doinyo Lengai from above.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lengai-crater-s.webp": {
+      "shows": "The top of Ol Doinyo Lengai, with the haze of the Rift behind it.",
+      "origin": "licensed",
+      "by": "Albert Backer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ol_Doinyo_Lengai_(Jan_2011).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/lengai-crater.webp": {
+      "shows": "The top of Ol Doinyo Lengai, with the haze of the Rift behind it.",
+      "origin": "licensed",
+      "by": "Albert Backer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ol_Doinyo_Lengai_(Jan_2011).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/lengai-lake-s.webp": {
+      "shows": "Lengai and the lake, with a line of flamingos between them.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lengai-lake.webp": {
+      "shows": "Lengai and the lake, with a line of flamingos between them.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lengai-lava-s.webp": {
+      "shows": "Inside the crater of Lengai at night. Its lava is the coolest on earth, and still not cool.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lengai-lava.webp": {
+      "shows": "Inside the crater of Lengai at night. Its lava is the coolest on earth, and still not cool.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lengai-plain-s.webp": {
+      "shows": "Ol Doinyo Lengai, the mountain of God to the Maasai.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lengai-plain.webp": {
+      "shows": "Ol Doinyo Lengai, the mountain of God to the Maasai.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/leopard-tree-s.webp": {
+      "shows": "A leopard, seen by our travellers. It takes most people a minute.",
+      "origin": "enkiama"
+    },
+    "assets/images/album/leopard-tree.webp": {
+      "shows": "A leopard, seen by our travellers. It takes most people a minute.",
+      "origin": "enkiama"
+    },
+    "assets/images/album/line-of-walkers.webp": {
+      "shows": "Nobody overtakes. That is the point.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lion-family.webp": {
+      "shows": "A family, on a branch.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lion-shade.webp": {
+      "shows": "Under the only tree for some distance.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lioness-face-s.webp": {
+      "shows": "She is not looking at the camera. She is looking at you.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lioness-face.webp": {
+      "shows": "She is not looking at the camera. She is looking at you.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lioness-gold.webp": {
+      "shows": "The same colour as the grass, on purpose.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lioness-plain-s.webp": {
+      "shows": "She heard the car long before you saw her.",
+      "origin": "licensed",
+      "by": "Alex Ning",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/majestic-lioness-in-the-serengeti-plains-33650632/",
+      "changes": "resized"
+    },
+    "assets/images/album/lioness-plain.webp": {
+      "shows": "She heard the car long before you saw her.",
+      "origin": "licensed",
+      "by": "Alex Ning",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/majestic-lioness-in-the-serengeti-plains-33650632/",
+      "changes": "resized"
+    },
+    "assets/images/album/lions-in-tree-s.webp": {
+      "shows": "Nobody is quite sure why they do it. They look comfortable.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/lions-in-tree.webp": {
+      "shows": "Nobody is quite sure why they do it. They look comfortable.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/low-tide.webp": {
+      "shows": "The sea has left its handwriting.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/mahale-chimpanzee-s.webp": {
+      "shows": "A mother and her child in Mahale.",
+      "origin": "licensed",
+      "by": "Ryan Al Bishri",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/grayscale-photo-of-two-monkeys-reXwAuEdkVM",
+      "changes": "resized"
+    },
+    "assets/images/album/mahale-chimpanzee.webp": {
+      "shows": "A mother and her child in Mahale.",
+      "origin": "licensed",
+      "by": "Ryan Al Bishri",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/grayscale-photo-of-two-monkeys-reXwAuEdkVM",
+      "changes": "resized"
+    },
+    "assets/images/album/mahale-shore-s.webp": {
+      "shows": "The forest at Mahale comes down to the water.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/mahale-shore.webp": {
+      "shows": "The forest at Mahale comes down to the water.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/mara-crossing-s.webp": {
+      "shows": "Out of the Mara river, on the Tanzanian side.",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wildebeests_crossing_Mara_River,_Northern_Serengeti,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/mara-crossing.webp": {
+      "shows": "Out of the Mara river, on the Tanzanian side.",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wildebeests_crossing_Mara_River,_Northern_Serengeti,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/materuni-s.webp": {
+      "shows": "The waterfall at Materuni, below Kilimanjaro",
+      "origin": "licensed",
+      "by": "Halidtz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Materuni_Falls,_Uru_mashariki.jpg",
+      "changes": "resized, cropped"
+    },
+    "assets/images/album/natron-flamingos-s.webp": {
+      "shows": "Flamingos at Lake Natron. Most of the lesser flamingos of East Africa are born here.",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Flamingos_at_Lake_Natron,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/natron-flamingos.webp": {
+      "shows": "Flamingos at Lake Natron. Most of the lesser flamingos of East Africa are born here.",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Flamingos_at_Lake_Natron,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/natron-morning-s.webp": {
+      "shows": "Natron in the morning.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/natron-morning.webp": {
+      "shows": "Natron in the morning.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/natron-river.webp": {
+      "shows": "A river on its way to Lake Natron. Look for the person.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/ngome-kongwe-s.webp": {
+      "shows": "Ngome Kongwe, the Old Fort, in Stone Town.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/ngome-kongwe.webp": {
+      "shows": "Ngome Kongwe, the Old Fort, in Stone Town.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/nungwi-dhow-s.webp": {
+      "shows": "A dhow on the sand at Nungwi",
+      "origin": "licensed",
+      "by": "Moongateclimber",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nungwi_(2010-011-1318-T).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/path-kibo.webp": {
+      "shows": "Walking in.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/plains-far.webp": {
+      "shows": "A line of animals, very far away.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/porters-heath.webp": {
+      "shows": "Everything you will need this week, on the way up.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/porters-kibo-s.webp": {
+      "shows": "Porters under Kibo. They left after you and will arrive before you.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/porters-kibo.webp": {
+      "shows": "Porters under Kibo. They left after you and will arrive before you.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/river-elephants.webp": {
+      "shows": "Crossing, in order of size.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/river-evening.webp": {
+      "shows": "A river after rain.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/river-hippos.webp": {
+      "shows": "Four hippos that you can see.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/ruaha-s.webp": {
+      "shows": "A giraffe on the dry bed of the Great Ruaha river",
+      "origin": "licensed",
+      "by": "Paul Shaffner",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dry_Great_Ruaha_River_and.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/rufiji-crocodile-s.webp": {
+      "shows": "On the bank of the Rufiji. It was here first.",
+      "origin": "licensed",
+      "by": "Gene Taylor",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/brow-crocodile-beside-river-789331/",
+      "changes": "resized"
+    },
+    "assets/images/album/rufiji-crocodile.webp": {
+      "shows": "On the bank of the Rufiji. It was here first.",
+      "origin": "licensed",
+      "by": "Gene Taylor",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/brow-crocodile-beside-river-789331/",
+      "changes": "resized"
+    },
+    "assets/images/album/rufiji-elephants-s.webp": {
+      "shows": "Elephants come down to the Rufiji to drink. You are in the boat.",
+      "origin": "licensed",
+      "by": "Panii",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:ElefantenAmRufiji.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/rufiji-elephants.webp": {
+      "shows": "Elephants come down to the Rufiji to drink. You are in the boat.",
+      "origin": "licensed",
+      "by": "Panii",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:ElefantenAmRufiji.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/sandbank.webp": {
+      "shows": "Low water. You can walk a long way out.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/serengeti-gate-s.webp": {
+      "shows": "The gate of Serengeti National Park",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
+    },
+    "assets/images/album/shira-walk.webp": {
+      "shows": "Across the plateau, with the mountain in front all day.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/stonetown-blue-s.webp": {
+      "shows": "Stone Town, early.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/stonetown-blue.webp": {
+      "shows": "Stone Town, early.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/stonetown-door-s.webp": {
+      "shows": "A carved door, and a small roof to keep the rain off it.",
+      "origin": "licensed",
+      "by": "Timothy A. Gonsalves",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rectangular_Carved_Door_Stone_Town_Oct26_A7CR_14421.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/stonetown-door.webp": {
+      "shows": "A carved door, and a small roof to keep the rain off it.",
+      "origin": "licensed",
+      "by": "Timothy A. Gonsalves",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rectangular_Carved_Door_Stone_Town_Oct26_A7CR_14421.jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/stonetown-lane-s.webp": {
+      "shows": "A lane in Stone Town at the hour when the sun reaches the bottom.",
+      "origin": "licensed",
+      "by": "Laura Meinhardt",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/narrow-street-in-historic-stone-town-zanzibar-37087442/",
+      "changes": "resized"
+    },
+    "assets/images/album/stonetown-lane.webp": {
+      "shows": "A lane in Stone Town at the hour when the sun reaches the bottom.",
+      "origin": "licensed",
+      "by": "Laura Meinhardt",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/narrow-street-in-historic-stone-town-zanzibar-37087442/",
+      "changes": "resized"
+    },
+    "assets/images/album/stonetown-s.webp": {
+      "shows": "A carved door in Stone Town",
+      "origin": "licensed",
+      "by": "Ludovic Péron",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Porte,_Stone_Town.jpg",
+      "changes": "cropped to the door, resized"
+    },
+    "assets/images/album/stonetown-seafront-s.webp": {
+      "shows": "The seafront of Stone Town, from above.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/stonetown-seafront.webp": {
+      "shows": "The seafront of Stone Town, from above.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/tanganyika-boat-s.webp": {
+      "shows": "On Lake Tanganyika. There is no road to Mahale, and this is why nobody minds.",
+      "origin": "licensed",
+      "by": "Amani Allan",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/serene-boat-ride-on-lake-tanganyika-30893780/",
+      "changes": "resized"
+    },
+    "assets/images/album/tanganyika-boat.webp": {
+      "shows": "On Lake Tanganyika. There is no road to Mahale, and this is why nobody minds.",
+      "origin": "licensed",
+      "by": "Amani Allan",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/serene-boat-ride-on-lake-tanganyika-30893780/",
+      "changes": "resized"
+    },
+    "assets/images/album/tembo-door.webp": {
+      "shows": "At the door of Tembo House.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/termite-lioness-s.webp": {
+      "shows": "A termite mound is the best seat on the plain.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/termite-lioness.webp": {
+      "shows": "A termite mound is the best seat on the plain.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/the-rock-s.webp": {
+      "shows": "The Rock, a restaurant on a coral islet, at low tide",
+      "origin": "licensed",
+      "by": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Rock_Restaurant,_Zanzibar_(53801362304).jpg",
+      "changes": "resized"
+    },
+    "assets/images/album/two-lions-s.webp": {
+      "shows": "Two lions, one road. They had the right of way.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/two-lions.webp": {
+      "shows": "Two lions, one road. They had the right of way.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/uhuru-sign.webp": {
+      "shows": "Uhuru Peak, 5,895 metres, with nobody in front of it. It does happen.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/wildebeest-climb.webp": {
+      "shows": "And up the other bank.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/zanzibar-gold-s.webp": {
+      "shows": "Zanzibar. The boats stay where they are, and so do you.",
+      "origin": "licensed",
+      "by": "Japhet Kweba",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/serene-sunset-over-zanzibar-boats-30773544/",
+      "changes": "resized"
+    },
+    "assets/images/album/zanzibar-gold.webp": {
+      "shows": "Zanzibar. The boats stay where they are, and so do you.",
+      "origin": "licensed",
+      "by": "Japhet Kweba",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/serene-sunset-over-zanzibar-boats-30773544/",
+      "changes": "resized"
+    },
+    "assets/images/album/zebra-line-s.webp": {
+      "shows": "Zebras stand close together. It makes it hard to say where one ends.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/album/zebra-line.webp": {
+      "shows": "Zebras stand close together. It makes it hard to say where one ends.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
     "assets/images/arusha.jpg": {
       "shows": "Mount Meru above Arusha",
       "origin": "licensed",
@@ -53,9 +1170,13 @@
       "origin": "to-confirm"
     },
     "assets/images/great-rift.jpg": {
-      "shows": "Flamingos on a soda lake",
-      "origin": "to-confirm",
-      "note": "Confirm rights and place: may be Lake Bogoria, Kenya."
+      "shows": "Flamingos at Lake Natron. Most of the lesser flamingos of East Africa are born here.",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Flamingos_at_Lake_Natron,_Tanzania.jpg",
+      "changes": "resized"
     },
     "assets/images/group-fire.jpg": {
       "shows": "Maasai men around a fire",
@@ -368,8 +1489,13 @@
       "note": "Looks computer-generated. Confirm, or replace with a real photograph."
     },
     "assets/images/mahale.jpg": {
-      "shows": "Green placeholder, not a photograph",
-      "origin": "placeholder"
+      "shows": "A mother and her child in Mahale.",
+      "origin": "licensed",
+      "by": "Ryan Al Bishri",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/grayscale-photo-of-two-monkeys-reXwAuEdkVM",
+      "changes": "resized"
     },
     "assets/images/manyara.jpg": {
       "shows": "A lioness in a tree",
@@ -404,6 +1530,15 @@
     "assets/images/places/kilimanjaro.webp": {
       "shows": "Kilimanjaro above the clouds",
       "origin": "to-confirm"
+    },
+    "assets/images/places/mahale.webp": {
+      "shows": "A mother and her child in Mahale.",
+      "origin": "licensed",
+      "by": "Ryan Al Bishri",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/grayscale-photo-of-two-monkeys-reXwAuEdkVM",
+      "changes": "resized"
     },
     "assets/images/places/ruaha.webp": {
       "shows": "A giraffe on the dry bed of the Great Ruaha river",
@@ -497,9 +1632,13 @@
       "note": "Looks computer-generated. Confirm, or replace with a real photograph."
     },
     "assets/images/worlds/rift.webp": {
-      "shows": "Flamingos on a soda lake",
-      "origin": "to-confirm",
-      "note": "Confirm rights and place: may be Lake Bogoria, Kenya."
+      "shows": "Flamingos at Lake Natron. Most of the lesser flamingos of East Africa are born here.",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Flamingos_at_Lake_Natron,_Tanzania.jpg",
+      "changes": "resized"
     },
     "assets/images/worlds/savannas.webp": {
       "shows": "Elephants under an acacia",

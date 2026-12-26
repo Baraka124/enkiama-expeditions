@@ -44,6 +44,7 @@ jobs:
           python3 scripts/build_es.py --check
           python3 scripts/build_photos.py --check
           python3 scripts/build_credits.py --check
+          python3 scripts/build_album.py --check
 
       - name: Report generated CSS drift
         shell: bash

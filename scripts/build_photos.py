@@ -73,7 +73,7 @@ def check(name, text):
     problems = []
     for t in IMG.findall(text):
         src = re.search(r'(?<![-\w])src="([^"]+)"', t)
-        if src and RASTER.fullmatch(src[1]) and "logo" not in src[1] and (ROOT / src[1]).stat().st_size > 90_000 and "srcset" not in t:
+        if src and RASTER.fullmatch(src[1]) and "logo" not in src[1] and not src[1].endswith("-s.webp") and (ROOT / src[1]).stat().st_size > 90_000 and "srcset" not in t:
             problems.append(f"{name}: {src[1]} has no light version")
     for path in set(re.findall(r"url\(['\"]?(assets/[^'\")]+\.(?:jpe?g|png))", text)):
         problems.append(f"{name}: background {path} is an original, not a light version")
