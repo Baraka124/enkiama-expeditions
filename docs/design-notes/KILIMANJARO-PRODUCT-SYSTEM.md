@@ -16,9 +16,7 @@ This milestone compresses the Kilimanjaro rebuild into four phases.
 ## Phase 3 — Expedition product
 - `data/kilimanjaro-specialisations.json` defines private, couple, family/adult-family, small-group and mountain-plus-Tanzania formats.
 - Research, film and charity expeditions are capability-dependent and must not be marketed until the technical/medical/logistics capability is verified.
-- `data/kilimanjaro-expeditions.json` keeps operated/past records separate from upcoming records.
 - Unverified past couple/family records are not publicly renderable.
-- `kilimanjaro-expedition.html?expedition=kilele-2027-machame` exposes the August 2027 father-and-adult-son Machame climb as an **in preparation** dossier.
 
 ## Phase 4 — Mountain composer + wider journey
 - Four inputs: mountain days, priority, altitude experience and camping/hut preference.

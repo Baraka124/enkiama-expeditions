@@ -91,11 +91,11 @@ jobs:
           echo "Changed files:"
           cat /tmp/enkiama-changed-files.txt
 
-          if ! grep -Evq '^((kilimanjaro|kilimanjaro-route|kilimanjaro-expedition)\.html|assets/js/kilimanjaro-[^/]+\.js|data/kilimanjaro-[^/]+\.json|tests/kilimanjaro-[^/]+\.spec\.cjs|docs/kilimanjaro/[^/]+\.md)$' /tmp/enkiama-changed-files.txt; then
+          if ! grep -Evq '^((kilimanjaro|kilimanjaro-route)\.html|assets/js/kilimanjaro-[^/]+\.js|data/kilimanjaro-[^/]+\.json|tests/kilimanjaro-[^/]+\.spec\.cjs|docs/kilimanjaro/[^/]+\.md)$' /tmp/enkiama-changed-files.txt; then
             echo "mode=kilimanjaro" >> "$GITHUB_OUTPUT"
-            pages="$(sed -n -E 's#^((kilimanjaro|kilimanjaro-route|kilimanjaro-expedition)\.html)$#\1#p' /tmp/enkiama-changed-files.txt | sort -u | paste -sd, -)"
+            pages="$(sed -n -E 's#^((kilimanjaro|kilimanjaro-route)\.html)$#\1#p' /tmp/enkiama-changed-files.txt | sort -u | paste -sd, -)"
             if [[ -z "$pages" ]]; then
-              pages="kilimanjaro.html,kilimanjaro-route.html,kilimanjaro-expedition.html"
+              pages="kilimanjaro.html,kilimanjaro-route.html"
             fi
             echo "pages=$pages" >> "$GITHUB_OUTPUT"
             exit 0

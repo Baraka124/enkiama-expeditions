@@ -30,7 +30,6 @@ SHARED_CHROME_EXEMPT = {
     "barua.html",
     "experience-view.html",
     "journey.html",
-    "kilimanjaro-expedition.html",
     "kilimanjaro-route.html",
 }
 
@@ -71,7 +70,6 @@ REQUIRED_DESIGN_MARKERS = {
     "experience-view.html": ('id="phase7-experience-view"',),
     "journey.html": ('id="phase7-private-journey"', 'class="journey-state journey-state--loading"', 'class="journey-state journey-state--notfound"'),
     "kilimanjaro-route.html": ('id="phase7-route-dossier"',),
-    "kilimanjaro-expedition.html": ('id="phase7-expedition-dossier"',),
 
     # Conversion and Phase 8 utility treatments.
     "begin.html": ('class="hs begin-conversion"', 'id="lfForm"', 'assets/js/begin.js'),

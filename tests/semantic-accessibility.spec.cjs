@@ -8,7 +8,6 @@ const allSemanticPages = [
   'tanzania.html',
   'trip.html?slug=july-five-travellers-2026',
   'kilimanjaro-route.html?route=machame',
-  'kilimanjaro-expedition.html?expedition=kilele-2027-machame',
   'experience-view.html',
 ];
 

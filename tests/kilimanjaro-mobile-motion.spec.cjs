@@ -35,8 +35,7 @@ test.describe('Phase 29B · Kilimanjaro mobile and motion stability', () => {
 
   for (const path of [
     '/kilimanjaro.html',
-    '/kilimanjaro-route.html?route=northern-circuit',
-    '/kilimanjaro-expedition.html?expedition=kilele-2027-machame'
+    '/kilimanjaro-route.html?route=northern-circuit'
   ]) {
     test('390px containment: '+path, async ({ page }) => {
       await page.setViewportSize({ width:390,height:844 });

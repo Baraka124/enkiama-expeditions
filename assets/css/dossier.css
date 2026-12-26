@@ -1,15 +1,15 @@
-/* The Kilimanjaro route and expedition pages: same type sizes and contrast as the rest of the site. */
-.route-nav.eh-bar,.exp-nav.eh-bar{padding:1.4rem clamp(1.35rem,4vw,4rem)!important}
-.route-nav a:not(:first-child),.exp-nav a:not(:first-child){font-size:15px!important;margin-left:clamp(1rem,3vw,3rem);color:#fbf3e2!important}
+/* The Kilimanjaro route pages: same type sizes and contrast as the rest of the site. */
+.route-nav.eh-bar{padding:1.4rem clamp(1.35rem,4vw,4rem)!important}
+.route-nav a:not(:first-child){font-size:15px!important;margin-left:clamp(1rem,3vw,3rem);color:#fbf3e2!important}
 .eh-bar.has-talk .eh-talk{margin-left:auto!important}
-@media(max-width:620px){.route-nav a:not(:first-child),.exp-nav a:not(:first-child){display:none!important}}
+@media(max-width:620px){.route-nav a:not(:first-child){display:none!important}}
 @layer enk-premium{
-:is(.route-page,#expPage) :is(p,li){font-size:clamp(17px,1.25vw,20px)!important;line-height:1.55!important;opacity:1!important}
-:is(.route-page,#expPage) :is(span,small){opacity:1!important}
+.route-page :is(p,li){font-size:clamp(17px,1.25vw,20px)!important;line-height:1.55!important;opacity:1!important}
+.route-page :is(span,small){opacity:1!important}
 .route-page :is(h1,h2){max-width:12em!important}
-:is(.route-hero,.exp-hero,.route-spine,.route-body,.route-mountain-shape,.route-seq,.exp-statusrail,.exp-evidence-state,.exp-body,.exp-readiness,.exp-evidence) :is(p,li,span,strong,h2,h3){color:#fbf3e2!important}
-:is(.route-grid,.route-intelligence,.route-compare,.route-actions,.exp-meta,.exp-continuity,.exp-action) :is(p,li,span,strong,h2,h3){color:#0f1712!important}
-:is(.route-page,#expPage) :is(span,.route-eye,.eye){font-size:15px!important}
+:is(.route-hero,.route-spine,.route-body,.route-mountain-shape,.route-seq) :is(p,li,span,strong,h2,h3){color:#fbf3e2!important}
+:is(.route-grid,.route-intelligence,.route-compare,.route-actions) :is(p,li,span,strong,h2,h3){color:#0f1712!important}
+.route-page :is(span,.route-eye,.eye){font-size:15px!important}
 }
 @media(min-width:861px){.route-intelligence article{padding-block:clamp(1.8rem,2.4vw,2.6rem)!important;min-height:0!important}
 @layer enk-premium{.route-intelligence article h2{font-size:clamp(28px,2.5vw,40px)!important}}}

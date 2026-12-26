@@ -2,12 +2,6 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const preparation = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '..', 'data', 'kilimanjaro-preparation.json'), 'utf8')
-);
-const expeditions = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '..', 'data', 'kilimanjaro-expeditions.json'), 'utf8')
-);
 
 test('Kilimanjaro atlas is one controlled seven-route decision surface on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1792, height: 1000 });
@@ -156,83 +150,6 @@ test('Kilimanjaro header yields during downward reading and returns on upward in
 });
 
 
-test('KILELE preparation registry preserves evidence-led lifecycle', async () => {
-  expect(preparation.schema).toBe('enkiama.kilimanjaro.preparation.v1');
-
-  const record = preparation.expeditions['kilele-2027-machame'];
-  expect(record).toBeTruthy();
-  expect(record.status).toBe('in_preparation');
-  expect(record.tracks).toHaveLength(5);
-  expect(record.milestone_rules.no_percentage_complete).toBe(true);
-  expect(record.milestone_rules.no_summit_probability).toBe(true);
-  expect(record.milestone_rules.completed_state_requires_evidence).toBe(true);
-
-  const ids = record.tracks.map(track => track.id);
-  expect(ids).toEqual(['training','gear','health_admin','briefing','continuity']);
-
-  const evidence = record.post_expedition_evidence;
-  expect(evidence.public_render).toBe(false);
-  expect(evidence.status).toBe('not_operated');
-  expect(evidence.actual_dates).toBeNull();
-  expect(evidence.guide_team).toBeNull();
-  expect(evidence.route_used).toBeNull();
-  expect(evidence.summit_outcome).toBeNull();
-  expect(evidence.altitude_events).toBeNull();
-  expect(evidence.testimonials_cleared_for_publication).toEqual([]);
-
-  const expedition = expeditions.expeditions.find(e => e.slug === 'kilele-2027-machame');
-  expect(expedition.preparation_record).toBe('kilele-2027-machame');
-  expect(expedition.evidence_status).toBe('not_operated');
-  expect(expedition.case_study_publishable).toBe(false);
-});
-
-test('KILELE dossier renders five-track preparation ledger without gamified readiness', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'networkidle' });
-
-  await expect(page.locator('#expPage')).toBeVisible();
-  await expect(page.locator('.exp-readiness')).toBeVisible();
-  await expect(page.locator('.exp-track')).toHaveCount(5);
-  await expect(page.locator('.exp-track[data-track="training"]')).toBeVisible();
-  await expect(page.locator('.exp-track[data-track="gear"]')).toBeVisible();
-  await expect(page.locator('.exp-track[data-track="health_admin"]')).toBeVisible();
-  await expect(page.locator('.exp-track[data-track="briefing"]')).toBeVisible();
-  await expect(page.locator('.exp-track[data-track="continuity"]')).toBeVisible();
-
-  const body = await page.locator('body').innerText();
-  expect(body).not.toMatch(/\b\d{1,3}%\s*(ready|complete|prepared)/i);
-  expect(body).not.toMatch(/summit\s+(chance|probability|odds)/i);
-});
-
-test('KILELE public evidence contract contains no pre-written outcome', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'networkidle' });
-
-  await expect(page.locator('.exp-evidence')).toBeVisible();
-  await expect(page.locator('.exp-evidence__register article')).toHaveCount(4);
-  await expect(page.getByText('The story follows the record.')).toBeVisible();
-
-  const evidenceText = await page.locator('.exp-evidence').innerText();
-  expect(evidenceText).not.toMatch(/summited|reached uhuru|successful summit|summit success/i);
-});
-
-test('27E preparation and evidence sections remain contained at 390px', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'networkidle' });
-
-  const metrics = await page.evaluate(() => ({
-    viewport: window.innerWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-    readinessRight: document.querySelector('.exp-readiness')?.getBoundingClientRect().right,
-    evidenceRight: document.querySelector('.exp-evidence')?.getBoundingClientRect().right,
-  }));
-
-  expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport + 2);
-  expect(metrics.readinessRight).toBeLessThanOrEqual(metrics.viewport + 1);
-  expect(metrics.evidenceRight).toBeLessThanOrEqual(metrics.viewport + 1);
-});
-
-
 test('27F carries mountain composer direction into Begin without repetition', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/kilimanjaro.html#mountain-composer', { waitUntil: 'networkidle' });
@@ -374,17 +291,6 @@ test('27G route dossier exposes a clear fallback when route data fails', async (
   await expect(page.locator('#routeError')).toContainText('could not be loaded');
 });
 
-test('27G expedition dossier exposes a clear fallback when preparation data fails', async ({ page }) => {
-  await page.route('**/data/kilimanjaro-preparation.json', route =>
-    route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
-  );
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'domcontentloaded' });
-
-  await expect(page.locator('#expPage')).toBeHidden();
-  await expect(page.locator('#expError')).toBeVisible();
-  await expect(page.locator('#expError')).toContainText('not available for public viewing');
-});
-
 test('27G reduced-motion mode removes flagship reveal dependency', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1366, height: 900 });
@@ -423,11 +329,6 @@ test('27G capture flagship release surfaces', async ({ page }, testInfo) => {
     path: testInfo.outputPath('27g-begin-kilimanjaro-desktop.png'),
   });
 
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'networkidle' });
-  await page.locator('.exp-readiness').screenshot({
-    path: testInfo.outputPath('27g-kilele-preparation-desktop.png'),
-  });
-
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto('/kilimanjaro.html', { waitUntil: 'networkidle' });
   await page.locator('#routes').screenshot({
@@ -461,16 +362,6 @@ test('27G short landscape lets the Kilimanjaro header scroll away instead of cut
   const headerBox = await page.locator('#ehBar').boundingBox();
   expect(headerBox).not.toBeNull();
   expect(headerBox.y + headerBox.height).toBeLessThanOrEqual(1);
-});
-
-test('27G expedition header yields during preparation-ledger reading', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'networkidle' });
-
-  const ledgerY = await page.locator('.exp-readiness').evaluate(el => el.offsetTop + 220);
-  await page.evaluate(y => window.scrollTo(0,y), ledgerY);
-  await page.waitForTimeout(180);
-  await expect(page.locator('.exp-nav')).toHaveClass(/km-yield/);
 });
 
 test('27G Kilimanjaro Begin intro acknowledges the carried route instead of restarting discovery', async ({ page }) => {

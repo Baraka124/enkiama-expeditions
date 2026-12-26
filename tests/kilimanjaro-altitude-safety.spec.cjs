@@ -109,18 +109,6 @@ test('Kilimanjaro flagship renders six inspectable operating dimensions', async 
   expect(body).not.toMatch(/luxury camp (included|provided|guaranteed|as standard)/i);
 });
 
-test('KILELE dossier renders five-stage expedition continuity', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'domcontentloaded' });
-
-  await expect(page.locator('#expPage')).toBeVisible();
-  await expect(page.locator('.exp-continuity')).toBeVisible();
-  await expect(page.locator('.exp-continuity__rail article')).toHaveCount(5);
-  const continuity = page.locator('.exp-continuity');
-  await expect(continuity.getByText('Briefing & gear check')).toBeVisible();
-  await expect(continuity.getByText('Onward Tanzania')).toBeVisible();
-});
-
 test('27D operations and continuity remain contained at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
@@ -133,12 +121,4 @@ test('27D operations and continuity remain contained at 390px', async ({ page })
   expect(width.scrollWidth).toBeLessThanOrEqual(width.viewport + 2);
   expect(width.right).toBeLessThanOrEqual(width.viewport + 1);
 
-  await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'domcontentloaded' });
-  width = await page.evaluate(() => ({
-    viewport: window.innerWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-    right: document.querySelector('.exp-continuity')?.getBoundingClientRect().right,
-  }));
-  expect(width.scrollWidth).toBeLessThanOrEqual(width.viewport + 2);
-  expect(width.right).toBeLessThanOrEqual(width.viewport + 1);
 });

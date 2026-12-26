@@ -16,14 +16,11 @@ test.describe('Phase 29D · Kilimanjaro production hardening', () => {
     await expect(page.locator('.km-route[data-slug="lemosho"]')).toHaveAttribute('aria-pressed','false');
   });
 
-  test('invalid route and expedition URLs fail safely', async ({ page }) => {
+  test('invalid route URLs fail safely', async ({ page }) => {
     await page.goto('/kilimanjaro-route.html?route=not-a-route',{waitUntil:'domcontentloaded'});
     await expect(page.locator('#routePage')).toBeHidden();
     await expect(page.locator('#routeError')).toBeVisible();
 
-    await page.goto('/kilimanjaro-expedition.html?expedition=not-an-expedition',{waitUntil:'domcontentloaded'});
-    await expect(page.locator('#expPage')).toBeHidden();
-    await expect(page.locator('#expError')).toBeVisible();
   });
 
   test('unknown atlas route query falls back to a valid canonical route', async ({ page }) => {
@@ -51,8 +48,7 @@ test.describe('Phase 29D · Kilimanjaro production hardening', () => {
   test('public Kilimanjaro surfaces avoid unsupported outcome promises', async ({ page }) => {
     const urls=[
       '/kilimanjaro.html',
-      '/kilimanjaro-route.html?route=lemosho',
-      '/kilimanjaro-expedition.html?expedition=kilele-2027-machame'
+      '/kilimanjaro-route.html?route=lemosho'
     ];
     for(const url of urls){
       await page.goto(url,{waitUntil:'domcontentloaded'});
@@ -70,8 +66,7 @@ test.describe('Phase 29D · Kilimanjaro production hardening', () => {
       await page.setViewportSize({width,height:900});
       for(const url of [
         '/kilimanjaro.html?route=machame#routes',
-        '/kilimanjaro-route.html?route=machame',
-        '/kilimanjaro-expedition.html?expedition=kilele-2027-machame'
+        '/kilimanjaro-route.html?route=machame'
       ]){
         await page.goto(url,{waitUntil:'domcontentloaded'});
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);

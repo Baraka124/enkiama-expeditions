@@ -21,10 +21,4 @@ test.describe('Phase 29A · Kilimanjaro cross-page continuity', () => {
     await expect(page.locator('#kmRoutePanel h3')).toHaveText('Rongai');
   });
 
-  test('expedition dossier hands back to its actual route', async ({ page }) => {
-    await page.goto('/kilimanjaro-expedition.html?expedition=kilele-2027-machame', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#expPage')).toBeVisible();
-    await expect(page.locator('#expRouteLink')).toHaveAttribute('href', 'kilimanjaro-route.html?route=machame');
-    await expect(page.locator('#expComposerLink')).toHaveAttribute('href', 'kilimanjaro.html?route=machame#mountain-composer');
-  });
 });

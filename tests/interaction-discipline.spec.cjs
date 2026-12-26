@@ -3,7 +3,6 @@ const { test, expect } = require('@playwright/test');
 const surfaces = [
   { path: 'trip.html?slug=july-five-travellers-2026', selector: '.eh-bar a[href]' },
   { path: 'kilimanjaro-route.html?route=machame', selector: '.route-nav a[href]' },
-  { path: 'kilimanjaro-expedition.html?expedition=kilele-2027-machame', selector: '.exp-nav a[href]' },
   { path: 'experience-view.html', selector: '.ev button, .ev a[href]' },
 ];
 

@@ -153,7 +153,6 @@ Until confirmed: **do not overclaim**.
 | **27B · Seven-route intelligence** | Normalize all seven route dossiers, comparison peers, continuous stage traces, data provenance and route-level content QA. |
 | **27C · Altitude & safety operating system** | After partner verification: guide qualification, monitoring, oxygen, medical kits, communications, descent and evacuation. |
 | **27D · Premium mountain operations** | After camp/partner verification: sleep, dining, toilet, water, food and private-support specifications; pre/post mountain continuity. |
-| **27E · Preparation & expedition evidence** | KILELE 2027 preparation milestones, training/gear/briefing structure and future operated case-study framework. |
 | **27F · Mountain composer & enquiry continuity** | Improve route-direction logic, preserve state into enquiry, add season/group format only when supported by data. |
 | **27G · Flagship immersion QA** | End-to-end video review, short laptops, mobile landscape, JSON failure handling, performance, reduced motion and readability. |
 
