@@ -831,8 +831,8 @@ An example of how we compose a route: twelve days in July, by private vehicle. T
 Kilimanjaro above the cloud line
 = El Kilimanjaro por encima de las nubes
 
-Arusha with Mount Meru behind the city
-= Arusha, con el monte Meru detrás de la ciudad
+Mount Meru above the forest near Arusha
+= El monte Meru sobre el bosque, cerca de Arusha
 
 Elephants in the shade of an acacia in Tarangire
 = Elefantes a la sombra de una acacia en Tarangire
@@ -2874,3 +2874,6 @@ How to prepare, and four words to learn first
 
 People walking uphill in a line on the Rongai route, Kilimanjaro
 = Un grupo sube en fila por la ruta Rongai, en el Kilimanjaro
+
+Photographs
+= Fotografías

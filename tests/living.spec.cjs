@@ -29,3 +29,26 @@ test('without WebGL the photograph stays, and picture and hand share one screen'
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p + width).toBeLessThanOrEqual(0);
   }
 });
+
+test('the spring answers a hand, and places change by name', async ({ page }) => {
+  const bad = []; page.on('pageerror', e => bad.push(e.message)); page.on('response', r => { if (r.status() >= 400 && r.url().includes('127.0.0.1')) bad.push(r.url()); });
+  await page.goto('/kilimanjaro-park.html'); await page.locator('.lv').scrollIntoViewIfNeeded(); await page.click('.lv-do');
+  expect(await page.evaluate(() => window.EnkiamaWater())).toBeGreaterThan(0);
+  for (const p of ['kilimanjaro-park', 'arusha', 'zanzibar']) for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 }); await page.goto(`/${p}.html`);
+    const names = page.locator('.dp-names button');
+    for (let i = 0; i < await names.count(); i++) {
+      await names.nth(i).click(); await expect(names.nth(i)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.dp-pic:visible')).toHaveCount(1);
+      await expect(page.locator('.dp-pic:visible small a')).toHaveCount(2);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p + width).toBeLessThanOrEqual(0);
+  }
+  expect(bad).toEqual([]);
+});
+
+test('every licensed photograph is credited with its licence', async ({ page }) => {
+  await page.goto('/photographs.html');
+  const list = Object.values((await (await page.request.get('/data/photos.json')).json()).photos).filter(p => p.origin === 'licensed');
+  for (const p of list) await expect(page.locator(`main a[href="${p.source}"]`)).toHaveText(p.by);
+});

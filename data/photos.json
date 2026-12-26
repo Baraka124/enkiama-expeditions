@@ -2,8 +2,13 @@
   "about": "Every photograph used on a page. origin: enkiama (taken by us or our guests), licensed, generated, placeholder, or to-confirm.",
   "photos": {
     "assets/arusha.jpg": {
-      "shows": "Arusha and Mount Meru",
-      "origin": "to-confirm"
+      "shows": "Mount Meru above Arusha",
+      "origin": "licensed",
+      "by": "Arnold Tibaijuka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Meru_Arusha.jpg",
+      "changes": "resized"
     },
     "assets/culture-table.jpg": {
       "shows": "A shared lunch",
@@ -11,8 +16,13 @@
       "note": "Looks computer-generated. Confirm, or replace with a real photograph."
     },
     "assets/images/arusha.jpg": {
-      "shows": "Arusha and Mount Meru",
-      "origin": "to-confirm"
+      "shows": "Mount Meru above Arusha",
+      "origin": "licensed",
+      "by": "Arnold Tibaijuka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Meru_Arusha.jpg",
+      "changes": "resized"
     },
     "assets/images/bird-1136.webp": {
       "shows": "A starling, 9 July 2026",
@@ -104,6 +114,60 @@
       "shows": "Kilimanjaro above the clouds",
       "origin": "to-confirm"
     },
+    "assets/images/living/arusha-colobus-1000.webp": {
+      "shows": "A black and white colobus in mid-jump, Arusha",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_guereza_(Colobus_guereza_caudatus)_jumping_Arusha.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/arusha-colobus.webp": {
+      "shows": "A black and white colobus in mid-jump, Arusha",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_guereza_(Colobus_guereza_caudatus)_jumping_Arusha.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/arusha-giraffe-1000.webp": {
+      "shows": "A giraffe in Arusha National Park",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Giraffe,_Arusha_National_Park,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/arusha-giraffe.webp": {
+      "shows": "A giraffe in Arusha National Park",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Giraffe,_Arusha_National_Park,_Tanzania.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/chala-1000.webp": {
+      "shows": "Lake Chala and its crater wall, from the air",
+      "origin": "licensed",
+      "by": "Daniel Msirikale",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Chala_2.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/chala.webp": {
+      "shows": "Lake Chala and its crater wall, from the air",
+      "origin": "licensed",
+      "by": "Daniel Msirikale",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Chala_2.jpg",
+      "changes": "resized"
+    },
     "assets/images/living/crater-cloud-1000.webp": {
       "shows": "Cloud over the wall of the Ngorongoro Crater, wildebeest below",
       "origin": "licensed",
@@ -117,6 +181,60 @@
       "by": "Mariola Grobelska",
       "license": "Unsplash License",
       "source": "https://unsplash.com/photos/mYiFarnp-ko"
+    },
+    "assets/images/living/duluti-1000.webp": {
+      "shows": "Canoes at Lake Duluti, near Arusha",
+      "origin": "licensed",
+      "by": "Kessy Gift",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_duluti.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/duluti.webp": {
+      "shows": "Canoes at Lake Duluti, near Arusha",
+      "origin": "licensed",
+      "by": "Kessy Gift",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_duluti.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/kendwa-1000.webp": {
+      "shows": "The beach at Kendwa",
+      "origin": "licensed",
+      "by": "Kibabe",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:KB_Beach.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/kendwa.webp": {
+      "shows": "The beach at Kendwa",
+      "origin": "licensed",
+      "by": "Kibabe",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:KB_Beach.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/kikuletwa-1000.webp": {
+      "shows": "The warm spring at Kikuletwa",
+      "origin": "licensed",
+      "by": "Daniel Msirikale",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kikuletwa_Hotspring.jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/kikuletwa.webp": {
+      "shows": "The warm spring at Kikuletwa",
+      "origin": "licensed",
+      "by": "Daniel Msirikale",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kikuletwa_Hotspring.jpg",
+      "changes": "resized"
     },
     "assets/images/living/kili-from-the-air.webp": {
       "shows": "Kilimanjaro above the clouds, from a plane",
@@ -181,6 +299,69 @@
       "license": "Unsplash License",
       "source": "https://unsplash.com/photos/DDEBAl7ULAo"
     },
+    "assets/images/living/materuni-1000.webp": {
+      "shows": "The waterfall at Materuni, below Kilimanjaro",
+      "origin": "licensed",
+      "by": "Halidtz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Materuni_Falls,_Uru_mashariki.jpg",
+      "changes": "resized, cropped"
+    },
+    "assets/images/living/materuni.webp": {
+      "shows": "The waterfall at Materuni, below Kilimanjaro",
+      "origin": "licensed",
+      "by": "Halidtz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Materuni_Falls,_Uru_mashariki.jpg",
+      "changes": "resized, cropped"
+    },
+    "assets/images/living/nungwi-boatyard-700.webp": {
+      "shows": "A dhow under construction on the beach at Nungwi",
+      "origin": "licensed",
+      "by": "TravelingOtter",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/travelingotter/8462499070/",
+      "changes": "resized"
+    },
+    "assets/images/living/nungwi-boatyard.webp": {
+      "shows": "A dhow under construction on the beach at Nungwi",
+      "origin": "licensed",
+      "by": "TravelingOtter",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/travelingotter/8462499070/",
+      "changes": "resized"
+    },
+    "assets/images/living/nungwi-dhow.webp": {
+      "shows": "A dhow on the sand at Nungwi",
+      "origin": "licensed",
+      "by": "Moongateclimber",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nungwi_(2010-011-1318-T).jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/the-rock-1000.webp": {
+      "shows": "The Rock, a restaurant on a coral islet, at low tide",
+      "origin": "licensed",
+      "by": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Rock_Restaurant,_Zanzibar_(53801362304).jpg",
+      "changes": "resized"
+    },
+    "assets/images/living/the-rock.webp": {
+      "shows": "The Rock, a restaurant on a coral islet, at low tide",
+      "origin": "licensed",
+      "by": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Rock_Restaurant,_Zanzibar_(53801362304).jpg",
+      "changes": "resized"
+    },
     "assets/images/lodge.jpg": {
       "shows": "Tent interior",
       "origin": "to-confirm",
@@ -212,25 +393,39 @@
       "origin": "to-confirm"
     },
     "assets/images/places/arusha.webp": {
-      "shows": "Arusha and Mount Meru",
-      "origin": "to-confirm"
+      "shows": "Mount Meru above Arusha",
+      "origin": "licensed",
+      "by": "Arnold Tibaijuka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Meru_Arusha.jpg",
+      "changes": "resized"
     },
     "assets/images/places/kilimanjaro.webp": {
       "shows": "Kilimanjaro above the clouds",
       "origin": "to-confirm"
     },
     "assets/images/places/ruaha.webp": {
-      "shows": "A leopard in dry bush",
-      "origin": "to-confirm"
+      "shows": "A giraffe on the dry bed of the Great Ruaha river",
+      "origin": "licensed",
+      "by": "Paul Shaffner",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dry_Great_Ruaha_River_and.jpg",
+      "changes": "resized"
     },
     "assets/images/places/serengeti.webp": {
       "shows": "A leopard on a branch",
       "origin": "to-confirm"
     },
     "assets/images/places/stonetown.webp": {
-      "shows": "A street in Stone Town",
-      "origin": "to-confirm",
-      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+      "shows": "A carved door in Stone Town",
+      "origin": "licensed",
+      "by": "Ludovic Péron",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Porte,_Stone_Town.jpg",
+      "changes": "cropped to the door, resized"
     },
     "assets/images/places/tarangire.webp": {
       "shows": "Elephants under an acacia",
@@ -246,8 +441,13 @@
       "note": "Frame from a film by our travellers."
     },
     "assets/images/ruaha.jpg": {
-      "shows": "A leopard in dry bush",
-      "origin": "to-confirm"
+      "shows": "A giraffe on the dry bed of the Great Ruaha river",
+      "origin": "licensed",
+      "by": "Paul Shaffner",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dry_Great_Ruaha_River_and.jpg",
+      "changes": "resized"
     },
     "assets/images/serengeti-gate.webp": {
       "shows": "The gate of Serengeti National Park",
@@ -259,9 +459,13 @@
       "origin": "to-confirm"
     },
     "assets/images/stonetown.jpg": {
-      "shows": "A street in Stone Town",
-      "origin": "to-confirm",
-      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
+      "shows": "A carved door in Stone Town",
+      "origin": "licensed",
+      "by": "Ludovic Péron",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Porte,_Stone_Town.jpg",
+      "changes": "cropped to the door, resized"
     },
     "assets/images/synthetic/july26-kibosho-coffee-farmer.jpg": {
       "shows": "july26 kibosho coffee farmer",

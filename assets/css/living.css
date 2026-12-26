@@ -25,3 +25,19 @@
 .ph-by{margin:0;padding:1rem clamp(1.35rem,4vw,4rem) 0;font-size:16px}
 @media(max-width:860px){.lv-under{grid-template-columns:minmax(0,1fr)}.lv-pic{height:44svh;min-height:0}.lv-under{gap:.9rem}}
 @media(prefers-reduced-motion:reduce){.lv-list li{transition:none!important}}
+/* places by name */
+section.dp{margin:0;padding:clamp(4.5rem,8.5vw,9rem) clamp(1.35rem,4vw,4rem);background:#f4eddf;color:#0f1712;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,7rem);align-items:start}
+section.dp.dp--dark{background:#12211a;color:#fbf3e2}
+.dp-names{list-style:none;margin:clamp(1.4rem,2.6vw,2.6rem) 0 0;padding:0;border-bottom:1px solid currentColor}.dp-names li{border-top:1px solid currentColor}
+.dp-names button{display:block;width:100%;min-height:56px;padding:.75rem 0;border:0;background:none;color:inherit;text-align:left;font:400 clamp(25px,2.3vw,38px)/1.1 'Fraunces',serif;letter-spacing:-.015em;cursor:pointer;opacity:.72}
+.dp-names button[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}.dp-names button:focus-visible{outline:2px solid currentColor;outline-offset:3px;opacity:1}
+.dp-pic{margin:0}.dp-pic+.dp-pic{margin-top:2rem}.dp-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.dp-pic figcaption{padding-top:.8rem;font:400 18px/1.5 'Instrument Sans',sans-serif}.dp-pic small{display:block;margin-top:.3rem;font-size:16px}.dp-pic a{color:inherit;text-underline-offset:.28em}
+.dp.on .dp-pics{display:grid}.dp.on .dp-pic{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s}.dp.on .dp-pic.now{visibility:visible;opacity:1}
+.lv[data-living=water] canvas{cursor:pointer;touch-action:pan-y}
+.lv-do{min-height:52px;margin:1rem 0 0;padding:.5rem 1.4rem;border:0;background:#e6cf9f;color:#12211a;font:500 18px/1.2 'Instrument Sans',sans-serif;cursor:pointer}.lv-do:focus-visible{outline:2px solid #fbf3e2;outline-offset:3px}
+@layer enk-premium{.dp h2{margin:0!important;max-width:9em!important;font:400 clamp(38px,5vw,86px)/1 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.03em!important;color:inherit!important}}
+@media(max-width:860px){section.dp{grid-template-columns:minmax(0,1fr)}.dp-names button{font-size:23px;min-height:50px;padding:.55rem 0}}
+@media(prefers-reduced-motion:reduce){.dp-pic{transition:none!important}}
+.pl-by{margin:0;padding:.7rem clamp(1.35rem,4vw,4rem);background:#12211a;color:#fbf3e2;font:400 16px/1.5 'Instrument Sans',sans-serif}.pl-by a{color:inherit;text-underline-offset:.28em}
+.hs-rows p>a[rel=noopener]{text-decoration:underline!important}
