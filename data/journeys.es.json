@@ -8,7 +8,7 @@
    "featured": true,
    "title": "Cinco viajeros, y un lago que nadie esperaba",
    "party_label": "5 viajeros, 13 noches",
-   "summary": "Cinco personas de distintas edades que querían animales, pero también hablar entre ellas. Empezaron al pie del Kilimanjaro, cruzaron los parques y terminaron en el lago Natron.",
+   "summary": "Cinco amigos de Baraka, de distintas edades, que querían animales pero también hablar entre ellos. Empezaron al pie del Kilimanjaro, cruzaron los parques, durmieron en su aldea y siguieron hasta el lago Natron.",
    "match_profile": {
     "pull": [
      "all",
@@ -115,12 +115,27 @@
     },
     {
      "stop": 4,
-     "day_label": "Una tarde que se alargó",
-     "place": "La tierra masái",
-     "title": "Se quedaron a cenar",
-     "narrative": "La visita iba a ser una visita. Entonces alguien encendió un fuego, hubo carne a la brasa y nadie tenía prisa por irse.",
+     "day_label": "Una invitación",
+     "place": "Selela",
+     "title": "Durmieron en la aldea",
+     "narrative": "Selela es la aldea de Baraka, bajo la pared del Rift. Los cinco eran amigos suyos, así que no fue una visita. Estaban invitados, hubo fiesta y se quedaron a dormir.",
      "fact": "El ganado sigue siendo el centro de la vida masái. Preguntar a alguien cuántas vacas tiene es preguntarle cuánto tiene en el banco. Así que no preguntamos.",
+     "photos": []
+    },
+    {
+     "stop": 5,
+     "day_label": "La carretera del norte",
+     "place": "Lago Natron",
+     "title": "La parte de la que todavía hablan",
+     "narrative": "Fueron por Engaruka y pasaron junto al Ol Doinyo Lengai, al que los masáis llaman la Montaña de Dios. El lago, en teoría, no iba a ser lo mejor. Se convirtió en uno de los recuerdos más fuertes de todo el viaje.",
+     "fact": "El agua es tan salada que puede quemar la piel. Eso mantiene lejos a otros animales, y por eso los flamencos enanos de África oriental anidan aquí.",
      "photos": [
+      {
+       "src": "assets/images/album/lengai-lake.webp",
+       "alt": "Flamencos en fila bajo el volcán Lengai",
+       "caption": "El Lengai, sobre el lago Natron",
+       "focus": "50% 50%"
+      },
       {
        "src": "assets/images/enkiama-guests-road.webp",
        "alt": "Cinco viajeros se alejan por una carretera vacía",
@@ -130,20 +145,13 @@
      ]
     },
     {
-     "stop": 5,
-     "day_label": "El final de la carretera",
-     "place": "Lago Natron",
-     "title": "La parte de la que todavía hablan",
-     "narrative": "Hace calor, está lejos y en teoría no iba a ser lo mejor. Se convirtió en uno de los recuerdos más fuertes de todo el viaje.",
-     "fact": "El agua es tan salada que puede quemar la piel. Eso mantiene lejos a otros animales, y por eso los flamencos enanos de África oriental anidan aquí.",
-     "photos": [
-      {
-       "src": "assets/images/album/lengai-lake.webp",
-       "alt": "Flamencos en fila bajo el volcán Lengai",
-       "caption": "El Lengai, sobre el lago Natron",
-       "focus": "50% 50%"
-      }
-     ]
+     "stop": 6,
+     "day_label": "La última parada",
+     "place": "Mto wa Mbu",
+     "title": "Un país entero en un pueblo",
+     "narrative": "Volvieron por el mismo valle para dormir en Mto wa Mbu, un pueblo pequeño cerca del lago Manyara.",
+     "fact": "Aquí viven juntas personas de más de cien pueblos de Tanzania. El nombre significa río de los mosquitos. Lleva manga larga para la tarde.",
+     "photos": []
     }
    ],
    "hero": {
@@ -187,9 +195,9 @@
      }
     },
     {
-     "name": "La tierra masái",
-     "lat": -3.25,
-     "lon": 35.98,
+     "name": "Selela",
+     "lat": -3.17,
+     "lon": 35.94,
      "move": {
       "mode": "road"
      }
@@ -198,6 +206,14 @@
      "name": "Lago Natron",
      "lat": -2.55,
      "lon": 36.03,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Mto wa Mbu",
+     "lat": -3.36,
+     "lon": 35.85,
      "move": {
       "mode": "road"
      }
@@ -257,9 +273,9 @@
     {
      "stop": 0,
      "day_label": "Antes del safari",
-     "place": "Los manantiales templados",
+     "place": "Kikuletwa",
      "title": "Un día en el agua",
-     "narrative": "Un día lento antes de que empezaran los madrugones. El plan era bañarse.",
+     "narrative": "Un día lento en los manantiales templados de Kikuletwa, antes de que empezaran los madrugones. El plan era bañarse.",
      "fact": "El agua sale de la roca bajo las higueras, en medio de una tierra seca. Está templada, no caliente.",
      "photos": [
       {
@@ -323,7 +339,7 @@
      "day_label": "Al otro lado del agua",
      "place": "Stone Town",
      "title": "Primero caminar, luego nadar",
-     "narrative": "Tuvieron tiempo en la ciudad vieja antes de la playa. Allí te vas a perder. Luego encuentras el mar al final de un callejón.",
+     "narrative": "Volaron a la isla y tuvieron tiempo en la ciudad vieja antes de la playa. Allí te vas a perder. Luego encuentras el mar al final de un callejón.",
      "fact": "Stone Town es Patrimonio de la Humanidad desde el año 2000. Muchas de sus puertas talladas son más antiguas que las casas en las que están.",
      "photos": [
       {
@@ -583,7 +599,7 @@
      }
     }
    ],
-   "subtitle": "La tierra del Kilimanjaro y los parques del norte"
+   "subtitle": "La tierra del Kilimanjaro y los parques del norte, en octubre"
   }
  ]
 }

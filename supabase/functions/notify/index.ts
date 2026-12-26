@@ -7,6 +7,10 @@ const TO         = Deno.env.get("NOTIFY_TO")   ?? "barakaaloyce750@gmail.com";
 const FROM       = Deno.env.get("NOTIFY_FROM") ?? "Enkiama <onboarding@resend.dev>";
 const SECRET     = Deno.env.get("NOTIFY_SECRET");
 
+const TRAVELLERS = "Enkiama Expeditions <letters@enkiama.com>"; // works once enkiama.com is verified in Resend; until then Resend refuses and nothing is sent
+const DB = Deno.env.get("SUPABASE_URL"), DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+const EMAIL = /^[^\s@<>,"]+@[^\s@<>,"]+\.[^\s@<>,"]+$/;
+
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const reply = (body: unknown, status = 200) =>
@@ -18,6 +22,43 @@ const WHAT: Record<string, string> = {
   journey_interest: "asks to join a journey",
   letter: "sent a letter to publish",
 };
+
+const send = (mail: Record<string, unknown>) =>
+  fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${RESEND_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify(mail),
+  });
+
+// how many letters arrived in the last day, in total or from one address
+async function lately(contact?: string): Promise<number> {
+  const since = encodeURIComponent(new Date(Date.now() - 864e5).toISOString());
+  let n = 0;
+  for (const t of ["enquiries", "companions", "journey_interest"]) {
+    const r = await fetch(`${DB}/rest/v1/${t}?select=id&limit=60&created_at=gte.${since}${contact ? `&contact=eq.${encodeURIComponent(contact)}` : ""}`,
+      { headers: { apikey: DB_KEY!, Authorization: `Bearer ${DB_KEY}` } });
+    if (!r.ok) return Infinity;
+    n += (await r.json()).length;
+  }
+  return n;
+}
+
+// A short word to the traveller. It never repeats what was typed, so nobody can use the form to send their own words to a stranger.
+async function thank(contact: string, words: string): Promise<string> {
+  if (!EMAIL.test(contact)) return "no email address";
+  if (await lately(contact) > 1 || await lately() > 40) return "already written to, or too many today";
+  const es = (words.match(/\b(el|la|los|las|que|para|con|una|somos|queremos|hola|viaje|en|y)\b/gi) ?? []).length >
+    (words.match(/\b(the|we|and|to|with|for|our|are|is|would|hello|trip|in|of)\b/gi) ?? []).length;
+  const t = es
+    ? { s: "Tu carta ha llegado", p: ["Karibu.", "Tu carta ha llegado. Baraka, que fundó Enkiama, las lee todas él mismo, y te contestará en persona.", "No tienes que hacer nada más. Si has olvidado algo, responde a este correo.", "Si no nos has escrito tú, no hagas caso de este mensaje."] }
+    : { s: "Your letter has arrived", p: ["Karibu.", "Your letter has arrived. Baraka, who founded Enkiama, reads every one himself, and he will answer you in person.", "There is nothing else to do. If you forgot something, reply to this email.", "If you did not write to us, you can ignore this message."] };
+  const res = await send({
+    from: TRAVELLERS, to: [contact], reply_to: TO, subject: t.s, text: t.p.join("\n\n") + "\n\nEnkiama Expeditions\nhttps://enkiama.com",
+    html: `<!doctype html><html lang="${es ? "es" : "en"}"><body style="margin:0;background:#f4eddf"><div style="max-width:560px;margin:0 auto;padding:44px 24px;font:18px/1.6 Georgia,serif;color:#0f1712">${t.p.map((x) => `<p style="margin:0 0 18px">${x}</p>`).join("")}<p style="margin:30px 0 0">Enkiama Expeditions<br><a href="https://enkiama.com" style="color:#1c3325">enkiama.com</a></p></div></body></html>`,
+  });
+  if (!res.ok) { console.log("thank: not sent", res.status, await res.text()); return "not sent"; }
+  return "sent";
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return reply({ error: "method not allowed" }, 405);
@@ -48,17 +89,15 @@ Deno.serve(async (req: Request) => {
     return reply({ ok: true, sent: false, reason: "RESEND_API_KEY not configured" });
   }
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${RESEND_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [TO], subject, html, reply_to: /^[^\s@<>,]+@[^\s@<>,]+\.[^\s@<>,]+$/.test(contact) ? contact : undefined }),
-    });
+    const res = await send({ from: FROM, to: [TO], subject, html, reply_to: EMAIL.test(contact) ? contact : undefined });
     if (!res.ok) {
       const out = await res.text();
       console.error("notify: resend error", res.status, out);
       return reply({ ok: false, status: res.status }, 502);
     }
-    return reply({ ok: true, sent: true });
+    let traveller = "not this kind";
+    if (kind !== "letter") { try { traveller = await thank(contact, String(words)); } catch (e) { console.error("thank", e); traveller = "failed"; } }
+    return reply({ ok: true, sent: true, traveller });
   } catch (e) {
     console.error("notify: exception", e);
     return reply({ ok: false }, 500);

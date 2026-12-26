@@ -8,7 +8,7 @@
    "featured": true,
    "title": "Five travellers, and a lake nobody expected",
    "party_label": "5 travellers, 13 nights",
-   "summary": "Five people of different ages who wanted animals, but also wanted to talk to each other. They started below Kilimanjaro, crossed the parks, and ended at Lake Natron.",
+   "summary": "Five friends of Baraka, of different ages, who wanted animals but also wanted to talk to each other. They started below Kilimanjaro, crossed the parks, slept in his village, and went on to Lake Natron.",
    "match_profile": {
     "pull": [
      "all",
@@ -115,12 +115,27 @@
     },
     {
      "stop": 4,
-     "day_label": "An afternoon that got longer",
-     "place": "Maasai country",
-     "title": "They stayed for dinner",
-     "narrative": "The visit was meant to be a visit. Then somebody lit a fire, and there was barbecue, and nobody was in a hurry to leave.",
+     "day_label": "An invitation",
+     "place": "Selela",
+     "title": "They slept in the village",
+     "narrative": "Selela is Baraka’s own village, under the wall of the Rift. The five were his friends, so this was not a visit. They were invited, there was a party, and they stayed the night.",
      "fact": "Cattle are still the centre of Maasai life here. Ask how many somebody has, and you are asking what is in his bank account. So we do not ask.",
+     "photos": []
+    },
+    {
+     "stop": 5,
+     "day_label": "The road north",
+     "place": "Lake Natron",
+     "title": "The part they still talk about",
+     "narrative": "They went by Engaruka and past Ol Doinyo Lengai, the mountain the Maasai call the Mountain of God. The lake was not supposed to be the best part. It became one of the strongest memories of the whole journey.",
+     "fact": "The water is so salty that it can burn skin. That keeps other animals away, which is why the lesser flamingos of East Africa nest here.",
      "photos": [
+      {
+       "src": "assets/images/album/lengai-lake.webp",
+       "alt": "Flamingos in a line below the Lengai volcano",
+       "caption": "Lengai, above Lake Natron",
+       "focus": "50% 50%"
+      },
       {
        "src": "assets/images/enkiama-guests-road.webp",
        "alt": "Five travellers walking away down an empty road",
@@ -130,20 +145,13 @@
      ]
     },
     {
-     "stop": 5,
-     "day_label": "The end of the road",
-     "place": "Lake Natron",
-     "title": "The part they still talk about",
-     "narrative": "It is hot and far away, and it was not supposed to be the best part. It became one of the strongest memories of the whole journey.",
-     "fact": "The water is so salty that it can burn skin. That keeps other animals away, which is why the lesser flamingos of East Africa nest here.",
-     "photos": [
-      {
-       "src": "assets/images/album/lengai-lake.webp",
-       "alt": "Flamingos in a line below the Lengai volcano",
-       "caption": "Lengai, above Lake Natron",
-       "focus": "50% 50%"
-      }
-     ]
+     "stop": 6,
+     "day_label": "The last stop",
+     "place": "Mto wa Mbu",
+     "title": "A whole country in one town",
+     "narrative": "They came back down the same valley to sleep in Mto wa Mbu, a small town close to Lake Manyara.",
+     "fact": "People from more than a hundred of Tanzania’s peoples live here side by side. The name means river of mosquitoes. Bring long sleeves for the evening.",
+     "photos": []
     }
    ],
    "hero": {
@@ -187,9 +195,9 @@
      }
     },
     {
-     "name": "Maasai country",
-     "lat": -3.25,
-     "lon": 35.98,
+     "name": "Selela",
+     "lat": -3.17,
+     "lon": 35.94,
      "move": {
       "mode": "road"
      }
@@ -198,6 +206,14 @@
      "name": "Lake Natron",
      "lat": -2.55,
      "lon": 36.03,
+     "move": {
+      "mode": "road"
+     }
+    },
+    {
+     "name": "Mto wa Mbu",
+     "lat": -3.36,
+     "lon": 35.85,
      "move": {
       "mode": "road"
      }
@@ -257,9 +273,9 @@
     {
      "stop": 0,
      "day_label": "Before the safari",
-     "place": "The warm springs",
+     "place": "Kikuletwa",
      "title": "A day in the water",
-     "narrative": "A slow day before the early mornings began. The plan was to swim.",
+     "narrative": "A slow day at the warm springs of Kikuletwa, before the early mornings began. The plan was to swim.",
      "fact": "The water comes up through the rock under fig trees, in the middle of dry country. It is warm rather than hot.",
      "photos": [
       {
@@ -323,7 +339,7 @@
      "day_label": "Over the water",
      "place": "Stone Town",
      "title": "Walk first, swim later",
-     "narrative": "They had time in the old town before the beach. You will get lost there. Then you find the sea at the end of a lane.",
+     "narrative": "They flew to the island, and had time in the old town before the beach. You will get lost there. Then you find the sea at the end of a lane.",
      "fact": "Stone Town has been a World Heritage Site since 2000. Many of its carved doors are older than the houses they belong to.",
      "photos": [
       {
@@ -583,7 +599,7 @@
      }
     }
    ],
-   "subtitle": "Kilimanjaro country and the northern parks"
+   "subtitle": "Kilimanjaro country and the northern parks, in October"
   }
  ]
 }
