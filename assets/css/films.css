@@ -1,0 +1,16 @@
+/* Real films on the place pages: silent, short, one button to stop them */
+.fm{background:#12211a;color:#fbf3e2}
+.fm button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 16px/1 'Instrument Sans',sans-serif;text-decoration:underline;text-underline-offset:.35em;cursor:pointer}.fm button[hidden]{display:none}
+.fm :is(a,button,ol):focus-visible{outline:2px solid #e6cf9f;outline-offset:3px}.fm video{display:block;width:100%;height:auto;object-fit:cover;background:#1c3325}
+.fm-gate{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,7rem);align-items:center;padding:clamp(4rem,7vw,7rem) clamp(1.35rem,4vw,4rem)}.fm-gate video{aspect-ratio:3/4;max-height:82svh}
+.fm-wide>div{display:flex;justify-content:space-between;gap:2rem;align-items:center;padding:1rem clamp(1.35rem,4vw,4rem)}.fm-wide video{aspect-ratio:16/9;max-height:92svh}
+.fm-row{padding:clamp(4.5rem,8vw,8rem) 0 0}.fm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem) auto;gap:1rem clamp(1.5rem,4vw,4rem);align-items:end;padding:0 clamp(1.35rem,4vw,4rem) clamp(1.8rem,3.4vw,3.4rem)}
+.fm-row ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0;padding:0;list-style:none}.fm-row li{position:relative;overflow:hidden}.fm-row li video{aspect-ratio:3/4}
+.fm-row li>div{padding:1rem clamp(1rem,1.7vw,1.9rem) clamp(2rem,3vw,3rem)}.fm-row time{display:block;font:400 clamp(40px,4.6vw,80px)/1 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.035em}
+.fm-row a{color:#e6cf9f;text-underline-offset:.28em}
+@layer enk-premium{
+.fm h2{margin:0!important;max-width:11em!important;font:400 clamp(42px,5.8vw,102px)/.96 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;color:#fbf3e2!important;text-wrap:balance}
+.fm p{margin:0!important;max-width:31em!important;font:400 18px/1.5 'Instrument Sans',sans-serif!important;color:#fbf3e2!important}.fm .fm-big{margin:1.4rem 0 .6rem!important;font:400 clamp(20px,1.6vw,26px)/1.45 'Fraunces',serif!important}.fm-row li p{margin:.6rem 0 0!important}
+}
+@media(max-width:860px){.fm-gate{grid-template-columns:minmax(0,1fr)}.fm-gate video{aspect-ratio:4/5}.fm-wide video{aspect-ratio:4/3}.fm-head{grid-template-columns:1fr;justify-items:start}
+  .fm-row ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;padding:0 1.35rem;scroll-padding:0 1.35rem}.fm-row li{flex:0 0 74%;scroll-snap-align:start}}

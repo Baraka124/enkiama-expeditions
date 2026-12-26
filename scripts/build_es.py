@@ -15,12 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
-         "faq", "practical", "terms", "privacy"]
+         "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation"]
 # Names that are the same in both languages.
 SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "Ngorongoro", "Serengeti",
         "Ruaha", "Nyerere", "Mahale", "Stone Town", "Gazeti", "Nyika", "Bonde", "Bonde la Ufa", "Utamaduni",
         "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Malaria", "WhatsApp",
-        "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,"}
+        "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Ana"}
 # Replacements that depend on where the words stand.
 RAW = [('<span aria-hidden="true">May</span>', '<span aria-hidden="true">may</span>')]
 ATTRS = r'\b(alt|aria-label|placeholder|title|data-talk-topic|data-line|data-name|data-wa-text)="([^"]*)"'
@@ -114,14 +114,14 @@ def spanish(page, text, words, missing):
 
 def sitemap(text):
     text = re.sub(r"  <url><loc>https://enkiama\.com/es/.*?</url>\n", "", text)
-    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES)
+    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p != "invite")
     return text.replace("</urlset>", rows + "</urlset>")
 
 
 def script_words():
     """Everything the shared scripts say through T('…') must have Spanish in es.js."""
     es, gone = (ROOT / "assets/js/es.js").read_text(encoding="utf-8"), []
-    for f in ("talk", "begin", "house", "home-play", "home-chapters", "paper"):
+    for f in ("talk", "begin", "house", "home-play", "home-chapters", "paper", "together", "invite"):
         for s in re.findall(r"\bT\('((?:\\.|[^'\\])*)'", (ROOT / f"assets/js/{f}.js").read_text(encoding="utf-8")):
             if "'" + s + "':" not in es:
                 gone.append(f"{f}.js: {s}")

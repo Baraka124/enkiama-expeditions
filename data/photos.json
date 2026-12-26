@@ -14,6 +14,11 @@
       "shows": "Arusha and Mount Meru",
       "origin": "to-confirm"
     },
+    "assets/images/bird-1136.webp": {
+      "shows": "A starling, 9 July 2026",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
+    },
     "assets/images/camp-arrival.jpg": {
       "shows": "Arriving at a camp",
       "origin": "to-confirm",
@@ -22,6 +27,11 @@
     "assets/images/elder-guide.jpg": {
       "shows": "elder guide",
       "origin": "to-confirm"
+    },
+    "assets/images/enkiama-car.webp": {
+      "shows": "The Enkiama car leaving under acacias, plate hidden",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
     },
     "assets/images/enkiama-guests-road.webp": {
       "shows": "Enkiama guests walking on a road, from behind",
@@ -61,6 +71,21 @@
     "assets/images/hero-serengeti-1100.webp": {
       "shows": "Acacia at sunset",
       "origin": "to-confirm"
+    },
+    "assets/images/july9-0820.webp": {
+      "shows": "Two buffalo, 9 July 2026",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
+    },
+    "assets/images/july9-1057.webp": {
+      "shows": "A giraffe, 9 July 2026",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
+    },
+    "assets/images/july9-1102.webp": {
+      "shows": "Impala, 9 July 2026",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
     },
     "assets/images/kibosho-family.jpg": {
       "shows": "Coffee harvest below Kilimanjaro",
@@ -138,9 +163,19 @@
       "shows": "Zanzibar at sunset",
       "origin": "to-confirm"
     },
+    "assets/images/rift-road.webp": {
+      "shows": "A car climbing the Rift wall, 6 July 2026",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
+    },
     "assets/images/ruaha.jpg": {
       "shows": "A leopard in dry bush",
       "origin": "to-confirm"
+    },
+    "assets/images/serengeti-gate.webp": {
+      "shows": "The gate of Serengeti National Park",
+      "origin": "enkiama",
+      "note": "Frame from a film by our travellers."
     },
     "assets/images/serengeti.jpg": {
       "shows": "A leopard on a branch",
