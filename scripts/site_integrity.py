@@ -152,7 +152,7 @@ def public_pages() -> list[Path]:
         if path.name in EXCLUDED_HTML or path.name.startswith("google"):
             continue
         pages.append(path)
-    return pages
+    return pages + sorted((ROOT / "es").glob("*.html"))
 
 
 def is_ignored_reference(value: str) -> bool:
@@ -210,50 +210,51 @@ def main() -> int:
         errors.append("No public HTML pages found.")
 
     for page in pages:
+        where = page.relative_to(ROOT).as_posix()
         text = page.read_text(encoding="utf-8")
         parser = PageParser()
         try:
             parser.feed(text)
         except Exception as exc:
-            errors.append(f"{page.name}: HTML parser error: {exc}")
+            errors.append(f"{where}: HTML parser error: {exc}")
             continue
 
         if not parser.title:
-            errors.append(f"{page.name}: missing <title>.")
+            errors.append(f"{where}: missing <title>.")
 
         if parser.h1_count < 1:
-            errors.append(f"{page.name}: missing <h1>.")
+            errors.append(f"{where}: missing <h1>.")
 
         viewport = parser.meta.get("viewport", "")
         if "width=device-width" not in viewport:
-            errors.append(f"{page.name}: missing responsive viewport metadata.")
+            errors.append(f"{where}: missing responsive viewport metadata.")
 
         robots = parser.meta.get("robots", "").lower()
         is_noindex = "noindex" in robots
         if page.name != "404.html" and not is_noindex:
             if not parser.meta.get("description"):
-                errors.append(f"{page.name}: missing meta description.")
+                errors.append(f"{where}: missing meta description.")
             if not parser.canonical:
-                errors.append(f"{page.name}: missing canonical URL.")
+                errors.append(f"{where}: missing canonical URL.")
             else:
-                own = {f"https://enkiama.com/{page.name}", f"https://enkiama.com/{page.stem}"}
+                own = {f"https://enkiama.com/{where}", f"https://enkiama.com/{where[:-5]}"}
                 if page.name == "index.html":
-                    own.add("https://enkiama.com/")
+                    own.add("https://enkiama.com/" + where[:-10])
                 if parser.canonical not in own:
-                    errors.append(f"{page.name}: canonical points at another page ({parser.canonical}).")
+                    errors.append(f"{where}: canonical points at another page ({parser.canonical}).")
 
         duplicates = sorted({x for x in parser.ids if parser.ids.count(x) > 1})
         if duplicates:
-            errors.append(f"{page.name}: duplicate id(s): {', '.join(duplicates)}")
+            errors.append(f"{where}: duplicate id(s): {', '.join(duplicates)}")
 
         for tag, href in parser.blank_targets:
             errors.append(
-                f"{page.name}: {tag} target=_blank missing rel=noopener"
+                f"{where}: {tag} target=_blank missing rel=noopener"
                 + (f" ({href})" if href else "")
             )
 
         if INACTIVE_CONTACT.lower() in text.lower():
-            errors.append(f"{page.name}: inactive contact {INACTIVE_CONTACT} has reappeared.")
+            errors.append(f"{where}: inactive contact {INACTIVE_CONTACT} has reappeared.")
 
         legacy_ui_literals = (
             "ENKIAMA_TIER1_START",
@@ -266,7 +267,7 @@ def main() -> int:
         for literal in legacy_ui_literals:
             if literal in text:
                 errors.append(
-                    f"{page.name}: retired Tier-1 interaction layer has reappeared ({literal})."
+                    f"{where}: retired Tier-1 interaction layer has reappeared ({literal})."
                 )
 
         if page.name not in SHARED_CHROME_EXEMPT:
@@ -282,27 +283,27 @@ def main() -> int:
                 actual_count = text.count(marker)
                 if actual_count != expected_count:
                     errors.append(
-                        f"{page.name}: shared chrome marker {marker!r} expected "
+                        f"{where}: shared chrome marker {marker!r} expected "
                         f"{expected_count} time(s), found {actual_count}."
                     )
 
             footer_count = len(re.findall(r"<footer\b", text, flags=re.IGNORECASE))
             if footer_count != 1:
                 errors.append(
-                    f"{page.name}: shared public shell expects exactly one footer, "
+                    f"{where}: shared public shell expects exactly one footer, "
                     f"found {footer_count}."
                 )
 
             if "data-talk" not in text or "assets/js/talk.js" not in text:
-                errors.append(f"{page.name}: shared public shell is missing the contact panel.")
+                errors.append(f"{where}: shared public shell is missing the contact panel.")
 
         if EXPOSED_NUMBER.search(text):
-            errors.append(f"{page.name}: exposes the phone number; use data-talk or data-wa.")
+            errors.append(f"{where}: exposes the phone number; use data-talk or data-wa.")
 
         for marker in REQUIRED_DESIGN_MARKERS.get(page.name, ()):
             if marker not in text:
                 errors.append(
-                    f"{page.name}: required design-system marker missing: {marker}"
+                    f"{where}: required design-system marker missing: {marker}"
                 )
 
         # Guard known retired asset literals even when they live inside CSS/JS
@@ -314,19 +315,19 @@ def main() -> int:
         lowered_text = text.lower()
         for literal, guidance in forbidden_literals.items():
             if literal.lower() in lowered_text:
-                errors.append(f"{page.name}: forbidden literal {literal} ({guidance}).")
+                errors.append(f"{where}: forbidden literal {literal} ({guidance}).")
 
         for attr, value in parser.links:
             target = resolve_local(page, value)
             if target is None:
                 continue
             if not target.exists():
-                errors.append(f"{page.name}: broken local {attr} -> {value}")
+                errors.append(f"{where}: broken local {attr} -> {value}")
 
         # Catch accidental unresolved template markers that should never ship.
         unresolved = re.findall(r"\{\{[^{}]+\}\}|<%=?[^%]+%>", text)
         if unresolved:
-            warnings.append(f"{page.name}: possible unresolved template marker(s).")
+            warnings.append(f"{where}: possible unresolved template marker(s).")
 
     # Core assets / generated CSS expected by the public system.
     for required in (

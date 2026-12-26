@@ -1,5 +1,6 @@
 /* The letter on begin.html: check it, send it, never lose it. */
 (function(){
+  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   var b=document.getElementById('lfSend');
   var formEl=document.getElementById('lfForm');
   if(!b || !formEl)return;
@@ -34,13 +35,13 @@
       var hasWords=(msgEl.value||'').trim().length>10;
       var hasContact=contactLooksReachable(emailEl.value);
       var typed=(emailEl.value||'').trim().length>0;
-      if(ok){ rt.textContent='Ready when you are.'; r.classList.add('on'); }
+      if(ok){ rt.textContent=T('Ready when you are.'); r.classList.add('on'); }
       else if(hasWords && typed && !hasContact){
-        rt.textContent='That address does not look quite right. Would you check it?';
+        rt.textContent=T('That address does not look quite right. Would you check it?');
         r.classList.add('on');
       }
-      else if(hasWords && !typed){ rt.textContent='We will need a way to reach you.'; r.classList.add('on'); }
-      else if(!hasWords && hasContact){ rt.textContent='Tell us a little more.'; r.classList.add('on'); }
+      else if(hasWords && !typed){ rt.textContent=T('We will need a way to reach you.'); r.classList.add('on'); }
+      else if(!hasWords && hasContact){ rt.textContent=T('Tell us a little more.'); r.classList.add('on'); }
       else { r.classList.remove('on'); }
     }
   }
@@ -77,7 +78,7 @@
     // When Supabase is connected: POST {name,email,msg} to an `enquiries` table
     // and notify Baraka, instead of (or alongside) this mailto.
     // ── save the enquiry properly, so nothing is ever lost ──
-    b.disabled=true; b.textContent='Sending\u2026';
+    b.disabled=true; b.textContent=T('Sending\u2026');
     var failBox=document.getElementById('lfFail'); if(failBox) failBox.hidden=true;
     var params=new URLSearchParams(window.location.search);
     var composed=params.get('composed')||'';
@@ -123,7 +124,7 @@
     }).catch(function(){
       /* Nothing was saved: say so, keep their words on the page,
          and offer the same note ready to send on WhatsApp. */
-      b.disabled=false; b.textContent='Try again';
+      b.disabled=false; b.textContent=T('Try again');
       var fail=document.getElementById('lfFail');
       if(fail){
         document.getElementById('lfFailLink').setAttribute('data-wa-text',subject+'\n\n'+body);
@@ -135,6 +136,7 @@
 
 /* Arriving with a route already drawn. */
 (function(){
+  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   try{
     var params=new URLSearchParams(window.location.search);
     var composed=params.get('composed')||'';
@@ -176,7 +178,7 @@
       if(heroIssue)heroIssue.textContent='Your Kilimanjaro direction';
       if(heroTitle)heroTitle.textContent='Now, about the mountain.';
       if(heroSub)heroSub.textContent='We have your route and why you chose it. Tell us when, who is climbing, and what worries you.';
-      if(heroCue)heroCue.textContent='Go on';
+      if(heroCue)heroCue.textContent=T('Go on');
       if(introEye)introEye.textContent='';
       if(introTitle)introTitle.textContent='When, and who is climbing?';
       if(introCopy)introCopy.textContent='Your route is attached below. A rough month and the names of the climbers are enough.';
@@ -196,12 +198,12 @@
       }
       if(note)note.textContent='This is a first idea of the route. It says nothing about fitness or health, which is for a doctor. You do not need to repeat any of it.';
       if(label)label.textContent='What should we know next? When, who is climbing, and any questions';
-      if(readyTxt)readyTxt.textContent='Your route is attached. Add a line and a way to reach you.';
+      if(readyTxt)readyTxt.textContent=T('Your route is attached. Add a line and a way to reach you.');
     }else{
-      if(heroIssue)heroIssue.textContent='The journey you drew';
-      if(heroTitle)heroTitle.textContent='We like where this is going.';
-      if(heroSub)heroSub.textContent='We have the journey you drew. Add whatever is missing.';
-      if(heroCue)heroCue.textContent='Go on';
+      if(heroIssue)heroIssue.textContent=T('The journey you drew');
+      if(heroTitle)heroTitle.textContent=T('We like where this is going.');
+      if(heroSub)heroSub.textContent=T('We have the journey you drew. Add whatever is missing.');
+      if(heroCue)heroCue.textContent=T('Go on');
 
       var route=(stored&&Array.isArray(stored.route)&&stored.route.length)?stored.route:null;
       if(!route){
@@ -211,15 +213,15 @@
 
       if(carried){
         carried.hidden=false;
-        if(routeEl)routeEl.textContent=(route&&route.length)?route.join(' → '):'The route you drew goes with this letter.';
+        if(routeEl)routeEl.textContent=(route&&route.length)?route.join(' → '):T('The route you drew goes with this letter.');
         if(metaEl&&stored&&stored.labels){
           [stored.labels.time,stored.labels.pace,stored.labels.coast,stored.labels.who].filter(Boolean).forEach(function(value){
             var chip=document.createElement('span');chip.textContent=value;metaEl.appendChild(chip);
           });
         }
       }
-      if(label)label.textContent='What should we know next? Dates, questions, or anything that changed';
-      if(readyTxt)readyTxt.textContent='Your route is attached. Add a line and a way to reach you.';
+      if(label)label.textContent=T('What should we know next? Dates, questions, or anything that changed');
+      if(readyTxt)readyTxt.textContent=T('Your route is attached. Add a line and a way to reach you.');
     }
 
     if(msg){

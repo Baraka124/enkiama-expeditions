@@ -97,3 +97,10 @@ html.tk-open{overflow:hidden}
 @media(max-width:860px){.end{grid-template-columns:minmax(0,1fr)}
   @layer enk-premium{:is(.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.hk-go,.end-go){width:100%!important}}}
 @media(prefers-reduced-motion:reduce){.go-ic *{transition:none!important}}
+/* the other language, beside the letter; on phones it lives in the menu */
+.eh-bar.has-talk .eh-lang{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;color:#faf8f2;font:400 15px/1 'Instrument Sans',sans-serif;text-decoration:none}
+.eh-bar.has-talk .eh-lang+.eh-talk{margin-left:clamp(1.1rem,2.4vw,2.4rem)!important}
+.eh-lang:hover{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}
+.eh-lang:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+@media(max-width:760px){.eh-bar.has-talk .eh-lang{display:none}.eh-bar.has-talk .eh-lang+.eh-talk{margin-left:auto!important}}
+@media print{.eh-lang{display:none}}

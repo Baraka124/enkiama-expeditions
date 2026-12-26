@@ -1,6 +1,7 @@
 /* Homepage chapters: one day with a true sun, and the year month by month. */
 (function(){
   'use strict';
+  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   /* ── one day ── */
   var dy=document.getElementById('day');
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -76,41 +77,29 @@
   /* ── the year ── */
   var yr=document.getElementById('season');
   if(!yr)return;
-  var S=[
-    /* Jan */ {t:'The southern plains are green, and the calving has begun.',
-               s:'Hundreds of thousands of wildebeest give birth on the short-grass plains over a few weeks, and every predator on the Serengeti moves toward them. Fewer vehicles than in the river-crossing months.'},
-    /* Feb */ {t:'Calving season, at its height.',
-               s:'The most concentrated wildlife event of the Tanzanian year is happening in the south of the Serengeti then. It is also a fine month for the coast, and for the mountain\u2019s slopes before the rains.'},
-    /* Mar */ {t:'The green is deepening, and the herds begin to drift north.',
-               s:'The last of the calving, the plains still lush, and the first hints of the long rains. Quiet, beautiful, and considerably better value than the dry months.'},
-    /* Apr */ {t:'The long rains. The country is at its emptiest.',
-               s:'Some roads are difficult and a few camps close. In exchange: green country, dramatic skies, almost no other vehicles, and the lowest prices of the year. We will be honest about the trade.'},
-    /* May */ {t:'The rains are easing, and almost nobody is here.',
-               s:'One of the most underrated windows in Tanzania. Lush landscapes, excellent birding, and the beginning of the herds\u2019 move toward the west and north.'},
-    /* Jun */ {t:'The dry season begins, and the migration moves north.',
-               s:'The grass is drying, animals gather at shrinking water, and the air clears. Kilimanjaro sheds its cloud. One of the best months for the mountain and for the north.'},
-    /* Jul */ {t:'The herds are approaching the northern rivers.',
-               s:'Peak dry season. Game viewing at its most reliable, the crossings beginning, and Tarangire\u2019s elephants concentrating along the river. The busiest months, for good reason.'},
-    /* Aug */ {t:'The river crossings, when they come.',
-               s:'The northern Serengeti holds the herds and the Mara river. We can position you well; nobody can promise you the day. Anyone who does is selling you something they do not control.'},
-    /* Sep */ {t:'The north is at its best, and so is Tarangire.',
-               s:'Dry, clear, and dense with wildlife. Tarangire in September is a highlight rather than a waypoint, and the crater is superb if you descend at first light.'},
-    /* Oct */ {t:'The last of the dry season, and the light is extraordinary.',
-               s:'Dust, gold, long shadows. The herds begin their turn south, and the country empties a little before the short rains. A strong month for combining wildlife with clear, dry-season travel.'},
-    /* Nov */ {t:'The short rains arrive, and the plains turn green again.',
-               s:'Brief afternoon storms, everything greening, and the migration moving back toward the southern plains. An underrated window with real value.'},
-    /* Dec */ {t:'The herds are returning south, and the year turns.',
-               s:'Green country, the calving still ahead, and the coast at its warmest. A good month for those who would rather not travel in the crowds.'}
+  var S=window.EnkSeasons||[
+    ['The southern plains are green, and the calving has begun.','Hundreds of thousands of wildebeest are born on the short grass within a few weeks, and every predator in the Serengeti has heard about it. Fewer cars than in the river-crossing months.'],
+    ['Calving season, at its height.','The south of the Serengeti is full of calves that learned to run before anything else. Also a fine month for the coast, and for the mountain before the rains.'],
+    ['The green is deepening, and the herds begin to drift away.','The last of the calving, the plains still fresh, and the first hint of the long rains. Quiet, and very beautiful.'],
+    ['The long rains. The country is nearly empty.','Some roads get difficult and a few camps close. In exchange everything is green, the sky does what it likes, and you meet almost nobody. We will tell you whether it is worth it for you.'],
+    ['The rain is easing, and almost nobody is here.','Green country, a great many birds, and the herds on their way west. The month nobody recommends, and we are not sure why.'],
+    ['The dry season begins, and the herds move north.','The grass dries, animals gather at what water is left, and the air clears. Kilimanjaro takes its cloud off more often. One of the best months for the mountain.'],
+    ['The herds are approaching the northern rivers.','Everything is dry and animals are easy to find. In Tarangire the elephants live by the river. It is the busiest month, for good reason.'],
+    ['The river crossings, when they come.','The herds and the Mara river are in the north of the Serengeti. We can put you in a good place. Nobody can promise you the day, and be careful with anyone who does.'],
+    ['The north is at its best, and so is Tarangire.','Dry, clear and full of animals. Tarangire in September deserves days of its own, and the crater is best entered at first light.'],
+    ['The end of the dry season, in a light you will not believe.','Dust, gold and long shadows. The herds begin their turn south, and the country empties a little before the short rains.'],
+    ['The short rains arrive, and the plains turn green again.','Brief storms in the afternoon, everything green again, and the herds heading south. Few people come in November. Their loss.'],
+    ['The herds are returning south, and the year turns.','Green country, the calving still to come, and the coast at its warmest. Outside the holidays there is plenty of room.']
   ];
   var W=['green','green','rain','rain','rain','dry','dry','dry','dry','dry','short','short'];
   var bs=[].slice.call(yr.querySelectorAll('.yr-months button')),get=function(id){return document.getElementById(id);};
   var show=function(m){
     var name=bs[m].querySelector('.yr-sr').textContent;
-    get('seasonMonth').textContent=name;
-    get('seasonNow').textContent=S[m].t;
-    get('seasonSub').textContent=S[m].s;
-    get('seasonDraw').textContent='Draw a journey in '+name;
-    get('seasonDraw').href='your-journey.html#132'+(m+1).toString(16)+'100';
+    get('seasonMonth').textContent=name.charAt(0).toUpperCase()+name.slice(1);
+    get('seasonNow').textContent=S[m][0];
+    get('seasonSub').textContent=S[m][1];
+    get('seasonDraw').textContent=T('Draw a journey in {m}',{m:name});
+    get('seasonDraw').href=(document.documentElement.lang==='es'?'../':'')+'your-journey.html#132'+(m+1).toString(16)+'100';
     yr.dataset.season=W[m];
     bs.forEach(function(b,n){b.setAttribute('aria-pressed',n===m);});
   };

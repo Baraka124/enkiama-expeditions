@@ -40,6 +40,7 @@ jobs:
           python3 scripts/site_integrity.py
           python3 scripts/build_menu.py --check
           python3 scripts/build_days.py --check
+          python3 scripts/build_es.py --check
           python3 scripts/build_photos.py --check
 
       - name: Report generated CSS drift

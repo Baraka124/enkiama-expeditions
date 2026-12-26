@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+from build_es import PAGES as SPANISH
+
 ROOT = Path(__file__).resolve().parents[1]
 MENU = (ROOT / "scripts/menu.partial").read_text(encoding="utf-8").strip()
 FOOTER = (ROOT / "scripts/footer.partial").read_text(encoding="utf-8").strip()
@@ -28,12 +30,15 @@ def menu_span(text):
     raise ValueError("menu element is not closed")
 
 
-def build(text):
+def build(text, page):
+    # the language link goes to the same page in Spanish, or to the Spanish home when there is none
+    twin = page if page in SPANISH else "index"
+    menu, footer = (x.replace('href="es/index.html"', f'href="es/{twin}.html"') for x in (MENU, FOOTER))
     found = menu_span(text)
     if not found:
         return text  # private and full-screen pages carry no shared shell
-    text = text[:found[0]] + MENU + text[found[1]:]
-    text = re.sub(r"<footer\b.*?</footer>", lambda _: FOOTER, text, count=1, flags=re.S)
+    text = text[:found[0]] + menu + text[found[1]:]
+    text = re.sub(r"<footer\b.*?</footer>", lambda _: footer, text, count=1, flags=re.S)
     if FOOTER_CSS not in text:
         text = text.replace("</head>", FOOTER_CSS + "\n</head>", 1)
     return text
@@ -43,7 +48,7 @@ def main():
     check, stale = "--check" in sys.argv, []
     for page in sorted(ROOT.glob("*.html")):
         text = page.read_text(encoding="utf-8")
-        new = build(text)
+        new = build(text, page.stem)
         if new == text:
             continue
         stale.append(page.name)

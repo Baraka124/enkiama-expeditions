@@ -32,7 +32,7 @@
   pins.forEach(function(p){
     var key=p.getAttribute('data-place');
     p.addEventListener('mouseenter',function(){ show(key); });
-    p.addEventListener('click',function(){ location.href=key+'.html'; });
+    p.addEventListener('click',function(){ var a=menu.querySelector('a[data-place="'+key+'"]');if(a) location.href=a.href; });
   });
 
   var here=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');

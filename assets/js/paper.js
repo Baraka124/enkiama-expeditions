@@ -4,7 +4,7 @@
 (function(){
   'use strict';
   var root=document.getElementById('paper');if(!root)return;
-  var R=Math.PI/180,D=864e5,EAT=108e5,form=root.querySelector('form'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ES=window.EnkPaper,R=Math.PI/180,D=864e5,EAT=108e5,form=root.querySelector('form'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var MON='January February March April May June July August September October November December'.split(' '),DAY='Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
   var N='no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four'.split(' ');
   var RAIN=[85,97,130,166,46,5,0,0,1,14,71,99];
@@ -33,7 +33,7 @@
     var c=$('.gz-sun circle');c.setAttribute('cx',a);c.setAttribute('cy',46);
     var age=(((mid-moonNear(mid))/(29.530588861*D))%1+1)%1,w=Math.cos(age*2*Math.PI),l=age<.5;
     $('.gz-moon .lit').setAttribute('d','M30 4A24 24 0 0 '+(l?1:0)+' 30 52A'+(Math.abs(w)*24).toFixed(2)+' 24 0 0 '+(l?(w>0?0:1):(w>0?1:0))+' 30 4Z');
-    $('.gz-moon text').textContent=long(mid).replace(/^\w+ /,'');
+    $('.gz-moon text').textContent=ES?ES.day(dt(mid)):long(dt(mid)).replace(/^\w+ /,'');
     herd.forEach(function(h,i){var q=WHERE[m];h[0].style.transform='translate('+(q[0]+h[1]*q[2]*1.9).toFixed(1)+'px,'+(q[1]+h[2]*q[2]*.62).toFixed(1)+'px)';});
     bars.forEach(function(r,i){r.setAttribute('class',i===m?'on':'');});
   }
@@ -42,7 +42,8 @@
   function Cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
   function nights(n){return word(n)+(n===1?' night':' nights');}
   function dt(t){return new Date(t+EAT);}
-  function long(t){var d=dt(t);return DAY[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];}
+  function long(d){return DAY[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];}
+  function full(d){return long(d)+' '+d.getUTCFullYear();}
   function two(n){return ('0'+n).slice(-2);}
   /* new moon number k since January 2000 */
   function newMoon(k){
@@ -65,7 +66,7 @@
     return {low:low,sea:sea,wild:wild,tight:wild<4};
   }
   /* one line per traveller across Kilimanjaro, the parks and the coast */
-  var svg=$('svg'),LN=[],now=[],anim=0;
+  var svg=$('.gz-fig svg'),LN=[],now=[],anim=0;
   var X=[14,120,226,332,438,544,626],INK=['#1c3325','#8d4a2b','#2f6272','#6d5a1e','#5b3a55','#3f4b2a','#9a3f3f','#33405e'];
   for(var i=0;i<8;i++){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill','none');p.setAttribute('stroke',INK[i]);p.setAttribute('stroke-width','3');p.setAttribute('stroke-linecap','round');svg.insertBefore(p,svg.firstChild);LN.push(p);}
   function shape(v){
@@ -95,35 +96,44 @@
     var t=d.length===3&&d[0]>2000?Date.UTC(d[0],d[1]-1,d[2])-EAT:first;
     return {name:f.name.value.trim().slice(0,28),t:t,nights:+f.nights.value,people:+f.people.value,climb:f.climb.checked,sea:f.sea.checked,late:f.late.checked,early:f.early.checked,cake:f.cake.checked};
   }
-  function print(){
-    var v=read(),p=plan(v),d=dt(v.t),one=v.people===1,mid=v.t+(p.low+Math.max(1,p.wild)/2)*D,mm=dt(mid).getUTCMonth(),s=sun(mid),nm=moonNear(mid),W=Cap(word(v.people));
-    put('.gz-for','One copy, for '+(v.name||'you'));put('.gz-date',long(v.t)+' '+d.getUTCFullYear());put('.gz-n',Cap(nights(v.nights)));
-    form.elements.nights.nextElementSibling.textContent=v.nights;form.elements.people.nextElementSibling.textContent=v.people;
-    var days=Math.round((v.t-Date.now())/D);put('.gz-early',days>1?'Printed '+days+' days early':'Printed just in time');
-    set('.gz-head',one?(v.name?v.name+' leaves for Tanzania.':'One leaves for Tanzania.'):W+' leave for Tanzania.');
-    pictures(mm,s,mid);
-    var up=v.climb?Math.min(v.people,2):0,rest=v.people-up;
-    put('.gz-deck',v.climb?(rest?(up===2?'Two':'One')+' will climb Kilimanjaro. The other'+(rest>1?'s are':' is')+' said to be resting.':(one?'The plan includes':'Both plan to climb')+(one?' Kilimanjaro. ':' Kilimanjaro. ')+'Knees have been consulted.'):v.sea?'Animals first, then the sea. Shoes optional from the second week.':'No beach, no summit. Just animals, and the people who can read them.');
-    var L=[];
-    L.push((v.name?v.name+(one?' lands':' and company land'):one?'Our reader lands':'The party lands')+' near Kilimanjaro on '+long(v.t)+'. '+(v.climb?'Those who climb go up slowly, seven days on the mountain, because the air is thin and the hurry does not help. '+(rest?(v.late?'The others arrive when it is over, and everyone meets for dinner.':'The others stay low, with coffee farms, waterfalls and warm springs.'):''):'The first '+nights(p.low)+' '+(p.low===1?'is':'are')+' quiet: coffee on the slopes, a warm spring, a mountain that may or may not show itself.'+(v.late&&!one?' Part of the group arrives a little later and is forgiven.':'')));
-    L.push(p.wild>0?Cap(nights(p.wild))+' among animals follow'+(p.wild===1?'s':'')+', with the sun up at '+clock(s[0])+' and gone by '+clock(s[1])+'. '+(v.cake?'One of those evenings there is a birthday. The cake is a secret, so please do not read this aloud. ':'')+(v.early&&!one?'One traveller has to go home early, and somebody will go along to the airport.':''):'There is no time left for animals, which seems a pity.');
+  /* every sentence on the page; es.js carries the Spanish edition */
+  function write(c){
+    var v=c.v,p=c.p,one=v.people===1,W=Cap(word(v.people)),rest=c.rest,up=c.up,r=c.rain,L=[],mon=MON[c.mm];
+    L.push((v.name?v.name+(one?' lands':' and company land'):one?'Our reader lands':'The party lands')+' near Kilimanjaro on '+long(c.start)+'. '+(v.climb?'Those who climb go up slowly, seven days on the mountain, because the air is thin and the hurry does not help. '+(rest?(v.late?'The others arrive when it is over, and everyone meets for dinner.':'The others stay low, with coffee farms, waterfalls and warm springs.'):''):'The first '+nights(p.low)+' '+(p.low===1?'is':'are')+' quiet: coffee on the slopes, a warm spring, a mountain that may or may not show itself.'+(v.late&&!one?' Part of the group arrives a little later and is forgiven.':'')));
+    L.push(p.wild>0?Cap(nights(p.wild))+' among animals follow'+(p.wild===1?'s':'')+', with the sun up at '+c.up_at+' and gone by '+c.down_at+'. '+(v.cake?'One of those evenings there is a birthday. The cake is a secret, so please do not read this aloud. ':'')+(v.early&&!one?'One traveller has to go home early, and somebody will go along to the airport.':''):'There is no time left for animals, which seems a pity.');
     L.push(v.sea?'The last '+nights(p.sea)+' '+(p.sea===1?'is':'are')+' in Zanzibar: the old town first, then a beach and no plan.':'They fly home from the mainland, with red dust in every pocket.');
-    ['.gz-a','.gz-b','.gz-c'].forEach(function(q,i){put(q,L[i]);});
-    var gap=Math.round((nm-mid)/D),inTrip=nm>v.t&&nm<v.t+v.nights*D;
-    put('.gz-moon h4',inTrip?'No moon on '+long(nm)+'.':'Moon expected.');
-    put('.gz-moon p',inTrip?'That is the night for stars. We would try to have you far from any lamp.':(gap>0?'It will be shrinking':'It will be growing')+' while you are among the animals. The nearest dark night is '+long(nm)+'. Moving the trip a few days would catch it.');
-    put('.gz-sun h4','Sun up at '+clock(s[0])+'.');put('.gz-sun p','Down at '+clock(s[1])+', and dark twenty minutes later. Tea comes to your tent before six. You will not mind. Not much.');
-    put('.gz-herd h4',HERD[mm][0]);put('.gz-herd p',HERD[mm][1]);
-    var r=RAIN[mm];put('.gz-rain h4',r<2?'No rain usual in '+MON[mm]+'.':r+' mm of rain usual in '+MON[mm]+'.');
-    put('.gz-rain p',r<20?'Dust, golden grass, and everyone at the river. Bring a scarf.':r<120?'Showers, then sun. Everything is green, including your shoes.':'It pours, mostly in the afternoon. The country is empty and very beautiful.');
-    put('.gz-fix p',p.tight?(p.wild<1?'This does not fit in '+nights(v.nights)+'. ':Cap(nights(p.wild))+' for the parks is too few. ')+(v.climb?'We would add '+word(4-Math.max(0,p.wild)+0)+' or more, or leave the summit for another year.':v.sea?'We would leave out the sea, or stay longer.':'We would stay longer.'):'This is a first edition. Baraka will correct it, and he usually improves it.');
-    svg.setAttribute('aria-label',W+(one?' traveller':' travellers')+(v.climb?', '+word(up)+' climbing Kilimanjaro first':'')+(v.late&&!one?', some arriving later':'')+(v.early&&!one?', one leaving early':'')+(v.sea?', ending by the sea':''));
+    var parts=[];if(v.climb)parts.push('Kilimanjaro');parts.push('the parks');if(v.sea)parts.push('the sea');
+    return {
+      one_copy:'One copy, for '+(v.name||'you'),date:full(c.start),nights:Cap(nights(v.nights)),
+      early:c.days>1?'Printed '+c.days+' days early':'Printed just in time',
+      head:one?(v.name?v.name+' leaves for Tanzania.':'One leaves for Tanzania.'):W+' leave for Tanzania.',
+      deck:v.climb?(rest?(up===2?'Two':'One')+' will climb Kilimanjaro. The other'+(rest>1?'s are':' is')+' said to be resting.':(one?'The plan includes':'Both plan to climb')+' Kilimanjaro. Knees have been consulted.'):v.sea?'Animals first, then the sea. Shoes optional from the second week.':'No beach, no summit. Just animals, and the people who can read them.',
+      cols:L,
+      moon:c.inTrip?['No moon on '+long(c.nm)+'.','That is the night for stars. We would try to have you far from any lamp.']:['Moon expected.',(c.gap>0?'It will be shrinking':'It will be growing')+' while you are among the animals. The nearest dark night is '+long(c.nm)+'. Moving the trip a few days would catch it.'],
+      sun:['Sun up at '+c.up_at+'.','Down at '+c.down_at+', and dark twenty minutes later. Tea comes to your tent before six. You will not mind. Not much.'],
+      herd:HERD[c.mm],
+      rain:[r<2?'No rain usual in '+mon+'.':r+' mm of rain usual in '+mon+'.',r<20?'Dust, golden grass, and everyone at the river. Bring a scarf.':r<120?'Showers, then sun. Everything is green, including your shoes.':'It pours, mostly in the afternoon. The country is empty and very beautiful.'],
+      fix:p.tight?(p.wild<1?'This does not fit in '+nights(v.nights)+'. ':Cap(nights(p.wild))+' for the parks is too few. ')+(v.climb?'We would add '+word(4-Math.max(0,p.wild))+' or more, or leave the summit for another year.':v.sea?'We would leave out the sea, or stay longer.':'We would stay longer.'):'This is a first edition. Baraka will correct it, and he usually improves it.',
+      map:W+(one?' traveller':' travellers')+(v.climb?', '+word(up)+' climbing Kilimanjaro first':'')+(v.late&&!one?', some arriving later':'')+(v.early&&!one?', one leaving early':'')+(v.sea?', ending by the sea':''),
+      msg:(one?'One person':W+' people')+', '+nights(v.nights)+' from '+full(c.start)+': '+parts.join(', ')+'.'+(v.late&&!one?' Some of us arrive later.':'')+(v.early&&!one?' One of us has to leave early.':'')+(v.cake?' There is a birthday on the way.':'')+' ',
+      said:'Your page has been set again. '
+    };
+  }
+  function print(){
+    var v=read(),p=plan(v),mid=v.t+(p.low+Math.max(1,p.wild)/2)*D,mm=dt(mid).getUTCMonth(),s=sun(mid),nm=moonNear(mid),up=v.climb?Math.min(v.people,2):0;
+    var w=(ES?ES.write:write)({v:v,p:p,start:dt(v.t),nm:dt(nm),mm:mm,rain:RAIN[mm],up:up,rest:v.people-up,up_at:clock(s[0]),down_at:clock(s[1]),
+      days:Math.round((v.t-Date.now())/D),gap:Math.round((nm-mid)/D),inTrip:nm>v.t&&nm<v.t+v.nights*D});
+    form.elements.nights.nextElementSibling.textContent=v.nights;form.elements.people.nextElementSibling.textContent=v.people;
+    put('.gz-for',w.one_copy);put('.gz-date',w.date);put('.gz-n',w.nights);put('.gz-early',w.early);
+    set('.gz-head',w.head);put('.gz-deck',w.deck);
+    pictures(mm,s,mid);
+    ['.gz-a','.gz-b','.gz-c'].forEach(function(q,i){put(q,w.cols[i]);});
+    ['moon','sun','herd','rain'].forEach(function(k){put('.gz-'+k+' h4',w[k][0]);put('.gz-'+k+' p',w[k][1]);});
+    put('.gz-fix p',w.fix);svg.setAttribute('aria-label',w.map);
     root.classList.toggle('gz-sea',v.sea);root.classList.toggle('gz-climb',v.climb);
     go(shape(v));
-    var parts=[];if(v.climb)parts.push('Kilimanjaro');parts.push('the parks');if(v.sea)parts.push('the sea');
-    var msg=(one?'One person':W+' people')+', '+nights(v.nights)+' from '+long(v.t)+' '+d.getUTCFullYear()+': '+parts.join(', ')+'.'+(v.late&&!one?' Some of us arrive later.':'')+(v.early&&!one?' One of us has to leave early.':'')+(v.cake?' There is a birthday on the way.':'')+' ';
-    $('.gz-send').setAttribute('data-talk-topic',msg);
-    var say=$('.gz-say');clearTimeout(print.t);print.t=setTimeout(function(){say.textContent='Your page has been set again. '+$('.gz-head').dataset.t;},900);
+    $('.gz-send').setAttribute('data-talk-topic',w.msg);
+    var say=$('.gz-say');clearTimeout(print.t);print.t=setTimeout(function(){say.textContent=w.said+w.head;},900);
   }
   /* the photograph is alive: ink until it is held or pointed at, then colour */
   var film=$('.gz-film video'),fb=$('.gz-film button'),want=!calm&&!(navigator.connection&&navigator.connection.saveData),near=false;

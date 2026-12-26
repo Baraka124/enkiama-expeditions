@@ -3,6 +3,7 @@
    without it, or with reduced motion, the page reads the same. */
 (function(){
   'use strict';
+  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   /* follow a pointer smoothly and only while something moves */
@@ -27,8 +28,8 @@
     var worlds=[].slice.call(stack.querySelectorAll('.wd'));
     if(fine&&!calm) worlds.forEach(function(w){w.classList.add('wd-look');follow(w,function(x,y){w.style.setProperty('--px',x.toFixed(4));w.style.setProperty('--py',y.toFixed(4));});});
     if(innerHeight>560){
-      var nav=document.createElement('nav');nav.className='wd-nav';nav.setAttribute('aria-label','The five worlds');
-      nav.innerHTML='<div>'+['Savannas','Craters','Rift Valley','Culture','Coast'].map(function(t,i){return '<a href="#'+worlds[i].id+'">'+t+'</a>';}).join('')+'</div>';
+      var nav=document.createElement('nav');nav.className='wd-nav';nav.setAttribute('aria-label',T('The five worlds'));
+      nav.innerHTML='<div>'+[T('Savannas'),T('Craters'),T('Rift Valley'),T('Culture'),T('Coast')].map(function(t,i){return '<a href="#'+worlds[i].id+'">'+t+'</a>';}).join('')+'</div>';
       stack.insertBefore(nav,stack.firstChild);
       var links=[].slice.call(nav.querySelectorAll('a')),h=function(){return worlds[0].offsetHeight;},top=function(){return stack.getBoundingClientRect().top;},cur=-1,q=false;
       links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:scrollY+top()+h()*i,behavior:calm?'instant':'smooth'});});});
@@ -51,7 +52,7 @@
       /* the drawing is to scale: summit 5,895 m at 16.70%, Lake Natron 610 m at 85.40% */
       var m=5895-(y/6-16.7)*(5895-610)/(85.4-16.7),box=rl.getBoundingClientRect(),x=e.clientX-box.left;
       here.style.transform='translate('+x+'px,'+(r.top-box.top+y/600*r.height)+'px)';
-      here.lastChild.textContent=(Math.round(m/10)*10).toLocaleString('en-GB')+' m';
+      here.lastChild.textContent=(Math.round(m/10)*10).toLocaleString('en-GB').replace(',',document.documentElement.lang==='es'?'.':',')+' m';
       here.classList.toggle('end',x>box.width-110);rl.classList.add('rl-sliding');
       if(held||e.pointerType!=='touch'){var n=0;where.forEach(function(w,k){if(Math.abs(w-u/10)<Math.abs(where[n]-u/10))n=k;});
         if(held&&!stops[n].classList.contains('on'))stops[n].click();}
@@ -66,7 +67,7 @@
   var day=document.getElementById('day');
   if(day&&!calm&&window.EnkiamaDay){
     var sun=day.querySelector('.dy-sun'),stage=day.querySelector('.dy-stage'),tip=document.createElement('span');
-    tip.className='dy-tip';tip.textContent='Move the sun';sun.appendChild(tip);
+    tip.className='dy-tip';tip.textContent=T('Move the sun');sun.appendChild(tip);
     var grab=0,vw=function(n){return parseFloat(getComputedStyle(stage).getPropertyValue(n))*innerWidth/100;};
     sun.addEventListener('pointerdown',function(e){
       if(e.button)return;var r=sun.getBoundingClientRect();grab=e.clientX-(r.left+r.width/2);
@@ -97,7 +98,7 @@
     var play=!calm&&!(navigator.connection&&navigator.connection.saveData),near=[];
     var run=function(){films.forEach(function(v){
       if(play&&near.indexOf(v)>-1){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});
-      stop.textContent=play?'Pause':'Play the films';};
+      stop.textContent=play?T('Pause'):T('Play the films');};
     stop.hidden=false;stop.addEventListener('click',function(){play=!play;run();});
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(e){var k=near.indexOf(e.target);if(e.isIntersecting&&k<0)near.push(e.target);else if(!e.isIntersecting&&k>-1)near.splice(k,1);});run();},{threshold:.2});films.forEach(function(v){io.observe(v);});}
     else{near=films;run();}

@@ -1,0 +1,160 @@
+"""Write the Spanish pages in es/ from the English ones and i18n/es.txt.
+
+  python3 scripts/build_es.py          write es/*.html, language links and sitemap entries
+  python3 scripts/build_es.py --check  fail if anything is out of date or untranslated
+
+Run scripts/build_menu.py first. To change Spanish words edit i18n/es.txt (pages) or
+assets/js/es.js (what scripts say), never the files in es/. To translate another page add it
+to PAGES and run this: it lists every sentence that still needs Spanish.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://enkiama.com/"
+PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
+         "faq", "practical", "terms", "privacy"]
+# Names that are the same in both languages.
+SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "Ngorongoro", "Serengeti",
+        "Ruaha", "Nyerere", "Mahale", "Stone Town", "Gazeti", "Nyika", "Bonde", "Bonde la Ufa", "Utamaduni",
+        "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Malaria", "WhatsApp",
+        "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may"}
+# Replacements that depend on where the words stand.
+RAW = [('<span aria-hidden="true">May</span>', '<span aria-hidden="true">may</span>')]
+ATTRS = r'\b(alt|aria-label|placeholder|title|data-talk-topic|data-line|data-name|data-wa-text)="([^"]*)"'
+PATHS = r'\b(href|src|data-src|data-href|poster|action)="([^"#:/][^":]*)"'
+MARK = re.compile(r'<!-- LANG_START -->.*?<!-- LANG_END -->\n?', re.S)
+
+
+def catalogue():
+    words, key = {}, None
+    for line in (ROOT / "i18n/es.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("= "):
+            words[key] = line[2:]
+        elif line and not line.startswith("#"):
+            key = line
+    return words
+
+
+def url(page, es=False):
+    return SITE + ("es/" if es else "") + ("" if page == "index" else page + ".html")
+
+
+def alternates(page):
+    return ("<!-- LANG_START -->\n"
+            f'<link rel="alternate" hreflang="en" href="{url(page)}">\n'
+            f'<link rel="alternate" hreflang="es" href="{url(page, True)}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{url(page)}">\n'
+            "<!-- LANG_END -->\n")
+
+
+def english(page, text):
+    text = MARK.sub("", text)
+    text = re.sub(r'<meta property="og:locale" content="[^"]*">', '<meta property="og:locale" content="en_GB">', text)
+    return text.replace("</head>", alternates(page) + "</head>", 1)
+
+
+def spanish(page, text, words, missing):
+    def say(raw):
+        core = raw.strip()
+        flat = re.sub(r"\s+", " ", core)
+        if not core or not re.search(r"[A-Za-z]{2}", re.sub(r"&[a-z]+;", "", core)):
+            return re.sub(r"(?<=\d),(?=\d{3}\b)", ".", raw)
+        if flat in SAME:
+            return raw
+        if flat not in words:
+            missing.append(flat)
+            return raw
+        new = words[flat]
+        lead = raw[:len(raw) - len(raw.lstrip())]
+        return ("" if new[0] in ",:;." else lead) + new + raw[len(raw.rstrip()):]
+
+    def path(value):
+        name, _, rest = value.partition("#")
+        if name.endswith(".html") and name[:-5] in PAGES:
+            return value
+        return "../" + value
+
+    def tag(m):
+        t = m[0]
+        if t.startswith(("<!--", "<script", "<style")):
+            return t
+        t = re.sub(ATTRS, lambda a: f'{a[1]}="{say(a[2])}"', t)
+        t = re.sub(PATHS, lambda a: f'{a[1]}="{path(a[2])}"', t)
+        return re.sub(r'\bsrcset="([^"]*)"', lambda a: 'srcset="' + ", ".join(path(x.strip()) for x in a[1].split(",")) + '"', t)
+
+    for a, b in RAW:
+        text = text.replace(a, b)
+    head, body = text.split("</head>", 1)
+    head = re.sub(r"(<title>)(.*?)(</title>)", lambda m: m[1] + say(m[2]) + m[3], head, flags=re.S)
+    head = re.sub(r'(<meta (?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content=")([^"]*)"',
+                  lambda m: m[1] + say(m[2]) + '"', head)
+    title = re.search(r"<title>(.*?)</title>", head, re.S)[1].strip()
+    head = head.replace('<html lang="en">', '<html lang="es">')
+    head = head.replace(f'rel="canonical" href="{url(page)}"', f'rel="canonical" href="{url(page, True)}"')
+    head = head.replace(f'property="og:url" content="{url(page)}"', f'property="og:url" content="{url(page, True)}"')
+    head = head.replace('og:locale" content="en_GB"', 'og:locale" content="es_ES"').replace('og:locale:alternate" content="es_ES"', 'og:locale:alternate" content="en_GB"')
+    data = {"@context": "https://schema.org", "@type": "WebPage", "url": url(page, True), "name": title,
+            "inLanguage": "es", "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#organization"}}
+    ld = r'<script type="application/ld\+json">.*?</script>'
+    body = re.sub(ld, "", body, flags=re.S)
+    head = re.sub(ld, "", head, flags=re.S) + '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
+    # words between tags; scripts, styles and comments stay as they are
+    parts = re.split(r"(<!--.*?-->|<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<[^>]+>)", body, flags=re.S)
+    parts = [re.sub(r"^<[^!].*", tag, p, flags=re.S) if i % 2 else say(p) for i, p in enumerate(parts)]
+    body = "".join(parts)
+    body = re.sub(r'<a class="lang" [^>]*>Español</a>', f'<a class="lang" hreflang="en" lang="en" href="../{page}.html">English</a>', body)
+    text = head + "</head>" + body
+    text = re.sub(r'(<(?:script|link)\b[^>]*\b(?:src|href)=")(assets/)', r"\1../\2", text)
+    text = re.sub(r"url\((['\"]?)assets/", r"url(\1../assets/", text)
+    return text.replace('<script src="../assets/js/talk.js"', '<script src="../assets/js/es.js" defer></script>\n<script src="../assets/js/talk.js"', 1)
+
+
+def sitemap(text):
+    text = re.sub(r"  <url><loc>https://enkiama\.com/es/.*?</url>\n", "", text)
+    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES)
+    return text.replace("</urlset>", rows + "</urlset>")
+
+
+def script_words():
+    """Everything the shared scripts say through T('…') must have Spanish in es.js."""
+    es, gone = (ROOT / "assets/js/es.js").read_text(encoding="utf-8"), []
+    for f in ("talk", "begin", "house", "home-play", "home-chapters", "paper"):
+        for s in re.findall(r"\bT\('((?:\\.|[^'\\])*)'", (ROOT / f"assets/js/{f}.js").read_text(encoding="utf-8")):
+            if "'" + s + "':" not in es:
+                gone.append(f"{f}.js: {s}")
+    return gone
+
+
+def main():
+    check, words, stale, missing = "--check" in sys.argv, catalogue(), [], []
+
+    def put(path, new):
+        if path.exists() and path.read_text(encoding="utf-8") == new:
+            return
+        stale.append(str(path.relative_to(ROOT)))
+        if not check:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(new, encoding="utf-8")
+
+    for page in PAGES:
+        source = ROOT / f"{page}.html"
+        text = english(page, source.read_text(encoding="utf-8"))
+        put(source, text)
+        gone = []
+        new = spanish(page, text, words, gone)
+        missing += [f"{page}.html: {x}" for x in dict.fromkeys(gone)]
+        put(ROOT / f"es/{page}.html", new)
+    put(ROOT / "sitemap.xml", sitemap((ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+    missing += script_words()
+    if missing:
+        sys.exit("No Spanish yet for:\n  " + "\n  ".join(missing))
+    if check and stale:
+        sys.exit("Out of date: " + ", ".join(stale) + ". Run scripts/build_es.py")
+    print(f"Spanish pages {'checked' if check else 'written'}: {len(PAGES)} pages, {len(stale)} file(s) changed.")
+
+
+if __name__ == "__main__":
+    main()

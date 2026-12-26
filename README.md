@@ -93,3 +93,10 @@ Display, and Outfit. All load over the network; no local font files needed.
 - `data/*.json` holds parks, journeys and routes. Pages read from there, so facts are changed in one place.
 - `docs/design-notes/` keeps the older planning notes.
 - Before publishing: `python3 scripts/site_integrity.py` and `npx playwright test`.
+
+## Spanish pages
+
+`es/` is written by `python3 scripts/build_es.py` from the English pages. Words on the pages live in
+`i18n/es.txt`, words said by scripts in `assets/js/es.js`. After changing an English page run
+`build_menu.py`, then `build_es.py`: it stops and lists any sentence that has no Spanish yet.
+Do not edit files in `es/` by hand.

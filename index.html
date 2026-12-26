@@ -17,7 +17,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enkiama Expeditions">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Curated Tanzania Safaris, Composed for One Group">
 <meta property="og:description" content="Bespoke Tanzania journeys, composed for one group at a time. Curated, never sold. We write the journey with you — never from a shelf.">
 <meta property="og:url" content="https://enkiama.com/">
@@ -1628,6 +1628,11 @@ body[data-page="home"] .lp-welcome-photo img{
 <link rel="stylesheet" href="assets/css/talk.css">
 <script src="assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="assets/css/footer.css">
+<!-- LANG_START -->
+<link rel="alternate" hreflang="en" href="https://enkiama.com/">
+<link rel="alternate" hreflang="es" href="https://enkiama.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://enkiama.com/">
+<!-- LANG_END -->
 </head>
 <body data-page="home" class="tw:bg-enkiama-white tw:text-enkiama-ink tw:font-enkiama-sans">
 <!-- ENKIAMA_HEADER_START -->
@@ -1706,7 +1711,7 @@ body[data-page="home"] .lp-welcome-photo img{
     </div>
   </div>
   <nav class="mn-rest" aria-label="More">
-    <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a>
+    <a href="stories.html">Stories</a><a href="how.html">How we work</a><a href="why.html">Why Enkiama</a><a href="companions.html">Companions</a><a href="notes.html">Field notes</a><a href="practical.html">Practical Tanzania</a><a href="faq.html">Safari FAQ</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a>
   </nav>
 </div>
 <script>
@@ -1976,7 +1981,7 @@ body[data-page="home"] .lp-welcome-photo img{
       <p><a href="practical.html">Papers, health, packing</a> <a href="faq.html">Questions</a> <a href="terms.html">How booking works</a> <a href="privacy.html">Privacy</a></p>
     </div>
   </nav>
-  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span>English, Español, Kiswahili</span></p>
+  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a></p>
 </footer>
 
 <script>
@@ -1990,7 +1995,7 @@ body[data-page="home"] .lp-welcome-photo img{
   /* same code trip-engine.js reads: version, pull, time, month, then easy pace, ocean, two of us */
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    location.href='your-journey.html#1'+picks.map(p=>p.value).join('')+'100';
+    location.href=(document.documentElement.lang==='es'?'../':'')+'your-journey.html#1'+picks.map(p=>p.value).join('')+'100';
   });
 })();
 
