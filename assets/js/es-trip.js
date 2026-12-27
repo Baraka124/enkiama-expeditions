@@ -4,6 +4,7 @@
   'use strict';
   var W={
     'January':'enero','February':'febrero','March':'marzo','April':'abril','May':'mayo','June':'junio','July':'julio','August':'agosto','September':'septiembre','October':'octubre','November':'noviembre','December':'diciembre',
+    'Kilimanjaro':'Kilimanjaro','Arusha':'Arusha','Tarangire':'Tarangire','Ngorongoro':'Ngorongoro','Serengeti':'Serengeti','Ruaha':'Ruaha','Stone Town':'Stone Town',
     'Kilimanjaro foothills':'Las faldas del Kilimanjaro','Lake Manyara':'Lago Manyara','Lake Natron':'Lago Natron','Zanzibar':'Zanzíbar',
     'Your Tanzania':'Tu Tanzania','{t} in {m}':'{t} en {m}','a week':'una semana','ten days':'diez días','two weeks':'dos semanas',
     'southern plains':'las llanuras del sur','central Serengeti':'el centro del Serengeti','western corridor':'el corredor del oeste','northern Serengeti':'el norte del Serengeti',

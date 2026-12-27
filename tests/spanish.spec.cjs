@@ -46,7 +46,7 @@ test('drawing a journey and choosing a month lead to pages that exist', async ({
   await page.goto('/es/index.html');
   await page.locator('.yr-months button').nth(8).click();
   await expect(page.locator('#seasonMonth')).toHaveText('Septiembre');
-  expect(await page.locator('#seasonDraw').evaluate(a => new URL(a.href).pathname)).toBe('/your-journey.html');
+  expect(await page.locator('#seasonDraw').evaluate(a => new URL(a.href).pathname)).toBe('/es/your-journey.html');
   await page.click('.hk-go');
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/your-journey\.html#1/);
 });
