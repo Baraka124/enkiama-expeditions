@@ -169,3 +169,24 @@ test('desk: a price for each traveller adds itself up, and the money is written 
   const db = await page.evaluate(() => window.__db); expect(db.bookings[0].payments).toMatchObject([{ who: 'Ana', amount: 540 }]); expect(db.proposals[0].people).toHaveLength(2); expect(db.proposals[0].days[0].part).toBe('The safari');
   await page.locator('[data-unpay="0"]').click(); await expect(page.locator('#pdMoney')).toContainText('€0 of €13,490'); expect(errors).toEqual([]);
 });
+
+test('client: while prices are hidden the page says so, and nobody can say yes', async ({ page }) => {
+  await client(page, { ...PLAN, prices: 'hidden', price: null, deposit: null, balance_due: null, people: [], payments: [] });
+  await expect(page.locator('#jyCost h2')).toHaveText('What it includes.'); await expect(page.locator('#jyPrice')).toBeHidden(); await expect(page.locator('#jyPriceFor')).toHaveText('Baraka gives you the price in person.'); await expect(page.locator('#jyDeposit')).toBeHidden(); await expect(page.locator('#jyIf')).toBeVisible();
+  await expect(page.locator('.jy-choice label:visible')).toHaveCount(1); expect(await page.locator('main').innerText()).not.toMatch(/NaN|null|undefined/);
+});
+test('desk: what the preview shows follows the choice about prices, and the money adds up', async ({ page, context }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('dialog', d => d.accept()); await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const P2 = { ...GROUP, id: 'p1', booking_id: 'b1', valid_until: later(9) }; const seeded = FAKE.replace("bookings:[], proposals:[]", `bookings:[{id:'b1',token:'${'a'.repeat(32)}',traveller_name:'Ana y Luis',journey_title:'El viaje',lang:'es',status:'proposed',depart_date:'2099-07-03',payments:[],costs:[]},{id:'b2',token:'${'b'.repeat(32)}',traveller_name:'Draft',journey_title:'Borrador',lang:'es',status:'planning',depart_date:'2099-08-03',payments:[],costs:[]}], proposals:${JSON.stringify([P2, { ...GROUP, id: 'p2', booking_id: 'b2', state: 'draft', prices: 'hidden', who_answers: 'B' }])}`); expect(seeded).not.toBe(FAKE);
+  await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: seeded, headers: { 'access-control-allow-origin': '*' } })); await page.goto('/admin.html');
+  await page.locator('.tab[data-view=money]').click(); await expect(page.locator('.mo-top')).toContainText('€3,980'); const list = page.locator('#moneyDesk section').first(); await expect(list.locator('li')).toHaveCount(2); await expect(list).toContainText('€300'); await expect(list).not.toContainText('Borrador');
+  await list.locator('[data-in]').first().click(); await expect(page.locator('.mo-top dd').first()).toHaveText('€300'); await expect(list.locator('li').filter({ hasText: 'Ana' })).toContainText('€1,790');
+  await page.fill('#moWho', 'A guide'); await page.fill('#moWhat', 'Eight days'); await page.fill('#moSum', '800'); await page.click('#moForm button'); await expect(page.locator('.mo-top dd').nth(2)).toHaveText('€800'); await expect(page.locator('.mo-trips li').first()).toContainText('€3,180');
+  if (process.env.SHOT4) await page.screenshot({ path: process.env.SHOT4, fullPage: true });
+  await page.locator('[data-pay]').click(); await expect(page.locator('.mo-top dd').nth(2)).toHaveText('€0'); await page.locator('[data-state]').click(); expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/Statement for A guide[\s\S]*Paid\n[\s\S]*Eight days, €800/);
+  await page.setViewportSize({ width: 360, height: 800 }); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); if (process.env.SHOT4) await page.screenshot({ path: process.env.SHOT4.replace('.png', '-phone.png') }); await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator('.tab[data-view=bookings]').click(); await page.locator('[data-plan=b2]').click(); await expect(page.locator('#pdPrices')).toHaveValue('hidden');
+  let [look] = await Promise.all([context.waitForEvent('page'), page.locator('[data-pd=look]').click()]); await expect(look.locator('#jyCost h2')).toHaveText('Lo que incluye.'); expect(await look.evaluate(() => localStorage.getItem('enkiama.look'))).not.toMatch(/2600|Descuento|3980/); await look.close();
+  await page.selectOption('#pdPrices', 'total'); [look] = await Promise.all([context.waitForEvent('page'), page.locator('[data-pd=look]').click()]); await expect(look.locator('#jyOne .jy-price')).toContainText('2.980'); await expect(look.locator('.jy-sum li')).toHaveCount(1); await expect(look.locator('main')).not.toContainText('Descuento');
+  expect(errors).toEqual([]);
+});

@@ -98,7 +98,7 @@
       O.appendChild(make('p','jy-price',money(total,p.currency)));
       O.appendChild(make('p','jy-pricefor',h.name+(at(h.from)?L(', from ',', del ')+at(h.from)+L(' to ',' al ')+at(h.to):'')+L('. ','. ')+n+L(n===1?' day':' days',n===1?' día':' días')+L(' and ',' y ')+(n-1)+L(n===2?' night.':' nights.',n===2?' noche.':' noches.')));
       var U=make('ul','jy-sum');h.lines.forEach(function(l){var li=make('li'),s=make('span','',l.what);if(l.note)s.appendChild(make('small','',l.note));li.appendChild(s);li.appendChild(make('span','',+l.amount?money(+l.amount,p.currency):L('No charge','Sin cargo')));U.appendChild(li);});O.appendChild(U);
-      var W=[[L('Reservation','Reserva'),L('You accept the plan, and we begin.','Aceptáis la propuesta y empezamos los preparativos.')],[L('Final arrangements','Organización definitiva'),L('We confirm beds, transfers, permits and everything else.','Coordinamos y confirmamos alojamientos, traslados, permisos y demás servicios.')+(p.balance_due?L(' By ',' Antes del ')+day(p.balance_due)+'.':'')],[L('During the journey','Durante el viaje'),L('In the first week of your journey.','Durante la primera semana de vuestra aventura.')]];
+      var W=[[L('Reservation','Reserva'),L('You accept the plan, and we begin.','Aceptáis la propuesta y empezamos los preparativos.')],[L('Final arrangements','Organización definitiva'),L('We confirm beds, transfers, permits and everything else.','Coordinamos y confirmamos alojamientos, traslados, permisos y demás servicios.')+(p.balance_due?L(' By ',' Como tarde, el ')+day(p.balance_due)+'.':'')],[L('During the journey','Durante el viaje'),L('In the first week of your journey.','Durante la primera semana de vuestra aventura.')]];
       var T=make('ol','jy-pays');W.forEach(function(w,i){so+= +h.pay[i];var li=make('li');li.appendChild(make('p','',w[0]));li.appendChild(make('b','',money(+h.pay[i],p.currency)));li.appendChild(make('p','',w[1]));if(+h.pay[i]&&in_>=so)li.appendChild(make('p','in',L('Received.','Recibido.')));T.appendChild(li);});O.appendChild(T);
       if(in_>0)O.appendChild(make('p','jy-got',L('We have received ','Hemos recibido ')+money(in_,p.currency)+(total>in_?L('. Still to pay: ','. Quedan ')+money(total-in_,p.currency)+'.':L('. Everything is paid.','. Está todo pagado.'))));
       if(list(h.notes).length){var Z=make('div','jy-notes');h.notes.forEach(function(s){Z.appendChild(make('p','',s));});O.appendChild(Z);}
@@ -107,8 +107,10 @@
     $('jyPeople').hidden=false;$('jyPrice').hidden=$('jyPriceFor').hidden=true;$('jyDeposit').closest('li').hidden=$('jyBalance').closest('li').hidden=true;
   }
   function cost(p,b){
-    if(list(p.people).length)people(p,b);
-    if(p.price){$('jyPrice').textContent=money(+p.price,p.currency);$('jyPriceFor').textContent=p.price_for?L('For ','Para ')+dot(p.price_for):L('For everything on this page. Nothing is added later.','Por todo lo que hay en esta página. No se añade nada después.');
+    if(p.prices==='hidden'){   /* the desk has not shown a price yet: say so, and show only what the journey includes */
+      $('jyCost').querySelector('h2').textContent=L('What it includes.','Lo que incluye.');$('jyPrice').hidden=true;$('jyPriceFor').textContent=L('Baraka gives you the price in person.','El precio os lo da Baraka en persona.');$('jyDeposit').closest('li').hidden=$('jyBalance').closest('li').hidden=true;
+    }else if(list(p.people).length)people(p,b);
+    if(p.prices==='hidden'){}else if(p.price){$('jyPrice').textContent=money(+p.price,p.currency);$('jyPriceFor').textContent=p.price_for?L('For ','Para ')+dot(p.price_for):L('For everything on this page. Nothing is added later.','Por todo lo que hay en esta página. No se añade nada después.');
       $('jyDeposit').textContent=money(+p.deposit,p.currency)+L('. It confirms your journey.','. Con ella, el viaje queda confirmado.');
       $('jyBalance').textContent=money(p.price-p.deposit,p.currency)+L(', by ',', antes del ')+day(p.balance_due)+'.';}
     else{$('jyPrice').textContent=L('One price.','Un solo precio.');$('jyPriceFor').textContent=L('The whole journey in one number, here. Nothing is added later.','El viaje entero en una cifra, aquí. Después no se añade nada.');$('jyDeposit').textContent=L('How much, to confirm.','Cuánto, para confirmar.');$('jyBalance').textContent=L('How much, and by which day.','Cuánto, y antes de qué día.');}
@@ -121,7 +123,7 @@
     var f=$('jyForm'),busy=false;$('jyAnswer').hidden=false;
     $('jyAnswerNote').textContent=p.open===false?L('We held this plan until ','Guardamos este plan hasta el ')+day(p.valid_until)+L('. Write to us, and we check that everything is still free.','. Escríbenos y comprobamos que todo sigue libre.')
       :p.valid_until?L('Nothing is booked yet. We hold this plan for you until ','Todavía no hay nada reservado. Os guardamos este plan hasta el ')+day(p.valid_until)+'.':L('Nothing is booked yet. Take your time.','Todavía no hay nada reservado. Sin prisa.');
-    if(p.open===false)f.querySelector('[value=yes]').closest('label').hidden=true;
+    if(p.open===false||p.prices==='hidden')f.querySelector('[value=yes]').closest('label').hidden=true;
     function kind(){var c=f.querySelector('[name=jyKind]:checked');return c&&c.value;}
     f.addEventListener('change',function(e){
       if(e.target.name!=='jyKind')return;var y=kind()==='yes';
@@ -158,7 +160,7 @@
       T=[{what:L('You said yes','Dijisteis que sí'),when:L('Version ','Versión ')+p.version,done:true},{what:L('The deposit','La señal'),when:money(+p.deposit,p.currency),done:in_},{what:L('Visa and insurance','Visado y seguro'),when:L('We go through both with you','Los repasamos con vosotros'),done:gone},{what:L('The rest of the price','El resto del precio'),when:L('By ','Antes del ')+day(p.balance_due),done:gone},{what:L('You land','Aterrizáis'),when:b.depart_date?day(b.depart_date):'',done:gone}];}
     if(list(p&&p.people).length&&p.state==='accepted'&&!list(b.timeline).length){
       var H=p.people.length,sum=function(i){return money(p.people.reduce(function(n,h){return n+ +h.pay[i];},0),p.currency);},st=function(i){var r=reach(p,i);return sum(i)+L(' for everybody. ',' entre todos. ')+(r===H?L('Received.','Recibido.'):L('Received from '+r+' of '+H+'.','Recibido de '+r+' de '+H+'.'));};
-      T=[T[0],{what:L('The reservation','La reserva'),when:st(0),done:reach(p,0)===H},{what:L('The final arrangements','La organización definitiva'),when:st(1)+L(' By ',' Antes del ')+day(p.balance_due)+'.',done:reach(p,1)===H},T[2],T[4],{what:L('The last payment','El último pago'),when:st(2)+L(' In the first week of your journey.',' Durante la primera semana de vuestra aventura.'),done:reach(p,2)===H}];}
+      T=[T[0],{what:L('The reservation','La reserva'),when:st(0),done:reach(p,0)===H},{what:L('The final arrangements','La organización definitiva'),when:st(1)+L(' By ',' Como tarde, el ')+day(p.balance_due)+'.',done:reach(p,1)===H},T[2],T[4],{what:L('The last payment','El último pago'),when:st(2)+L(' In the first week of your journey.',' Durante la primera semana de vuestra aventura.'),done:reach(p,2)===H}];}
     if(!T.length)return;var next=-1;$('jySteps').textContent='';
     T.forEach(function(t,i){if(!t.done&&next<0)next=i;row($('jySteps'),t.what||'',t.when||'',t.done?'done':i===next?'next':'');});
     $('jyPath').hidden=false;$('jyCount').textContent=next<0?L('Everything is done.','Todo está hecho.'):L('Next: ','Ahora: ')+low(T[next].what)+'.';

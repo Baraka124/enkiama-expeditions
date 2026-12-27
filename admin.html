@@ -216,6 +216,9 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 .po{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);align-items:start;color-scheme:dark}.po-see{position:sticky;top:130px}.po canvas{display:block;width:100%;max-height:calc(100vh - 170px);object-fit:contain;object-position:left top;height:auto}.po-do{display:grid;gap:1.2rem}#posterDesk [hidden]{display:none}#posterDesk .lbl{font-size:16px;letter-spacing:0;text-transform:none;color:var(--bone2)}#posterDesk .in{font-size:17px;min-height:48px;width:100%}
 .po-pick{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}.po-pick button{min-height:46px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--bone);font:400 23px/1.2 'Fraunces',serif;cursor:pointer;opacity:.72}.po-pick button[aria-pressed=true]{opacity:1;border-color:#e6cf9f}.po-end{display:flex;flex-wrap:wrap;gap:.7rem}#posterDesk .act{color:var(--bone);border:1px solid #e6cf9f;background:none;opacity:1;font-size:16px;min-height:48px;letter-spacing:0;text-transform:none;padding:.6rem 1.2rem}
 .po-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:2.4rem}.po-photos button{padding:0;border:0;background:none;cursor:pointer;outline-offset:2px}.po-photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.po-photos button[aria-pressed=true]{outline:3px solid #e6cf9f}#posterDesk .act.go{background:#e6cf9f;color:#0f1712}#posterDesk button:focus-visible{outline:3px solid #fff}@media(max-width:760px){.po{grid-template-columns:1fr}.po-see{position:static}.po canvas{max-height:none}}
+#moneyDesk{color-scheme:dark}#moneyDesk section{margin-top:clamp(2.8rem,6vw,4.6rem)}#moneyDesk h2{margin:0 0 1rem;font:400 clamp(28px,3.4vw,40px)/1.1 'Fraunces',serif;letter-spacing:-.02em}#moneyDesk h3{margin:0 0 1rem;font:400 24px/1.2 'Fraunces',serif}.mo-top{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem 2.4rem;margin:0}.mo-top>div{border-top:2px solid #e6cf9f;padding-top:.9rem}#moneyDesk dt{font-size:17px;color:var(--bone2)}.mo-top dd{margin:.3rem 0 0;font:400 clamp(34px,5vw,60px)/1.05 'Fraunces',serif;letter-spacing:-.03em;color:var(--bone)}
+.mo-list{list-style:none;margin:0;padding:0}.mo-list>li{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;align-items:center;padding:1.1rem 0;border-top:1px solid var(--rule-md)}.mo-list>li>div{flex:1 1 15rem}.mo-list strong{display:block;font:400 23px/1.2 'Fraunces',serif;color:var(--bone)}.mo-list span{display:block;margin-top:.2rem;font-size:17px;line-height:1.4;color:var(--bone2)}.mo-list b{font:400 27px/1 'Fraunces',serif;color:#e6cf9f}#moneyDesk .act{min-height:46px;padding:.5rem 1.1rem;font-size:16px;letter-spacing:0;text-transform:none;color:var(--bone);border:1px solid var(--rule-md);background:none}#moneyDesk .act.go{background:#e6cf9f;color:#0f1712;border-color:#e6cf9f}
+.mo-trips dl{flex:1 1 24rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem 1rem;margin:0}.mo-trips dd{margin:.15rem 0 0;font:400 21px/1.2 'Fraunces',serif;color:var(--bone)}.mo-form{margin-top:2rem;padding:1.6rem;background:#1c3325}.mo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-bottom:1.3rem}#moneyDesk .lbl{font-size:16px;letter-spacing:0;text-transform:none;color:var(--bone2)}#moneyDesk .in{width:100%;min-height:48px;font-size:17px}.mo-state{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:0}.mo-state .in{flex:0 1 18rem}@media(max-width:760px){.mo-top,.mo-grid{grid-template-columns:1fr}.mo-trips dl{grid-template-columns:1fr 1fr;flex-basis:100%}}
 /* the desk is read on a phone, often outside: nothing here is smaller than it needs to be */
 .tab{font-size:17px!important;letter-spacing:0!important;text-transform:none!important}.signout{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;min-height:44px}.topbar-l .ldg,.topbar-l .sep{display:none!important}.topbar-l #whoami{font-size:15px!important;font-variant-caps:normal!important;letter-spacing:0!important}.view-eye{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;font-variant-caps:normal!important}.view-sub{font-size:18px!important;line-height:1.5!important;font-style:normal!important}@media(max-width:760px){.topbar-l #whoami{display:none!important}.signout{padding:.4rem .8rem!important}}
 .pd-more{margin:.6rem 0 0}.pd-more summary{min-height:44px;display:flex;align-items:center;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:.3em}.pd-owes{list-style:none;margin:.8rem 0 1.2rem;padding:0}.pd-owes li{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:space-between;align-items:center;padding:.6rem 0;border-top:1px solid rgba(58,46,24,.3)}#planDesk #pdMoney h3{margin:1.8rem 0 .4rem;color:var(--ink-hand)}#pdMoney :is(.lbl,.view-sub){color:var(--ink-hand)}.pd-climb{margin:1.6rem 0 1.4rem;padding:1.3rem 1.5rem 1.2rem;border:1px solid #e6cf9f}.pd-climb .form-row{margin-bottom:.5rem}.pd-word{margin-top:.9rem}
@@ -344,6 +347,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
     <button class="tab" data-view="companions">Companions <span class="count" id="cCom" style="display:none"></span></button>
     <button class="tab" data-view="journeys">Open journeys <span class="count" id="cInt" style="display:none"></span></button>
     <button class="tab" data-view="bookings">Plans <span class="count" id="cPlan" style="display:none"></span></button>
+    <button class="tab" data-view="money">Money</button>
     <button class="tab" data-view="posters">Posters</button>
     <button class="tab" data-view="analytics">Analytics</button>
   </div>
@@ -477,6 +481,14 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
       <div id="planDesk" hidden></div>
     </div>
 
+    <div class="view" id="v-money">
+      <div class="view-head">
+        <h1 class="view-h">Money</h1>
+        <p class="view-sub">What has arrived, what is still to come, and whom you owe. Only you see this.</p>
+      </div>
+      <div id="moneyDesk"></div>
+    </div>
+
     <div class="view" id="v-posters">
       <div class="view-head">
         <h1 class="view-h">Posters</h1>
@@ -521,6 +533,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { planDesk } from './assets/js/plan-desk.js';
 import { posters } from './assets/js/posters.js';
+import { moneyDesk } from './assets/js/money.js';
 
 const SUPABASE_URL = 'https://trhwjbavwiiqujcsjppo.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyaHdqYmF2d2lpcXVqY3NqcHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4NzcyMDgsImV4cCI6MjEwMDQ1MzIwOH0.mUudEPwBTBR8paCM2Zd0NH5eX61YJ10DP6k9SXejwPQ';
@@ -589,6 +602,7 @@ function showView(name){
   if(name==='analytics') loadAnalytics();
   if(name==='today') renderToday();
   if(name==='bookings') loadBookings();
+  if(name==='money') (window.__money ||= moneyDesk({ sb, esc, toast, write, audit })).open();
   if(name==='posters') (window.__posters ||= posters({ sb, esc, toast })).open();
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showView(t.dataset.view)));

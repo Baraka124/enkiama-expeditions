@@ -52,6 +52,12 @@ export const owes = h => cents((h.lines || []).reduce((n, l) => n + (+l.amount |
 export const split = total => { const a = Math.min(total, Math.ceil(cents(total * .1) / 10) * 10), b = Math.min(cents(total - a), Math.ceil(cents(total * .6) / 10) * 10); return [a, b, cents(total - a - b)]; };
 export const linesOf = text => text.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20).map(s => { const x = s.split('|').map(t => t.trim()), last = x.length > 1 ? x.pop() : '', n = last.replace(/[€$£\s]/g, '').replace('−', '-'), v = n === '' || !/^[+-]?\d+([.,]\d{1,2})?$/.test(n) ? NaN : +n.replace(',', '.'); return { what: x[0] || '', ...(x[1] ? { note: x.slice(1).join(' | ') } : {}), amount: v }; });
 const adds = h => String(h.name || '').trim() && h.lines?.length && h.lines.every(l => l.what && Number.isFinite(l.amount)) && owes(h) > 0 && h.pay?.length === 3 && h.pay.every(v => Number.isFinite(v) && v >= 0) && cents(h.pay[0] + h.pay[1] + h.pay[2]) === owes(h);
+/* the plan as the client receives it: the same rule as people_shown() in the database */
+export function asSeen(p, lang) {
+  const prices = p.prices || 'full'; if (prices === 'full') return p;
+  if (prices === 'hidden') return { ...p, price: null, deposit: null, balance_due: null, people: [], payments: [] };
+  return { ...p, people: (p.people || []).map(h => ({ ...h, notes: [], lines: [{ what: lang === 'es' ? 'El programa completo' : 'The whole journey', amount: owes(h) }] })) };
+}
 export function missing(p) {
   const e = s => !String(s || '').trim(), m = [], D = p.days || [];
   if (!D.length) m.push('the days');
@@ -151,6 +157,7 @@ ${area('pdNote', 'Your letter to them', D.note, 5)}
 <div class="form-row pd-half">${area('pdGuide', 'Their guide', D.guide, 2)}${area('pdWho', 'Who answers, day and night', D.who_answers, 2)}</div>
 <h3>What it costs</h3>
 <div class="form-row pd-half">${area('pdYes', 'Included, one on each line', D.included.join('\n'), 7)}${area('pdNo', 'Not included, one on each line', D.not_included.join('\n'), 7)}</div>
+<div class="field-mb"><label class="lbl" for="pdPrices">What they see of the prices</label><select class="in" id="pdPrices">${[['hidden', 'Nothing yet. You tell them yourself'], ['total', 'What each one pays, without lines or discounts'], ['full', 'Every line, discounts included']].map(([k, n]) => `<option value="${k}"${k === (D.prices || 'full') ? ' selected' : ''}>${n}</option>`).join('')}</select><p class="view-sub" id="pdPricesSay"></p></div>
 <div id="pdPeople"></div><p><button class="act" data-pd="person">Add a traveller with their own price</button></p>
 <div class="form-row">${f('pdPrice', 'Price for everything', D.price, 'type="number" min="1" step="0.01" inputmode="decimal"')}<div><label class="lbl" for="pdCur">Currency</label><select class="in" id="pdCur">${['EUR', 'USD', 'GBP'].map(c => `<option${c === D.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></div>${f('pdFor', 'The price is for', D.price_for, 'placeholder="the two of you, everything together"')}</div>
 <div class="form-row">${f('pdDep', 'Deposit', D.deposit, 'type="number" min="1" step="0.01" inputmode="decimal"')}${f('pdBal', 'Balance, or second payment, by', D.balance_due, 'type="date"')}${f('pdValid', 'You hold this plan until', D.valid_until, `type="date" min="${iso(new Date())}"`)}</div>
@@ -206,6 +213,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
   function read() {
     Object.assign(B, { traveller_name: $('pdName').value.trim() || B.traveller_name, party_note: $('pdParty').value.trim() || null, contact: $('pdContact').value.trim() || null, journey_title: $('pdTitle').value.trim() || null, depart_date: $('pdDepart').value || null, lang: $('pdLang').value });
     B.return_date = B.depart_date && D.days.length ? plus(B.depart_date, D.days.length - 1) : null;
+    D.prices = $('pdPrices').value; $('pdPricesSay').textContent = D.prices === 'hidden' ? 'While nothing is shown, they can write to you but cannot say yes.' : D.people?.length ? 'Everybody with the link sees this for everybody.' : '';
     Object.assign(D, { note: $('pdNote').value.trim(), guide: $('pdGuide').value.trim(), who_answers: $('pdWho').value.trim(), included: lines('pdYes'), not_included: lines('pdNo'), price: num('pdPrice'), currency: $('pdCur').value, price_for: $('pdFor').value.trim(), deposit: num('pdDep'), balance_due: $('pdBal').value || null, valid_until: $('pdValid').value || null, if_plans_change: $('pdIf').value.trim() });
   }
   function gaps() { const m = missing(D); if (!B.depart_date) m.push('the first day'); if (!B.journey_title) m.push('a name for the journey'); return m; }
@@ -214,7 +222,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
   function save() {
     clearTimeout(timer); if (!D || !dirty) return saving; dirty = false; read();
     const b = B, d = D, rowB = { traveller_name: b.traveller_name, party_note: b.party_note, contact: b.contact, journey_title: b.journey_title, depart_date: b.depart_date, return_date: b.return_date, lang: b.lang };
-    const rowD = {}; for (const k of ['note', 'days', 'included', 'not_included', 'who_answers', 'guide', 'price', 'currency', 'price_for', 'deposit', 'balance_due', 'if_plans_change', 'valid_until', 'people']) if (k !== 'people' || d.people) rowD[k] = d[k];
+    const rowD = {}; for (const k of ['note', 'days', 'included', 'not_included', 'who_answers', 'guide', 'price', 'currency', 'price_for', 'deposit', 'balance_due', 'if_plans_change', 'valid_until', 'people', 'prices']) if (k !== 'people' || d.people) rowD[k] = d[k];
     const copy = JSON.parse(JSON.stringify(rowD));
     return saving = saving.then(async () => {
       const ok = await write(sb.from('bookings').update(rowB).eq('id', b.id)) && await write(sb.from('proposals').update(copy).eq('id', d.id));
@@ -266,7 +274,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
       }
       case 'day': { const l = D.days[D.days.length - 1]; D.days.push({ place: l ? l.place : 'arusha', title: '', words: '', sleep: '', meals: '', fly: false, img: '' }); days(); return later(); }
       case 'copy': try { await navigator.clipboard.writeText(link(B)); toast('Link copied'); } catch (_) { toast('Select the link and copy it by hand'); } return;
-      case 'look': read(); try { localStorage.setItem('enkiama.look', JSON.stringify({ booking: { ...B, token: undefined, contact: undefined }, proposal: { ...D, state: 'sent', open: true, lang: B.lang } })); } catch (_) { toast('This browser does not allow the preview'); return; } window.open('journey.html#look', 'enkiama-look'); return;
+      case 'look': read(); try { localStorage.setItem('enkiama.look', JSON.stringify({ booking: { ...B, token: undefined, contact: undefined }, proposal: { ...asSeen(D, B.lang), state: 'sent', open: true, lang: B.lang } })); } catch (_) { toast('This browser does not allow the preview'); return; } window.open('journey.html#look', 'enkiama-look'); return;
       case 'version': { D = await draft(); if (D) open(B.id); return; }
       case 'send': {
         if (!await flush()) return; if (gaps().length) return;
