@@ -70,3 +70,47 @@ test('without graphics the page is still whole: the photograph and every word', 
   await expect(page.locator('.ki-step')).toHaveCount(9); await expect(page.locator('.km-route')).toHaveCount(7);
   expect(bad).toEqual([]);
 });
+
+test('the sky is the real one: moon and stars against an astronomy library', async ({ page }) => {
+  await page.goto('/404.html'); await page.addScriptTag({ url: '/assets/js/kili-sky.js' });
+  /* PyEphem, seen from Uhuru without air: moon height, bearing, per cent lit; Antares height, bearing */
+  const got = await page.evaluate(() => [['2027-03-22T03:30Z', -3.84, 268.02, 99.8, 58.81, 219.3], ['2027-02-20T20:00Z', 62.06, 59.69, 100, -24.92, 121.17], ['2028-01-26T01:00Z', -31.14, 116.12, .3, 18.75, 116.97], ['2027-10-01T00:00Z', -56.52, 116.97, 1.3, -54.18, 213.09]].map(r => {
+    const d = new Date(r[0]), m = EnkSky.moon(d), a = EnkSky.horizon(EnkSky.unit(247.35, -26.43), EnkSky.lst(EnkSky.days(d))), D = 180 / Math.PI;
+    return [m.h - r[1], m.az - r[2], m.lit * 100 - r[3], Math.asin(a[1]) * D - r[4], (Math.atan2(a[0], -a[2]) * D + 360) % 360 - r[5]]; }));
+  got.forEach(g => { expect(Math.abs(g[0])).toBeLessThan(.15); expect(Math.abs(g[1])).toBeLessThan(.15); expect(Math.abs(g[2])).toBeLessThan(.6); expect(Math.abs(g[3])).toBeLessThan(.6); expect(Math.abs(g[4])).toBeLessThan(.8); });
+});
+
+test('a night can be chosen: the moon, the days of the climb, the address and the letter follow it', async ({ page }) => {
+  test.setTimeout(60000); const bad = []; page.on('pageerror', e => bad.push(e.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' }); const y = new Date().getUTCFullYear() + 1;
+  await page.goto(`/kilimanjaro.html?route=machame&top=${y}-07-15`); await expect(page.locator('.ki-step')).toHaveCount(8);
+  await expect(page.locator('.ki-date')).toHaveValue(`${y}-07-15`); await expect(page.locator('.ki-step[data-kind=top] .ki-day')).toContainText('15 July');
+  await expect(page.locator('.ki-step').first().locator('.ki-day')).toContainText('10 July');      // five nights before the summit
+  await page.locator('.ki-full').click(); await expect(page.locator('.ki-night-out')).toContainText('A full moon.'); await expect(page.locator('.ki-night-out')).toContainText(/(99|100)%/);
+  await page.locator('.ki-dark').click(); await expect(page.locator('.ki-night-out')).toContainText('No moon.');
+  const v = await page.locator('.ki-date').inputValue(); await expect(page).toHaveURL(new RegExp('top=' + v));
+  await page.locator('.ki-date').fill(`${y}-04-20`); await expect(page.locator('.ki-night-out')).toContainText('long rains');
+  await page.locator('.ki-night-ask').click(); await expect(page.locator('#tkMsg')).toHaveValue(new RegExp(`Machame route, reaching the top on 20 April ${y}`)); expect(bad).toEqual([]);
+});
+
+for (const [w, h] of [[1366, 860], [390, 844]]) test(`you can stand at a camp and look round, ${w}`, async ({ page }) => {
+  test.setTimeout(90000); const bad = []; page.on('pageerror', e => bad.push(e.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: w, height: h });
+  await page.goto('/kilimanjaro.html'); await expect(page.locator('.ki-real')).toHaveCount(1, { timeout: 30000 });
+  const b = page.locator('.ki-step').nth(1).locator('.ki-standb'); await b.focus(); await page.keyboard.press('Enter');
+  const here = page.locator('.ki-here'); await expect(here).toBeVisible(); await expect(here.locator('.ki-here-name')).toHaveText('Shira 1'); await expect(here.locator('.ki-back')).toBeFocused();
+  const uhuru = here.locator('.ki-here-marks span').first(); await expect(uhuru).toContainText('Uhuru Peak'); await expect(uhuru).toContainText('16 km'); await expect(uhuru).toHaveCSS('opacity', '1');
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight'); await expect(uhuru).toHaveCSS('opacity', '0');           // behind you now
+  await here.locator('input').fill('24'); await expect(here.locator('.ki-here-clock')).toHaveText('00:00');
+  for (const e of await here.locator('button:visible,input').all()) { const r = await e.boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.y + r.height).toBeLessThanOrEqual(h); }
+  await page.keyboard.press('Escape'); await expect(here).toBeHidden(); await expect(b).toBeFocused(); expect(bad).toEqual([]);
+});
+
+test('the sound is silent until asked, grows with height, and stops when told', async ({ page }) => {
+  await page.goto('/kilimanjaro.html'); expect(await page.locator('.ki-ear[aria-pressed=true]').count()).toBe(0);
+  await page.locator('.ki-tools .ki-ear').click(); await expect(page.locator('.ki-tools .ki-ear')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.ki-tools .ki-ear').click(); await expect(page.locator('.ki-tools .ki-ear')).toHaveAttribute('aria-pressed', 'false');
+  const loud = await page.evaluate(async () => { const s = EnkSound.make(), a = s.ctx.createAnalyser(); a.fftSize = 2048; s.out.connect(a); s.start(); const out = [], wait = t => new Promise(r => setTimeout(r, t));
+    for (const h of [1900, 5400]) { s.set({ h, walk: 0, hour: 12 }); await wait(3500); let q = 0, n = 0; const d = new Float32Array(2048); for (let i = 0; i < 25; i++) { a.getFloatTimeDomainData(d); d.forEach(v => { q += v * v; n++; }); await wait(60); } out.push(Math.sqrt(q / n)); } s.stop(); return out; });
+  expect(loud[0]).toBeGreaterThan(0); expect(loud[1]).toBeGreaterThan(loud[0] * 1.8); expect(loud[1]).toBeLessThan(.6);
+});

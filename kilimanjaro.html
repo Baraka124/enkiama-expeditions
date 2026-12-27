@@ -142,6 +142,9 @@
 <script src="assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="assets/css/kili.css">
 <script src="assets/js/kili-ground.js" defer></script>
+<script src="assets/js/kili-sky.js" defer></script>
+<script src="assets/js/kili-stand.js" defer></script>
+<script src="assets/js/kili-sound.js" defer></script>
 <script src="assets/js/kili-page.js" defer></script>
 <script src="assets/js/kilimanjaro-system.js" defer></script>
 <!-- LANG_START -->
@@ -245,10 +248,11 @@
     <img class="ki-photo" src="assets/images/places/kilimanjaro.webp" srcset="assets/images/places/kilimanjaro-1100.webp 1100w, assets/images/places/kilimanjaro.webp 2200w" sizes="100vw" alt="Kilimanjaro rising above a band of cloud" width="2200" height="1947" loading="lazy" decoding="async">
     <h1 class="ki-name">Kilimanjaro</h1>
     <canvas class="ki-ground" aria-hidden="true"></canvas><div class="ki-marks" aria-hidden="true"></div>
-    <div class="ki-shade" aria-hidden="true"></div>
+    <div class="ki-shade" aria-hidden="true"></div><div class="ki-lid" aria-hidden="true"></div>
     <div class="ki-hud" aria-hidden="true"><div><p class="ki-hud-route"></p><p class="ki-hud-m"></p><p><span class="ki-hud-t"></span></p><p><span class="ki-hud-a"></span> <span>of the air at the sea</span></p></div><canvas class="ki-breath"></canvas></div>
   </div>
   <div class="ki-track">
+    <div class="ki-tools"><button class="ki-ear" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 010 6M18 6.5a7.6 7.6 0 010 11"/></svg><span>Sound</span></button></div>
     <div class="ki-top">
       <p class="ki-line">Choose the mountain, not only the summit.</p>
       <div class="ki-time"><div class="ki-clock-row"><p><span class="ki-clock"></span> <span>on the mountain</span></p><button class="ki-now-b" type="button">Now</button></div><input class="ki-hours" type="range" min="0" max="23.95" step="0.05" value="12" aria-label="Time of day on Kilimanjaro"><p class="ki-clock-say"></p></div>
@@ -258,11 +262,18 @@
       <div class="ki-side"><h2>Seven ways up. We would start with two of them.</h2><div class="ki-pick" id="kmRouteNav" role="group" aria-label="Choose a route"></div><div class="ki-card" aria-live="polite"></div></div>
       <div class="ki-turn"><span>Turn the mountain</span><button type="button" value="40" aria-label="Turn left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" value="-40" aria-label="Turn right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
     </div>
+    <div class="ki-night" id="night"><div>
+      <h2>Choose your night.</h2><p>On the last climb you leave camp before midnight. What the moon does then changes everything.</p>
+      <label class="ki-date-l"><span>The morning you reach the top</span><input class="ki-date" type="date"></label>
+      <p class="ki-moons"><button class="ki-full" type="button">Next full moon</button><button class="ki-dark" type="button">Next dark sky</button></p>
+      <div class="ki-night-out" aria-live="polite"></div>
+      <p class="ki-go"><a class="hs-btn ki-night-ask" href="begin.html" data-talk data-talk-topic="We are thinking of Kilimanjaro. We are">Ask about this night</a></p>
+    </div></div>
     <div class="ki-climb" id="altitude"></div>
   </div>
 </section>
 <nav class="mt-way" aria-label="Kilimanjaro"><ul><li><a href="kilimanjaro.html" aria-current="page">The mountain</a></li><li><a href="kilimanjaro-nights.html">Night by night</a></li><li><a href="kilimanjaro-ready.html">Getting ready</a></li><li><a href="kilimanjaro-park.html">Without the summit</a></li></ul></nav>
-<section class="hs-sand"><div class="ki-after"><h2>The summit is the easy part to sell. The extra day is the part that gets you there.</h2><div><a class="hs-btn" href="begin.html" data-talk data-talk-topic="How many days would you give us on Kilimanjaro? We are">Ask how many days you need</a><details><summary>What is real here</summary><p>The shape of the mountain was measured from space by NASA in 2000, one point every thirty metres. We draw it a fifth taller than it is, because a screen flattens mountains. The trails are from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, except the first stretch of two of them and two kilometres near Karanga, which we joined with a line. The sun is where it really is at that hour. The colours, the cloud and the moon are ours, and the ice is drawn where it usually lies. There is less of it every year.</p><p>Air pressure follows the model atmosphere published by John West in 1996 for high mountains, which puts the summit at about half of sea level. The oxygen share of the air stays at 21 per cent; there is simply less air. It describes the mountain, not you: how a body answers to height differs from person to person, and this is not medical advice.</p></details></div></div></section>
+<section class="hs-sand"><div class="ki-after"><h2>The summit is the easy part to sell. The extra day is the part that gets you there.</h2><div><a class="hs-btn" href="begin.html" data-talk data-talk-topic="How many days would you give us on Kilimanjaro? We are">Ask how many days you need</a><details><summary>What is real here</summary><p>The shape of the mountain was measured from space by NASA in 2000, one point every thirty metres. We draw it a fifth taller than it is, because a screen flattens mountains. The trails are from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, except the first stretch of two of them and two kilometres near Karanga, which we joined with a line. The sun, the moon and the stars are where they really are at that date and hour, and the moon is as full as it will be. The colours, the cloud, the sound, and the plants, stones and tents beside you are ours, and the ice is drawn where it usually lies. There is less of it every year.</p><p>Air pressure follows the model atmosphere published by John West in 1996 for high mountains, which puts the summit at about half of sea level. The oxygen share of the air stays at 21 per cent; there is simply less air. It describes the mountain, not you: how a body answers to height differs from person to person, and this is not medical advice.</p></details></div></div></section>
 <section id="mountain-composer"><div class="ki-ask"><div><h2>Four questions, one honest answer.</h2><p>It does not judge your fitness and it is not medical advice. It gives you two routes worth talking about.</p></div>
   <div>
     <div class="km-question" data-key="days"><label>How many mountain days can you give it?</label><div class="km-options"><button type="button" data-v="7">7 days</button><button type="button" data-v="8">8 days</button><button type="button" data-v="9">9+ days</button></div></div>
@@ -283,6 +294,12 @@
   <li><h3>With a few others.</h3><p>One route, one date, a small group. You give up choosing the date. You gain company. <a href="climb-together.html">Climb with others</a></p></li></ul></section>
 <section class="mt-doors"><h2>A climb is a journey of its own.</h2><ul><li><a href="kilimanjaro-nights.html"><h3>Night by night.</h3><p>Where you sleep on each of the seven routes, how much higher than the night before, and where every one of them asks too much.</p></a></li><li><a href="kilimanjaro-ready.html"><h3>Getting ready.</h3><p>Four months, one bag on a scale, and the four sentences your insurance must contain.</p></a></li><li><a href="kilimanjaro-park.html"><h3>Without the summit.</h3><p>The park for people who would rather not. Forest, giant plants, and two other mountains worth knowing.</p></a></li></ul></section>
 <section class="hs-dark"><div class="hs-ask"><div><h2>Tell us how many days you have. We will tell you which mountain that is.</h2><p style="margin:1.4rem 0 0;max-width:32em">The founder reads it and answers you himself, usually within a day. It commits you to nothing.</p></div><a class="hs-btn" href="begin.html" data-talk data-talk-topic="We are thinking of Kilimanjaro. We have">Write to Enkiama</a></div></section>
+<div class="ki-here" role="dialog" aria-modal="true" aria-label="Standing on the mountain" hidden>
+  <div class="ki-here-marks" aria-hidden="true"></div>
+  <div class="ki-here-top"><p class="ki-here-name"></p><p class="ki-here-say"></p></div>
+  <div class="ki-here-tools"><button class="ki-phone" type="button" aria-pressed="false">Look with your phone</button><button class="ki-ear" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 010 6M18 6.5a7.6 7.6 0 010 11"/></svg><span>Sound</span></button><button class="ki-back" type="button">Back to the climb</button></div>
+  <div class="ki-here-hand"><button type="button" data-look="-.6" aria-label="Look left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><div><p class="ki-here-clock"></p><input type="range" min="17.2" max="31.5" step="0.05" value="18.4" aria-label="Time, from evening to morning"></div><button type="button" data-look=".6" aria-label="Look right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
+</div>
 </main>
 <footer class="ef">
   <div class="ef-top">
