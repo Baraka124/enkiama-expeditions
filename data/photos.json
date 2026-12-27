@@ -1820,6 +1820,11 @@
       "shows": "The same two, a moment apart. Look for the second head.",
       "origin": "permission",
       "note": "Permission held by Enkiama Expeditions (Baraka, 28 December 2026)."
+    },
+    "assets/images/mweka-gate.webp": {
+      "shows": "Baraka, the founder, at Mweka Gate",
+      "origin": "enkiama",
+      "note": "Frame from his own film."
     }
   }
 }

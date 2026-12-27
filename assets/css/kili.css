@@ -147,3 +147,10 @@ body.ki-in:has(.ki) .eh-bar{background:linear-gradient(180deg,rgba(10,20,15,.55)
 .ki-seen .ki-seen-top{position:relative;margin:clamp(3rem,7vw,7rem) calc(-1*var(--pad)) 0}.ki-seen-top img{height:min(100svh,62vw);object-fit:cover;object-position:70% 60%}
 .ki-seen-top figcaption{position:absolute;left:0;right:0;bottom:0;max-width:none;margin:0;padding:6rem var(--pad) 1.8rem;background:linear-gradient(0deg,rgba(10,20,15,.82),rgba(10,20,15,0));color:#fbf3e2;font-size:18px}
 @media(max-width:860px){.ki-seen-walk{display:block}.ki-seen-walk figure{margin:2.6rem calc(-1*var(--pad)) 0}.ki-seen-walk figcaption{padding:0 var(--pad)}.ki-seen-top img{height:min(82svh,125vw);object-position:84% 60%}}
+/* and at the end of the walk, somebody you can write to */
+.ki-gate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2rem,7vw,8rem);align-items:center}
+.ki-gate figure{position:relative;margin:0;width:min(28rem,34vw,calc(84svh*.5624))}.ki-gate video{display:block;width:100%;height:auto;aspect-ratio:478/850;object-fit:cover;background:#0d1812}
+.ki-gate figure button{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;gap:.9rem;padding:1.4rem;border:0;background:linear-gradient(0deg,rgba(10,20,15,.82),rgba(10,20,15,0) 34%);color:#fbf3e2;font:500 18px/48px 'Instrument Sans',sans-serif;text-align:left;cursor:pointer}.ki-gate figure button[hidden]{display:none}
+.ki-gate figure svg{flex:none;width:48px;height:48px;padding:12px;border:1px solid rgba(251,243,226,.75);border-radius:50%;fill:currentColor;transition:background .2s,color .2s}.ki-gate figure button:hover svg{background:#fbf3e2;color:#12211a}.ki-gate figure button:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+.ki-gate p{margin:1.4rem 0 0;max-width:27em;font-size:clamp(18px,1.4vw,21px);line-height:1.5;text-wrap:pretty}
+@media(max-width:860px){.hs section.ki-gate{padding-top:clamp(3.4rem,10vw,5rem)}.ki-gate{grid-template-columns:minmax(0,1fr)}.ki-gate figure{width:100%;order:2}}
