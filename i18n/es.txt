@@ -8975,8 +8975,8 @@ Turn left
 Turn right
 = Girar a la derecha
 
-The shape of the mountain was measured from space by NASA in 2000, one point every thirty metres. We draw it a fifth taller than it is, because a screen flattens mountains. The trails are from
-= La forma de la montaña la midió la NASA desde el espacio en el año 2000, un punto cada treinta metros. La dibujamos una quinta parte más alta de lo que es, porque las pantallas aplanan las montañas. Los senderos son de los
+The shape of the mountain was measured from space by NASA in 2000, one point every thirty metres. The smallest gullies are ours, cut where rain would run. We draw it a fifth taller than it is, because a screen flattens mountains. The trails are from
+= La forma de la montaña la midió la NASA desde el espacio en el año 2000, un punto cada treinta metros. Los barrancos más pequeños son nuestros, abiertos por donde correría la lluvia. La dibujamos una quinta parte más alta de lo que es, porque las pantallas aplanan las montañas. Los senderos son de los
 
 OpenStreetMap contributors
 = colaboradores de OpenStreetMap

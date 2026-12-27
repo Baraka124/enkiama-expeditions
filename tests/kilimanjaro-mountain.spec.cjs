@@ -120,3 +120,14 @@ for (const url of ['/kilimanjaro.html', '/journey.html#climb']) test(`the mounta
   for (const back of [900, 500, 100, -200]) { const over = await page.evaluate(b => { const k = document.querySelector('.ki'); scrollTo({ top: k.getBoundingClientRect().bottom + scrollY - b, behavior: 'instant' }); return document.querySelector('.ki-stage').getBoundingClientRect().bottom - k.getBoundingClientRect().bottom; }, back); expect(over).toBeLessThanOrEqual(1); }
   const held = await page.evaluate(() => { const k = document.querySelector('.ki'); scrollTo({ top: k.getBoundingClientRect().top + scrollY + 4000, behavior: 'instant' }); return document.querySelector('.ki-stage').getBoundingClientRect().top; }); expect(Math.abs(held)).toBeLessThanOrEqual(1);
 });
+
+test('the fine ground arrives after the mountain, agrees with it, and draws', async ({ page }) => {
+  test.setTimeout(90000); const bad = []; page.on('pageerror', e => bad.push(e.message)); await page.goto('/404.html'); await page.addScriptTag({ url: '/assets/js/kili-ground.js' });
+  const out = await page.evaluate(async () => {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 180; const G = new EnkGround.Ground(c, { small: true, steps: 8, cloud: .3 }); await G.load('/assets/kilimanjaro/ground-s.webp'); const before = G.fineOn();
+    const F = () => ({ eye: [1.5, 6, 11], to: [0, 5.6, 0], fov: 38, sun: { h: 24, az: 110 }, cloud: 0, haze: .012, rise: 1, lines: [], dpr: 1 }), read = () => { G.draw(F()); const g = G.gl, d = new Uint8Array(320 * 180 * 4); g.readPixels(0, 0, 320, 180, g.RGBA, g.UNSIGNED_BYTE, d); return d; };
+    const a = read(); await G.fine('/assets/kilimanjaro/ground-fine.webp', true); G.fineOn(1); const b = read(); let mean = [0, 0], diff = 0, n = 0; for (let i = 0; i < a.length; i += 4) if (a[i + 3] > 200) { n++; mean[0] += a[i + 1]; mean[1] += b[i + 1]; diff += Math.abs(a[i + 1] - b[i + 1]); }
+    return { before, on: G.fineOn(), err: G.gl.getError(), mean: mean.map(v => v / n), diff: diff / n };
+  });
+  expect(out.before).toBe(-1); expect(out.on).toBe(1); expect(out.err).toBe(0); expect(out.diff).toBeGreaterThan(3); expect(Math.abs(out.mean[0] - out.mean[1])).toBeLessThan(16); expect(bad).toEqual([]);   // more to see, in the same light
+});

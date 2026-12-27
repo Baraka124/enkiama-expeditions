@@ -7,7 +7,7 @@
   var K=window.EnkGround,mix=K.mix,clamp=K.clamp,step=K.step,E=K.E,R=Math.PI/180,es=document.documentElement.lang==='es',base=/\/es\/[^/]*$/.test(location.pathname)?'../':'';
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s){return root.querySelector(s);};
   var stage=$('.ki-stage'),cv=$('.ki-ground'),sky=$('.ki-sky'),stars=$('.ki-stars'),glow=$('.ki-glow'),name=$('.ki-name'),top=$('.ki-top'),sayE=$('.ki-say'),nightE=$('.ki-night'),here=document.querySelector('.ki-here'),lid=$('.ki-lid'),routesE=$('.ki-routes'),climb=$('.ki-climb'),shade=$('.ki-shade'),hud=$('.ki-hud'),marks=$('.ki-marks'),clock=$('.ki-clock'),clockSay=$('.ki-clock-say'),hours=$('.ki-hours'),pick=$('.ki-pick'),card=$('.ki-card');
-  var G=null,data=null,nights=null,route='lemosho',L=null,steps=[],keys=[],pos=0,goal=0,turn=0,turnTo=0,tilt=0,rise=0,seen=true,raf=0,last=0,t0=performance.now(),W=0,H=0,dpr=1,scale=1,slow=0,az=null,hourNow=null,free=false,dirty=true,drift=!calm,tall=false,weak=false,here0=null,naz=null,going=false;
+  var G=null,data=null,nights=null,route='lemosho',L=null,steps=[],keys=[],pos=0,goal=0,turn=0,turnTo=0,tilt=0,rise=0,seen=true,raf=0,last=0,t0=performance.now(),W=0,H=0,dpr=1,scale=1,slow=0,az=null,hourNow=null,free=false,dirty=true,drift=!calm,tall=false,weak=false,fine=-1,here0=null,naz=null,going=false;
   var ORDER=['lemosho','northern-circuit','machame','rongai','marangu','shira','umbwe'];
   /* from where each route is best seen, as a bearing */
   var SIDE={'lemosho':238,'northern-circuit':292,'machame':214,'rongai':62,'marangu':132,'shira':262,'umbwe':198};
@@ -182,6 +182,7 @@
     /* the camera leans towards the route you chose instead of jumping there */
     if(keys[2]){if(az==null)az=keys[2].a;var want=near(az,SIDE[route]);az+=(want-az)*(calm?1:1-Math.exp(-dt*3.2));if(Math.abs(want-az)<.05)az=want;keys[2].a=az;}
     if(keys[3]){var nw=nightOf().a;if(naz==null)naz=nw;nw=near(naz,nw);naz+=(nw-naz)*(calm?1:1-Math.exp(-dt*2.6));if(Math.abs(nw-naz)<.05)naz=nw;keys[3].a=naz;}
+    if(fine>=0&&fine<1){fine=Math.min(1,fine+dt/1.6);G.fineOn(fine);dirty=true;}
     if(rise<1)rise=Math.min(1,rise+(calm?1:dt/1.5));
     var F=here0?hereFrame(dt):frame(),li=G.draw(F);paintSky(F,li);listen(F,dt);if(here0){paintHere(F);if(going&&!here0.busy)dirty=true;going=here0.busy;if(dirty||here0.busy){dirty=false;raf=requestAnimationFrame(run);}else if(drift&&performance.now()-touched<25000)setTimeout(function(){if(!raf&&seen)raf=requestAnimationFrame(run);},40);return;}under();paintTop(F);paintHud(F);paintMarks(F);shade.style.opacity=(tall?step(.35,1,F.p):step(.2,1,F.p)*(1-.35*step(.6,1,Math.abs(((F.p+.5)%1)-.5)*2))).toFixed(3);root.style.setProperty('--dark',(1-step(-6,10,F.sun.h)).toFixed(2));
     /* a machine that cannot keep up gets a lighter picture, then a still one */
@@ -310,6 +311,8 @@
     size();
     Promise.all([G.load(base+'assets/kilimanjaro/'+(small?'ground-s':'ground')+'.webp'),get('data/kilimanjaro-lines.json'),words]).then(function(x){
       ORDER.forEach(function(s){G.L[s]=G.line(s,x[1].routes[s]);});G.ok=true;L=G.L[route];paintClimb();root.classList.add('ki-real');get('data/stars.json').then(function(d){K2.load(d);dirty=true;wake();}).catch(function(){});land();pos=where();wake();
+      /* the fine ground follows, once the mountain is already there */
+      var save=navigator.connection&&navigator.connection.saveData;if(!weak&&!save)setTimeout(function(){G.fine(base+'assets/kilimanjaro/ground-fine.webp',small).then(function(){fine=calm?1:0;G.fineOn(fine);dirty=true;wake();}).catch(function(){});},900);
     }).catch(function(e){if(window.console)console.warn(e);still();});
   }catch(e){G=null;still();}
   }
