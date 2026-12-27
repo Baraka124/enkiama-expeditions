@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "data/grade.json"
 # Not photographs, or layers that the page lights by itself, or the first frame of a film (graded with the film, in CSS).
-LEAVE = re.compile(r"/(hero-kilimanjaro|kilimanjaro/ground|day/|bird-1136|kilimanjaro-coffee|elephants-walking|lions-resting|enkiama-car\.|serengeti-gate\.|morning-|july9|rift-road|synthetic/)|\.svg$")
+LEAVE = re.compile(r"/(hero-kilimanjaro|kilimanjaro/(ground|sign|camp)|day/|bird-1136|kilimanjaro-coffee|elephants-walking|lions-resting|enkiama-car\.|serengeti-gate\.|morning-|july9|rift-road|synthetic/)|\.svg$")
 # sat: colour, blue/green: how much of those stays, lift: light on faces, open: how far a flat picture is opened, clarity: local contrast, ev: light, temp: warmth
 HOUSE = dict(sat=.93, blue=.74, green=.72, open=.6, clarity=.10, ev=0, temp=.003, curve=.16, lift=0, noise=0)
 OWN = {
