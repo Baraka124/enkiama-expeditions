@@ -1,0 +1,103 @@
+const { test, expect } = require('@playwright/test');
+
+/* The whole circle: a plan is written on the desk, sent, read and answered.
+   The rules themselves live in the database: tests/db/proposals.mjs. */
+const FAKE = `
+const T = window.__db = { enquiries:[{id:'e1',name:'Ana Gil',contact:'ana@example.com',message:'Somos dos amigas y queremos ver elefantes',status:'new',created_at:'2026-12-01T00:00:00Z'}], bookings:[], proposals:[], proposal_replies:[] };
+let n=0;
+function from(t){
+  const rows = T[t] = T[t] || []; let op='select', val, f=()=>true;
+  const q = { select(){return q}, order(){return q}, limit(){return q}, range(){return q}, gte(){return q},
+    eq(k,v){ const g=f; f=r=>g(r)&&r[k]===v; return q }, insert(v){op='insert';val=v;return q}, update(v){op='update';val=v;return q}, delete(){op='delete';return q},
+    then(ok,no){ let data; if(window.__down) return Promise.resolve({data:null,error:{message:'no connection'}}).then(ok,no);
+      if(op==='insert'){ data=[{id:'n'+(++n),token:'a'.repeat(32),status:'planning',created_at:'2026-12-02T00:00:00Z',...val}]; rows.push(...data); }
+      else { data=rows.filter(f); if(op==='update') data.forEach(r=>Object.assign(r,JSON.parse(JSON.stringify(val)))); if(op==='delete') T[t]=rows.filter(r=>!f(r)); }
+      return Promise.resolve({data:JSON.parse(JSON.stringify(data)),error:null}).then(ok,no); } };
+  return q;
+}
+async function rpc(fn,a){
+  const P=T.proposals;
+  if(fn==='new_proposal'){ const mine=P.filter(p=>p.booking_id===a.p_booking), last=mine[mine.length-1]; const p={note:'',days:[],included:[],not_included:[],who_answers:'',guide:'',price:null,currency:'EUR',price_for:'',deposit:null,balance_due:null,if_plans_change:'',...(last?JSON.parse(JSON.stringify(last)):{}),valid_until:null,id:'p'+(++n),booking_id:a.p_booking,version:(last?last.version:0)+1,state:'draft'}; P.push(p); return {data:p,error:null}; }
+  if(fn==='send_proposal'){ const p=P.find(x=>x.id===a.p_id); P.forEach(x=>{ if(x.booking_id===p.booking_id&&(x.state==='sent'||x.state==='accepted')) x.state='replaced'; }); p.state='sent'; return {data:p,error:null}; }
+  return {data:[],error:null};
+}
+const session = {user:{email:'desk@example.com'}};
+export const createClient = () => ({ from, rpc, auth:{ getSession:async()=>({data:{session}}), getUser:async()=>({data:session}), onAuthStateChange(f){ setTimeout(()=>f('SIGNED_IN',session)); return {data:{subscription:{}}}; }, signOut:async()=>({}), signInWithOtp:async()=>({}) } });
+`;
+const later = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+
+test('desk: from an enquiry to a sent plan, and a second version', async ({ page, context }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('dialog', d => d.accept());
+  await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: FAKE, headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/admin.html');
+  await page.locator('.tab[data-view=enquiries]').click(); await page.locator('#enqList [data-planfor=e1]').click();
+  await expect(page.locator('.pd-h')).toHaveText('Ana Gil'); await expect(page.locator('#pdLang')).toHaveValue('es');
+  await expect(page.locator('#pdWho')).toHaveValue(/^Baraka, o alguien del equipo/); // who answers is there from the first moment
+  await expect(page.locator('#pdSend')).toBeDisabled();
+  await page.selectOption('#pdRoute', { index: 1 }); await page.locator('[data-stop="3"][data-by="-1"]').click(); await page.locator('[data-pd=write]').click();
+  await expect(page.locator('.pd-day')).toHaveCount(7); await expect(page.locator('#d0title')).toHaveValue('Aterrizáis.');
+  await expect(page.locator('#pdReady')).toContainText('where they sleep on night 1, 2, 3, 4, 5, 6');
+  await page.fill('#d0sleep', 'One'); await page.locator('#d0sleep').blur();
+  for (let i = 1; i < 6; i++) await page.fill(`#d${i}sleep`, 'Bed ' + i);
+  await page.fill('#pdTitle', 'Elefantes'); await page.fill('#pdDepart', '2099-07-03'); await page.locator('#pdDepart').blur();
+  await expect(page.locator('.pd-day legend').nth(1)).toHaveText('Day 2, Saturday, 4 July'.replace('Saturday, ', 'Saturday '));
+  await page.fill('#pdPrice', '5000'); await page.fill('#pdDep', '6000'); await page.fill('#pdBal', '2099-05-01'); await page.fill('#pdValid', later(10));
+  await expect(page.locator('#pdReady')).toHaveText('Before you can send it: the deposit.');
+  await page.fill('#pdDep', '1000'); await expect(page.locator('#pdSend')).toBeEnabled();
+  // a lost connection keeps the words, and does not send
+  await page.evaluate(() => { window.__down = true; }); await page.fill('#pdNote', 'Hola Ana.'); await expect(page.locator('#pdSaved')).toContainText('Not saved');
+  await page.locator('#pdSend').click(); expect(await page.evaluate(() => window.__db.proposals[0].state)).toBe('draft');
+  await page.evaluate(() => { window.__down = false; });
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+  const [look] = await Promise.all([context.waitForEvent('page'), page.locator('[data-pd=look]').click()]);
+  await expect(look.locator('#jyTitle')).toHaveText('Elefantes'); await expect(look.locator('#jyPrice')).toContainText('5.000'); await expect(look.locator('#jyFor')).toContainText('Para Ana Gil'); await look.close();
+  await page.locator('#pdSend').click(); await expect(page.locator('.pd-state')).toContainText('Version 1 is with the client');
+  const db = await page.evaluate(() => window.__db); expect(db.proposals[0]).toMatchObject({ state: 'sent', note: 'Hola Ana.', price: 5000 }); expect(db.bookings[0]).toMatchObject({ return_date: '2099-07-09', lang: 'es', enquiry_id: 'e1' });
+  await expect(page.locator('.pd-state a')).toHaveAttribute('href', /^mailto:ana@example\.com\?subject=Vuestro/); await expect(page.locator('#pdSend')).toHaveCount(0);
+  await page.locator('[data-pd=version]').click(); await expect(page.locator('#pdSend')).toHaveText('Send version 2'); await expect(page.locator('.pd-day')).toHaveCount(7);
+  await page.evaluate(() => window.__db.proposal_replies.push({ id: 'r1', proposal_id: window.__db.proposals[0].id, kind: 'change', name: 'Ana Gil', message: '<b>más</b> noches', status: 'new', created_at: '2026-12-03T00:00:00Z' }));
+  await page.locator('[data-pd=close]').click(); await expect(page.locator('#bkList')).toContainText('<b>más</b> noches'); await expect(page.locator('#cPlan')).toHaveText('1');
+  await page.locator('[data-planread]').click(); await expect(page.locator('#cPlan')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+const BOOKING = { traveller_name: 'Test <b>One</b>', party_note: 'two people', journey_title: 'The mountain and the sea', depart_date: '2099-07-03', return_date: '2099-07-05', status: 'proposed', itinerary_url: 'javascript:alert(1)', timeline: [], practical: [], documents: [] };
+const PLAN = { version: 3, state: 'sent', open: true, note: 'Hello.', days: [{ place: 'arusha', title: 'You <i>land</i>.', words: 'Dinner.', sleep: 'A bed', img: '../../x' }, { place: 'zanzibar', title: 'The sea.', words: 'Swim.', sleep: 'Another', fly: true, img: 'zanzibar-gold' }, { place: 'zanzibar', title: 'Home.', words: 'Fly.', home: true }], included: ['Beds'], not_included: ['Visa'], who_answers: 'Baraka', guide: 'Sadick', price: 4800.5, currency: 'EUR', price_for: '', deposit: 1000, balance_due: '2099-05-01', if_plans_change: 'Tell us.', valid_until: later(5), lang: 'en' };
+async function client(page, plan, answers = []) {
+  const got = [];
+  await page.route('**/rest/v1/rpc/get_booking', r => r.fulfill({ json: [BOOKING] })); await page.route('**/rest/v1/rpc/get_proposal', r => r.fulfill({ json: plan }));
+  await page.route('**/rest/v1/rpc/answer_proposal', r => { got.push(r.request().postDataJSON()); const a = answers.shift(); return a ? r.fulfill({ json: a }) : r.abort(); });
+  await page.goto('/journey.html?k=' + 'a'.repeat(32)); return got;
+}
+for (const width of [340, 768, 1280]) test(`client: reads the plan and says yes ${width}`, async ({ page }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); await page.setViewportSize({ width, height: 850 });
+  const got = await client(page, PLAN, [null, { ok: true, state: 'accepted' }]);
+  await expect(page.locator('#jyFor')).toContainText('For Test <b>One</b>, two people. 3 July to 5 July 2099.');
+  await expect(page.locator('.tr-ch')).toHaveCount(3); await expect(page.locator('.tr-ch h2').first()).toHaveText('You <i>land</i>.'); await expect(page.locator('.tr-ch img')).toHaveCount(1);
+  await expect(page.locator('#jyPrice')).toHaveText('€4,800.50'); await expect(page.locator('#jyBalance')).toHaveText('€3,800.50, by 1 May 2099.'); await expect(page.locator('#jyWho')).toHaveText('Baraka'); await expect(page.locator('#jyPlan')).toBeHidden();
+  await page.locator('.jy-choice label').first().click(); await page.click('#jySend'); await expect(page.locator('#jyMsg')).toHaveText('Please write your name.'); expect(got).toHaveLength(0);
+  await page.fill('#jyName', 'Ana Gil'); await page.click('#jySend'); await expect(page.locator('#jyMsg')).toContainText('It was not sent'); await expect(page.locator('#jyName')).toHaveValue('Ana Gil');
+  await page.click('#jySend'); await expect(page.locator('#jySaid')).toContainText('Ana Gil said yes on'); await expect(page.locator('#jyCount')).toHaveText('Next: the deposit.'); await expect(page.locator('#jyAnswer')).toBeHidden();
+  expect(got[1]).toMatchObject({ p_version: 3, p_kind: 'yes', p_name: 'Ana Gil' });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); expect(errors).toEqual([]);
+});
+
+test('client: a change, in Spanish, and an old version', async ({ page }) => {
+  const got = await client(page, { ...PLAN, lang: 'es' }, [{ ok: false, why: 'version' }, { ok: true, state: 'sent' }]);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es'); await expect(page.locator('#jyCost h2')).toHaveText('Lo que cuesta.');
+  await page.locator('.jy-choice label').nth(1).click(); await page.fill('#jyWords', 'Una noche más'); await page.fill('#jyName', 'Ana'); await page.click('#jySend');
+  await expect(page.locator('#jyMsg')).toContainText('versión más nueva'); await page.click('#jySend'); await expect(page.locator('#jyForm')).toContainText('Gracias.'); expect(got[1].p_message).toBe('Una noche más');
+});
+
+test('client: a date that has passed cannot be accepted, and an accepted plan stays', async ({ page }) => {
+  await client(page, { ...PLAN, open: false }); await expect(page.locator('.jy-choice label:visible')).toHaveCount(1);
+  await page.unrouteAll(); await client(page, { ...PLAN, state: 'accepted', open: false, answered_name: 'Ana', answered_at: '2026-12-20T10:00:00Z' }); await expect(page.locator('#jySaid')).toHaveText('Ana said yes on 20 December 2026.'); await expect(page.locator('#jyAnswer')).toBeHidden();
+});
+
+test('client: no key, no connection, and the example', async ({ page }) => {
+  await page.goto('/journey.html'); await expect(page.locator('#notfound h1')).toBeVisible();
+  await page.click('#jySee'); await expect(page.locator('#jyFor')).toContainText('An example'); await expect(page.locator('#jyPrice')).toHaveText('One price.');
+  await page.locator('.jy-choice label').first().click(); await page.fill('#jyName', 'Someone'); await page.click('#jySend'); await expect(page.locator('#jyMsg')).toContainText('nothing was sent');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+  await page.route('**/rest/v1/rpc/**', r => r.abort()); await page.goto('/journey.html?k=' + 'b'.repeat(32)); await expect(page.locator('#offline h1')).toBeVisible();
+});

@@ -21,6 +21,7 @@ const WHAT: Record<string, string> = {
   companion: "would like company",
   journey_interest: "asks to join a journey",
   letter: "sent a letter to publish",
+  proposal_replies: "answered your plan",
 };
 
 const send = (mail: Record<string, unknown>) =>
@@ -70,7 +71,8 @@ Deno.serve(async (req: Request) => {
   const row = (body.row ?? {}) as Record<string, unknown>;
 
   const who = String(row.name ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 80) || "Someone";
-  const subject = `${who} ${WHAT[kind] ?? "sent something"}`;
+  const did = kind === "proposal_replies" ? (row.kind === "yes" ? "said yes to your plan" : "asks for a change in your plan") : WHAT[kind] ?? "sent something";
+  const subject = `${who} ${did}`;
   const contact = String(row.contact ?? "").trim();
   const words = row.message ?? row.words ?? row.journey ?? row.letter ?? "";
   const p = (html: string) => `<p style="margin:0 0 16px;white-space:pre-wrap">${html}</p>`;
@@ -97,7 +99,7 @@ Deno.serve(async (req: Request) => {
     }
     // answered after this reply, so it can never delay or lose the founder's alert
     // deno-lint-ignore no-explicit-any
-    if (kind !== "letter") (globalThis as any).EdgeRuntime.waitUntil(thank(contact, String(words)).then((r) => console.log("thank:", r)).catch((e) => console.error("thank: failed", e)));
+    if (kind !== "letter" && kind !== "proposal_replies") (globalThis as any).EdgeRuntime.waitUntil(thank(contact, String(words)).then((r) => console.log("thank:", r)).catch((e) => console.error("thank: failed", e)));
     return reply({ ok: true, sent: true });
   } catch (e) {
     console.error("notify: exception", e);

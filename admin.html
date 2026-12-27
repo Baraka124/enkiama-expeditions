@@ -207,6 +207,16 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
   background-repeat:no-repeat;background-position:right 0.85rem center;}
 .field-mb{margin-bottom:1.15rem;}
 
+/* the plan desk */
+#planDesk{color-scheme:dark}#planDesk h3{margin:2.6rem 0 1.1rem;font:400 25px/1.2 'Fraunces',serif;color:var(--bone)}#planDesk .pd-form>h3:first-child{margin-top:0}.pd-h{margin:1rem 0 1.4rem;font:400 clamp(34px,5vw,56px)/1 'Fraunces',serif}
+.pd-back{border:0;background:none;padding:.6rem 0;font-size:16px;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+#planDesk .lbl{font-size:14px;letter-spacing:0;text-transform:none;color:var(--bone2)}#planDesk .in{font-size:16px;min-height:46px}#planDesk .act,#bkList .act{font-size:14px;letter-spacing:0;text-transform:none;min-height:42px}#planDesk .act{color:#e6cf9f;border-color:rgba(230,207,159,.55)}#planDesk .act:hover{background:rgba(230,207,159,.12)}#planDesk .act.no{color:#e0a596;border-color:rgba(224,165,150,.5)}#planDesk .act:disabled{opacity:.4;cursor:default}#planDesk .act.go{background:#e6cf9f;color:#12211a}
+.pd-half{grid-template-columns:1fr 1fr}.pd-wide{grid-column:span 2}.pd-add{align-self:end}.pd-route{list-style:none;margin:0 0 1.2rem;padding:0}.pd-route li{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule-md)}.pd-route li span{flex:1 1 9rem;font:400 20px/1.2 'Fraunces',serif}.pd-route strong{min-width:5.2em;text-align:center;font-weight:500}
+.pd-day{margin:0 0 1.4rem;padding:1.1rem 0 1.3rem;border:0;border-top:1px solid var(--rule-md)}.pd-day legend{float:left;width:100%;margin-bottom:.9rem;font:400 21px/1.2 'Fraunces',serif;color:#e6cf9f}.pd-day legend+*{clear:both}.pd-tight{margin:1rem 0}.pd-check{display:flex;gap:.6rem;align-items:center;align-self:end;min-height:46px;cursor:pointer}.pd-check input{width:20px;height:20px;accent-color:#e6cf9f}
+.pd-state,.pd-replies{padding:1.3rem 1.5rem;margin-bottom:1.6rem;background:var(--leaf);color:var(--ink-hand)}#planDesk .pd-replies h3{margin:0 0 .8rem;color:var(--ink-hand)}.pd-replies div+div{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(58,52,40,.2)}.pd-words{white-space:pre-wrap;font:400 18px/1.5 'Fraunces',serif}#planDesk .pd-state .act{color:var(--ink-hand);border-color:var(--ink-hand)}#planDesk .pd-state .act.go{background:#1c3325;color:#fbf3e2}
+#planDesk .log-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}#planDesk .log-in{flex:1 1 16rem;min-height:42px;font-size:15px}.pd-end{position:sticky;bottom:0;margin:2rem -1.8rem -1.9rem;padding:1.1rem 1.8rem;background:#1c3325;border-top:1px solid var(--rule-md)}
+@media(max-width:760px){.pd-half,.pd-day .form-row{grid-template-columns:1fr}.pd-wide{grid-column:auto}.pd-end{position:static}}
+
 /* analytics */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.2rem;}
 .stat{background:linear-gradient(180deg,var(--ink2),var(--forest-lo));border:1px solid var(--rule);
@@ -327,7 +337,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
     <button class="tab" data-view="letters">Letters <span class="count" id="cLet" style="display:none"></span></button>
     <button class="tab" data-view="companions">Companions <span class="count" id="cCom" style="display:none"></span></button>
     <button class="tab" data-view="journeys">Open journeys <span class="count" id="cInt" style="display:none"></span></button>
-    <button class="tab" data-view="bookings">Bookings</button>
+    <button class="tab" data-view="bookings">Plans <span class="count" id="cPlan" style="display:none"></span></button>
     <button class="tab" data-view="analytics">Analytics</button>
   </div>
 
@@ -440,29 +450,24 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
       <div id="intList"></div>
     </div>
 
-    <!-- BOOKINGS (client area) -->
+    <!-- PLANS: written here, read and answered on the client's private page -->
     <div class="view" id="v-bookings">
-      <div class="view-head">
-        <span class="view-eye">The private client area</span>
-        <h1 class="view-h">Bookings</h1>
-        <p class="view-sub">Each booking gives a traveller a private link — their own calm space with a countdown, notes, documents and a timeline. No login; the link is the key.</p>
-      </div>
-
-      <div class="form">
-        <div class="field-mb"><label class="lbl" for="bkName">Traveller name</label><input class="in" id="bkName" placeholder="Ana & party"></div>
-        <div class="form-row">
-          <div><label class="lbl" for="bkTitle">Journey title</label><input class="in" id="bkTitle" placeholder="Karibu Tanzania"></div>
-          <div><label class="lbl" for="bkDepart">Departs</label><input class="in" id="bkDepart" type="date"></div>
-          <div><label class="lbl" for="bkStatus">Status</label>
-            <select class="in" id="bkStatus"><option value="planning">planning</option><option value="confirmed">confirmed</option><option value="travelling">travelling</option><option value="complete">complete</option></select></div>
+      <div id="planList">
+        <div class="view-head">
+          <h1 class="view-h">Plans</h1>
+          <p class="view-sub">Write a plan day by day, see it as the client will, and send the link. They answer on the same page. You can also begin from an enquiry.</p>
         </div>
-        <div class="field-mb"><label class="lbl" for="bkParty">Party note</label><input class="in" id="bkParty" placeholder="Four friends, first time in Tanzania"></div>
-        <div class="field-mb"><label class="lbl" for="bkItin">Itinerary URL (optional)</label><input class="in" id="bkItin" placeholder="https://…"></div>
-        <div class="field-mb"><label class="lbl" for="bkWelcome">A welcome line</label><textarea class="in" id="bkWelcome" placeholder="We cannot wait to welcome you to Tanzania."></textarea></div>
-        <button class="act go" id="bkSave">Create booking</button>
+        <div class="form">
+          <div class="form-row">
+            <div><label class="lbl" for="bkName">For whom</label><input class="in" id="bkName" placeholder="Ana and Luis"></div>
+            <div><label class="lbl" for="bkContact">Email or WhatsApp</label><input class="in" id="bkContact" placeholder="ana@example.com or +34 …"></div>
+            <div><label class="lbl" for="bkLang">They read in</label><select class="in" id="bkLang"><option value="en">English</option><option value="es">Spanish</option></select></div>
+          </div>
+          <button class="act go" id="bkSave">Begin the plan</button>
+        </div>
+        <div id="bkList"></div>
       </div>
-
-      <div id="bkList"></div>
+      <div id="planDesk" hidden></div>
     </div>
 
     <div class="view" id="v-analytics">
@@ -495,8 +500,10 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 
 <div class="toast" id="toast"></div>
 
+<script src="assets/js/plan-places.js"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { planDesk } from './assets/js/plan-desk.js';
 
 const SUPABASE_URL = 'https://trhwjbavwiiqujcsjppo.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyaHdqYmF2d2lpcXVqY3NqcHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4NzcyMDgsImV4cCI6MjEwMDQ1MzIwOH0.mUudEPwBTBR8paCM2Zd0NH5eX61YJ10DP6k9SXejwPQ';
@@ -614,11 +621,13 @@ function renderToday(){
 
   const askJoin  = INT.filter(x=>x.status==='new');
   const bits = [];
+  const answers  = REPL.filter(x=>x.status==='new');
+  const bits0 = answers.length ? [`${answers.length} ${answers.length===1?'answer':'answers'} to a plan`] : [];
   if(askJoin.length) bits.push(`${askJoin.length} ${askJoin.length===1?'person asks':'people ask'} to join a journey`);
   if(newEnq.length)  bits.push(`${newEnq.length} new ${newEnq.length===1?'enquiry':'enquiries'}`);
   if(waiting.length) bits.push(`${waiting.length} ${waiting.length===1?'letter awaits':'letters await'} your blessing`);
   if(pendCom.length) bits.push(`${pendCom.length} companion ${pendCom.length===1?'journey':'journeys'} pending`);
-  $('todayLede').textContent = bits.length ? ('Today: ' + bits.join(' · ') + '.') : 'Nothing needs you right now. The plains are quiet.';
+  $('todayLede').textContent = bits0.concat(bits).length ? ('Today: ' + bits0.concat(bits).join(' · ') + '.') : 'Nothing needs you right now. The plains are quiet.';
 
   const card = (n,label,hint,view) => `
     <div class="today-card" data-goto="${view}">
@@ -627,6 +636,7 @@ function renderToday(){
       <div class="today-hint">${hint}</div>
     </div>`;
   $('todayCards').innerHTML =
+    card(answers.length, 'answers to a plan', 'yes, or a change', 'bookings') +
     card(newEnq.length,  'new enquiries', 'to read', 'enquiries') +
     card(waiting.length, 'letters awaiting you', 'consented, unpublished', 'letters') +
     card(pendCom.length, 'companions pending', 'to review', 'companions') +
@@ -646,6 +656,7 @@ function renderToday(){
         <div class="card-body">${esc(d.message)}</div>
         <div class="card-acts">
           ${replyBtn(d.contact,'A conversation with Enkiama')}
+        <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
           <button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>
         </div>
       </div>`).join('')}` : '';
@@ -722,6 +733,7 @@ function paintEnquiries(){
       ${d.composed_journey?`<div class="card-extra">Composed: ${esc(d.composed_journey)}</div>`:''}
       <div class="card-acts">
         ${replyBtn(d.contact,'A conversation with Enkiama')}
+        <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
         ${d.status!=='replied'?`<button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>`:''}
         ${d.status==='new'?`<button class="act" data-enq="${d.id}" data-to="read">Mark read</button>`:''}
         <button class="act" data-enq="${d.id}" data-to="archived">Archive</button>
@@ -873,40 +885,38 @@ function jFill(d){
   $('jSave').textContent=jEditing?'Save changes':'Save journey'; $('jCancel').hidden=!jEditing;
 }
 
-let BOOK=[];
+let BOOK=[], PROP=[], REPL=[];
+const plans = planDesk({ sb, esc, toast, write, audit, when, onChange: async()=>{ await loadBookings(); renderToday(); } });
 async function loadBookings(){
-  const el = $('bkList'); if(!el) return;
-  const { data, error } = await sb.from('bookings').select('*').order('created_at',{ascending:false});
+  const el = $('bkList');
+  const [b,p,r] = await Promise.all([
+    sb.from('bookings').select('*').order('created_at',{ascending:false}),
+    sb.from('proposals').select('id,booking_id,version,state,valid_until,answered_name').order('version',{ascending:false}),
+    sb.from('proposal_replies').select('*').order('created_at',{ascending:false})]);
+  const error = b.error||p.error||r.error;
   if(error){ el.innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
-  BOOK = data;
-  el.innerHTML = data.length ? data.map(d=>{
-    const link = location.origin + '/journey.html?k=' + d.token;
-    const dep = d.depart_date ? new Date(d.depart_date+'T00:00:00') : null;
-    const days = dep ? Math.ceil((dep - new Date())/864e5) : null;
+  BOOK=b.data; PROP=p.data; REPL=r.data; if(ENQ.length) paintEnquiries();
+  const fresh=REPL.filter(x=>x.status==='new').length, c=$('cPlan'); c.textContent=fresh; c.style.display=fresh?'inline-flex':'none';
+  el.innerHTML = BOOK.length ? BOOK.map(d=>{
+    const mine=PROP.filter(x=>x.booking_id===d.id), cur=mine.find(x=>x.state==='sent'||x.state==='accepted'), draft=mine.find(x=>x.state==='draft');
+    const news=REPL.filter(x=>x.status==='new'&&mine.some(m=>m.id===x.proposal_id));
+    const say = cur ? (cur.state==='accepted' ? `${esc(cur.answered_name)} said yes to version ${cur.version}` : `Version ${cur.version} is with the client${cur.valid_until<new Date().toISOString().slice(0,10)?', and its date has passed':', held until '+esc(cur.valid_until)}`) : 'Being written';
+    const dep = d.depart_date ? new Date(d.depart_date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : '';
+    const next = {accepted:['confirmed','The deposit has arrived'],confirmed:['travelling','They are in Tanzania'],travelling:['complete','They are home']}[d.status];
     return `
     <div class="card">
-      <div class="card-top">
-        <span class="card-name">${esc(d.traveller_name)}</span>
-        <span class="card-meta"><span class="pill ${d.status==='confirmed'||d.status==='travelling'?'ok':''}">${esc(d.status)}</span>${days!=null&&days>=0?` <span class="dateline">${days} days out</span>`:''}</span>
-      </div>
-      ${d.journey_title?`<div class="card-contact">${esc(d.journey_title)}</div>`:''}
-      ${d.party_note?`<div class="card-body">${esc(d.party_note)}</div>`:''}
-      <div class="note-wrap">
-        <span class="note-lbl">Private link</span>
-        <div class="log-row">
-          <input class="log-in" value="${esc(link)}" readonly onclick="this.select()">
-          <button class="act" data-bkcopy="${esc(link)}">Copy</button>
-          <a class="act go" href="${esc(link)}" target="_blank" rel="noopener">Open</a>
-        </div>
-      </div>
+      <div class="card-top"><span class="card-name">${esc(d.traveller_name)}</span><span class="card-meta"><span class="pill ${news.length?'new':d.status==='accepted'||d.status==='confirmed'?'ok':''}">${esc(d.status)}</span></span></div>
+      <div class="card-contact">${[d.journey_title,dep].filter(Boolean).map(esc).join(', ')}</div>
+      <div class="card-body">${say}${cur&&draft?`. Version ${draft.version} is being written`:''}.${news.map(x=>`\n${esc(x.name)} ${x.kind==='yes'?'said yes':'asks'}: ${esc(x.message)||''}`.replace(/: $/,'.')).join('')}</div>
       <div class="card-acts">
-        <button class="act" data-bk="${d.id}" data-bkto="confirmed">Confirmed</button>
-        <button class="act go" data-bk="${d.id}" data-bkto="travelling">Travelling</button>
-        <button class="act" data-bk="${d.id}" data-bkto="complete">Complete</button>
+        <button class="act go" data-plan="${d.id}">Open the plan</button>
+        ${news.length?`<button class="act" data-planread="${d.id}">I have read it</button>`:''}
+        ${next?`<button class="act" data-bk="${d.id}" data-bkto="${next[0]}">${next[1]}</button>`:''}
+        ${d.status!=='archived'?`<button class="act" data-bk="${d.id}" data-bkto="archived">Close it</button>`:`<button class="act" data-bk="${d.id}" data-bkto="${cur?(cur.state==='accepted'?'accepted':'proposed'):'planning'}">Open it again</button>`}
         <button class="act no" data-bkdel="${d.id}">Delete</button>
       </div>
     </div>`;
-  }).join('') : '<div class="empty">No bookings yet. Create one above, and a private link will appear for that traveller.</div>';
+  }).join('') : '<div class="empty">No plans yet. Begin one above, or from an enquiry.</div>';
 }
 
 document.addEventListener('click', async e => {
@@ -950,14 +960,23 @@ document.addEventListener('click', async e => {
     await loadLogs(); loadEnquiries(); loadCompanions();
     toast('Removed');
   }
-  if(b.dataset.bk){ if(!await write(sb.from('bookings').update({status:b.dataset.bkto}).eq('id',b.dataset.bk))) return; audit('booking→'+b.dataset.bkto,'bookings',b.dataset.bk); toast('Updated'); loadBookings(); }
-  if(b.dataset.bkdel){
-    if(!confirm('Delete this booking? The traveller\u2019s private link will stop working.')) return;
-    if(!await write(sb.from('bookings').delete().eq('id',b.dataset.bkdel))) return; audit('booking deleted','bookings',b.dataset.bkdel); toast('Deleted'); loadBookings();
+  if(b.dataset.plan) plans.open(b.dataset.plan);
+  if(b.dataset.planfor){
+    const d=ENQ.find(x=>x.id===b.dataset.planfor), old=BOOK.find(x=>x.enquiry_id===d.id); showView('bookings');
+    if(old) plans.open(old.id);
+    else plans.start({ name:d.name, contact:d.contact, enquiry_id:d.id, lang:/\b(que|para|una|somos|queremos|hola|viaje|nos|gracias)\b/i.test(d.message)?'es':'en' });
   }
-  if(b.dataset.bkcopy){
-    try { await navigator.clipboard.writeText(b.dataset.bkcopy); toast('Link copied'); }
-    catch(e){ toast('Copy failed — select and copy manually'); }
+  if(b.dataset.planread){
+    const ids=PROP.filter(x=>x.booking_id===b.dataset.planread).map(x=>x.id);
+    for(const x of REPL.filter(x=>x.status==='new'&&ids.includes(x.proposal_id))) if(!await write(sb.from('proposal_replies').update({status:'read'}).eq('id',x.id))) return;
+    await loadBookings(); renderToday();
+  }
+  if(b.dataset.bk){
+    if(b.dataset.bkto==='archived' && !confirm('Close this journey? The private page stops opening until you open it again.')) return;
+    if(!await write(sb.from('bookings').update({status:b.dataset.bkto}).eq('id',b.dataset.bk))) return; audit('booking→'+b.dataset.bkto,'bookings',b.dataset.bk); toast('Updated'); loadBookings(); }
+  if(b.dataset.bkdel){
+    if(!confirm('Delete this journey, every version of its plan and their answers? This cannot be undone.')) return;
+    if(!await write(sb.from('bookings').delete().eq('id',b.dataset.bkdel))) return; audit('booking deleted','bookings',b.dataset.bkdel); toast('Deleted'); loadBookings();
   }
 });
 
@@ -985,23 +1004,9 @@ $('jSave').addEventListener('click', async () => {
 $('jCancel').addEventListener('click', () => jFill(null));
 jFill(null);
 
-const bkSaveBtn = $('bkSave');
-if(bkSaveBtn) bkSaveBtn.addEventListener('click', async () => {
-  const row = {
-    traveller_name: $('bkName').value.trim(),
-    journey_title: $('bkTitle').value.trim() || null,
-    party_note: $('bkParty').value.trim() || null,
-    depart_date: $('bkDepart').value || null,
-    status: $('bkStatus').value,
-    itinerary_url: $('bkItin').value.trim() || null,
-    welcome_note: $('bkWelcome').value.trim() || null
-  };
-  if(!row.traveller_name){ toast('A traveller name is needed'); return; }
-  const { error } = await sb.from('bookings').insert(row);
-  if(error){ toast('Error: '+error.message); return; }
-  ['bkName','bkTitle','bkParty','bkDepart','bkItin','bkWelcome'].forEach(i=>$(i).value='');
-  audit('booking created','bookings',null,row.traveller_name);
-  toast('Booking created — the private link is ready'); loadBookings();
+$('bkSave').addEventListener('click', async () => {
+  const name=$('bkName').value.trim(); if(!name){ toast('Write who it is for'); return; }
+  await plans.start({ name, contact:$('bkContact').value.trim(), lang:$('bkLang').value }); $('bkName').value=$('bkContact').value='';
 });
 
 ['enqSearch','enqFilter'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('input',paintEnquiries); });
@@ -1055,7 +1060,7 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
   const original = backupBtn.textContent;
   backupBtn.textContent = 'Gathering everything…';
   try {
-    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','contact_log','admin_audit','page_views'];
+    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','proposals','proposal_replies','contact_log','admin_audit','page_views'];
     const failed = [];
     const dump = { exported_at: new Date().toISOString(), by: OPERATOR(), data: {} };
     for (const t of tables) {

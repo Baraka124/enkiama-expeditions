@@ -20,7 +20,7 @@
    ['ruaha',T('Ruaha'),34.9,-7.7,1,3,'cats elephants walk','221123444432',T('Lions and elephants at the last pools, and hardly another car.'),T('Good walking, and a lot of space.'),T('Green, and hard to get around. Some camps close.')],
    ['nyerere',T('Nyerere'),38.1,-7.75,1,3,'boat walk elephants birds','321113444422',T('You see it from a boat, and everything comes to drink.'),T('Boats, birds and few people.'),T('The river is high, and many camps close.')],
    ['mahale',T('Mahale'),29.85,-6.2,1,4,'chimps walk','221123344422',T('The chimpanzees are usually lower down, so the climb is shorter.'),T('Chimpanzees, with a longer climb to find them.'),T('Rain in the forest, and many camps close.')],
-   ['zanzibar',T('Zanzibar'),39.35,-5.85,1,3,'sea boat','442113444324',T('Sun, warm water, and the end of a journey.'),T('Warm, with a shower now and then.'),T('The wet months. Warm, quiet and often grey.')],
+   ['zanzibar',T('Zanzibar'),39.35,-5.85,-1,3,'sea boat','442113444324',T('Sun, warm water, and the end of a journey.'),T('Warm, with a shower now and then.'),T('The wet months. Warm, quiet and often grey.')],
    ['stonetown',T('Stone Town'),39.19,-6.32,-1,1,'people sea','442113444324',T('Walk early and late. It is an old town, and it has shade.'),T('A shower empties the lanes. That is a good moment.'),T('Wet lanes, and very few people in them.')]
   ].map(function(a){return {k:a[0],name:a[1].replace(/^el (.)/,function(_,c){return c.toUpperCase();}),at:M.xy({lon:a[2],lat:a[3]}),side:a[4],n:a[5],w:a[6].split(' '),m:a[7],t:a.slice(8)};});
   function mark(p,m){return +p.m[m];}

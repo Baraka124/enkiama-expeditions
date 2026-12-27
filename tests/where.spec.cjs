@@ -43,25 +43,6 @@ test('before you leave: what is done stays done', async ({ page }) => {
   await page.reload(); await expect(page.locator('#prCount')).toHaveText('2 are done, 4 to go.'); await expect(page.locator('.pr-list input').nth(4)).toBeChecked();
 });
 
-const BOOKING = { traveller_name: 'Test <b>One</b>', party_note: 'two people', journey_title: 'The mountain and the sea', depart_date: '2099-07-03', return_date: '2099-07-15', welcome_note: 'Hello.', itinerary_url: 'javascript:alert(1)', timeline: [{ what: 'Deposit', done: true }, { what: 'Visa', when: 'With us' }], practical: [{ label: 'Pack', detail: 'A jacket' }], documents: [{ name: 'Plan', url: 'https://example.org/p.pdf' }, { name: 'Tickets' }] };
-for (const width of [340, 1280]) test(`the private page opens with its key ${width}`, async ({ page }) => {
-  await page.setViewportSize({ width, height: 850 });
-  await page.route('**/rest/v1/rpc/get_booking', r => r.fulfill({ json: [BOOKING] }));
-  await page.goto('/journey.html?k=abc');
-  await expect(page.locator('#jyTitle')).toHaveText('The mountain and the sea');
-  await expect(page.locator('#jyFor')).toHaveText('For Test <b>One</b>, two people.');
-  await expect(page.locator('#jyCount')).toHaveText('Next: visa.');
-  await expect(page.locator('#jyPlan')).toBeHidden(); // an address that is not a page is never opened
-  await expect(page.locator('#jyDocs a')).toHaveAttribute('href', 'https://example.org/p.pdf');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-});
-
-test('the private page without a key, and the example', async ({ page }) => {
-  await page.goto('/journey.html'); await expect(page.locator('#notfound h1')).toBeVisible();
-  await page.click('#jySee'); await expect(page.locator('#jyFor')).toContainText('An example');
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
-});
-
 test('eight scenes, each with its place', async ({ page }) => {
   await page.goto('/experience-view.html'); await expect(page.locator('.sc8 h2')).toHaveCount(8); await expect(page.locator('.sc8 a')).toHaveCount(8);
 });

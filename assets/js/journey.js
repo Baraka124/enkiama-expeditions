@@ -1,42 +1,156 @@
-/* journey.html: the private page of one journey. The key in the link asks the database for that booking and nothing else. */
+/* journey.html: the private page of one journey. The key in the link asks the database for that journey and nothing else.
+   First it is a plan to read and answer; after a yes it becomes the page that stays with them until they are home. */
 (function(){
   'use strict';
   function $(i){return document.getElementById(i);}
-  var q=new URLSearchParams(location.search),key=q.get('k')||q.get('t')||(location.hash.match(/k=([a-f0-9]+)/)||[])[1];
-  var EXAMPLE={example:true,traveller_name:'An example',party_note:'invented, so that you can see how yours would look',journey_title:'Two old friends and a mountain',
-    welcome_note:'You asked for one good walk, a lot of animals and no hurry. This is that.\n\nThe jacket is not a joke. We will speak before you fly.',itinerary_url:'your-journey.html#1117002',
-    timeline:[{what:'We agreed the plan',when:'In writing, after two changes',done:true},{what:'The deposit is paid',when:'Your beds and guides are confirmed',done:true},{what:'Visa and insurance',when:'We go through both with you, line by line'},{what:'The balance',when:'By the date in your plan'},{what:'You fly',when:'Somebody is waiting with your name spelled correctly'}],
-    practical:[{label:'Who meets you',detail:'The guide in your plan. You will have the name before you fly.'},{label:'The first night',detail:'Nothing to do. Dinner, and sleep.'},{label:'Pack',detail:'Quiet colours, a hat, binoculars. And the jacket.'}],
-    documents:[{name:'Your plan, to print'},{name:'Insurance'},{name:'Packing list for your month'}]};
-  function make(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
+  var q=new URLSearchParams(location.search),key=q.get('k')||q.get('t')||(location.hash.match(/k=([a-f0-9]+)/)||[])[1],PL=window.EnkiamaPlaces||{};
+  var ES={letter:'Una carta de Baraka.',care:'Quién cuida de vosotros.',guide:'Vuestro guía',who:'De día y de noche',cost:'Lo que cuesta.',yes:'Incluido',no:'No incluido',deposit:'La señal',balance:'El resto','if':'Si cambian los planes',
+    answer:'¿Qué os parece?',dear:'Querido Baraka:',sayyes:'Sí. Este es nuestro viaje.',saychange:'Casi. Cambiaríamos algo.',name:'Tu nombre',path:'Por dónde vamos.',know:'Conviene saber.',papers:'Vuestros documentos.',ask:'¿Alguna pregunta?',print:'Imprimirlo o guardarlo en PDF'};
+  var es=false,L=function(en,sp){return es?sp:en;};
+  function make(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function safe(u){try{var a=new URL(u,location.href);return /^https?:$/.test(a.protocol)?a.href:'';}catch(e){return '';}}
-  function date(d){return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+  function day(d,o){return new Date(d+'T12:00:00').toLocaleDateString(es?'es-ES':'en-GB',o||{day:'numeric',month:'long',year:'numeric'});}
+  function money(n,c){return new Intl.NumberFormat(es?'es-ES':'en-GB',{style:'currency',currency:c,minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'}).format(n);}
   function list(v){return Array.isArray(v)?v:[];}
+  function dot(s){return /[.!?…]$/.test(s)?s:s+'.';}
   function row(host,h,p,c){var li=make('li',c),d=make('div');li.appendChild(make('h3','',h));if(p)d.appendChild(typeof p==='string'?make('p','',p):p);li.appendChild(d);host.appendChild(li);}
-  function picture(b){
-    var t=(b.journey_title||'').toLowerCase(),f=/zanzibar|sea|coast|ocean/.test(t)?'zanzibar-gold':/kilimanjaro|mountain|climb|summit/.test(t)?'kibo-cloud':/serengeti|lion|migration/.test(t)?'acacia-sunrise':/elephant|tarangire/.test(t)?'elephant-cloud':'lengai-plain';
-    $('jyPic').src='assets/images/album/'+f+'.webp';
+  function low(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+  function img(n){return /^[a-z0-9-]+$/.test(n||'')?'assets/images/album/'+n+'.webp':'';}
+
+  /* an invented journey, so that anyone can see what they would receive */
+  function example(){
+    var Y=new Date().getFullYear()+1,D=[],add=function(k,n,fly){for(var i=0;i<n;i++){var w=PL[k].d.en[i?1:0];D.push({place:k,title:w[0],words:w[1],sleep:i?'The same bed':{arusha:'A garden hotel, ten minutes from town',tarangire:'A tented camp above the river',ngorongoro:'A lodge on the rim',serengeti:'A small camp that follows the herds',zanzibar:'A house on the beach'}[k],meals:'Breakfast, lunch and dinner',fly:!i&&!!fly,img:PL[k].img[i%PL[k].img.length]});}};
+    add('arusha',1);add('tarangire',1);add('ngorongoro',1);add('serengeti',3);add('zanzibar',2,true);var h=PL.home.d.en[0];D.push({place:'zanzibar',title:h[0],words:h[1],sleep:'',home:true});
+    return [{example:true,traveller_name:'An example',party_note:'invented, so that you can see how yours would look',journey_title:'Two old friends and a plain',depart_date:Y+'-09-06',return_date:Y+'-09-14',status:'proposed'},
+      {version:2,state:'sent',open:true,note:'You asked for a lot of animals, one good walk and no hurry. This is that.\n\nI took one park out so that you could stay three nights in the Serengeti. If you miss it, tell me, but I do not think you will.\n\nThe jacket is not a joke.',days:D,guide:'The name of your guide, and what he knows best.',who_answers:'Who answers, by name, at any hour. You have the number before you fly.',
+       included:['Every bed in this plan','Your guide and the car','Park fees','The meals written under each day','The flight to Zanzibar'],not_included:['International flights','Your visa','Your travel insurance','Tips, if you wish to give them'],if_plans_change:'What we can return, written here before you decide anything.',lang:'en'}];
   }
-  function open(b){
-    picture(b);$('jyTitle').textContent=b.journey_title||'Your journey';
-    $('jyFor').textContent=(b.example?b.traveller_name+', ':'For '+b.traveller_name+(b.party_note?', ':''))+(b.party_note||'')+'.';
-    var days=b.depart_date?Math.ceil((new Date(b.depart_date+'T00:00:00')-Date.now())/864e5):null,back=b.return_date?new Date(b.return_date+'T23:59:59')<Date.now():days!==null&&days<-30;
-    $('jyDays').textContent=days===null?'':back?'Welcome home.':days>1?days+' days to go. You fly on '+date(b.depart_date)+'.':days===1?'You fly tomorrow.':days===0?'You fly today.':'You are there. Put this away.';
-    if(b.welcome_note){$('jyNote').textContent=b.welcome_note;$('jyLetter').hidden=false;}
-    var u=b.itinerary_url&&safe(b.itinerary_url);if(u){$('jyOpen').href=u;$('jyPlan').hidden=false;}
-    var T=list(b.timeline),next=-1;T.forEach(function(t,i){if(!t.done&&next<0)next=i;row($('jySteps'),t.what||'',t.when||'',t.done?'done':i===next?'next':'');});
-    if(T.length){$('jyPath').hidden=false;$('jyCount').textContent=next<0?'Everything is done.':'Next: '+T[next].what.charAt(0).toLowerCase()+T[next].what.slice(1)+'.';}
-    list(b.practical).forEach(function(p){row($('jyFacts'),p.label||'',p.detail||'');$('jyKnow').hidden=false;});
-    list(b.documents).forEach(function(d){var h=d.url&&safe(d.url),p=make('p');if(h){var a=make('a','','Open');a.href=h;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Open '+(d.name||'document'));p.appendChild(a);}else p.textContent='We will put it here when it is ready.';row($('jyDocs'),d.name||'Document',p);$('jyPapers').hidden=false;});
-    try{$('jyNow').textContent='It is '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Dar_es_Salaam'})+' in Tanzania. You can write at any hour.';}catch(e){}
-    $('loading').hidden=$('notfound').hidden=true;$('content').hidden=false;scrollTo(0,0);
+
+  function road(D,b){
+    var host=$('jyDaysList'),stops=[],at=[];
+    D.forEach(function(d,i){
+      var p=PL[d.place];
+      if(p&&!d.home&&(!stops.length||stops[stops.length-1].k!==d.place))stops.push({k:d.place,name:es?p.es:p.en,lon:p.lon,lat:p.lat,move:{mode:d.fly?'air':'road'}});
+      at.push(d.home?stops.length:Math.max(0,stops.length-1));
+      var a=make('article','tr-ch'+(d.home?' home':'')),src=img(d.img);
+      if(src&&!d.home){var f=make('figure'),m=make('img');m.src=src;m.alt='';m.loading='lazy';m.decoding='async';f.appendChild(m);a.appendChild(f);}
+      var when=L('Day ','Día ')+(i+1);if(b.depart_date){var x=new Date(b.depart_date+'T12:00:00');x.setDate(x.getDate()+i);when+=', '+x.toLocaleDateString(es?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long'});}
+      a.appendChild(make('p','tr-when',when));a.appendChild(make('h2','',d.title));
+      if(p&&!d.home)a.appendChild(make('h3','',es?p.es:p.en));
+      a.appendChild(make('p','',d.words));
+      if(d.sleep)a.appendChild(make('p','jy-bed',L('You sleep: ','Dormís: ')+dot(d.sleep)));
+      if(d.meals)a.appendChild(make('p','',L('Meals: ','Comidas: ')+dot(low(d.meals))));
+      host.appendChild(a);
+    });
+    $('jyRoad').hidden=!D.length;
+    var M=window.EnkiamaTripMap;if(!M||!stops.length){$('jyMap').hidden=true;$('jyRoad').style.display='block';return;}
+    var map=new M($('jyMap')),days=[].slice.call(host.children),now=at[0],to=now,on=false;
+    map.draw({stops:stops},{hand:true,room:[.16,.2,.84,.86],least:330});
+    function read(){
+      var phone=innerWidth<=860,line=innerHeight*(phone?.66:.5),y=days.map(function(d){var r=d.getBoundingClientRect();return r.top+Math.min(r.height,innerHeight)*(phone?.16:.5);}),n=days.length-1;
+      if(line<=y[0])return at[0];
+      for(var i=0;i<n;i++)if(line<y[i+1]){var k=Math.max(0,Math.min(1,((line-y[i])/(y[i+1]-y[i])-.22)/.56));if(M.calm)k=Math.round(k);return at[i]+(at[i+1]-at[i])*k;}
+      return at[n];
+    }
+    function step(){now+=(to-now)*(M.calm?1:.14);if(Math.abs(to-now)<.002)now=to;map.go.at(now);if(now!==to)requestAnimationFrame(step);else on=false;}
+    function go(){to=read();if(!on&&to!==now){on=true;requestAnimationFrame(step);}}
+    addEventListener('scroll',go,{passive:true});addEventListener('resize',function(){map.go.at(now);go();});go();
   }
-  function lost(){$('loading').hidden=true;$('notfound').hidden=false;}
+
+  function cost(p){
+    if(p.price){$('jyPrice').textContent=money(+p.price,p.currency);$('jyPriceFor').textContent=p.price_for?L('For ','Para ')+dot(p.price_for):L('For everything on this page. Nothing is added later.','Por todo lo que hay en esta página. No se añade nada después.');
+      $('jyDeposit').textContent=money(+p.deposit,p.currency)+L('. It confirms your journey.','. Con ella, el viaje queda confirmado.');
+      $('jyBalance').textContent=money(p.price-p.deposit,p.currency)+L(', by ',', antes del ')+day(p.balance_due)+'.';}
+    else{$('jyPrice').textContent='One price.';$('jyPriceFor').textContent='The whole journey in one number, here. Nothing is added later.';$('jyDeposit').textContent='How much, to confirm.';$('jyBalance').textContent='How much, and by which day.';}
+    $('jyIf').textContent=p.if_plans_change;
+    [['jyYes','included'],['jyNo','not_included']].forEach(function(x){list(p[x[1]]).forEach(function(s){$(x[0]).appendChild(make('li','',s));});});
+    $('jyGuide').textContent=p.guide;$('jyWho').textContent=p.who_answers;$('jyCare').hidden=$('jyCost').hidden=false;
+  }
+
+  function answer(b,p,pretend){
+    var f=$('jyForm'),busy=false;$('jyAnswer').hidden=false;
+    $('jyAnswerNote').textContent=p.open===false?L('We held this plan until ','Guardamos este plan hasta el ')+day(p.valid_until)+L('. Write to us, and we check that everything is still free.','. Escríbenos y comprobamos que todo sigue libre.')
+      :p.valid_until?L('Nothing is booked yet. We hold this plan for you until ','Todavía no hay nada reservado. Os guardamos este plan hasta el ')+day(p.valid_until)+'.':L('Nothing is booked yet. Take your time.','Todavía no hay nada reservado. Sin prisa.');
+    if(p.open===false)f.querySelector('[value=yes]').closest('label').hidden=true;
+    function kind(){var c=f.querySelector('[name=jyKind]:checked');return c&&c.value;}
+    f.addEventListener('change',function(e){
+      if(e.target.name!=='jyKind')return;var y=kind()==='yes';
+      $('jyWordsBox').hidden=$('jyNameBox').hidden=$('jySend').hidden=false;$('jyMeans').hidden=!y;$('jyMsg').textContent='';
+      $('jyWordsLabel').textContent=y?L('Anything to add? You can leave this empty.','¿Algo que añadir? Puedes dejarlo vacío.'):L('What would you change?','¿Qué cambiarías?');
+      $('jyMeans').textContent=L('Your yes confirms this plan as it is written here, version ','Tu sí confirma este plan tal como está escrito aquí, versión ')+p.version+L('. We then write to you with how to pay the deposit. Nothing is paid on this page.','. Después os escribimos con la forma de pagar la señal. En esta página no se paga nada.');
+      $('jySend').textContent=y?L('Say yes','Decir que sí'):L('Send it to Baraka','Enviárselo a Baraka');
+    });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();if(busy||!kind())return;
+      var y=kind()==='yes',name=$('jyName').value.trim(),words=$('jyWords').value.trim(),msg=$('jyMsg');
+      if(!y&&words.length<3){msg.textContent=L('Tell us what you would change.','Cuéntanos qué cambiarías.');$('jyWords').focus();return;}
+      if(name.length<2){msg.textContent=L('Please write your name.','Escribe tu nombre, por favor.');$('jyName').focus();return;}
+      if(pretend){msg.textContent=L('This is only a look at the page, so nothing was sent.','Esto es solo una vista de la página, así que no se ha enviado nada.');return;}
+      busy=true;$('jySend').disabled=true;msg.textContent=L('Sending…','Enviando…');
+      ask('answer_proposal',{p_token:key,p_version:p.version,p_kind:y?'yes':'change',p_name:name,p_message:words}).then(function(r){
+        if(!r||!r.ok){
+          msg.textContent=({version:L('There is a newer version of this plan. Reload the page to read it.','Hay una versión más nueva de este plan. Recarga la página para leerla.'),late:L('We held this plan until a date that has now passed. Choose “we would change something” and we check it again.','La fecha de este plan ya ha pasado. Elige «cambiaríamos algo» y lo comprobamos de nuevo.'),many:L('You have written many times today. Please write to Baraka directly.','Hoy has escrito muchas veces. Escribe directamente a Baraka, por favor.')})[r&&r.why]||L('It was not sent. Your words are still here. Please try again.','No se ha enviado. Tus palabras siguen aquí. Inténtalo otra vez.');
+          busy=false;$('jySend').disabled=false;return;
+        }
+        if(y){p.state='accepted';p.answered_name=name;p.answered_at=new Date().toISOString();b.status='accepted';$('jyAnswer').hidden=true;said(b,p);path(b,p);$('jyYesSaid').scrollIntoView({block:'center'});}
+        else{f.textContent='';f.appendChild(make('p','lt-dear',L('Thank you.','Gracias.')));var t=make('p','',L('Baraka has it. When the plan is ready again, you will find it here, at the same link.','Baraka ya lo tiene. Cuando el plan vuelva a estar listo, lo encontraréis aquí, en el mismo enlace.'));t.setAttribute('role','status');f.appendChild(t);}
+      }).catch(function(){busy=false;$('jySend').disabled=false;msg.textContent=L('It was not sent. Your words are still here. Check the connection and try again.','No se ha enviado. Tus palabras siguen aquí. Comprueba la conexión e inténtalo otra vez.');});
+    });
+  }
+  function said(b,p){
+    $('jySaid').textContent=p.answered_name+L(' said yes on ',' dijo que sí el ')+day(p.answered_at.slice(0,10))+'.';
+    $('jySaidNext').textContent=b.status==='accepted'?L('Next, Baraka writes to you about the deposit. If you ever receive bank details you did not expect, stop and call us.','Ahora Baraka os escribe para la señal. Si alguna vez recibís datos bancarios que no esperabais, parad y llamadnos.'):L('Your journey is confirmed.','Vuestro viaje está confirmado.');
+    $('jyYesSaid').hidden=false;$('jyDays').textContent=count(b);
+  }
+  function path(b,p){
+    var T=list(b.timeline);
+    if(!T.length&&p&&p.state==='accepted'){var in_=['confirmed','travelling','complete'].indexOf(b.status)>-1,gone=['travelling','complete'].indexOf(b.status)>-1;
+      T=[{what:L('You said yes','Dijisteis que sí'),when:L('Version ','Versión ')+p.version,done:true},{what:L('The deposit','La señal'),when:money(+p.deposit,p.currency),done:in_},{what:L('Visa and insurance','Visado y seguro'),when:L('We go through both with you','Los repasamos con vosotros'),done:gone},{what:L('The rest of the price','El resto del precio'),when:L('By ','Antes del ')+day(p.balance_due),done:gone},{what:L('You land','Aterrizáis'),when:b.depart_date?day(b.depart_date):'',done:gone}];}
+    if(!T.length)return;var next=-1;$('jySteps').textContent='';
+    T.forEach(function(t,i){if(!t.done&&next<0)next=i;row($('jySteps'),t.what||'',t.when||'',t.done?'done':i===next?'next':'');});
+    $('jyPath').hidden=false;$('jyCount').textContent=next<0?L('Everything is done.','Todo está hecho.'):L('Next: ','Ahora: ')+low(T[next].what)+'.';
+  }
+  function count(b){
+    if(!b.depart_date)return '';
+    var n=Math.ceil((new Date(b.depart_date+'T00:00:00')-Date.now())/864e5),back=b.return_date?new Date(b.return_date+'T23:59:59')<Date.now():n<-30;
+    return back?L('Welcome home.','Bienvenidos a casa.'):n>1?n+L(' days to go.',' días.'):n===1?L('Tomorrow.','Mañana.'):n===0?L('Today.','Hoy.'):L('You are there. Put this away.','Ya estáis allí. Guardad esto.');
+  }
+
+  function open(b,p,pretend){
+    es=!!(p&&p.lang==='es');
+    if(es){document.documentElement.lang='es';[].forEach.call(document.querySelectorAll('.jy [data-t]'),function(e){e.textContent=ES[e.getAttribute('data-t')]||e.textContent;});$('jyAsk').firstChild.textContent='Escribe a Baraka';$('jyAsk').setAttribute('data-talk-topic','Sobre nuestro viaje:');}
+    var D=p?list(p.days):[],t=(b.journey_title||'').toLowerCase(),first=D.filter(function(d){return d.place==='serengeti'||d.place==='kilimanjaro';})[0]||D.filter(function(d){return d.img&&d.place!=='arusha';})[0];
+    var pic=first?first.place==='serengeti'?'acacia-sunrise':first.place==='kilimanjaro'?'kibo-cloud':first.img:/zanzibar|sea|coast|ocean|mar/.test(t)?'zanzibar-gold':/kilimanjaro|mountain|climb|summit|monta/.test(t)?'kibo-cloud':'lengai-plain';
+    $('jyPic').src=img(pic)||img('lengai-plain');
+    $('jyTitle').textContent=b.journey_title||L('Your journey','Vuestro viaje');document.title=$('jyTitle').textContent+': Enkiama';
+    var dates=b.depart_date&&b.return_date?day(b.depart_date,{day:'numeric',month:'long'})+L(' to ',' a ')+day(b.return_date):'';
+    $('jyFor').textContent=(b.example?b.traveller_name+', ':L('For ','Para ')+b.traveller_name+(b.party_note?', ':''))+dot(b.party_note||'')+(dates?' '+dates.charAt(0).toUpperCase()+dates.slice(1)+'.':'');
+    $('jyDays').textContent=p&&p.state==='sent'?L('A plan for you to read. Nothing is booked yet.','Un plan para leer. Todavía no hay nada reservado.'):count(b);
+    var note=p&&p.note||b.welcome_note;if(note){$('jyNote').textContent=note;$('jyLetter').hidden=false;}
+    $('loading').hidden=$('notfound').hidden=$('offline').hidden=true;$('content').hidden=false;
+    if(p){road(D,b);cost(p);if(p.state==='sent')answer(b,p,pretend);else said(b,p);}
+    var u=!D.length&&b.itinerary_url&&safe(b.itinerary_url);if(u){$('jyOpen').href=u;$('jyPlan').hidden=false;}
+    path(b,p);
+    list(b.practical).forEach(function(x){row($('jyFacts'),x.label||'',x.detail||'');$('jyKnow').hidden=false;});
+    list(b.documents).forEach(function(d){var h=d.url&&safe(d.url),x=make('p');if(h){var a=make('a','',L('Open','Abrir'));a.href=h;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',L('Open ','Abrir ')+(d.name||''));x.appendChild(a);}else x.textContent=L('We will put it here when it is ready.','Lo pondremos aquí cuando esté listo.');row($('jyDocs'),d.name||L('Document','Documento'),x);$('jyPapers').hidden=false;});
+    try{var h=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Dar_es_Salaam'});$('jyNow').textContent=L('It is '+h+' in Tanzania. You can write at any hour.','En Tanzania son las '+h+'. Puedes escribir a cualquier hora.');}catch(e){}
+    scrollTo(0,0);dispatchEvent(new Event('resize'));
+  }
+  function show(id){['loading','notfound','offline'].forEach(function(x){$(x).hidden=x!==id;});}
+  /* a refused connection is not a wrong link: say which of the two it is */
+  function ask(fn,args){
+    var E=window.Enkiama;if(!E)return Promise.reject(new Error('no client'));
+    return fetch(E.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:E.key,Authorization:'Bearer '+E.key,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+  }
   function start(){
-    if(location.hash==='#example'){open(EXAMPLE);return;}
-    if(!key||!window.Enkiama){lost();return;}
-    window.Enkiama.rpc('get_booking',{p_token:key}).then(function(r){var b=Array.isArray(r)?r[0]:r;if(b&&b.traveller_name)open(b);else lost();}).catch(lost);
+    if(location.hash==='#example'){var x=example();open(x[0],x[1],true);return;}
+    if(location.hash==='#look'){var l=null;try{l=JSON.parse(localStorage.getItem('enkiama.look'));}catch(e){}if(l&&l.booking&&l.proposal){open(l.booking,l.proposal,true);return;}}
+    if(!key){show('notfound');return;}
+    show('loading');
+    Promise.all([ask('get_booking',{p_token:key}),ask('get_proposal',{p_token:key})]).then(function(r){var b=Array.isArray(r[0])?r[0][0]:r[0];if(b&&b.traveller_name&&b.status!=='archived')open(b,r[1]);else show('notfound');}).catch(function(e){if(window.console)console.warn('journey',e);show('offline');});
   }
-  addEventListener('hashchange',function(){if(location.hash==='#example'&&$('content').hidden)open(EXAMPLE);});
+  $('jyAgain').addEventListener('click',start);
+  $('jyPrint').addEventListener('click',function(){print();});
+  addEventListener('hashchange',function(){if(location.hash==='#example'&&$('content').hidden)start();});
   start();
 })();

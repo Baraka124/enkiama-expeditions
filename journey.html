@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/house.css">
 <link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/trip.css">
 <script src="assets/js/talk.js" defer></script>
 <script src="assets/js/house.js" defer></script>
 <style>
@@ -46,7 +47,15 @@
 .jy-paper p{margin:0;font:400 clamp(20px,1.6vw,26px)/1.5 'Fraunces',serif;white-space:pre-line}.jy-paper p.jy-sign{margin-top:1.4rem}
 #jyPath .pr-count{margin-top:1.2rem}.jy-path li.done h3{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.6}.jy-path li.next{border-top:3px solid #12211a}
 .jy-now{margin:1.6rem 0 0;font-size:18px}
-@media print{.jy .hs-ask,header,footer{display:none!important}}
+.jy-price{margin:1.4rem 0 0;font:400 clamp(54px,7.4vw,128px)/1 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.04em}.jy-pricefor{margin:.7rem 0 0;font-size:clamp(18px,1.4vw,22px);max-width:36em}
+.jy-lists{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem clamp(2rem,6vw,7rem);margin:clamp(2.4rem,5vw,5rem) 0}.jy-lists ul{list-style:none;margin:1rem 0 0;padding:0}.jy-lists li{padding:.8rem 0;border-top:1px solid rgba(15,23,18,.28);font-size:18px;line-height:1.4}.jy-terms p{white-space:pre-line}
+.jy-choice{margin:0;padding:0;border:0;display:grid;gap:.2rem}.hs .jy-choice label{display:flex;gap:.9rem;align-items:center;min-height:52px;margin:0;cursor:pointer;font:400 clamp(21px,1.7vw,27px)/1.25 'Fraunces',serif}.hs .jy-choice input[type=radio]{flex:none;appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:1.5px solid #12211a;border-radius:50%}.jy-choice input:checked{background:radial-gradient(#12211a 0 7px,transparent 8px)}.jy-choice input:focus-visible{outline:2px solid #12211a;outline-offset:3px}
+.jy-road .tr-ch{min-height:78svh}.jy-road .tr-ch.home{min-height:52svh}.jy-road .jy-bed{border-top:1px solid rgba(251,243,226,.35);padding-top:.9rem;margin-top:1.2rem}
+#jyAnswerNote{margin:1.2rem 0 0;max-width:26em;font-size:18px;line-height:1.5}body:has(.jy) :is(.eh-lang,a.lang){display:none!important}
+.jy-print{min-height:46px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+@layer enk-premium{.hs .jy-lists h3{margin:0!important;font:400 clamp(26px,2.2vw,36px)/1.1 'Fraunces',serif!important}.hs .jy-road .tr-ch h3{max-width:none}}
+@media(max-width:860px){.jy-lists{grid-template-columns:1fr}.jy-road .tr-ch{min-height:0}}
+@media print{header,footer,#ehBar,#jyMap,#jyAnswer,.jy-last,.jy-road img{display:none!important}.jy section,.jy .tr-road,.jy .hs-form{display:block!important;min-height:0!important;height:auto!important;padding:.6cm 0!important;background:none!important;color:#000!important;box-shadow:none!important}.jy .hs-hero img{display:none!important}.jy :is(h1,h2,h3,p,li){color:#000!important}.jy [hidden]{display:none!important}.jy .tr-ch{min-height:0!important;padding:.35cm 0!important;break-inside:avoid;border-top:1px solid #999}.jy h1{font-size:34pt!important}.jy h2{font-size:20pt!important}.jy h3{font-size:14pt!important}.jy p,.jy li{font-size:11pt!important}.jy .jy-price{font-size:30pt!important}}
 </style>
 </head>
 <body data-page="journey">
@@ -140,14 +149,27 @@
 <main id="main" class="hs jy" tabindex="-1">
 <section class="hs-hero journey-state journey-state--loading" id="loading"><h1>Opening your journey.</h1><p>One moment.</p></section>
 <section class="hs-hero journey-state journey-state--notfound" id="notfound" hidden><h1>This page needs its own link.</h1><p>Yours is in the letter we sent you. If you cannot find it, or it no longer opens, ask us and we send you a new one.</p><p class="jy-do"><a class="hs-btn" href="begin.html" data-talk data-talk-topic="Please send me the link to my journey again. ">Ask for my link</a> <a href="#example" id="jySee">See an example</a></p></section>
+<section class="hs-hero journey-state" id="offline" hidden><h1>We could not open it just now.</h1><p>Your link may be perfectly good. Check the connection and try again.</p><p class="jy-do"><button class="hs-btn" id="jyAgain" type="button">Try again</button></p></section>
 <div id="content" hidden>
 <section class="hs-hero hs-pic"><img id="jyPic" src="assets/images/album/lengai-plain.webp" alt="" width="1700" height="1138" decoding="async"><h1 id="jyTitle"></h1><p id="jyFor"></p><p class="jy-days" id="jyDays"></p></section>
-<section class="hs-desk" id="jyLetter" hidden><div class="hs-two"><h2>A note from Baraka.</h2><div class="hs-form jy-paper"><p id="jyNote"></p><p class="jy-sign">Baraka</p></div></div></section>
+<section class="hs-desk" id="jyLetter" hidden><div class="hs-two"><h2 data-t="letter">A letter from Baraka.</h2><div class="hs-form jy-paper"><p id="jyNote"></p><p class="jy-sign">Baraka</p></div></div></section>
+<div class="tr-road jy-road" id="jyRoad" hidden><div class="tr-map" id="jyMap" aria-hidden="true"></div><div id="jyDaysList"></div></div>
 <section class="hs-sand" id="jyPlan" hidden><div class="hs-ask"><h2>The whole plan, day by day.</h2><a class="hs-btn" id="jyOpen" target="_blank" rel="noopener">Open the plan</a></div></section>
-<section id="jyPath" hidden><h2>Where we are.</h2><p class="pr-count" id="jyCount"></p><ol class="hs-rows jy-path" id="jySteps"></ol></section>
-<section class="hs-dark" id="jyKnow" hidden><h2>Good to know.</h2><ul class="hs-rows" id="jyFacts"></ul></section>
-<section id="jyPapers" hidden><h2>Your documents.</h2><ul class="hs-rows" id="jyDocs"></ul></section>
-<section class="hs-dark"><div class="hs-ask"><h2>Something to ask, or to change?</h2><a class="hs-btn" href="begin.html" data-talk data-talk-topic="About our journey:">Write to Baraka</a></div><p class="jy-now" id="jyNow"></p></section>
+<section id="jyCare" hidden><h2 data-t="care">Who looks after you.</h2><ul class="hs-rows"><li><h3 data-t="guide">Your guide</h3><div><p id="jyGuide"></p></div></li><li><h3 data-t="who">Day and night</h3><div><p id="jyWho"></p></div></li></ul></section>
+<section class="hs-sand" id="jyCost" hidden><h2 data-t="cost">What it costs.</h2><p class="jy-price" id="jyPrice"></p><p class="jy-pricefor" id="jyPriceFor"></p>
+<div class="jy-lists"><div><h3 data-t="yes">Included</h3><ul id="jyYes"></ul></div><div><h3 data-t="no">Not included</h3><ul id="jyNo"></ul></div></div>
+<ul class="hs-rows jy-terms"><li><h3 data-t="deposit">The deposit</h3><div><p id="jyDeposit"></p></div></li><li><h3 data-t="balance">The rest</h3><div><p id="jyBalance"></p></div></li><li><h3 data-t="if">If plans change</h3><div><p id="jyIf"></p></div></li></ul></section>
+<section class="hs-desk" id="jyAnswer" hidden><div class="hs-two"><div><h2 data-t="answer">What do you think?</h2><p id="jyAnswerNote"></p></div>
+<form class="hs-form" id="jyForm" novalidate><p class="lt-dear" data-t="dear">Dear Baraka,</p>
+<fieldset class="jy-choice"><legend class="sr" data-t="answer">What do you think?</legend><label><input type="radio" name="jyKind" value="yes"><span data-t="sayyes">Yes. This is our journey.</span></label><label><input type="radio" name="jyKind" value="change"><span data-t="saychange">Nearly. We would change something.</span></label></fieldset>
+<div id="jyWordsBox" hidden><label for="jyWords" id="jyWordsLabel"></label><textarea id="jyWords" maxlength="4000" rows="5"></textarea></div>
+<div id="jyNameBox" hidden><label for="jyName" data-t="name">Your name</label><input id="jyName" maxlength="120" autocomplete="name"></div>
+<p id="jyMeans" hidden></p><button type="submit" id="jySend" hidden></button><p class="sc-msg" id="jyMsg" role="alert"></p></form></div></section>
+<section class="hs-dark" id="jyYesSaid" hidden><h2 id="jySaid"></h2><p class="jy-pricefor" id="jySaidNext"></p></section>
+<section id="jyPath" hidden><h2 data-t="path">Where we are.</h2><p class="pr-count" id="jyCount"></p><ol class="hs-rows jy-path" id="jySteps"></ol></section>
+<section class="hs-dark" id="jyKnow" hidden><h2 data-t="know">Good to know.</h2><ul class="hs-rows" id="jyFacts"></ul></section>
+<section id="jyPapers" hidden><h2 data-t="papers">Your documents.</h2><ul class="hs-rows" id="jyDocs"></ul></section>
+<section class="hs-dark jy-last"><div class="hs-ask"><h2 data-t="ask">Something to ask?</h2><a class="hs-btn" id="jyAsk" href="begin.html" data-talk data-talk-topic="About our journey:">Write to Baraka</a></div><p class="jy-now" id="jyNow"></p><p class="jy-now"><button type="button" class="jy-print" id="jyPrint" data-t="print">Print it, or keep it as a PDF</button></p></section>
 </div></main>
 <footer class="ef">
   <div class="ef-top">
@@ -181,6 +203,8 @@
   <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span><a href="privacy.html">Privacy</a><a href="photographs.html">Photographs</a><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a></span></p>
 </footer>
 <script src="assets/js/enkiama.js" defer></script>
+<script src="assets/js/plan-places.js" defer></script>
+<script src="assets/js/trip-map.js" defer></script>
 <script src="assets/js/journey.js" defer></script>
 </body>
 </html>
