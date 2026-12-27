@@ -81,7 +81,7 @@
         var reserve=shortMode?24:Math.min(Math.max(bar.getBoundingClientRect().height+24,82),124);
         var top=target.getBoundingClientRect().top+(window.scrollY||0)-reserve;
         anchorLandingLocked=true;
-        window.scrollTo({top:Math.max(0,top),behavior:'auto'});
+        window.scrollTo({top:Math.max(0,top),behavior:'instant'});
         lastY=window.scrollY||0;
         bar.classList.remove('km-yield');
       });

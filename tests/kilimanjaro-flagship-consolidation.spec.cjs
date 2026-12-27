@@ -407,6 +407,7 @@ test('28A composer hash returns as a composed section rather than under the mast
 
   const top = await page.locator('#mountain-composer').evaluate(el => el.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(70);
+  expect(top).toBeLessThan(200);
   await expect(page.locator('#mountain-composer .km-question')).toHaveCount(4);
 });
 
