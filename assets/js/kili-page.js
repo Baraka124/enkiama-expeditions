@@ -167,7 +167,7 @@
   }
 
   /* words fade before they reach the bar at the top */
-  function under(){[sayE.firstElementChild,routesE.firstElementChild,nightE.firstElementChild].concat(steps.map(function(s){return s.el.firstElementChild;})).forEach(function(w){var t=w.getBoundingClientRect(),c=t.bottom<0||t.top>H?0:H<521?0:Math.max(0,84-t.top);if(c!==w._c){w._c=c;w.style.webkitMaskImage=w.style.maskImage=c?'linear-gradient(180deg,transparent '+c.toFixed(0)+'px,#000 '+(c+44).toFixed(0)+'px)':'';}});}
+  function under(){[sayE.firstElementChild,routesE.firstElementChild,nightE.firstElementChild].concat(steps.map(function(s){return s.el.firstElementChild;})).forEach(function(w){var t=w.getBoundingClientRect(),c=t.bottom<0||t.top>H?0:H<521?0:Math.max(0,(tall?146:84)-t.top);if(c!==w._c){w._c=c;w.style.webkitMaskImage=w.style.maskImage=c?'linear-gradient(180deg,transparent '+c.toFixed(0)+'px,#000 '+(c+44).toFixed(0)+'px)':'';}});}
 
   /* ── the hand and the wheel ── */
   function wake(){if(!raf&&seen){last=0;raf=requestAnimationFrame(run);}}
@@ -293,7 +293,7 @@
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',function(){size();});
   setInterval(function(){if(hourNow==null&&seen&&pos<1){dirty=true;wake();}},30000);
   new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(!seen&&snd&&snd.state.on)hear(false);inside();wake();}).observe(root);
-  function inside(){var r=root.getBoundingClientRect();document.body.classList.toggle('ki-in',r.top<90&&r.bottom>90);}addEventListener('scroll',inside,{passive:true});inside();
+  function inside(){var r=root.getBoundingClientRect();document.body.classList.toggle('ki-in',r.top<90&&r.bottom>90);document.body.classList.toggle('ki-out',r.bottom<innerHeight*.45);}addEventListener('scroll',inside,{passive:true});inside();
 
   /* ── begin ── */
   function get(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}

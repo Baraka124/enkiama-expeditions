@@ -15,7 +15,7 @@
 /* names on the ground */
 .ki-marks{pointer-events:none}.ki-marks span{position:absolute;left:0;top:0;font:500 16px/1.2 'Instrument Sans',sans-serif;color:#fff;text-shadow:0 0 10px rgba(6,14,10,.95),0 0 3px rgba(6,14,10,.8);white-space:nowrap;transition:opacity .3s}
 /* what the climb feels like, in three numbers */
-.ki .ki-hud{inset:auto var(--pad) clamp(1.4rem,4svh,2.6rem) auto;display:flex;align-items:flex-end;gap:1.6rem;opacity:0;transition:opacity .5s;pointer-events:none;text-align:right}
+.ki .ki-hud{inset:auto var(--pad) clamp(1.4rem,4svh,2.6rem) auto;display:flex;isolation:isolate;align-items:flex-end;gap:1.6rem;opacity:0;transition:opacity .5s;pointer-events:none;text-align:right}
 .ki-hud::before{content:"";position:absolute;z-index:-1;inset:-5rem -6rem -5rem -7rem;background:radial-gradient(closest-side,rgba(10,20,15,.88),rgba(10,20,15,.60) 50%,rgba(10,20,15,0))}.ki-hud.on{opacity:1}.ki-hud p{margin:0;font:400 16px/1.35 'Instrument Sans',sans-serif;text-shadow:0 1px 10px rgba(6,14,10,.95),0 0 3px rgba(6,14,10,.6)}
 .ki-hud .ki-hud-m{font:400 clamp(34px,3.4vw,58px)/1 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.03em;font-feature-settings:'tnum'}
 .ki-breath{width:112px;height:112px;flex:none}
@@ -73,7 +73,7 @@
 .ki-day{font-size:17px;opacity:.86}.ki-day::first-letter{text-transform:uppercase}
 .ki-standb{display:inline-flex;align-items:center;min-height:52px;margin-top:1.4rem;padding:.4rem 1.5rem;border:1px solid rgba(251,243,226,.62);background:rgba(10,20,15,.36);color:#fbf3e2;font:500 17px/1.2 'Instrument Sans',sans-serif;cursor:pointer}.ki-standb:hover{background:#fbf3e2;color:#12211a}
 /* sound */
-.ki-tools{position:sticky;z-index:3;top:88px;height:0;display:flex;justify-content:flex-end;padding:0 var(--pad);pointer-events:none}
+.ki-tools{transition:opacity .4s;position:sticky;z-index:3;top:88px;height:0;display:flex;justify-content:flex-end;padding:0 var(--pad);pointer-events:none}
 .ki-ear{pointer-events:auto;display:inline-flex;align-items:center;gap:.55rem;height:44px;padding:0;border:0;background:none;color:#fbf3e2;font:400 16px/1 'Instrument Sans',sans-serif;cursor:pointer;text-shadow:0 1px 8px rgba(6,14,10,.7)}.ki-ear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}.ki-ear .w{opacity:.25}.ki-ear[aria-pressed=true]{color:#ffd275}.ki-ear[aria-pressed=true] .w{opacity:1}
 /* standing there */
 .ki .ki-lid{background:#060b08;opacity:0;pointer-events:none;transition:opacity .36s}.ki-lid.on{opacity:1}
@@ -99,6 +99,7 @@ body.ki-stand{overflow:hidden}body.ki-stand :is(.eh-bar,.ki-track){visibility:hi
 .ki[data-wait] :is(.ki-pick,.ki-date-l,.ki-moons,.ki-night .ki-go){display:none}
 @media print{.ki,.ki-here{display:none!important}}
 /* the bar at the top lets the mountain through */
+body.ki-out .ki-tools{opacity:0;visibility:hidden}
 body.ki-in:has(.ki) .eh-bar{background:linear-gradient(180deg,rgba(10,20,15,.55),rgba(10,20,15,0))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important}
 /* no graphics: the photograph, and the same words */
 .ki-still-on .ki-photo{display:block}.ki-still-on :is(.ki-ground,.ki-stars,.ki-glow,.ki-hud,.ki-turn,.ki-time,.ki-marks,.ki-standb,.ki-tools){display:none!important}.ki-still-on .ki-name{mix-blend-mode:normal}
@@ -132,8 +133,17 @@ body.ki-in:has(.ki) .eh-bar{background:linear-gradient(180deg,rgba(10,20,15,.55)
   .ki-pick button{flex:none;display:block;min-height:58px;padding:.5rem 0;border-top:2px solid rgba(251,243,226,.26)}.ki-pick span{display:block;white-space:nowrap}.ki-pd{margin-top:.2rem}
   .ki-turn{top:calc(34svh - 24px);bottom:auto}.ki-turn span{display:none}.ki-card h3{display:none}.ki-card dl{margin-top:.6rem;gap:.4rem 1.6rem}.ki-gives{margin-top:.9rem;gap:.7rem}.ki[data-wait] .ki-card h3{display:block;margin:0}.ki-go{margin-top:1rem}.ki-first{margin:.2rem 0 0}
   .ki-gives{grid-template-columns:minmax(0,1fr)}
-  .ki .ki-hud{inset:84px var(--pad) auto auto;align-items:flex-start;gap:.9rem}.ki-breath{width:74px;height:74px}.ki-hud p{font-size:16px}
+  .ki .ki-hud{inset:80px var(--pad) auto auto;align-items:center;gap:.8rem}.ki-breath{width:54px;height:54px}.ki-hud>div{display:grid;grid-template-columns:auto auto;justify-content:end;gap:.15rem .8rem}.ki-hud .ki-hud-route{display:none}.ki-hud .ki-hud-m{grid-area:1/2;font-size:32px}.ki-hud p:nth-child(3){grid-area:1/1;align-self:end}.ki-hud p:nth-child(4){grid-area:2/1/3/3}
+  .ki-hud::before{inset:-80px calc(-1*var(--pad)) -3.2rem -100vw;background:linear-gradient(180deg,rgba(10,20,15,.78) 0,rgba(10,20,15,.66) 62%,rgba(10,20,15,0))}
 }
 @media(max-width:860px){.ki-after,.ki-ask{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:560px) and (min-aspect-ratio:1/1){.ki-side{width:46vw;padding:2rem 0}.ki-time p.ki-clock-say,.ki-breath{display:none}.ki-words{max-width:44vw}.ki-night>div{width:48vw}@layer enk-premium{.hs .ki .ki-name{font-size:19vw!important}.hs .ki-words h3{font-size:38px!important}}.ki-gives{grid-template-columns:minmax(0,1fr)}.ki-pick{gap:0 1.2rem}.ki .ki-pd{display:none}}
 @media(max-height:520px) and (orientation:landscape){body:has(.ki) .eh-bar{position:absolute!important}.hs section#mountain-composer{scroll-margin-top:0}}
+/* after our drawing, the mountain itself */
+.hs section.ki-seen{--pad:clamp(1.35rem,4vw,4rem);padding-bottom:0;overflow:clip}
+.ki-seen figure{margin:0}.ki-seen img{display:block;width:100%;height:auto}.ki-seen figcaption{margin:.8rem 0 0;max-width:30em;font:400 17px/1.45 'Instrument Sans',sans-serif;text-wrap:pretty}
+.ki-seen-walk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3rem,7vw,7rem) clamp(1.2rem,2.4vw,2.6rem);align-items:end}
+.ki-seen-walk h2{grid-column:1/6;align-self:start}.ki-seen-walk figure:nth-of-type(1){grid-column:6/13}.ki-seen-walk figure:nth-of-type(2){grid-column:1/6}.ki-seen-walk figure:nth-of-type(3){grid-column:6/13}
+.ki-seen .ki-seen-top{position:relative;margin:clamp(3rem,7vw,7rem) calc(-1*var(--pad)) 0}.ki-seen-top img{height:min(100svh,62vw);object-fit:cover;object-position:70% 60%}
+.ki-seen-top figcaption{position:absolute;left:0;right:0;bottom:0;max-width:none;margin:0;padding:6rem var(--pad) 1.8rem;background:linear-gradient(0deg,rgba(10,20,15,.82),rgba(10,20,15,0));color:#fbf3e2;font-size:18px}
+@media(max-width:860px){.ki-seen-walk{display:block}.ki-seen-walk figure{margin:2.6rem calc(-1*var(--pad)) 0}.ki-seen-walk figcaption{padding:0 var(--pad)}.ki-seen-top img{height:min(82svh,125vw);object-position:84% 60%}}
