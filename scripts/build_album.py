@@ -24,7 +24,7 @@ def credit(p):
         return "Photograph by our travellers."
     if p["origin"] == "licensed":
         by = f'Photograph by <a href="{html.escape(p["source"])}" rel="noopener">{html.escape(p["by"])}</a>'
-        return f'{by}, <a href="{html.escape(p.get("licenseUrl", "https://unsplash.com/license"))}" rel="noopener">{p["license"]}</a>, {p.get("changes", "resized")}.'
+        return f'{by}, <a href="{html.escape(p.get("licenseUrl", "https://unsplash.com/license"))}" rel="noopener">{p["license"]}</a>, {p.get("changes", "resized, colour adjusted")}.'
     return f'Photograph by {html.escape(p["by"])}.' if p.get("by") else ""
 
 

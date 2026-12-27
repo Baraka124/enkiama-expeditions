@@ -110,3 +110,6 @@ html.tk-open{overflow:hidden}
 /* on a phone the two lines are the menu: the word is still read aloud, and the logo keeps its air */
 @media(max-width:480px){#ehTrigger{position:relative;min-width:44px;min-height:44px;justify-content:flex-end}#ehTrigger>span:first-child{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#ehTrigger .eh-mark{width:28px}.eh-bar.has-talk .eh-talk{margin-right:.55rem!important}}
 @media(max-width:340px){.eh-talk .go-ic{display:none}}
+
+/* the films pass through the same darkroom as the photographs (scripts/grade.py) */
+:where(main) :where(video){filter:contrast(1.07) saturate(.88) brightness(1.02)}

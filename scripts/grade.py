@@ -130,7 +130,7 @@ def main():
     head = subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     done = 0
     for n in names:
-        rec, recipe = book.get(n), sha(json.dumps([own(n), 1], sort_keys=True).encode())
+        rec, recipe = book.get(n), sha(json.dumps([own(n), 2], sort_keys=True).encode())
         now = sha((ROOT / n).read_bytes())
         if rec and rec["is"] != now:
             rec = None                      # someone put a new photograph under this name
@@ -141,7 +141,7 @@ def main():
             sys.exit(f"Commit {n} first: its ungraded original has to be kept.")
         im = grade(cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR), own(n))
         kind = ".webp" if n.endswith("webp") else ".jpg"
-        ok, data = cv2.imencode(kind, im, [cv2.IMWRITE_WEBP_QUALITY, 82] if kind == ".webp" else [cv2.IMWRITE_JPEG_QUALITY, 86])
+        ok, data = cv2.imencode(kind, im, [cv2.IMWRITE_WEBP_QUALITY, 80 if im.shape[1] > 1000 else 74] if kind == ".webp" else [cv2.IMWRITE_JPEG_QUALITY, 86])
         data = data.tobytes()
         (ROOT / n).write_bytes(data)
         book[n] = {"from": rec["from"] if rec else head, "how": recipe, "is": sha(data)}

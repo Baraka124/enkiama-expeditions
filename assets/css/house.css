@@ -173,3 +173,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:#f4eddf;-webkit-font
 /* foundation.html */
 .hs-wide{margin:0}.hs-wide img{display:block;width:100%;height:auto}.hs-wide figcaption{margin-top:.7rem;font-size:16px}
 @media print{.pr-list li{break-inside:avoid}}
+/* on a phone the photograph has its own room, and the words stand under it: nobody's face is behind a sentence */
+@media(max-width:860px) and (orientation:portrait){
+  .hs section.hs-pic{--pic:calc(76px + 45svh);min-height:0!important;padding-top:calc(var(--pic) - 1.4rem)}
+  .hs-pic>img{height:var(--pic)}
+  .hs-pic::before{inset:0 0 auto;height:calc(var(--pic) + 1px);background:linear-gradient(180deg,rgba(18,33,26,.5),rgba(18,33,26,0) 26%,rgba(18,33,26,0) 74%,#12211a)}
+}

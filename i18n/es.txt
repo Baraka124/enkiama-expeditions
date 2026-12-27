@@ -6828,8 +6828,8 @@ Play
 Photograph by
 = Fotografía de
 
-, resized.
-= , redimensionada.
+, resized, colour adjusted.
+= , redimensionada, color ajustado.
 
 The founder reads it and answers you himself, usually within a day. It commits you to nothing.
 = El fundador lo lee y te contesta él mismo, normalmente en un día. No te compromete a nada.
@@ -7956,8 +7956,8 @@ Drop a stone
 Kikuletwa, a spring on the dry plain below the mountain. The water is clear to the bottom, a little warm, and shaded by old fig trees with their roots in it. After a week of boots, people go very quiet here.
 = Kikuletwa, un manantial en la llanura seca al pie de la montaña. El agua es transparente hasta el fondo, un poco templada, a la sombra de viejas higueras con las raíces dentro. Después de una semana de botas, aquí la gente se queda muy callada.
 
-, resized. The water moves because of you. The rest is the photograph.
-= , redimensionada. El agua se mueve por ti. Lo demás es la fotografía.
+, resized, colour adjusted. The water moves because of you. The rest is the photograph.
+= , redimensionada, color ajustado. El agua se mueve por ti. Lo demás es la fotografía.
 
 Two more places below it.
 = Dos lugares más, ahí abajo.
@@ -7968,7 +7968,7 @@ The waterfall at Materuni, below Kilimanjaro
 The path goes through coffee and banana gardens, and you hear the water before you see it. It is cold. Everybody says they will only put their feet in.
 = El camino pasa entre huertos de café y plátano, y el agua se oye antes de verla. Está fría. Todos dicen que solo van a meter los pies.
 
-, resized, cropped.
+, resized, cropped, colour adjusted.
 = , redimensionada y recortada.
 
 Lake Chala and its crater wall, from the air
@@ -11531,8 +11531,8 @@ A city read on foot.
 Ludovic Péron
 = Ludovic Péron
 
-, cropped to the door, resized.
-= , recortada a la puerta y reducida.
+, cropped to the door, resized, colour adjusted.
+= , recortada a la puerta y reducida, color ajustado.
 
 A town made of coral stone, trade and argument. People were sold here, and cloves. People still live behind the famous doors, so ask before you photograph them.
 = Una ciudad hecha de piedra de coral, comercio y discusiones. Aquí se vendieron personas, y clavo. Detrás de las puertas famosas sigue viviendo gente, así que pregunta antes de fotografiarla.
@@ -12567,3 +12567,9 @@ walking
 
 wetlands
 = los humedales
+
+Four lions asleep on the branches of one tree
+= Cuatro leones dormidos en las ramas de un solo árbol
+
+An acacia against the last light of the day
+= Una acacia contra la última luz del día
