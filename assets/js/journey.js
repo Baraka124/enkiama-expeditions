@@ -79,7 +79,7 @@
       var r=N.routes.filter(function(x){return x.slug===c.route;})[0];if(!r||r.nights.length!==c.n)return;              /* a different number of nights is a different climb: better nothing than something wrong */
       var hi=EnkiamaHighBed(r),top=Date.parse(b.depart_date+'T00:00:00Z')+(c.from+hi+1)*864e5,days=D.slice(c.from,c.from+c.n);
       return script('kili-ground').then(function(){return Promise.all(['kili-sky','kili-stand','kili-sound','kili-page'].map(script));}).then(function(){return es?script('kili-es').then(function(){return script('es-place');}):null;}).then(function(){
-        $('jyClimb').hidden=false;EnkKiliBegin({names:b.climbers||b.traveller_name,route:c.route,top:top,notes:days.map(function(d){return d.note||'';}),word:(days[hi+1]||{}).top||''});
+        $('jyClimb').hidden=false;EnkKiliBegin({names:(days.filter(function(d){return d.climbers;})[0]||{}).climbers||b.traveller_name,route:c.route,top:top,notes:days.map(function(d){return d.note||'';}),word:(days[hi+1]||{}).top||''});
       });
     }).catch(function(e){if(window.console)console.warn('climb',e);$('jyClimb').hidden=true;});
   }
@@ -88,7 +88,7 @@
     if(p.price){$('jyPrice').textContent=money(+p.price,p.currency);$('jyPriceFor').textContent=p.price_for?L('For ','Para ')+dot(p.price_for):L('For everything on this page. Nothing is added later.','Por todo lo que hay en esta página. No se añade nada después.');
       $('jyDeposit').textContent=money(+p.deposit,p.currency)+L('. It confirms your journey.','. Con ella, el viaje queda confirmado.');
       $('jyBalance').textContent=money(p.price-p.deposit,p.currency)+L(', by ',', antes del ')+day(p.balance_due)+'.';}
-    else{$('jyPrice').textContent='One price.';$('jyPriceFor').textContent='The whole journey in one number, here. Nothing is added later.';$('jyDeposit').textContent='How much, to confirm.';$('jyBalance').textContent='How much, and by which day.';}
+    else{$('jyPrice').textContent=L('One price.','Un solo precio.');$('jyPriceFor').textContent=L('The whole journey in one number, here. Nothing is added later.','El viaje entero en una cifra, aquí. Después no se añade nada.');$('jyDeposit').textContent=L('How much, to confirm.','Cuánto, para confirmar.');$('jyBalance').textContent=L('How much, and by which day.','Cuánto, y antes de qué día.');}
     $('jyIf').textContent=p.if_plans_change;
     [['jyYes','included'],['jyNo','not_included']].forEach(function(x){list(p[x[1]]).forEach(function(s){$(x[0]).appendChild(make('li','',s));});});
     $('jyGuide').textContent=p.guide;$('jyWho').textContent=p.who_answers;$('jyCare').hidden=$('jyCost').hidden=false;
@@ -143,7 +143,25 @@
     return back?L('Welcome home.','Bienvenidos a casa.'):n>1?n+L(' days to go.',' días.'):n===1?L('Tomorrow.','Mañana.'):n===0?L('Today.','Hoy.'):L('You are there. Put this away.','Ya estáis allí. Guardad esto.');
   }
 
+  /* a plan in Spanish is Spanish to its edges: the header, the menu, the footer, the letter and the map */
+  function edges(){
+    return fetch('es/why.html').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(h){
+      var S=new DOMParser().parseFromString(h,'text/html'),base=new URL('es/',location.href);
+      function words(n){var o=[],w=document.createTreeWalker(n,4);while(w.nextNode())if(w.currentNode.data.trim())o.push(w.currentNode);return o;}
+      ['#ehOverlay','footer.ef'].forEach(function(q){
+        var a=document.querySelector(q),z=S.querySelector(q);if(!a||!z)return;
+        [].forEach.call(a.querySelectorAll('.lang,.eh-desk,.ef-desk'),function(e){e.remove();});[].forEach.call(z.querySelectorAll('.lang'),function(e){e.remove();});
+        var A=words(a),Z=words(z);if(A.length===Z.length)A.forEach(function(n,i){n.data=Z[i].data;});
+        var L1=a.querySelectorAll('a[href]'),L2=z.querySelectorAll('a[href]');if(L1.length===L2.length)[].forEach.call(L1,function(e,i){e.href=new URL(L2[i].getAttribute('href'),base).href;});
+      });
+      var t=document.querySelector('.eh-talk>span:last-child'),m=document.querySelector('#ehTrigger>span');if(t)t.textContent='Escríbenos';if(m)m.textContent='Menú';
+    });
+  }
   function open(b,p,pretend){
+    if(!(p&&p.lang==='es')||window.EnkT)return Promise.resolve(draw(b,p,pretend));
+    return script('es').catch(function(){}).then(function(){draw(b,p,pretend);return edges().catch(function(){});});
+  }
+  function draw(b,p,pretend){
     es=!!(p&&p.lang==='es');
     if(es){document.documentElement.lang='es';[].forEach.call(document.querySelectorAll('.jy [data-t]'),function(e){e.textContent=ES[e.getAttribute('data-t')]||e.textContent;});$('jyAsk').firstChild.textContent='Escribe a Baraka';$('jyAsk').setAttribute('data-talk-topic','Sobre nuestro viaje:');}
     var D=p?list(p.days):[],t=(b.journey_title||'').toLowerCase(),first=D.filter(function(d){return d.place==='serengeti'||d.place==='kilimanjaro';})[0]||D.filter(function(d){return d.img&&d.place!=='arusha';})[0];
@@ -175,7 +193,7 @@
     if(location.hash==='#look'){var l=null;try{l=JSON.parse(localStorage.getItem('enkiama.look'));}catch(e){}if(l&&l.booking&&l.proposal){open(l.booking,l.proposal,true);return;}}
     if(!key){show('notfound');return;}
     show('loading');
-    Promise.all([ask('get_booking',{p_token:key}),ask('get_proposal',{p_token:key})]).then(function(r){var b=Array.isArray(r[0])?r[0][0]:r[0];if(b&&b.traveller_name&&b.status!=='archived')open(b,r[1]);else show('notfound');}).catch(function(e){if(window.console)console.warn('journey',e);show('offline');});
+    Promise.all([ask('get_booking',{p_token:key}),ask('get_proposal',{p_token:key})]).then(function(r){var b=Array.isArray(r[0])?r[0][0]:r[0];if(b&&b.traveller_name&&b.status!=='archived')return open(b,r[1]);else show('notfound');}).catch(function(e){if(window.console)console.warn('journey',e);show('offline');});
   }
   $('jyAgain').addEventListener('click',start);
   $('jyPrint').addEventListener('click',function(){print();});

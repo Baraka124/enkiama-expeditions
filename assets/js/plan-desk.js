@@ -44,7 +44,7 @@ export function campDays(route, nights, lang, before = []) {
     title: i === hi + 1 ? (es ? `La cumbre, y bajar hasta ${n[0]}.` : `The top, and down to ${n[0]}.`) : n[0] + '.',
     words: i === hi + 1 ? (es ? 'Salís antes de medianoche y llegáis arriba con la luz. Luego, a bajar, mucho, para dormir más abajo.' : 'You start before midnight and reach the top with the light. Then down, a long way, to sleep lower.') : n[2],
     sleep: bed(n[0]), meals: es ? 'Desayuno, comida y cena' : 'Breakfast, lunch and dinner', fly: !i && !!(before[0] && before[0].fly), img: img[i % img.length],
-    note: before[i]?.note || '', top: i === hi + 1 ? (before.find(d => d.top)?.top || '') : '' }));
+    ...(i ? {} : { climbers: before.find(d => d.climbers)?.climbers || '' }), note: before[i]?.note || '', top: i === hi + 1 ? (before.find(d => d.top)?.top || '') : '' }));
 }
 export function missing(p) {
   const e = s => !String(s || '').trim(), m = [], D = p.days || [];
@@ -141,6 +141,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
     const top = ok && B.depart_date ? new Date(plus(B.depart_date, c.from + hi + 1) + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
     const first = $('pdDays').querySelector(`[data-day="${c.from}"]`); if (!first) return;
     first.insertAdjacentHTML('beforebegin', `<div class="pd-climb"><div class="form-row"><div><label class="lbl" for="pdClimb">Route on Kilimanjaro</label><select class="in" id="pdClimb"><option value="">Not chosen yet</option>${CLIMBS.map(([k, n]) => `<option value="${k}"${k === c.route ? ' selected' : ''}>${n}</option>`).join('')}</select></div><div class="pd-add">${c.route ? '<button class="act go" data-pd="camps">Write the camps</button>' : ''}</div></div>
+<div class="field-mb"><label class="lbl" for="pdClimbers">Who climbs, if not everybody</label><input class="in" id="pdClimbers" maxlength="80" value="${esc(D.days[c.from].climbers || '')}" placeholder="${esc(B.traveller_name || '')}"></div>
 <p class="view-sub" id="pdClimbSay">${!c.route ? 'Choose the route, and they will see their own climb on the real mountain.' : !N ? '' : ok ? `They will see their own climb on the real mountain.${top ? ` The summit is on ${top}.` : ' Write the first day in Tanzania, and it gets their dates.'}` : `This route sleeps ${N.nights.length} nights on the mountain, and here there are ${c.n}. Until they match, they will not see the climb. “Write the camps” puts it right.`}</p></div>`);
     if (ok) for (let i = 0; i < c.n; i++) {
       const box2 = $('pdDays').querySelector(`[data-day="${c.from + i}"] .log-row`), d = D.days[c.from + i];
@@ -182,6 +183,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
   box.addEventListener('input', e => {
     const t = e.target, day = t.closest('[data-day]'); if (!D || t.id === 'pdRoute' || t.id === 'pdPlace' || t.classList.contains('log-in')) return;
     if (day && t.dataset.k) { const d = D.days[+day.dataset.day]; d[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value; if (t.dataset.k === 'place') d.img = P[t.value].img[0] || ''; }
+    if (t.id === 'pdClimbers') D.days[window.EnkiamaClimb(D.days).from].climbers = t.value.trim();
     later();
   });
   box.addEventListener('change', e => {

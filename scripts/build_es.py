@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
          "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania",
-         "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown",
+         "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown", "album", "society-and-culture", "companions", "experience-view", "compose", "notes", "photographs", "your-journey",
          "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"]
 # Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
 PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown",
@@ -29,8 +29,8 @@ SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "N
         "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Moshi", "Kibosho", "Nungwi", "Selela", "Mto wa Mbu", "Ana", "Sadick", "Charles", "Dorene", "Abel"}
 # Replacements that depend on where the words stand.
 RAW = [('<span aria-hidden="true">May</span>', '<span aria-hidden="true">may</span>')]
-ATTRS = r'\b(alt|aria-label|placeholder|title|data-talk-topic|data-line|data-name|data-wa-text)="([^"]*)"'
-PATHS = r'\b(href|src|data-src|data-href|poster|action)="([^"#:/][^":]*)"'
+ATTRS = r'\b(alt|aria-label|placeholder|title|data-talk-topic|data-line|data-name|data-wa-text|data-back|data-go)="([^"]*)"'
+PATHS = r'\b(href|src|data-src|data-href|poster|action|data-page(?=="[\w-]+\.html"))="([^"#:/][^":]*)"'
 MARK = re.compile(r'<!-- LANG_START -->.*?<!-- LANG_END -->\n?', re.S)
 
 
@@ -171,7 +171,7 @@ def sitemap(text):
 def script_words():
     """Everything the shared scripts say through T('…') must have Spanish in es.js."""
     es, gone = (ROOT / "assets/js/es.js").read_text(encoding="utf-8"), []
-    for f in ("talk", "begin", "house", "home-play", "home-chapters", "together", "invite", "trip", "trip-map", "barua", "home-now", "where", "practical", "paper"):
+    for f in ("talk", "begin", "house", "home-play", "home-chapters", "together", "invite", "trip", "trip-map", "barua", "home-now", "where", "practical", "paper", "album", "companions"):
         for s in re.findall(r"\bT\('((?:\\.|[^'\\])*)'", (ROOT / f"assets/js/{f}.js").read_text(encoding="utf-8")):
             if "'" + s + "':" not in es:
                 gone.append(f"{f}.js: {s}")
@@ -245,6 +245,8 @@ def main():
         if page in PLACES:
             new = re.sub(r"(</main>)", lambda m: m[1] + "\n" + place_words(page, text, words, gone), new, count=1)
         missing += [f"{page}.html: {x}" for x in dict.fromkeys(gone)]
+        if page in ("compose", "your-journey"):      # these scripts run at once, so their Spanish has to be there first
+            new = new.replace('<script src="../assets/js/es.js" defer></script>\n', "", 1).replace('<script src="../assets/js/talk.js"', '<script src="../assets/js/es.js"></script>\n<script src="../assets/js/es-trip.js"></script>\n<script src="../assets/js/talk.js"', 1)
         put(ROOT / f"es/{page}.html", new)
     put(ROOT / "data/journeys.es.json", journeys(words, missing))
     nights, said = plan_climb(words, missing)

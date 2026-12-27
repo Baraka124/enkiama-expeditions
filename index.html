@@ -2003,7 +2003,7 @@ body[data-page="home"] .lp-welcome-photo img{
   /* same code trip-engine.js reads: version, pull, time, month, then easy pace, ocean, two of us */
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    location.href=(document.documentElement.lang==='es'?'../':'')+'your-journey.html#1'+picks.map(p=>p.value).join('')+'100';
+    location.href='your-journey.html#1'+picks.map(p=>p.value).join('')+'100';
   });
 })();
 

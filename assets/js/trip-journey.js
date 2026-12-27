@@ -1,11 +1,13 @@
 /* Your journey: one link, one letter, one trip. Everything on the page is built from the code after the #. */
 (function(){
   'use strict';
+  /* words in the language of the page: Spanish comes from assets/js/es-trip.js */
+  function tr(s,v){return window.EnkT?window.EnkT(s,v):v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;}
   var T=window.EnkiamaTrip,M=window.EnkiamaTripMap,$=function(id){return document.getElementById(id);};
   var calm=M.calm,answers=T.decode(location.hash),ocean=true,trip,map,ridge,active=-1;
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
-  function days(s){return s.dayFrom===s.dayTo?'Day '+s.dayFrom:'Days '+s.dayFrom+' to '+s.dayTo;}
-  function nights(n){return n===1?'one night':['','','two','three','four','five','six'][n]+' nights';}
+  function days(s){return s.dayFrom===s.dayTo?tr('Day {n}',{n:s.dayFrom}):tr('Days {a} to {b}',{a:s.dayFrom,b:s.dayTo});}
+  function nights(n){return n===1?tr('one night'):tr('{n} nights',{n:tr(['','','two','three','four','five','six'][n])});}
   function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
 
   if(!answers){$('yjEmpty').hidden=false;window.addEventListener('hashchange',function(){location.reload();});return;}
@@ -35,7 +37,7 @@
     im.alt='';im.src=M.src(s.image);im.className='p-'+s.key;c.appendChild(im);
     var d=el('div');d.appendChild(el('p','yj-card-when',days(s)+', '+nights(s.nights)));d.appendChild(el('h2',null,s.name));d.appendChild(expect(s,3));c.appendChild(d);
   }
-  function way(i){var h=$('yjPlate').querySelector('.yj-card-when'),s=trip.stops[i];if(h)h.textContent=s.move.mode==='air'?'In the air, on the way to '+s.name:'On the road to '+s.name+(s.move.hours?', about '+s.move.hours.toString().replace('.5','½')+' hours':'');}
+  function way(i){var h=$('yjPlate').querySelector('.yj-card-when'),s=trip.stops[i];if(h)h.textContent=s.move.mode==='air'?tr('In the air, on the way to {p}',{p:s.name}):s.move.hours?tr('On the road to {p}, about {n} hours',{p:s.name,n:s.move.hours.toString().replace('.5','½')}):tr('On the road to {p}',{p:s.name});}
 
   /* ── days: width is time, height is altitude ── */
   var TOP=2500,W=1000,H=400,SEA=336;
@@ -100,13 +102,13 @@
       a.appendChild(el('h2',null,s.name));
       if(s.where) a.appendChild(el('p','yj-where',cap(s.where)));
       a.appendChild(el('p','yj-why',s.why));
-      var card=el('aside','yj-expect');card.appendChild(el('h3',null,s.alt<50?'What you could do':'What you could expect to see'));card.appendChild(expect(s));a.appendChild(card);
+      var card=el('aside','yj-expect');card.appendChild(el('h3',null,s.alt<50?tr('What you could do'):tr('What you could expect to see')));card.appendChild(expect(s));a.appendChild(card);
       if(s.season) a.appendChild(el('p','yj-season',s.season));
-      if(s.move) a.appendChild(el('p','yj-move','Getting here: '+s.move.text.charAt(0).toLowerCase()+s.move.text.slice(1)));
+      if(s.move) a.appendChild(el('p','yj-move',tr('Getting here: {t}',{t:s.move.text.charAt(0).toLowerCase()+s.move.text.slice(1)})));
       stops.appendChild(a);
     });
     for(var n=1;n<=trip.days;n++)(function(n){
-      var b=el('button',shore&&n>shore?'wet':null,n);b.type='button';b.setAttribute('aria-label','Day '+n);
+      var b=el('button',shore&&n>shore?'wet':null,n);b.type='button';b.setAttribute('aria-label',tr('Day {n}',{n:n}));
       b.addEventListener('click',function(){scrollTo({top:place(n-.5),behavior:calm?'auto':'smooth'});});
       ticks.appendChild(b);
     })(n);
@@ -128,7 +130,7 @@
     var m=heightAt(x),pin=document.querySelector('.yj-pin'),alt=document.querySelector('.yj-alt');
     if(!pin) return;
     pin.style.left=alt.style.left=x/W*100+'%';pin.style.top=alt.style.top=Y(m)/H*100+'%';
-    alt.textContent=m<20?'Sea level':(Math.round(m/50)*50).toLocaleString('en')+' m';
+    alt.textContent=m<20?tr('Sea level'):tr('{n} m',{n:String(Math.round(m/50)*50).replace(/(\d)(\d{3})$/,'$1'+(document.documentElement.lang==='es'?'.':',')+'$2')});
     alt.classList.toggle('flip',x>W*.88);alt.classList.toggle('start',x<W*.12);
     var today=Math.min(trip.days,Math.floor(day)+1);
     [].forEach.call($('yjTicks').children,function(b,k){b.classList.toggle('on',k+1===today);if(k+1===today)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
@@ -151,8 +153,8 @@
   function letter(focus){
     var box=$('yjText'),l=T.letter(trip.answers);box.textContent='';
     ['pull','time','month','pace','coast','who'].forEach(function(k){
-      var w=el('span','yj-pick'),s=el('select');s.setAttribute('aria-label',NAME[k]);s.dataset.k=k;
-      CHOICES[k].forEach(function(c){var o=el('option',null,c[1]);o.value=c[0];if(String(c[0])===String(trip.answers[k]))o.selected=true;s.appendChild(o);});
+      var w=el('span','yj-pick'),s=el('select');s.setAttribute('aria-label',tr(NAME[k]));s.dataset.k=k;
+      CHOICES[k].forEach(function(c){var o=el('option',null,tr(c[1]));o.value=c[0];if(String(c[0])===String(trip.answers[k]))o.selected=true;s.appendChild(o);});
       w.appendChild(el('span',null,l[k][1]));w.appendChild(s);
       s.addEventListener('change',function(){answers[k]=k==='month'?+s.value:s.value;ocean=true;render(true,k);});
       box.appendChild(document.createTextNode(l[k][0]));box.appendChild(w);box.appendChild(document.createTextNode(l[k][2]+(k==='time'?'':' ')));
@@ -173,17 +175,17 @@
   function sky(){
     var m=trip.answers.month,list=$('yjMoons'),title=$('yjSkyTitle'),text=$('yjSkyText');list.textContent='';
     if(!m){
-      title.textContent='Tell us the month and we will show you its moon.';
-      text.textContent='The darkest nights are the ones when the Milky Way comes out. Choose a month in your letter above and they appear here.';
+      title.textContent=tr('Tell us the month and we will show you its moon.');
+      text.textContent=tr('The darkest nights are the ones when the Milky Way comes out. Choose a month in your letter above and they appear here.');
       return;
     }
-    var y=T.nextYear(m),sk=T.moons(y,m),name=T.MONTHS[m-1],n=new Date(Date.UTC(y,m,0)).getUTCDate();
+    var y=T.nextYear(m),sk=T.moons(y,m),name=tr(T.MONTHS[m-1]),date=function(d){return tr('{d} {m}',{d:d,m:name});},and=tr(' and '),n=new Date(Date.UTC(y,m,0)).getUTCDate();
     var best=trip.stops.filter(function(s){return s.sky;}).sort(function(a,b){return b.nights-a.nights;})[0];
     var dark=sk.dark.map(local),full=sk.full.map(local);
-    title.textContent='Your moon, '+name+' '+y+'.';
-    var t=dark.length?'The darkest nights fall around '+dark.map(function(d){return d+' '+name;}).join(' and ')+'. That is when the Milky Way is strongest'+(best?' over '+(best.key==='great-rift'?'':'the ').replace('the ',best.key==='serengeti'?'the ':'')+best.name:'')+', if the sky is clear.':'There is no new moon this month, so moonlight never fully leaves the sky.';
-    if(full.length) t+=' On '+full.map(function(d){return d+' '+name;}).join(' and ')+' the moon is full, and the bush is bright enough to see by.';
-    text.textContent=t+' In Tanzania the crescent lies on its back, like a boat.';
+    title.textContent=tr('Your moon, {m} {y}.',{m:name,y:y});
+    var t=dark.length?best?tr(best.key==='serengeti'?'The darkest nights fall around {d}. That is when the Milky Way is strongest over the {p}, if the sky is clear.':'The darkest nights fall around {d}. That is when the Milky Way is strongest over {p}, if the sky is clear.',{d:dark.map(date).join(and),p:best.name}):tr('The darkest nights fall around {d}. That is when the Milky Way is strongest, if the sky is clear.',{d:dark.map(date).join(and)}):tr('There is no new moon this month, so moonlight never fully leaves the sky.');
+    if(full.length) t+=' '+tr('On {d} the moon is full, and the bush is bright enough to see by.',{d:full.map(date).join(and)});
+    text.textContent=t+' '+tr('In Tanzania the crescent lies on its back, like a boat.');
     for(var d=1;d<=n;d++){
       var age=sk.at(d),li=el('li',dark.indexOf(d)>-1?'dark':full.indexOf(d)>-1?'full':'');
       var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 34 34');s.setAttribute('aria-hidden','true');s.innerHTML=moon(age,16);
@@ -196,7 +198,7 @@
   function poster(){
     var my=++made,c=$('yjPoster'),g=c.getContext('2d'),W0=1080,H0=1350,now=trip;
     var hero=now.stops.filter(function(s){return s.key==='serengeti';})[0]||now.stops[0],im=new Image(),logo=null;
-    c.setAttribute('aria-label','Poster: '+now.title+', '+now.subtitle+'. '+now.stops.map(function(s){return s.name;}).join(', ')+'.');
+    c.setAttribute('aria-label',tr('Poster')+': '+now.title+', '+now.subtitle+'. '+now.stops.map(function(s){return s.name;}).join(', ')+'.');
     Promise.all([new Promise(function(ok){im.onload=im.onerror=ok;im.src=M.src(hero.image);}),
       document.fonts.load('400 90px Fraunces'),document.fonts.load('italic 400 40px Fraunces'),document.fonts.load('400 30px "Instrument Sans"')]).then(function(){
       if(my!==made) return;
@@ -237,20 +239,20 @@
   function link(){return location.origin+location.pathname+'#'+T.encode(answers);}
   function actions(){
     status('');
-    $('yjShare').textContent=answers.who==='solo'?'Share it with someone':'Share it with who is coming';
+    $('yjShare').textContent=answers.who==='solo'?tr('Share it with someone'):tr('Share it with who is coming');
     if(window.EnkiamaJourneyDraft) window.EnkiamaJourneyDraft.write({source:'compose',preferences:{pull:answers.pull,time:answers.time,season:answers.month?String(answers.month):'unsure',pace:answers.pace,coast:answers.coast,who:answers.who},
       labels:{pull:T.WORDS.pull[answers.pull],time:T.WORDS.time[answers.time],season:answers.month?T.MONTHS[answers.month-1]:'Timing open',pace:T.WORDS.pace[answers.pace],coast:T.WORDS.coast[answers.coast],who:T.WORDS.who[answers.who]},
       route:trip.stops.map(function(s){return s.name;}),message:trip.sentence+' '+link()});
   }
   $('yjShare').addEventListener('click',function(){
-    var d={title:trip.title,text:trip.title+', '+trip.subtitle+'. This is our journey.',url:link()};
+    var d={title:trip.title,text:trip.title+', '+trip.subtitle+'. '+tr('This is our journey.'),url:link()};
     if(navigator.share){navigator.share(d).catch(function(){});return;}
-    (navigator.clipboard?navigator.clipboard.writeText(link()):Promise.reject()).then(function(){status('Link copied. Paste it to whoever is coming.');},function(){status('Copy this link: '+link());});
+    (navigator.clipboard?navigator.clipboard.writeText(link()):Promise.reject()).then(function(){status(tr('Link copied. Paste it to whoever is coming.'));},function(){status(tr('Copy this link: {l}',{l:link()}));});
   });
   $('yjSave').addEventListener('click',function(){
     blob().then(function(b){
       var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='our-tanzania.png';document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);status('Poster saved.');
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);status(tr('Poster saved.'));
     });
   });
 

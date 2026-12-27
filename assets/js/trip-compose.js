@@ -1,6 +1,8 @@
 /* Compose: six taps write a letter, and the map answers each one. */
 (function(){
   'use strict';
+  /* words in the language of the page: Spanish comes from assets/js/es-trip.js */
+  function tr(s,v){return window.EnkT?window.EnkT(s,v):v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;}
   var T=window.EnkiamaTrip,ORDER=['pull','time','month','pace','coast','who','names'];
   var $=function(q){return document.querySelector(q);},all=function(q){return [].slice.call(document.querySelectorAll(q));};
   var letter=$('#tcLetter'),stage=$('.tc-stage'),place=$('#tcPlace'),names=$('#tcNames');
@@ -19,7 +21,7 @@
       if(k==='month'||k==='time') p=p.slice();
       if(k==='time'&&!hasMonth()) p[2]='.';
       letter.appendChild(document.createTextNode(p[0]));
-      var b=document.createElement('button');b.type='button';b.textContent=p[1];b.setAttribute('aria-label','Change: '+p[1]);
+      var b=document.createElement('button');b.type='button';b.textContent=p[1];b.setAttribute('aria-label',tr('Change: {w}',{w:p[1]}));
       b.addEventListener('click',function(){go(k,true);});
       letter.appendChild(b);
       letter.appendChild(document.createTextNode(p[2]+(k==='time'&&hasMonth()?'':' ')));
@@ -40,9 +42,9 @@
     step=k;
     all('.tc-step').forEach(function(s){s.classList.toggle('on',s.dataset.step===k);});
     all('.tc-opts button').forEach(function(b){b.setAttribute('aria-pressed',String(String(answers[b.dataset.k])===b.dataset.v&&answered(b.dataset.k)));});
-    $('.tc-sign legend').textContent=answers.who==='solo'?'Sign it':'Sign it, all of you';
-    $('.tc-sign button').textContent=answers.who==='solo'?'See my journey':'See our journey';
-    names.placeholder={couple:'Ana & Luis',family:'The Okello family',friends:'Marta, Joel & Inés',solo:'Your name'}[answers.who]||'';
+    $('.tc-sign legend').textContent=answers.who==='solo'?tr('Sign it'):tr('Sign it, all of you');
+    $('.tc-sign button').textContent=answers.who==='solo'?tr('See my journey'):tr('See our journey');
+    names.placeholder=tr({couple:'Ana & Luis',family:'The Okello family',friends:'Marta, Joel & Inés',solo:'Your name'}[answers.who]||'');
     if(focus){
       var s=$('.tc-step.on'),t=s.querySelector('[aria-pressed="true"]')||s.querySelector('button,input');
       if(t) t.focus({preventScroll:true});
@@ -58,7 +60,7 @@
   all('.tc-opts button').forEach(function(b){
     b.addEventListener('click',function(){choose(b);});
     var look=LOOK[b.dataset.v];
-    if(look) b.addEventListener('mouseenter',function(){map.photo(look[0]);if(!stage.classList.contains('started'))label(look[1]);});
+    if(look) b.addEventListener('mouseenter',function(){map.photo(look[0]);if(!stage.classList.contains('started'))label(tr(look[1]));});
   });
 
   function save(trip){

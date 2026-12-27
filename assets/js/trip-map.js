@@ -3,11 +3,11 @@
    The outline is read from the shared menu, so there is one border on the whole site. */
 (function(root){
   'use strict';
-  var T=root.EnkT||function(s){return s;};
+  var T=function(s,v){return root.EnkT?root.EnkT(s,v):s;};
   var NS='http://www.w3.org/2000/svg',uid=0;
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function xy(s){return [(s.lon-29.2)*88*.994,(-.85-s.lat)*88];}
-  function src(image){return 'assets/images/trip/'+image+'.webp';}
+  function src(image){return (root.location&&/\/es\//.test(root.location.pathname)?'../':'')+'assets/images/trip/'+image+'.webp';}
   var calm=root.matchMedia&&root.matchMedia('(prefers-reduced-motion:reduce)').matches;
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
 

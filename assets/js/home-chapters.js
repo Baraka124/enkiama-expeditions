@@ -99,7 +99,7 @@
     get('seasonNow').textContent=S[m][0];
     get('seasonSub').textContent=S[m][1];
     get('seasonDraw').textContent=T('Draw a journey in {m}',{m:name});
-    get('seasonDraw').href=(document.documentElement.lang==='es'?'../':'')+'your-journey.html#132'+(m+1).toString(16)+'100';
+    get('seasonDraw').href='your-journey.html#132'+(m+1).toString(16)+'100';
     yr.dataset.season=W[m];
     bs.forEach(function(b,n){b.setAttribute('aria-pressed',n===m);});
   };

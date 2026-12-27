@@ -1,18 +1,18 @@
 /* companions.html: journeys with a free place, and the note asking for company. */
 (function(){
+  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* render open journeys — live from the database */
   var grid = document.getElementById('ojGrid');
 
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function count(n,one,many){return n+' '+(n===1?one:many);}
   function facts(j){
-    var when=j.starts_on?'From '+new Date(j.starts_on+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):j.season;
-    return [when, j.nights&&count(j.nights,'night','nights'),
-      j.travellers&&count(j.travellers,'person is going','people are going'),
-      j.places!=null?(j.places?count(j.places,'place is free','places are free'):'No place is free now'):j.seats,
-      (j.languages||[]).length&&'They speak '+j.languages.join(' and ')].filter(Boolean);
+    var when=j.starts_on?T('From {d}',{d:new Date(j.starts_on+'T12:00:00').toLocaleDateString(document.documentElement.lang==='es'?'es-ES':'en-GB',{day:'numeric',month:'long',year:'numeric'})}):j.season;
+    return [when, j.nights&&T(j.nights===1?'{n} night':'{n} nights',{n:j.nights}),
+      j.travellers&&T(j.travellers===1?'{n} person is going':'{n} people are going',{n:j.travellers}),
+      j.places!=null?(j.places?T(j.places===1?'{n} place is free':'{n} places are free',{n:j.places}):T('No place is free now')):j.seats,
+      (j.languages||[]).length&&T('They speak {l}',{l:j.languages.join(T(' and '))})].filter(Boolean);
   }
   function paint(open){
     var sec=document.getElementById('ojOpen');if(sec)sec.hidden=!open.length;
@@ -20,7 +20,7 @@
     grid.innerHTML='<ul class="hs-rows">'+open.map(function(j){
       return '<li id="journey-'+esc(j.slug||j.id)+'"><h3>'+esc(j.name)+'</h3><div><p>'+facts(j).map(esc).join('. ')+'.</p>'
         +[j.for_whom,j.description,(j.route||[]).join(', ')].filter(Boolean).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')
-        +'<p><a style="text-decoration:underline!important;text-underline-offset:.25em!important" href="begin.html" data-talk data-talk-program="'+esc(j.program||'open')+'" data-talk-journey="'+esc(j.id)+'" data-talk-topic="'+esc('I would like to join '+j.name+'. ')+'">Ask about this journey</a></p></div></li>';
+        +'<p><a style="text-decoration:underline!important;text-underline-offset:.25em!important" href="begin.html" data-talk data-talk-program="'+esc(j.program||'open')+'" data-talk-journey="'+esc(j.id)+'" data-talk-topic="'+esc(T('I would like to join {j}. ',{j:j.name}))+'">'+T('Ask about this journey')+'</a></p></div></li>';
     }).join('')+'</ul>';
     /* a link sent to a friend lands on its own journey */
     var mine=/^#journey-[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));
@@ -49,10 +49,10 @@
     var cval=contactEl && contactEl.value.trim();
     var cOk=reachable(cval);
     // gentle contact feedback only once they've typed something incomplete
-    if(cval && !cOk){ contactMsg.textContent='That does not look quite complete. An email, or a number with its country code.'; contactMsg.className='sc-msg show'; }
-    else if(!cval && jlen>=15){ contactMsg.textContent='We will need an email or number to reply to you.'; contactMsg.className='sc-msg show'; }
+    if(cval && !cOk){ contactMsg.textContent=T('That does not look quite complete. An email, or a number with its country code.'); contactMsg.className='sc-msg show'; }
+    else if(!cval && jlen>=15){ contactMsg.textContent=T('We will need an email or number to reply to you.'); contactMsg.className='sc-msg show'; }
     else { contactMsg.textContent=''; contactMsg.className='sc-msg'; }
-    if(jlen>0 && jlen<15){ journeyMsg.textContent='A sentence or two more, so we can picture it.'; journeyMsg.className='sc-msg show'; }
+    if(jlen>0 && jlen<15){ journeyMsg.textContent=T('A sentence or two more, so we can picture it.'); journeyMsg.className='sc-msg show'; }
     else { journeyMsg.textContent=''; journeyMsg.className='sc-msg'; }
     send.disabled = jlen < 15 || !cOk;
   }
@@ -70,7 +70,7 @@
       contact: document.getElementById('scContact').value.trim(),
       journey: journey.value.trim()
     };
-    send.disabled=true; send.textContent='Sending\u2026';
+    send.disabled=true; send.textContent=T('Sending\u2026');
     document.getElementById('scFail').hidden=true;
     window.Enkiama.insert('companions', {
       name: payload.name || null,
@@ -82,7 +82,7 @@
       document.getElementById('scThanks').classList.add('show');
       window.scrollTo({top: document.querySelector('.sc-wrap').offsetTop - 120, behavior:'smooth'});
     }).catch(function(){
-      send.disabled=false; send.textContent='Send the letter';
+      send.disabled=false; send.textContent=T('Send the letter');
       var subject='Journeys seeking companions'+(payload.name?' \u2014 '+payload.name:'');
       var body=(payload.name||'Someone')+' is planning a journey and would like company.\n\n'
         +'Reach them at: '+(payload.contact||'(not given)')+'\n\n'

@@ -3,6 +3,8 @@
    That is what lets a private link carry a whole journey without a database. */
 (function(root){
   'use strict';
+  /* words in the language of the page: Spanish comes from assets/js/es-trip.js */
+  function tr(s,v){return root.EnkT?root.EnkT(s,v):v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;}
 
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -127,26 +129,26 @@
 
     var night=0,stops=keys.map(function(k){return [k,n[k]];}).concat(coast).map(function(s,i,all){
       var p=PLACES[s[0]],from=night+1;night+=s[1];
-      var stop={key:s[0],name:p.name,short:p.short||p.name,lon:p.lon,lat:p.lat,alt:p.alt,image:p.image,page:p.page,sky:!!p.sky,nights:s[1],dayFrom:from,dayTo:night};
+      var stop={key:s[0],name:tr(p.name),short:tr(p.short||p.name),lon:p.lon,lat:p.lat,alt:p.alt,image:p.image,page:p.page,sky:!!p.sky,nights:s[1],dayFrom:from,dayTo:night};
       stop.move=i?move(all[i-1][0],s[0],a.month):null;
       stop.why=why(s[0],a);
       stop.season=season(s[0],a.month);
       stop.see=see(s[0],a.month);
-      stop.where=s[0]==='serengeti'?serengetiArea(a.month):'';
+      stop.where=s[0]==='serengeti'?tr(serengetiArea(a.month)):'';
       return stop;
     });
     return {answers:a,days:days,nights:nights,ocean:coastOn,oceanOpen:a.coast==='maybe',stops:stops,
-      sentence:sentence(a),title:a.names||'Your Tanzania',subtitle:subtitle(a)};
+      sentence:sentence(a),title:a.names||tr('Your Tanzania'),subtitle:subtitle(a)};
   }
 
   function move(from,to,m){
     var h=ROADS[from+'>'+to];
     if((from==='serengeti'||to==='serengeti')&&h&&m>=6&&m<=10&&from!=='great-rift')
-      return {mode:'long',text:'A full day by road, or a short flight, because the herds are usually far from the crater now.'};
-    if(h) return {mode:'road',hours:h,text:h>=5.5?'About '+say(h)+' by road, some of it rough. We make a day of it.':'About '+say(h)+' by road.'};
-    return {mode:'air',text:'By light aircraft.'};
+      return {mode:'long',text:tr('A full day by road, or a short flight, because the herds are usually far from the crater now.')};
+    if(h) return {mode:'road',hours:h,text:h>=5.5?tr('About {h} by road, some of it rough. We make a day of it.',{h:say(h)}):tr('About {h} by road.',{h:say(h)})};
+    return {mode:'air',text:tr('By light aircraft.')};
   }
-  function say(h){return (h%1?Math.floor(h)+'½':h)+(h===1?' hour':' hours');}
+  function say(h){return tr(h===1?'{n} hour':'{n} hours',{n:h%1?Math.floor(h)+'½':h});}
 
   function serengetiArea(m){
     if(!m) return '';
@@ -186,7 +188,7 @@
         family:'Warm, shallow water and nothing to pack for the morning. Everyone gets to stop.',
         _:'Warm water, slow mornings, nothing planned. The journey needs somewhere to settle.'}
     }[k];
-    return t[a.pull]||t[a.who]||t._;
+    return tr(t[a.pull]||t[a.who]||t._);
   }
 
   /* What a visitor would expect to find. Animals are likely, never promised. */
@@ -203,31 +205,33 @@
       ruaha:['Big prides of lions, and few people looking at them','Greater and lesser kudu, side by side','Elephants among the baobabs, and hippos in what is left of the river'],
       stonetown:['Carved doors, and lanes that do not go where you thought','Darajani market in the morning: fish, spices, noise','The old slave market and its cathedral, with someone who can explain them','The house where Freddie Mercury’s family lived','Dinner from the grills at Forodhani, by the sea'],
       zanzibar:['Nungwi, where wooden dhows are still built on the beach','Kendwa, for a swim at almost any tide, and music at Kendwa Rocks around the full moon','A dhow at sunset','Lunch at The Rock, a restaurant on a rock in the sea','Snorkelling at the reef by Mnemba, or red colobus monkeys in Jozani forest']
-    }[k];
+    }[k].map(function(x){return tr(x);});
   }
 
-  function season(k,m){
+  function season(k,m){return tr(when(k,m));}
+  function when(k,m){
     if(!m) return '';
-    var dry=m>=6&&m<=10,M=MONTHS[m-1];
+    var dry=m>=6&&m<=10,M=tr(MONTHS[m-1]);
     if(k==='serengeti'){
       if(m===2) return 'February is the heart of calving on the southern plains.';
-      if(m<=3) return 'In '+M+' the herds are usually on the southern plains.';
-      if(m<=5) return M+' brings the long rains: green plains, softer roads, few vehicles.';
+      if(m<=3) return tr('In {M} the herds are usually on the southern plains.',{M:M});
+      if(m<=5) return tr('{M} brings the long rains: green plains, softer roads, few vehicles.',{M:M});
       if(m===6) return 'In June the herds usually push west, toward the Grumeti river.';
-      if(m<=10) return 'In '+M+' the herds are usually in the north, around the Mara river. Crossings keep no timetable.';
-      return 'In '+M+' the short rains usually draw the herds back south.';
+      if(m<=10) return tr('In {M} the herds are usually in the north, around the Mara river. Crossings keep no timetable.',{M:M});
+      return tr('In {M} the short rains usually draw the herds back south.',{M:M});
     }
-    if(k==='tarangire') return dry?'In '+M+' the river holds the water, and the elephants stay close to it.':wet(m)?'In '+M+' it is green, quiet, and some tracks are soft.':'In '+M+' it is greener and calmer, and the birdlife is at its best.';
-    if(k==='ngorongoro') return m>=6&&m<=9?'In '+M+' mornings on the rim are cold. Bring a proper jacket.':wet(m)?'In '+M+' expect mist on the rim and a green crater floor.':'In '+M+' days are mild and nights on the rim are cool.';
-    if(k==='great-rift') return dry?'Hot and dry in '+M+'. We walk early and rest at midday.':'In '+M+' the skies are dramatic. We check the road before we promise it.';
-    if(k==='kilimanjaro') return m>=7&&m<=12?'In '+M+' coffee is usually being picked on these slopes.':m<=2?'Clear mornings in '+M+' often show the whole mountain.':wet(m)||m===3?'In '+M+' the slopes are very green and the mountain often hides.':'June is cool, and the skies begin to clear.';
-    if(k==='ruaha') return dry?'In '+M+' the game gathers along the Great Ruaha river.':'In '+M+' Ruaha is green, warm and very quiet.';
-    if(k==='zanzibar') return m>=6&&m<=10?'In '+M+' it is dry, with a steady breeze off the sea.':m===12||m<=2?'In '+M+' it is hot and the sea is usually calm.':m<=5?'The long rains reach the coast in '+M+'. We choose the hotel with that in mind.':'In November short showers come and go between the sun.';
+    if(k==='tarangire') return dry?tr('In {M} the river holds the water, and the elephants stay close to it.',{M:M}):wet(m)?tr('In {M} it is green, quiet, and some tracks are soft.',{M:M}):tr('In {M} it is greener and calmer, and the birdlife is at its best.',{M:M});
+    if(k==='ngorongoro') return m>=6&&m<=9?tr('In {M} mornings on the rim are cold. Bring a proper jacket.',{M:M}):wet(m)?tr('In {M} expect mist on the rim and a green crater floor.',{M:M}):tr('In {M} days are mild and nights on the rim are cool.',{M:M});
+    if(k==='great-rift') return dry?tr('Hot and dry in {M}. We walk early and rest at midday.',{M:M}):tr('In {M} the skies are dramatic. We check the road before we promise it.',{M:M});
+    if(k==='kilimanjaro') return m>=7&&m<=12?tr('In {M} coffee is usually being picked on these slopes.',{M:M}):m<=2?tr('Clear mornings in {M} often show the whole mountain.',{M:M}):wet(m)||m===3?tr('In {M} the slopes are very green and the mountain often hides.',{M:M}):'June is cool, and the skies begin to clear.';
+    if(k==='ruaha') return dry?tr('In {M} the game gathers along the Great Ruaha river.',{M:M}):tr('In {M} Ruaha is green, warm and very quiet.',{M:M});
+    if(k==='zanzibar') return m>=6&&m<=10?tr('In {M} it is dry, with a steady breeze off the sea.',{M:M}):m===12||m<=2?tr('In {M} it is hot and the sea is usually calm.',{M:M}):m<=5?tr('The long rains reach the coast in {M}. We choose the hotel with that in mind.',{M:M}):'In November short showers come and go between the sun.';
     return '';
   }
 
   /* The visitor's letter. Each part is [before, answer, after]; the answer is what they can change. */
   function letter(a){
+    if(root.EnkLetter)return root.EnkLetter(a,tr);
     var I=a.who==='solo',we=I?'I':'We',are=I?'am':'are',t=WORDS.time[a.time];
     return {
       pull:{stillness:[we+' '+are+' looking for ','space and quiet','.'],spectacle:[we+' '+are+' coming for ','the wildlife','.'],people:[we+' want to meet ','people',', not only places.'],all:[we+' want to see ','a bit of everything','.']}[a.pull],
@@ -244,7 +248,7 @@
   }
   function subtitle(a){
     var t=WORDS.time[a.time];
-    return t.charAt(0).toUpperCase()+t.slice(1)+(a.month?' in '+MONTHS[a.month-1]:' in Tanzania');
+    t=tr(t);return tr('{t} in {m}',{t:t.charAt(0).toUpperCase()+t.slice(1),m:a.month?tr(MONTHS[a.month-1]):'Tanzania'});
   }
 
   /* ── the link: everything lives after the #, which browsers never send to a server ── */

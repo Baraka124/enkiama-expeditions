@@ -36,3 +36,27 @@ test('moon phases match published dates', () => {
   expect(Math.abs(m.full[0] - Date.UTC(2027, 8, 15, 23, 3))).toBeLessThan(10 * 60e3);
   expect(Math.abs(m.dark[0] - Date.UTC(2027, 8, 30, 2, 36))).toBeLessThan(10 * 60e3);
 });
+
+test('every letter in Spanish: the whole journey, and not one word of English', async ({ page }) => {
+  test.setTimeout(90000); await page.goto('/es/compose.html');
+  const out = await page.evaluate(() => {
+    const T = window.EnkiamaTrip, C = T.CODE, left = new Set(), EN = /(?<![À-ÿ])\b(the|and|with|you|your|is|are|of|for|to|from|it|this|when|by|in|we|our|day|days|night|nights|week|weeks|road|about|usually|herds|lions|elephants|people|quiet|January|February|March|April|May|June|July|August|September|October|November|December|Lake|foothills)\b/;
+    let n = 0;
+    for (const pull of C.pull) for (const time of C.time) for (let month = 0; month < 13; month++) for (const pace of C.pace) for (const coast of C.coast) for (const who of C.who) for (const ocean of [true, false]) {
+      const t = T.build({ pull, time, month, pace, coast, who }, { ocean }); n++;
+      [t.sentence, t.title, t.subtitle, ...t.stops.flatMap(s => [s.name, s.short, s.why, s.season, s.where, ...s.see, s.move ? s.move.text : ''])].forEach(x => { if (EN.test(x.replace(/The Rock|Kendwa Rocks/g, ''))) left.add(x); if (/\{\w+\}|undefined/.test(x)) left.add(x); });
+    }
+    return { n, left: [...left], one: T.build({ pull: 'spectacle', time: 'long', month: 8, pace: 'slow', coast: 'maybe', who: 'family' }).sentence };
+  });
+  expect(out.left).toEqual([]); expect(out.n).toBe(4 * 3 * 13 * 3 * 3 * 4 * 2);
+  expect(out.one).toBe('Vamos por los animales. Tenemos dos semanas en agosto. Nos gusta ir despacio. Quizá acabemos en el mar. Somos una familia.');
+});
+
+test('Spanish: write the letter, walk the days, and nothing on the page is English', async ({ page }) => {
+  test.setTimeout(90000); const bad = []; page.on('pageerror', e => bad.push(e.message)); page.on('response', r => { if (r.status() >= 400 && r.url().includes('127.0.0.1')) bad.push(r.url()); });
+  await page.goto('/es/compose.html'); for (const v of ['spectacle', 'mid', '8', 'slow', 'maybe', 'couple']) await page.locator(`.tc-step.on .tc-opts button[data-v="${v}"]`).click();
+  await page.fill('#tcNames', 'Ana y Luis'); await page.click('.tc-sign button'); await expect(page).toHaveURL(/\/es\/your-journey\.html#1/); await expect(page.locator('#yjNames')).toHaveText('Ana y Luis');
+  await expect(page.locator('#yjSub')).toHaveText('Diez días en agosto'); await page.waitForTimeout(500);
+  const left = await page.evaluate(() => { const o = [document.title], w = document.createTreeWalker(document.querySelector('main'), 4); while (w.nextNode()) if (!/STYLE|SCRIPT/.test(w.currentNode.parentElement.tagName)) o.push(w.currentNode.data.trim()); document.querySelectorAll('main [aria-label]').forEach(e => o.push(e.getAttribute('aria-label'))); return o.filter(s => /\b(the|and|with|your|when|night|nights|days?|from|you|road|about|see|month|moon|share|letter)\b/i.test(s)); });
+  expect(left).toEqual([]); expect(bad).toEqual([]);
+});

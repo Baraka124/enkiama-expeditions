@@ -6,7 +6,8 @@
    The number is kept here only: no page, link or structured data carries it. */
 (function(){
   'use strict';
-  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
+  /* asked each time: a private plan learns its language after this has loaded */
+  var T=function(s,v){return window.EnkT?window.EnkT(s,v):v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   var line=[34,659,447,627];
   function wa(text){
     var w=window.open('https://wa.me/'+line.join('')+(text?'?text='+encodeURIComponent(String(text).slice(0,1800)):''),'_blank');
@@ -17,9 +18,9 @@
   try{kept=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{};}catch(e){}
   function $(q){return box.querySelector(q);}
   var ASK={
-    whatsapp:[T('WhatsApp number, with country code'),'tel','tel','+34 600 000 000'],
-    email:[T('Email address'),'email','email',T('you@example.com')],
-    call:[T('Phone number, with country code'),'tel','tel','+34 600 000 000']
+    get whatsapp(){return [T('WhatsApp number, with country code'),'tel','tel','+34 600 000 000'];},
+    get email(){return [T('Email address'),'email','email',T('you@example.com')];},
+    get call(){return [T('Phone number, with country code'),'tel','tel','+34 600 000 000'];}
   };
   function build(){
     box=document.createElement('dialog');
@@ -48,7 +49,7 @@
     $('.tk-help button').addEventListener('click',function(){var t=$('#tkMsg');t.value=trail();$('.tk-help').hidden=true;keep();t.focus();t.setSelectionRange(t.value.length,t.value.length);});
     $('#tkMsg').value=kept.msg||'';$('#tkTo').value=kept.to||'';$('#tkName').value=kept.name||'';
     if(kept.how) form.elements.tkHow.value=kept.how;
-    look=hand($('#tkMsg'),LINES.slice(0,2));
+    look=hand($('#tkMsg'),lines().slice(0,2));
     how();
     form.addEventListener('input',function(e){
       if(e.target.name==='tkHow'){how();$('#tkTo').value='';}
@@ -166,8 +167,8 @@
     function look(){p.hidden=!!area.value.trim();}
     p.hidden=false;area.insertAdjacentElement('afterend',p);area.addEventListener('input',look);look();return look;
   }
-  var LINES=[T('There are two of us, and we have never been\u2026'),T('It is for a birthday that ends in zero\u2026'),T('My family does not all walk at the same speed\u2026')];
-  hand(document.getElementById('lfMsg'),LINES);
+  function lines(){return [T('There are two of us, and we have never been\u2026'),T('It is for a birthday that ends in zero\u2026'),T('My family does not all walk at the same speed\u2026')];}
+  hand(document.getElementById('lfMsg'),lines());
   each('.hk-go,.yr-draw,.mn-begin',function(b){dress(b,'go');});
   /* when a planner has answered, the answer can be sent as it stands */
   each('[id$="Result"]',function(box){

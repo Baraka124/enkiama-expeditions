@@ -1,5 +1,6 @@
 /* The album: choose a place, put it in order of light, open one. Without this script every picture is still a link. */
 (function(){
+  var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   var wall=document.querySelector('.al-wall');if(!wall)return;
   var all=[].slice.call(document.querySelectorAll('.al-wall li')),first=all.slice(),box=document.querySelector('.al-one'),pic=box.querySelector('img'),say=box.querySelector('.al-say'),by=box.querySelector('.al-by'),go=box.querySelector('.al-place'),ask=box.querySelector('.al-ask');
   var count=document.querySelector('.al-count'),light=document.querySelector('.al-light'),now=null,lit=false,base=ask.getAttribute('data-talk-topic');
@@ -11,7 +12,7 @@
     all.forEach(function(li){if(li.hidden||!li.animate)return;var b=li.getBoundingClientRect(),o=a.get(li);if(b.top>innerHeight*1.5||b.bottom<-innerHeight)return;
       li.animate(o?[{transform:'translate('+(o.left-b.left)+'px,'+(o.top-b.top)+'px)'},{transform:'none'}]:[{opacity:0},{opacity:1}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});});
   }
-  function tell(){var n=shown().length;count.textContent=n+' photographs';}
+  function tell(){var n=shown().length;count.textContent=T('{n} photographs',{n:n});}
   [].forEach.call(document.querySelectorAll('.al-how input'),function(r){r.addEventListener('change',function(){move(function(){all.forEach(function(li){li.hidden=r.value!=='all'&&li.dataset.g!==r.value;});
     var s=document.querySelector('.al-small');s.hidden=![].some.call(document.querySelectorAll('.al-wall--small li'),function(li){return !li.hidden;});});tell();});});
   light.addEventListener('click',function(){lit=!lit;light.textContent=lit?light.dataset.back:light.dataset.go;

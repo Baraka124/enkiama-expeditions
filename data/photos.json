@@ -1707,6 +1707,39 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Busy_Vegetable_Section_at_Kilombero_Market.jpg",
       "changes": "resized, colour adjusted"
+    },
+    "assets/images/trip/night.webp": {
+      "shows": "One lamp inside, and the stars over the mountain.",
+      "origin": "licensed",
+      "by": "Jorge Láscar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:%22ORANGE%22_-_The_stars,_the_Kilimanjaro_peak_and_the_camping_site_(5602117432).jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/trip/stonetown.webp": {
+      "shows": "Stone Town, early.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/trip/arusha.webp": {
+      "shows": "Mount Meru above Arusha",
+      "origin": "licensed",
+      "by": "Arnold Tibaijuka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Meru_Arusha.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/trip/great-rift.webp": {
+      "shows": "A soda lake with its edge drawn in pink.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
+    },
+    "assets/images/trip/manyara.webp": {
+      "shows": "Nobody is quite sure why they do it. They look comfortable.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 26 December 2026)."
     }
   }
 }
