@@ -6,13 +6,23 @@
   var D=window.EnkPlace||{},said=Object.create(null),last=new WeakMap(),MON=/^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)$/;
   var parts=Object.keys(D).filter(function(k){return k.length>11||MON.test(D[k])||/^(You|Today)$/.test(k)===false&&/^, /.test(k);}).sort(function(a,b){return b.length-a.length;});
   var find=parts.length&&new RegExp('(^|[^A-Za-z])('+parts.map(function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')(?![A-Za-z])','g');
-  function numbers(s){return s.replace(/(\d),(?=\d{3}\b)/g,'$1.').replace(/(\d)\.(\d{1,2})(?!\d)(?= ?(m|cm|km|°|%|million|millones))/g,'$1,$2');}
+  function numbers(s){return s.replace(/(\d),(?=\d{3}\b)/g,'$1.').replace(/(\d)\.(\d{1,2})(?!\d)(?= ?(m|cm|km|kg|°|%|million|millones))/g,'$1,$2');}
   function say(raw){
     if(!raw||!/[A-Za-z]{2}|\d[,.]\d/.test(raw))return raw;
     if(raw in said)return said[raw];
-    var core=raw.trim().replace(/\s+/g,' '),head=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0],out;
+    var m0,core=raw.trim().replace(/\s+/g,' '),head=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0],out;
     if(D[core]!==undefined){out=D[core];if(MON.test(out))out=out.charAt(0).toUpperCase()+out.slice(1);}
     else if(core.indexOf(' · ')>-1&&core.split(' · ').some(function(x){return D[x]!==undefined;}))out=core.split(' · ').map(function(x){return say(x);}).join(' · ');
+    /* the few shapes that carry a number or a name inside */
+    else if(/\.$/.test(core)&&D[core.slice(0,-1)]!==undefined)out=D[core.slice(0,-1)]+'.';
+    else if((m0=core.match(/^(\d+) days$/)))out=m0[1]+' días';
+    else if((m0=core.match(/^(\d+)-day (.+)$/)))out=m0[2]+', en '+m0[1]+' días';
+    else if((m0=core.match(/^(\d+) of (\d+)$/)))out=m0[1]+' de '+m0[2];
+    else if((m0=core.match(/^(See the whole|The whole|Full) (.+) route( →)?$/)))out=(m0[1]==='See the whole'?'Ver la ruta ':'La ruta ')+m0[2]+' entera'+(m0[3]||'');
+    else if((m0=core.match(/^(.+) Route on Kilimanjaro — Enkiama$/)))out='Ruta '+m0[1]+' del Kilimanjaro: Enkiama';
+    else if((m0=core.match(/^Night (\d+), (.+?), ([\d,]+) metres(.*)$/)))out='Noche '+m0[1]+', '+m0[2]+', '+numbers(m0[3])+' metros'+(m0[4]?say(m0[4]):'');
+    else if((m0=core.match(/^([\d,]+) metres\. (.+)$/)))out=numbers(m0[1])+' metros. '+say(m0[2]);
+    else if((m0=core.match(/^(.+) approach$/)))out=say(m0[1]);
     else if(/^\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$/.test(core))out=core.replace(/[A-Z]\w+/,function(m){return {Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sep',Sept:'sep',Oct:'oct',Nov:'nov',Dec:'dic'}[m];});
     else out=numbers(find?core.replace(find,function(m,a,k){return a+D[k];}):core);
     out=out.replace(/^(Open|Review) (?=.*→$)/,'Ver ');
@@ -30,6 +40,7 @@
   }
   new MutationObserver(function(L){L.forEach(function(m){if(m.type==='childList')[].forEach.call(m.addedNodes,all);else if(m.type==='characterData')text(m.target);else label(m.target);});})
     .observe(document.querySelector('main')||document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','aria-valuetext','title','alt']});
+  var H=document.querySelector('title');if(H)new MutationObserver(function(){var s=say(document.title);if(s!==document.title)document.title=s;}).observe(H,{childList:true,characterData:true,subtree:true});
   var C=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
   if(C)['fillText','strokeText','measureText'].forEach(function(f){var o=C[f];C[f]=function(s){arguments[0]=say(String(s));return o.apply(this,arguments);};});
   window.EnkSay=say;

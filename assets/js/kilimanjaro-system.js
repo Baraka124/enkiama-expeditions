@@ -21,7 +21,7 @@
     add(trace.find(function(s){return s.phase==='summit';}));
     add(trace.find(function(s){return s.phase==='descent';}));
     add(trace[trace.length-1]);
-    return chosen.filter(Boolean);
+    return trace.filter(function(s){return chosen.includes(s);});
   }
 
   function renderRoute(r){

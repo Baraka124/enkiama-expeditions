@@ -16,13 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
          "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania",
-         "serengeti", "tarangire", "ngorongoro", "zanzibar"]
+         "serengeti", "tarangire", "ngorongoro", "zanzibar",
+         "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"]
 # Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
-PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar"}
+PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar",
+          "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"}
+DATA = {"kilimanjaro": "kilimanjaro-routes", "kilimanjaro-route": "kilimanjaro-routes", "kilimanjaro-nights": None}
 # Names that are the same in both languages.
 SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "Ngorongoro", "Serengeti",
         "Ruaha", "Nyerere", "Mahale", "Stone Town", "Gazeti", "Nyika", "Bonde", "Bonde la Ufa", "Utamaduni",
-        "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Catherine Merlin", "Yathin S Krishnappa", "Elliot PARIS", "Serengeti →", "Stone Town →", "Mariola Grobelska", "Zenith4237", "TigerYan77777", "TravelingOtter", "Moongateclimber", "CC BY 3.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "Christoph Strässler", "Ngorongoro →", "Tarangire →", "Nyerere →", "Kibabe", "Rod Waddington", "Japhet Kweba", "Kitesurfing", "Safari", "Malaria", "WhatsApp",
+        "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Catherine Merlin", "Yathin S Krishnappa", "Elliot PARIS", "Serengeti →", "Stone Town →", "Mariola Grobelska", "Zenith4237", "TigerYan77777", "TravelingOtter", "Moongateclimber", "CC BY 3.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "Christoph Strässler", "Lemosho", "Northern Circuit", "Marangu", "Rongai", "Umbwe", "Mti Mkubwa", "Shira", "Jorge Láscar", "CC BY 2.0", "Crispin Jones", "Stig Nygaard", "Marina Zvada", "Chris 73", "pole pole", "Kristoffer Darj", "Yoad Shejtman", "Pole pole.", "Maji.", "Kichwa kinauma.", "Twende.", "Daniel Msirikale", "Halidtz", "David Clode", "Enkiama", "Mweka", "Barafu", "Shira 1", "Lava Tower", "Barranco", "Karanga", "School Hut", "Moir", "Buffalo", "Third Cave", "Shira 2", "Rongai Cave", "Mawenzi Tarn", "Second Cave", "Kikelewa", "Horombo", "Mandara", "Simba", "Ngorongoro →", "Tarangire →", "Nyerere →", "Kibabe", "Rod Waddington", "Japhet Kweba", "Kitesurfing", "Safari", "Malaria", "WhatsApp",
         "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Moshi", "Kibosho", "Nungwi", "Selela", "Mto wa Mbu", "Ana", "Sadick", "Charles", "Dorene", "Abel"}
 # Replacements that depend on where the words stand.
 RAW = [('<span aria-hidden="true">May</span>', '<span aria-hidden="true">may</span>')]
@@ -120,22 +123,30 @@ def place_words(page, text, words, missing):
     scripts = "".join((ROOT / f).read_text(encoding="utf-8") for f in dict.fromkeys(re.findall(r'src="(assets/js/[a-z-]+\.js)"', text))
                       if not re.search(r"/(talk|menu|header|enkiama)\.js$", f))
     scripts += "".join(re.findall(r"<script>(.*?)</script>", text, re.S))
-    said, own = [], (ROOT / f"assets/js/{page}-system.js").read_text(encoding="utf-8")
+    said, own = [], ROOT / f"assets/js/{page}-system.js"
+    own = own.read_text(encoding="utf-8") if own.exists() else scripts
+    said += re.findall(r'data-note="([^"]+)"', text)
     keys = set(re.findall(r"\b[a-z]{1,2}\.([a-z_]+)", own)) | set(re.findall(r"data\.([a-z_]+)", own))
+    if page in ("kilimanjaro", "kilimanjaro-route"):
+        keys |= {"fit", "note", "reason", "label", "badge", "stages", "summary", "caution", "variants"}
 
     def walk(value, used):
         if isinstance(value, dict):
             for k, v in value.items():
-                walk(v, k in keys and k not in ("slug", "href", "key"))
+                if k not in ("sources", "schema"):
+                    walk(v, k in keys and k not in ("slug", "href", "key", "url", "camp_profile", "start_gate"))
         elif isinstance(value, list):
             for v in value:
                 walk(v, used)
         elif isinstance(value, str) and used and re.search(r"[A-Za-z]{2}", value) and not re.fullmatch(r"[a-z_-]+|.*\.html.*", value):
             said.append(value)
 
-    source = ROOT / f"data/{page}.json"
-    if source.exists():
-        walk(json.loads(source.read_text(encoding="utf-8")), True)
+    source = DATA.get(page, page)
+    if source and (ROOT / f"data/{source}.json").exists():
+        walk(json.loads((ROOT / f"data/{source}.json").read_text(encoding="utf-8")), True)
+    for inside in re.findall(r'<script type="application/json"[^>]*>(.*?)</script>', text, re.S):
+        for route in json.loads(inside)["routes"]:      # the nights of every climb
+            said += [route["start"][0], route["end"][0]] + [w for n in route["nights"] for w in (n[0], n[2])]
     missing += [x for x in said if x not in words and x not in SAME]
     blob = scripts.replace("\\'", "'") + "\n" + "\n".join(said)
     found = {k: v for k, v in words.items() if k in blob and k != v and (len(k) > 3 or k in ("You", "May"))}

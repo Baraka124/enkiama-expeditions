@@ -75,8 +75,7 @@
     if(!['routes','formats','standard','operations','evidence','mountain-composer'].includes(id))return;
     var target=document.getElementById(id);
     if(!target)return;
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
+    function land(){
         var shortMode=shortLandscape&&shortLandscape.matches;
         var reserve=shortMode?24:Math.min(Math.max(bar.getBoundingClientRect().height+24,82),124);
         var top=target.getBoundingClientRect().top+(window.scrollY||0)-reserve;
@@ -84,8 +83,9 @@
         window.scrollTo({top:Math.max(0,top),behavior:'instant'});
         lastY=window.scrollY||0;
         bar.classList.remove('km-yield');
-      });
-    });
+    }
+    land(); /* at once, then again when the frame has settled */
+    requestAnimationFrame(function(){requestAnimationFrame(function(){if(anchorLandingLocked)land();});});
   }
 
   function releaseAnchorLandingLock(){
@@ -98,7 +98,7 @@
 
   window.addEventListener('hashchange',phase28aAnchorLanding);
   if(document.readyState==='complete')phase28aAnchorLanding();
-  else window.addEventListener('load',phase28aAnchorLanding,{once:true});
+  else{phase28aAnchorLanding();window.addEventListener('load',function(){if(anchorLandingLocked)phase28aAnchorLanding();},{once:true});}
   /* data and fonts can still move the page after that: stay on the section until the reader moves */
   if(window.ResizeObserver&&location.hash){
     var settle=new ResizeObserver(function(){if(anchorLandingLocked)phase28aAnchorLanding();});
