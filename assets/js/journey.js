@@ -4,7 +4,7 @@
   'use strict';
   function $(i){return document.getElementById(i);}
   var q=new URLSearchParams(location.search),key=q.get('k')||q.get('t')||(location.hash.match(/k=([a-f0-9]+)/)||[])[1],PL=window.EnkiamaPlaces||{};
-  var ES={letter:'Una carta de Baraka.',care:'Quién cuida de vosotros.',guide:'Vuestro guía',who:'De día y de noche',cost:'Lo que cuesta.',yes:'Incluido',no:'No incluido',deposit:'La señal',balance:'El resto','if':'Si cambian los planes',
+  var ES={letter:'Una carta de Baraka.',care:'Quién cuida de vosotros.',guide:'Vuestro guía',who:'De día y de noche',cost:'Lo que cuesta.',choose:'Elige un nombre para ver lo que paga cada uno.',yes:'Incluido',no:'No incluido',deposit:'La señal',balance:'El resto','if':'Si cambian los planes',
     answer:'¿Qué os parece?',dear:'Querido Baraka:',sayyes:'Sí. Este es nuestro viaje.',saychange:'Casi. Cambiaríamos algo.',name:'Tu nombre',path:'Por dónde vamos.',know:'Conviene saber.',papers:'Vuestros documentos.',ask:'¿Alguna pregunta?',print:'Imprimirlo o guardarlo en PDF'};
   var es=false,L=function(en,sp){return es?sp:en;};
   function make(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -45,11 +45,13 @@
       var p=PL[d.place];
       if(p&&!d.home&&(!stops.length||stops[stops.length-1].k!==d.place))stops.push({k:d.place,name:es?p.es:p.en,lon:p.lon,lat:p.lat,move:{mode:d.fly?'air':'road'}});
       at.push(d.home?stops.length:Math.max(0,stops.length-1));
-      var a=make('article','tr-ch'+(d.home?' home':'')),src=img(d.img);
+      var a=make('article','tr-ch'+(d.home?' home':'')+(String(d.title||'').length>34?' long':'')),src=img(d.img);
+      if(d.part){var pt=make('p','jy-part');pt.appendChild(make('b','',d.part));if(d.part_words)pt.appendChild(make('span','',d.part_words));a.appendChild(pt);}
       if(src&&!d.home){var f=make('figure'),m=make('img');m.src=src;m.alt='';m.loading='lazy';m.decoding='async';f.appendChild(m);a.appendChild(f);}
       var when=L('Day ','Día ')+(i+1);if(b.depart_date){var x=new Date(b.depart_date+'T12:00:00');x.setDate(x.getDate()+i);when+=', '+x.toLocaleDateString(es?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long'});}
+      if(d.mark)when+='. '+d.mark;
       a.appendChild(make('p','tr-when',when));a.appendChild(make('h2','',d.title));
-      if(p&&!d.home)a.appendChild(make('h3','',es?p.es:p.en));
+      if(p&&!d.home&&!/→/.test(d.title||''))a.appendChild(make('h3','',es?p.es:p.en));   /* a title that is already a route needs no second name */
       a.appendChild(make('p','',d.words));
       if(d.sleep)a.appendChild(make('p','jy-bed',L('You sleep: ','Dormís: ')+dot(d.sleep)));
       [d.top,d.note].forEach(function(w){if(!w)return;var q=make('blockquote','jy-word');q.appendChild(make('p','',w));q.appendChild(make('footer','','Baraka'));a.appendChild(q);});
@@ -84,7 +86,28 @@
     }).catch(function(e){if(window.console)console.warn('climb',e);$('jyClimb').hidden=true;});
   }
 
-  function cost(p){
+  /* what one traveller pays: every line of it, the three payments, and what has already arrived */
+  function got(p,who){return list(p.payments).filter(function(x){return x.who===who;}).reduce(function(n,x){return n+(+x.amount||0);},0);}
+  function reach(p,step){var H=list(p.people);return H.filter(function(h){var n=0;for(var i=0;i<=step;i++)n+=+h.pay[i];return got(p,h.name)>=n;}).length;}
+  function people(p,b){
+    var H=list(p.people),N=$('jyNames'),O=$('jyOne');
+    function at(n){if(!b.depart_date)return null;var x=new Date(b.depart_date+'T12:00:00');x.setDate(x.getDate()+n-1);return x.toLocaleDateString(es?'es-ES':'en-GB',{day:'numeric',month:'long'});}
+    function one(h){
+      [].forEach.call(N.children,function(e){e.setAttribute('aria-pressed',e.textContent===h.name);});
+      var total=h.lines.reduce(function(n,l){return n+ +l.amount;},0),n=h.to-h.from+1,in_=got(p,h.name),so=0;O.textContent='';
+      O.appendChild(make('p','jy-price',money(total,p.currency)));
+      O.appendChild(make('p','jy-pricefor',h.name+(at(h.from)?L(', from ',', del ')+at(h.from)+L(' to ',' al ')+at(h.to):'')+L('. ','. ')+n+L(n===1?' day':' days',n===1?' día':' días')+L(' and ',' y ')+(n-1)+L(n===2?' night.':' nights.',n===2?' noche.':' noches.')));
+      var U=make('ul','jy-sum');h.lines.forEach(function(l){var li=make('li'),s=make('span','',l.what);if(l.note)s.appendChild(make('small','',l.note));li.appendChild(s);li.appendChild(make('span','',+l.amount?money(+l.amount,p.currency):L('No charge','Sin cargo')));U.appendChild(li);});O.appendChild(U);
+      var W=[[L('Reservation','Reserva'),L('You accept the plan, and we begin.','Aceptáis la propuesta y empezamos los preparativos.')],[L('Final arrangements','Organización definitiva'),L('We confirm beds, transfers, permits and everything else.','Coordinamos y confirmamos alojamientos, traslados, permisos y demás servicios.')+(p.balance_due?L(' By ',' Antes del ')+day(p.balance_due)+'.':'')],[L('During the journey','Durante el viaje'),L('In the first week of your journey.','Durante la primera semana de vuestra aventura.')]];
+      var T=make('ol','jy-pays');W.forEach(function(w,i){so+= +h.pay[i];var li=make('li');li.appendChild(make('p','',w[0]));li.appendChild(make('b','',money(+h.pay[i],p.currency)));li.appendChild(make('p','',w[1]));if(+h.pay[i]&&in_>=so)li.appendChild(make('p','in',L('Received.','Recibido.')));T.appendChild(li);});O.appendChild(T);
+      if(in_>0)O.appendChild(make('p','jy-got',L('We have received ','Hemos recibido ')+money(in_,p.currency)+(total>in_?L('. Still to pay: ','. Quedan ')+money(total-in_,p.currency)+'.':L('. Everything is paid.','. Está todo pagado.'))));
+      if(list(h.notes).length){var Z=make('div','jy-notes');h.notes.forEach(function(s){Z.appendChild(make('p','',s));});O.appendChild(Z);}
+    }
+    N.textContent='';H.forEach(function(h){var e=make('button','',h.name);e.type='button';e.addEventListener('click',function(){one(h);});N.appendChild(e);});one(H[0]);
+    $('jyPeople').hidden=false;$('jyPrice').hidden=$('jyPriceFor').hidden=true;$('jyDeposit').closest('li').hidden=$('jyBalance').closest('li').hidden=true;
+  }
+  function cost(p,b){
+    if(list(p.people).length)people(p,b);
     if(p.price){$('jyPrice').textContent=money(+p.price,p.currency);$('jyPriceFor').textContent=p.price_for?L('For ','Para ')+dot(p.price_for):L('For everything on this page. Nothing is added later.','Por todo lo que hay en esta página. No se añade nada después.');
       $('jyDeposit').textContent=money(+p.deposit,p.currency)+L('. It confirms your journey.','. Con ella, el viaje queda confirmado.');
       $('jyBalance').textContent=money(p.price-p.deposit,p.currency)+L(', by ',', antes del ')+day(p.balance_due)+'.';}
@@ -133,6 +156,9 @@
     var T=list(b.timeline);
     if(!T.length&&p&&p.state==='accepted'){var in_=['confirmed','travelling','complete'].indexOf(b.status)>-1,gone=['travelling','complete'].indexOf(b.status)>-1;
       T=[{what:L('You said yes','Dijisteis que sí'),when:L('Version ','Versión ')+p.version,done:true},{what:L('The deposit','La señal'),when:money(+p.deposit,p.currency),done:in_},{what:L('Visa and insurance','Visado y seguro'),when:L('We go through both with you','Los repasamos con vosotros'),done:gone},{what:L('The rest of the price','El resto del precio'),when:L('By ','Antes del ')+day(p.balance_due),done:gone},{what:L('You land','Aterrizáis'),when:b.depart_date?day(b.depart_date):'',done:gone}];}
+    if(list(p&&p.people).length&&p.state==='accepted'&&!list(b.timeline).length){
+      var H=p.people.length,sum=function(i){return money(p.people.reduce(function(n,h){return n+ +h.pay[i];},0),p.currency);},st=function(i){var r=reach(p,i);return sum(i)+L(' for everybody. ',' entre todos. ')+(r===H?L('Received.','Recibido.'):L('Received from '+r+' of '+H+'.','Recibido de '+r+' de '+H+'.'));};
+      T=[T[0],{what:L('The reservation','La reserva'),when:st(0),done:reach(p,0)===H},{what:L('The final arrangements','La organización definitiva'),when:st(1)+L(' By ',' Antes del ')+day(p.balance_due)+'.',done:reach(p,1)===H},T[2],T[4],{what:L('The last payment','El último pago'),when:st(2)+L(' In the first week of your journey.',' Durante la primera semana de vuestra aventura.'),done:reach(p,2)===H}];}
     if(!T.length)return;var next=-1;$('jySteps').textContent='';
     T.forEach(function(t,i){if(!t.done&&next<0)next=i;row($('jySteps'),t.what||'',t.when||'',t.done?'done':i===next?'next':'');});
     $('jyPath').hidden=false;$('jyCount').textContent=next<0?L('Everything is done.','Todo está hecho.'):L('Next: ','Ahora: ')+low(T[next].what)+'.';
@@ -173,7 +199,7 @@
     $('jyDays').textContent=p&&p.state==='sent'?L('A plan for you to read. Nothing is booked yet.','Un plan para leer. Todavía no hay nada reservado.'):count(b);
     var note=p&&p.note||b.welcome_note;if(note){$('jyNote').textContent=note;$('jyLetter').hidden=false;}
     $('loading').hidden=$('notfound').hidden=$('offline').hidden=true;$('content').hidden=false;
-    if(p){climb(D,b);road(D,b);cost(p);if(p.state==='sent')answer(b,p,pretend);else said(b,p);}
+    if(p){climb(D,b);road(D,b);cost(p,b);if(p.state==='sent')answer(b,p,pretend);else said(b,p);}
     var u=!D.length&&b.itinerary_url&&safe(b.itinerary_url);if(u){$('jyOpen').href=u;$('jyPlan').hidden=false;}
     path(b,p);
     list(b.practical).forEach(function(x){row($('jyFacts'),x.label||'',x.detail||'');$('jyKnow').hidden=false;});

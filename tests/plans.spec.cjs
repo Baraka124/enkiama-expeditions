@@ -135,3 +135,37 @@ for (const width of [390, 1366]) test(`the invented climb shows what a client re
   await expect(page.locator('.ki-night-out')).toContainText('A full moon.'); await expect(page.locator('.ki-step')).toHaveCount(9); await expect(page.locator('#jyPrice')).toHaveText('One price.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); expect(errors).toEqual([]);
 });
+
+/* A group in which each one pays their own part: written once, added up by the desk, and followed until the last payment. */
+const GROUP = { ...PLAN, lang: 'es', price: 3980, deposit: 400, days: [{ ...PLAN.days[0], title: 'Arusha → Tarangire', part: 'El safari', part_words: 'Tres días.', mark: 'Cumpleaños de Luis' }, ...PLAN.days.slice(1)],
+  people: [{ name: 'Ana', from: 1, to: 3, lines: [{ what: 'Safari', note: 'Para dos.', amount: 2600 }, { what: 'Descuento', amount: -200 }, { what: 'Extensión', amount: 580 }, { what: 'Traslado', amount: 0 }], pay: [300, 1790, 890], notes: ['Una <b>nota</b>.'] }, { name: 'Luis', from: 2, to: 3, lines: [{ what: 'Safari', amount: 1000 }], pay: [100, 600, 300], notes: [] }], payments: [{ who: 'Ana', amount: 300, on: '2098-12-01' }] };
+for (const width of [340, 1280]) test(`client: each traveller sees their own price and what has arrived ${width}`, async ({ page }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); await page.setViewportSize({ width, height: 850 }); await client(page, GROUP);
+  await expect(page.locator('#jyOne .jy-price')).toHaveText('2.980\u00a0€'); await expect(page.locator('#jyOne .jy-pricefor')).toHaveText('Ana, del 3 de julio al 5 de julio. 3 días y 2 noches.');
+  await expect(page.locator('.jy-sum li')).toHaveCount(4); await expect(page.locator('.jy-sum li').last()).toContainText('Sin cargo'); await expect(page.locator('.jy-pays li').first()).toContainText('Recibido.'); await expect(page.locator('.jy-pays li').nth(1)).not.toContainText('Recibido.');
+  await expect(page.locator('.jy-got')).toHaveText('Hemos recibido 300\u00a0€. Quedan 2.680\u00a0€.'); await expect(page.locator('.jy-notes')).toHaveText('Una <b>nota</b>.'); await expect(page.locator('#jyDeposit')).toBeHidden(); await expect(page.locator('#jyIf')).toBeVisible();
+  await page.locator('#jyNames button').nth(1).click(); await expect(page.locator('#jyOne .jy-price')).toHaveText('1.000\u00a0€'); await expect(page.locator('.jy-got')).toHaveCount(0); await expect(page.locator('#jyOne .jy-pricefor')).toContainText('2 días y 1 noche.');
+  await expect(page.locator('.jy-part')).toContainText('El safari'); await expect(page.locator('.tr-when').first()).toContainText('Cumpleaños de Luis'); await expect(page.locator('.tr-ch').first().locator('h3')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); expect(errors).toEqual([]);
+});
+test('client: after the yes, the page follows every payment of the group', async ({ page }) => {
+  await client(page, { ...GROUP, state: 'accepted', open: false, answered_name: 'Ana', answered_at: '2026-12-20T10:00:00Z' });
+  await expect(page.locator('#jyCount')).toHaveText('Ahora: la reserva.'); await expect(page.locator('#jySteps')).toContainText('Recibido de 1 de 2.'); await expect(page.locator('#jySteps li')).toHaveCount(6);
+});
+test('desk: a price for each traveller adds itself up, and the money is written as it arrives', async ({ page }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('dialog', d => d.accept());
+  await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: FAKE, headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/admin.html'); await page.locator('.tab[data-view=enquiries]').click(); await page.locator('#enqList [data-planfor=e1]').click();
+  await page.selectOption('#pdRoute', { index: 1 }); await page.locator('[data-pd=write]').click(); const n = await page.locator('.pd-day[data-day]').count(); for (let i = 0; i < n - 1; i++) await page.fill(`#d${i}sleep`, 'Bed'); await page.locator('#d0part').evaluate(e => e.closest('details').open = true); await page.fill('#d0part', 'The safari');
+  await page.locator('[data-pd=person]').click(); await page.fill('#m0name', 'Ana'); await page.fill('#m0lines', 'Safari | for two | 4740\nMara | 580,00'); await expect(page.locator('[data-man="0"] [data-say]')).toContainText('€5,320 in all.'); await expect(page.locator('#pdReady')).toContainText('a price that adds up for Ana');
+  await page.locator('[data-man="0"] [data-man-do=split]').click(); await expect(page.locator('#m0pay0')).toHaveValue('540'); await expect(page.locator('#m0pay1')).toHaveValue('3200'); await expect(page.locator('#m0pay2')).toHaveValue('1580');
+  await page.locator('[data-pd=person]').click(); await page.fill('#m1name', 'Luis'); await page.fill('#m1lines', 'Safari | mil'); await expect(page.locator('[data-man="1"] [data-say]')).toContainText('needs an amount'); await expect(page.locator('#pdPrice')).toHaveValue('');
+  await page.fill('#m1lines', 'Safari | 8170'); await page.locator('[data-man="1"] [data-man-do=split]').click(); await expect(page.locator('#m1pay1')).toHaveValue('4910'); await expect(page.locator('#pdPrice')).toHaveValue('13490'); await expect(page.locator('#pdDep')).toHaveValue('1360');
+  await page.fill('#pdTitle', 'Elefantes'); await page.fill('#pdDepart', '2099-07-03'); await page.fill('#pdBal', '2099-05-01'); await page.fill('#pdValid', later(10)); await expect(page.locator('#pdSend')).toBeEnabled();
+  if (process.env.SHOT2) await page.locator('#pdPeople').screenshot({ path: process.env.SHOT2 });
+  await page.locator('#pdSend').click(); await expect(page.locator('#pdMoney')).toContainText('€0 of €13,490'); await expect(page.locator('#pdMoney')).toContainText('Next: €540 for the reservation.');
+  await page.fill('#pmSum', '540'); await page.locator('[data-pd=paid]').click(); await expect(page.locator('#pdMoney')).toContainText('€540 of €5,320. Next: €3,200 for the final arrangements.');
+  if (process.env.SHOT3) await page.locator('.pd-state').screenshot({ path: process.env.SHOT3 });
+  const db = await page.evaluate(() => window.__db); expect(db.bookings[0].payments).toMatchObject([{ who: 'Ana', amount: 540 }]); expect(db.proposals[0].people).toHaveLength(2); expect(db.proposals[0].days[0].part).toBe('The safari');
+  await page.locator('[data-unpay="0"]').click(); await expect(page.locator('#pdMoney')).toContainText('€0 of €13,490'); expect(errors).toEqual([]);
+});

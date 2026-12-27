@@ -1,5 +1,5 @@
-// The rules in supabase/006_proposals.sql, checked on a private database in memory.
-// Run: npm i --no-save @electric-sql/pglite && node tests/db/proposals.mjs supabase/006_proposals.sql
+// The rules in supabase/006 and 007, checked on a private database in memory.
+// Run: npm i --no-save @electric-sql/pglite && node tests/db/proposals.mjs
 import {PGlite} from '@electric-sql/pglite';import {pgcrypto} from '@electric-sql/pglite/contrib/pgcrypto';import fs from 'fs';
 const db=new PGlite({extensions:{pgcrypto}});const q=async(s,p)=>(await db.query(s,p)).rows;const OP='11111111-1111-4111-8111-111111111111';
 await db.exec(`create extension pgcrypto;create role anon;create role authenticated;create schema auth;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('app.u',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;grant usage on schema public to anon,authenticated;
@@ -9,7 +9,7 @@ create function notify_arrival() returns trigger language plpgsql security defin
 create table bookings(id uuid primary key default gen_random_uuid(),token text not null unique default encode(gen_random_bytes(16),'hex'),traveller_name text not null,status text not null default 'planning',constraint bookings_status_check check(status in('planning','confirmed','travelling','complete','archived')));
 alter table bookings enable row level security;grant all on bookings to authenticated;
 create policy "operator all bookings" on bookings for all using(auth.uid()='${OP}'::uuid) with check(auth.uid()='${OP}'::uuid);`);
-const sql=fs.readFileSync(process.argv[2],'utf8');await db.exec(sql);await db.exec(sql);
+for(const f of ['006_proposals','007_travellers_and_payments']){const sql=fs.readFileSync(new URL('../../supabase/'+f+'.sql',import.meta.url),'utf8');await db.exec(sql);await db.exec(sql);}
 let bad=0;const ok=(n,c)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n)};
 const no=async(n,f,re)=>{try{await f();ok(n,false)}catch(e){ok(n+' ('+e.message.slice(0,90)+')',!re||re.test(e.message))}};
 const as=async(r,u)=>{await db.exec(`reset role;select set_config('app.u','${u||''}',false);`+(r?`set role ${r};`:''))};
@@ -46,5 +46,14 @@ await as();ok('journey status',(await q('select status from bookings'))[0].statu
 ok('versions kept',(await q('select state from proposals order by version')).map(x=>x.state).join()==='replaced,accepted');
 await as('authenticated',OP);await no('an accepted plan cannot go back to draft',()=>q(`update proposals set state='draft' where id=$1`,[p2.id]),/cannot go/);
 await as('anon');for(let i=0;i<13;i++)await ans(b.token,2,'change','Ana','again '+i);ok('fifteen a day',(await ans(b.token,2,'change','Ana','again')).why==='many');
+// a price for each traveller
+await as('authenticated',OP);const [b2]=await q(`insert into bookings(traveller_name) values('Five') returning *`);let [p3]=await q('select * from new_proposal($1)',[b2.id]);
+const man=(name,l,pay)=>({name,from:1,to:2,lines:l.map(amount=>({what:'Part',amount})),pay});const two=[man('Ana',[2600,-200,580],[300,1790,890]),man('Luis',[1000],[100,600,300])];
+const set=(h,price,dep)=>q(`update proposals set days=$2,included='["a"]',not_included='["b"]',guide='S',who_answers='B',price=$3,deposit=$4,balance_due=current_date+60,if_plans_change='x',valid_until=current_date+10,people=$5 where id=$1`,[p3.id,JSON.stringify([day,{title:'Home',words:'Fly.'}]),price,dep,JSON.stringify(h)]);const send=()=>q('select * from send_proposal($1)',[p3.id]);
+await set(two,3981,400);await no('the total of everybody must be the price',send,/adds up/);await set(two,3980,300);await no('and the first payments the deposit',send,/adds up/);
+await set([man('Ana',[2980],[300,1790,880])],2980,300);await no('three payments must make the price',send,/adds up/);await set([man('Ana',[],[0,0,0])],2980,300);await no('nobody without lines',send,/adds up/);await set([{name:'Ana'}],1,1);await no('nor half written',send,/adds up/);await set([man('Ana',['x'],[1,1,1])],3,1);await no('nor a word for a number',send,/adds up/);
+await set(two,3980,400);[p3]=await send();ok('travellers that add up are sent',p3.state==='sent');await no('and then stay as they are',()=>q(`update proposals set people='[]' where id=$1`,[p3.id]),/has been sent/);
+await q(`update bookings set payments=$2 where id=$1`,[b2.id,JSON.stringify([{who:'Ana',amount:300,on:'2027-01-10'}])]);await as('anon');g=(await q('select get_proposal($1) g',[b2.token]))[0].g;ok('the client sees travellers and what arrived',g.people.length===2&&g.payments[0].amount===300);await no('but cannot write it',()=>q(`update bookings set payments='[]'`),/permission denied/);
+await as('authenticated',OP);ok('a new version copies the travellers',(await q('select * from new_proposal($1)',[b2.id]))[0].people.length===2);
 await as();await q(`update bookings set status='archived'`);await as('anon');ok('an archived journey closes the page',await get()===null);
 console.log(bad?bad+' FAILED':'all good');

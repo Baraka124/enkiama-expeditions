@@ -15,6 +15,7 @@ test('the way to the desk shows only where someone has signed in, and never in t
 
 // the logo, the letter and the menu never touch, on any phone, in either language
 for (const u of ['index', 'kilimanjaro', 'kilimanjaro-route', 'ruaha', 'es/index', 'es/kilimanjaro', 'es/ruaha']) test(`the header has air on every phone, ${u}`, async ({ page }) => {
+  test.setTimeout(150000);   // the mountain redraws at every width, and GitHub has no graphics card
   await page.addInitScript(() => localStorage.setItem('sb-trhwjbavwiiqujcsjppo-auth-token', '{}')); await page.goto('/' + u + '.html');
   for (const w of [320, 344, 360, 375, 390, 414, 430, 768, 1024]) for (const y of [0, 600]) {
     await page.setViewportSize({ width: w, height: 800 }); await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(60);

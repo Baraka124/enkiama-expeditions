@@ -46,6 +46,12 @@ export function campDays(route, nights, lang, before = []) {
     sleep: bed(n[0]), meals: es ? 'Desayuno, comida y cena' : 'Breakfast, lunch and dinner', fly: !i && !!(before[0] && before[0].fly), img: img[i % img.length],
     ...(i ? {} : { climbers: before.find(d => d.climbers)?.climbers || '' }), note: before[i]?.note || '', top: i === hi + 1 ? (before.find(d => d.top)?.top || '') : '' }));
 }
+/* a traveller's own price: the lines, the total, and three payments (10, 60 and 30 per cent, the first two rounded up to tens) */
+const cents = n => Math.round(n * 100) / 100;
+export const owes = h => cents((h.lines || []).reduce((n, l) => n + (+l.amount || 0), 0));
+export const split = total => { const a = Math.min(total, Math.ceil(cents(total * .1) / 10) * 10), b = Math.min(cents(total - a), Math.ceil(cents(total * .6) / 10) * 10); return [a, b, cents(total - a - b)]; };
+export const linesOf = text => text.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20).map(s => { const x = s.split('|').map(t => t.trim()), last = x.length > 1 ? x.pop() : '', n = last.replace(/[€$£\s]/g, '').replace('−', '-'), v = n === '' || !/^[+-]?\d+([.,]\d{1,2})?$/.test(n) ? NaN : +n.replace(',', '.'); return { what: x[0] || '', ...(x[1] ? { note: x.slice(1).join(' | ') } : {}), amount: v }; });
+const adds = h => String(h.name || '').trim() && h.lines?.length && h.lines.every(l => l.what && Number.isFinite(l.amount)) && owes(h) > 0 && h.pay?.length === 3 && h.pay.every(v => Number.isFinite(v) && v >= 0) && cents(h.pay[0] + h.pay[1] + h.pay[2]) === owes(h);
 export function missing(p) {
   const e = s => !String(s || '').trim(), m = [], D = p.days || [];
   if (!D.length) m.push('the days');
@@ -56,9 +62,11 @@ export function missing(p) {
   if (e(p.guide)) m.push('who guides them');
   if (!p.included?.length) m.push('what is included');
   if (!p.not_included?.length) m.push('what is not included');
+  const wrong = (p.people || []).filter(h => !adds(h)).map(h => String(h.name || '').trim() || 'a traveller without a name');
+  if (wrong.length) m.push('a price that adds up for ' + wrong.join(', '));
   if (!(p.price > 0)) m.push('the price');
   if (!(p.deposit > 0) || +p.deposit > +p.price) m.push('the deposit');
-  if (!p.balance_due) m.push('the date of the balance');
+  if (!p.balance_due) m.push(p.people?.length ? 'the date of the second payment' : 'the date of the balance');
   if (e(p.if_plans_change)) m.push('what happens if plans change');
   if (!p.valid_until || p.valid_until < iso(new Date())) m.push('until when you hold it');
   return m;
@@ -73,6 +81,7 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
   const f = (id, label, v, more = '') => `<div><label class="lbl" for="${id}">${label}</label><input class="in" id="${id}" value="${esc(v ?? '')}" ${more}></div>`;
   const area = (id, label, v, rows = 3) => `<div class="field-mb"><label class="lbl" for="${id}">${label}</label><textarea class="in" id="${id}" rows="${rows}">${esc(v ?? '')}</textarea></div>`;
   const $ = id => document.getElementById(id);
+  const sum = (n, c) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: c, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
   async function start({ name, contact, enquiry_id, lang }) {
     const { data, error } = await sb.from('bookings').insert({ traveller_name: name || 'New journey', contact: contact || null, enquiry_id: enquiry_id || null, lang: lang || 'en' }).select('*');
@@ -102,10 +111,25 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
     box.innerHTML = `<p><button class="pd-back" data-pd="close">All journeys</button></p>
 <h2 class="pd-h">${esc(B.traveller_name)}</h2>
 ${sent ? `<div class="pd-state"><p><strong>${sent.state === 'accepted' ? `${esc(sent.answered_name)} said yes to version ${sent.version}, ${when(sent.answered_at)}.` : `Version ${sent.version} is with the client, held until ${esc(sent.valid_until)}.`}</strong></p>
-<div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div></div>` : ''}
+<div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div><div id="pdMoney"></div></div>` : ''}
 ${replies.length ? `<div class="pd-replies"><h3>What they answered</h3>${replies.map(r => `<div><p><strong>${esc(r.name)}</strong> ${r.kind === 'yes' ? 'said yes' : 'asks for a change'}, version ${r.version}, ${when(r.created_at)}</p>${r.message ? `<p class="pd-words">${esc(r.message)}</p>` : ''}</div>`).join('')}</div>` : ''}
 ${D ? form(places) : `<p><button class="act go" data-pd="version">Change it: write version ${sent.version + 1}</button></p><p class="view-sub">They keep seeing version ${sent.version} until you send the new one.</p>`}`;
-    if (D) { days(); ready(); }
+    if (D) { days(); people(); ready(); }
+    money();
+  }
+  /* what has arrived: written on the journey, never on the plan they said yes to */
+  function money() {
+    const host = $('pdMoney'); if (!host) return; const H = sent.people?.length ? sent.people.map(h => [h.name, owes(h), h.pay]) : [[B.traveller_name, +sent.price, [+sent.deposit, cents(sent.price - sent.deposit)]]], L = B.payments || [];
+    const all = L.reduce((n, x) => n + +x.amount, 0), due = H.reduce((n, h) => n + h[1], 0);
+    host.innerHTML = `<h3>Money received</h3><p><strong>${sum(all, sent.currency)}</strong> of ${sum(due, sent.currency)}</p>
+<ul class="pd-owes">${H.map(([n, t, pay]) => { const got = L.filter(x => x.who === n).reduce((a, x) => a + +x.amount, 0); let so = 0, next = ''; pay.forEach((v, i) => { so += +v; if (!next && got < so) next = `${sum(cents(so - got), sent.currency)} for the ${pay.length === 3 ? ['reservation', 'final arrangements', 'last payment'][i] : ['deposit', 'balance'][i]}`; }); return `<li><strong>${esc(n)}</strong><span>${sum(got, sent.currency)} of ${sum(t, sent.currency)}. ${next ? 'Next: ' + next + '.' : 'Everything is paid.'}</span></li>`; }).join('')}</ul>
+${L.length ? `<ul class="pd-owes">${L.map((x, i) => `<li><span>${esc(x.on)}, ${esc(x.who)}, ${sum(+x.amount, sent.currency)}</span><button class="act no" data-unpay="${i}">Remove</button></li>`).join('')}</ul>` : ''}
+<div class="form-row"><div><label class="lbl" for="pmWho">From</label><select class="in log-in" id="pmWho">${H.map(h => `<option>${esc(h[0])}</option>`).join('')}</select></div><div><label class="lbl" for="pmSum">Amount</label><input class="in log-in" id="pmSum" type="number" min="0.01" step="0.01" inputmode="decimal"></div><div><label class="lbl" for="pmOn">Day it arrived</label><input class="in log-in" id="pmOn" type="date" value="${iso(new Date())}"></div></div>
+<p><button class="act go" data-pd="paid">Write it down</button> <span class="view-sub">They see it on their page.</span></p>`;
+  }
+  async function pay(list) {
+    if (!await write(sb.from('bookings').update({ payments: list }).eq('id', B.id))) return false;
+    B.payments = list; money(); return true;
   }
   const sendTo = () => {
     const t = B.lang === 'es' ? `Vuestro plan está listo. Es una página privada, solo para vosotros:\n${link(B)}\n\nBaraka` : `Your plan is ready. It is a private page, only for you:\n${link(B)}\n\nBaraka`, c = (B.contact || '').trim();
@@ -127,8 +151,9 @@ ${area('pdNote', 'Your letter to them', D.note, 5)}
 <div class="form-row pd-half">${area('pdGuide', 'Their guide', D.guide, 2)}${area('pdWho', 'Who answers, day and night', D.who_answers, 2)}</div>
 <h3>What it costs</h3>
 <div class="form-row pd-half">${area('pdYes', 'Included, one on each line', D.included.join('\n'), 7)}${area('pdNo', 'Not included, one on each line', D.not_included.join('\n'), 7)}</div>
+<div id="pdPeople"></div><p><button class="act" data-pd="person">Add a traveller with their own price</button></p>
 <div class="form-row">${f('pdPrice', 'Price for everything', D.price, 'type="number" min="1" step="0.01" inputmode="decimal"')}<div><label class="lbl" for="pdCur">Currency</label><select class="in" id="pdCur">${['EUR', 'USD', 'GBP'].map(c => `<option${c === D.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></div>${f('pdFor', 'The price is for', D.price_for, 'placeholder="the two of you, everything together"')}</div>
-<div class="form-row">${f('pdDep', 'Deposit', D.deposit, 'type="number" min="1" step="0.01" inputmode="decimal"')}${f('pdBal', 'Balance paid by', D.balance_due, 'type="date"')}${f('pdValid', 'You hold this plan until', D.valid_until, `type="date" min="${iso(new Date())}"`)}</div>
+<div class="form-row">${f('pdDep', 'Deposit', D.deposit, 'type="number" min="1" step="0.01" inputmode="decimal"')}${f('pdBal', 'Balance, or second payment, by', D.balance_due, 'type="date"')}${f('pdValid', 'You hold this plan until', D.valid_until, `type="date" min="${iso(new Date())}"`)}</div>
 ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
 <div class="pd-end"><p id="pdReady" aria-live="polite"></p><div class="log-row"><button class="act" data-pd="look">See it as they will</button><button class="act go" data-pd="send" id="pdSend">Send version ${D.version}</button><span id="pdSaved" class="view-sub" aria-live="polite"></span></div></div></div>`;
 
@@ -148,12 +173,31 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
       box2.insertAdjacentHTML('beforebegin', `${i === hi + 1 ? `<div class="pd-word"><label class="lbl" for="d${c.from + i}top">Your word to them on the summit</label><textarea class="in" id="d${c.from + i}top" data-k="top" rows="2" maxlength="300">${esc(d.top || '')}</textarea></div>` : ''}<div class="pd-word"><label class="lbl" for="d${c.from + i}note">Your word to them at ${esc(N.nights[i][0])}, if you want one</label><textarea class="in" id="d${c.from + i}note" data-k="note" rows="2" maxlength="300">${esc(d.note || '')}</textarea></div>`);
     }
   }
+  /* one price for each traveller, when there is not one for everybody */
+  function people() {
+    const H = D.people || [], own = H.length > 0, last = D.days.length || 1;
+    $('pdPeople').innerHTML = H.map((h, i) => `<fieldset class="pd-day pd-man" data-man="${i}"><legend>${esc(h.name) || 'New traveller'}</legend>
+<div class="form-row"><div><label class="lbl" for="m${i}name">Name</label><input class="in" id="m${i}name" data-m="name" maxlength="80" value="${esc(h.name)}"></div><div><label class="lbl" for="m${i}from">Joins on day</label><input class="in" id="m${i}from" data-m="from" type="number" min="1" max="${last}" value="${h.from}"></div><div><label class="lbl" for="m${i}to">Leaves on day</label><input class="in" id="m${i}to" data-m="to" type="number" min="1" max="${last}" value="${h.to}"></div></div>
+<label class="lbl" for="m${i}lines">What makes the price, one on each line: name | note | amount</label><textarea class="in" id="m${i}lines" data-m="lines" rows="${Math.max(3, h.lines.length + 1)}">${esc(h.lines.map(l => [l.what, ...(l.note ? [l.note] : []), Number.isFinite(l.amount) ? l.amount : ''].join(' | ')).join('\n'))}</textarea>
+<div class="form-row pd-tight">${['Reservation', 'Final arrangements', 'During the journey'].map((n, k) => `<div><label class="lbl" for="m${i}pay${k}">${n}</label><input class="in" id="m${i}pay${k}" data-m="pay${k}" type="number" min="0" step="0.01" inputmode="decimal" value="${h.pay[k] ?? ''}"></div>`).join('')}</div>
+<p class="view-sub" data-say></p>
+<label class="lbl" for="m${i}notes">Notes for this traveller, one on each line</label><textarea class="in" id="m${i}notes" data-m="notes" rows="2">${esc((h.notes || []).join('\n'))}</textarea>
+<div class="log-row"><button class="act" data-man-do="split">Work out 10, 60 and 30%</button><button class="act no" data-man-do="off">Remove</button></div></fieldset>`).join('');
+    ['pdPrice', 'pdDep'].forEach(id => { $(id).readOnly = own; }); together();
+  }
+  /* the plan's price is what the travellers make together: nobody types it twice */
+  function together() {
+    const H = D.people || []; if (!H.length) return;
+    H.forEach((h, i) => { const e = box.querySelector(`[data-man="${i}"] [data-say]`), t = owes(h), p = cents(h.pay.reduce((n, v) => n + (+v || 0), 0)); if (e) e.textContent = !Number.isFinite(t) || h.lines.some(l => !Number.isFinite(l.amount)) ? 'Every line needs an amount after the last bar.' : `${sum(t, D.currency)} in all.${p === t ? ' The three payments make it.' : ` The three payments make ${sum(p, D.currency)}.`}`; });
+    const good = H.every(adds); $('pdPrice').value = good ? cents(H.reduce((n, h) => n + owes(h), 0)) : ''; $('pdDep').value = good ? cents(H.reduce((n, h) => n + h.pay[0], 0)) : '';
+  }
   function days() {
     const opts = k => Object.keys(P).filter(x => x !== 'home').map(x => `<option value="${x}"${x === k ? ' selected' : ''}>${esc(P[x].en)}</option>`).join('');
     $('pdDays').innerHTML = D.days.map((d, i) => `<fieldset class="pd-day" data-day="${i}"><legend>Day ${i + 1}${B.depart_date ? `, ${new Date(plus(B.depart_date, i) + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}` : ''}</legend>
 <div class="form-row"><div><label class="lbl" for="d${i}place">Place</label><select class="in" id="d${i}place" data-k="place">${opts(d.place)}</select></div><div class="pd-wide"><label class="lbl" for="d${i}title">Title</label><input class="in" id="d${i}title" data-k="title" value="${esc(d.title)}"></div></div>
 <label class="lbl" for="d${i}words">What happens</label><textarea class="in" id="d${i}words" data-k="words" rows="2">${esc(d.words)}</textarea>
 <div class="form-row pd-tight">${i < D.days.length - 1 ? `<div><label class="lbl" for="d${i}sleep">They sleep at</label><input class="in" id="d${i}sleep" data-k="sleep" list="pdBeds" value="${esc(d.sleep)}"></div>` : '<div></div>'}<div><label class="lbl" for="d${i}meals">Meals</label><input class="in" id="d${i}meals" data-k="meals" value="${esc(d.meals)}" placeholder="breakfast, lunch, dinner"></div><label class="pd-check"><input type="checkbox" data-k="fly"${d.fly ? ' checked' : ''}> They fly here</label></div>
+<details class="pd-more"${d.part || d.mark ? ' open' : ''}><summary>A new part of the journey, or a day to mark</summary><div class="form-row"><div><label class="lbl" for="d${i}part">A new part begins here</label><input class="in" id="d${i}part" data-k="part" maxlength="120" value="${esc(d.part || '')}" placeholder="The mountain"></div><div><label class="lbl" for="d${i}pw">A line about it</label><input class="in" id="d${i}pw" data-k="part_words" maxlength="400" value="${esc(d.part_words || '')}"></div><div><label class="lbl" for="d${i}mark">What this day is</label><input class="in" id="d${i}mark" data-k="mark" maxlength="120" value="${esc(d.mark || '')}" placeholder="Ana’s birthday"></div></div></details>
 <div class="log-row"><button class="act" data-move="-1"${i ? '' : ' disabled'} aria-label="Move day ${i + 1} up">Up</button><button class="act" data-move="1"${i < D.days.length - 1 ? '' : ' disabled'} aria-label="Move day ${i + 1} down">Down</button>${i && D.days[i - 1].sleep && !d.sleep && i < D.days.length - 1 ? '<button class="act" data-move="same">Same bed as the night before</button>' : ''}<button class="act no" data-move="0">Remove</button></div></fieldset>`).join('') || '<p class="view-sub">No days yet. Choose a route above and write the days.</p>';
     beds(); mountain();
   }
@@ -170,7 +214,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
   function save() {
     clearTimeout(timer); if (!D || !dirty) return saving; dirty = false; read();
     const b = B, d = D, rowB = { traveller_name: b.traveller_name, party_note: b.party_note, contact: b.contact, journey_title: b.journey_title, depart_date: b.depart_date, return_date: b.return_date, lang: b.lang };
-    const rowD = {}; for (const k of ['note', 'days', 'included', 'not_included', 'who_answers', 'guide', 'price', 'currency', 'price_for', 'deposit', 'balance_due', 'if_plans_change', 'valid_until']) rowD[k] = d[k];
+    const rowD = {}; for (const k of ['note', 'days', 'included', 'not_included', 'who_answers', 'guide', 'price', 'currency', 'price_for', 'deposit', 'balance_due', 'if_plans_change', 'valid_until', 'people']) if (k !== 'people' || d.people) rowD[k] = d[k];
     const copy = JSON.parse(JSON.stringify(rowD));
     return saving = saving.then(async () => {
       const ok = await write(sb.from('bookings').update(rowB).eq('id', b.id)) && await write(sb.from('proposals').update(copy).eq('id', d.id));
@@ -183,6 +227,8 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
   box.addEventListener('input', e => {
     const t = e.target, day = t.closest('[data-day]'); if (!D || t.id === 'pdRoute' || t.id === 'pdPlace' || t.classList.contains('log-in')) return;
     if (day && t.dataset.k) { const d = D.days[+day.dataset.day]; d[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value; if (t.dataset.k === 'place') d.img = P[t.value].img[0] || ''; }
+    const man = t.closest('[data-man]');
+    if (man && t.dataset.m) { const h = D.people[+man.dataset.man], k = t.dataset.m, n = t.value === '' ? NaN : +t.value; if (k === 'name') { h.name = t.value.trim(); man.querySelector('legend').textContent = h.name || 'New traveller'; } else if (k === 'lines') h.lines = linesOf(t.value); else if (k === 'notes') h.notes = t.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 12); else if (k.startsWith('pay')) h.pay[+k[3]] = n; else h[k] = n || 1; together(); }
     if (t.id === 'pdClimbers') D.days[window.EnkiamaClimb(D.days).from].climbers = t.value.trim();
     later();
   });
@@ -202,7 +248,11 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
       if (m === 'same') L[i].sleep = L[i - 1].sleep; else if (m === '0') { if (!confirm(`Remove day ${i + 1}?`)) return; L.splice(i, 1); } else { const j = i + +m; [L[i], L[j]] = [L[j], L[i]]; }
       days(); later(); return;
     }
+    if (t.dataset.manDo) { const i = +t.closest('[data-man]').dataset.man; if (t.dataset.manDo === 'off') { if (!confirm('Remove ' + (D.people[i].name || 'this traveller') + ' and their price?')) return; D.people.splice(i, 1); } else { const n = owes(D.people[i]); if (!(n > 0)) { toast('Write the price first'); return; } D.people[i].pay = split(n); } people(); return later(); }
+    if (t.dataset.unpay) { const x = B.payments[+t.dataset.unpay]; if (confirm(`Remove ${x.amount} from ${x.who}?`) && await pay(B.payments.filter(y => y !== x))) audit('payment removed: ' + x.who + ', ' + x.amount, 'bookings', B.id); return; }
     switch (t.dataset.pd) {
+      case 'person': (D.people ||= []).push({ name: '', from: 1, to: D.days.length || 1, lines: [], pay: [NaN, NaN, NaN], notes: [] }); people(); $(`m${D.people.length - 1}name`).focus(); return later();
+      case 'paid': { const n = +$('pmSum').value, who = $('pmWho').value, on = $('pmOn').value; if (!(n > 0) || !on) { toast('Write the amount and the day'); return; } if (await pay([...(B.payments || []), { who, amount: cents(n), on }])) { audit('payment received: ' + who + ', ' + n, 'bookings', B.id); toast('Written down'); } return; }
       case 'close': return close();
       case 'place': stops.push([$('pdPlace').value, 1]); return route();
       case 'write': if (!stops.length) { toast('Choose a route or add a place first'); return; }
