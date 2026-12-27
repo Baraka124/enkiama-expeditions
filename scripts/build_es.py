@@ -15,11 +15,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
-         "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania"]
+         "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania",
+         "serengeti", "tarangire", "ngorongoro", "zanzibar"]
+# Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
+PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar"}
 # Names that are the same in both languages.
 SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "Ngorongoro", "Serengeti",
         "Ruaha", "Nyerere", "Mahale", "Stone Town", "Gazeti", "Nyika", "Bonde", "Bonde la Ufa", "Utamaduni",
-        "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Malaria", "WhatsApp",
+        "Pwani", "Ndugu", "Ukarimu", "Asili", "Materuni", "Kikuletwa", "Machame", "Catherine Merlin", "Yathin S Krishnappa", "Elliot PARIS", "Serengeti →", "Stone Town →", "Mariola Grobelska", "Zenith4237", "TigerYan77777", "TravelingOtter", "Moongateclimber", "CC BY 3.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "Christoph Strässler", "Ngorongoro →", "Tarangire →", "Nyerere →", "Kibabe", "Rod Waddington", "Japhet Kweba", "Kitesurfing", "Safari", "Malaria", "WhatsApp",
         "GitHub Pages", "Enkiama Expeditions, Tanzania", "Español", "English", "Kiswahili", "may", "Enkiama Expeditions", "Baraka", "Karibu,", "Moshi", "Kibosho", "Nungwi", "Selela", "Mto wa Mbu", "Ana", "Sadick", "Charles", "Dorene", "Abel"}
 # Replacements that depend on where the words stand.
 RAW = [('<span aria-hidden="true">May</span>', '<span aria-hidden="true">may</span>')]
@@ -112,6 +115,34 @@ def spanish(page, text, words, missing):
     return text.replace('<script src="../assets/js/talk.js"', '<script src="../assets/js/es.js" defer></script>\n<script src="../assets/js/talk.js"', 1)
 
 
+def place_words(page, text, words, missing):
+    """The Spanish a place page needs for what its scripts and its data say."""
+    scripts = "".join((ROOT / f).read_text(encoding="utf-8") for f in dict.fromkeys(re.findall(r'src="(assets/js/[a-z-]+\.js)"', text))
+                      if not re.search(r"/(talk|menu|header|enkiama)\.js$", f))
+    scripts += "".join(re.findall(r"<script>(.*?)</script>", text, re.S))
+    said, own = [], (ROOT / f"assets/js/{page}-system.js").read_text(encoding="utf-8")
+    keys = set(re.findall(r"\b[a-z]{1,2}\.([a-z_]+)", own)) | set(re.findall(r"data\.([a-z_]+)", own))
+
+    def walk(value, used):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(v, k in keys and k not in ("slug", "href", "key"))
+        elif isinstance(value, list):
+            for v in value:
+                walk(v, used)
+        elif isinstance(value, str) and used and re.search(r"[A-Za-z]{2}", value) and not re.fullmatch(r"[a-z_-]+|.*\.html.*", value):
+            said.append(value)
+
+    source = ROOT / f"data/{page}.json"
+    if source.exists():
+        walk(json.loads(source.read_text(encoding="utf-8")), True)
+    missing += [x for x in said if x not in words and x not in SAME]
+    blob = scripts.replace("\\'", "'") + "\n" + "\n".join(said)
+    found = {k: v for k, v in words.items() if k in blob and k != v and (len(k) > 3 or k in ("You", "May"))}
+    return ("<script>window.EnkPlace=" + json.dumps(found, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+            '<script src="../assets/js/es-place.js"></script>\n')
+
+
 def sitemap(text):
     text = re.sub(r"  <url><loc>https://enkiama\.com/es/.*?</url>\n", "", text)
     rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p not in ("invite", "trip"))
@@ -164,6 +195,8 @@ def main():
         put(source, text)
         gone = []
         new = spanish(page, text, words, gone)
+        if page in PLACES:
+            new = re.sub(r"(</main>)", lambda m: m[1] + "\n" + place_words(page, text, words, gone), new, count=1)
         missing += [f"{page}.html: {x}" for x in dict.fromkeys(gone)]
         put(ROOT / f"es/{page}.html", new)
     put(ROOT / "data/journeys.es.json", journeys(words, missing))

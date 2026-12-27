@@ -134,7 +134,7 @@
     });
   });
 
-  fetch('data/manyara.json',{cache:'no-store'})
+  fetch((document.documentElement.lang==='es'?'../':'')+'data/manyara.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Manyara data unavailable');return r.json();})
     .then(function(d){data=d;renderHabitatNav();renderSeasons();renderDepth();renderRoutes();})
     .catch(function(){if(habitatNav)habitatNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});

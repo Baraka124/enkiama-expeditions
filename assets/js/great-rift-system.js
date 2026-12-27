@@ -85,7 +85,7 @@
     });
   });
 
-  fetch('data/great-rift.json',{cache:'no-store'})
+  fetch((document.documentElement.lang==='es'?'../':'')+'data/great-rift.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Great Rift data unavailable');return r.json();})
     .then(function(d){data=d;renderNodes();renderRoutes();renderFactors();})
     .catch(function(){

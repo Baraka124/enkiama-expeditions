@@ -141,7 +141,7 @@
     });
   });
 
-  fetch('data/serengeti.json',{cache:'no-store'})
+  fetch((document.documentElement.lang==='es'?'../':'')+'data/serengeti.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Serengeti data unavailable');return r.json();})
     .then(function(d){data=d;renderRegionNav();renderSeasons();renderPlanning();renderJourneys();})
     .catch(function(){if(regionNav)regionNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});

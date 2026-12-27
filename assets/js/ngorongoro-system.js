@@ -129,7 +129,7 @@
     });
   });
 
-  fetch('data/ngorongoro.json',{cache:'no-store'})
+  fetch((document.documentElement.lang==='es'?'../':'')+'data/ngorongoro.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Ngorongoro data unavailable');return r.json();})
     .then(function(d){data=d;renderContextNav();renderRoutes();renderFactors();renderJourneys();})
     .catch(function(){if(contextNav)contextNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});

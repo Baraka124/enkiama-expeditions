@@ -3,6 +3,7 @@
 (function(){
   'use strict';
   var W={
+    'Send us this answer':'Envíanos esta respuesta',
     /* where to go, and before you leave */
     'Green country and big skies, and the calves about to arrive in the south.':'Campo verde y cielos enormes, y las crías a punto de nacer en el sur.',
     'The calves are born. The lions have been told.':'Nacen las crías. Los leones ya están avisados.',

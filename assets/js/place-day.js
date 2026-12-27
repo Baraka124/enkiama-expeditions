@@ -36,7 +36,7 @@
 
   /* pictures, tinted by the hour */
   var pics={},tints={};
-  function pic(n){if(!pics[n]){var i=new Image();i.onload=function(){i.ok=true;wake();};i.src='assets/images/day/'+n+'.webp';pics[n]=i;}return pics[n];}
+  function pic(n){if(!pics[n]){var i=new Image();i.onload=function(){i.ok=true;wake();};i.src=(document.documentElement.lang==='es'?'../':'')+'assets/images/day/'+n+'.webp';pics[n]=i;}return pics[n];}
   function tinted(n,w,h,color,mode,strength){
     var i=pic(n);if(!i.ok)return null;w=Math.round(w);h=Math.round(h);
     var t=tints[n]||(tints[n]={c:document.createElement('canvas')}),key=[w,h,color,strength].join();

@@ -126,7 +126,7 @@
     });
   });
 
-  fetch('data/tarangire.json',{cache:'no-store'})
+  fetch((document.documentElement.lang==='es'?'../':'')+'data/tarangire.json',{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('Tarangire data unavailable');return r.json();})
     .then(function(d){data=d;renderLandNav();renderSeasons();renderStayActivities();renderJourneys();})
     .catch(function(){if(landNav)landNav.innerHTML='<p style="padding:1rem">This part did not load. Refresh the page, or write to us and we will tell you.</p>';});

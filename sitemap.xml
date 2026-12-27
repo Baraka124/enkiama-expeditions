@@ -61,4 +61,8 @@
   <url><loc>https://enkiama.com/es/barua.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://enkiama.com/es/care.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://enkiama.com/es/tanzania.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://enkiama.com/es/serengeti.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://enkiama.com/es/tarangire.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://enkiama.com/es/ngorongoro.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://enkiama.com/es/zanzibar.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

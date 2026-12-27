@@ -178,7 +178,7 @@
       var h=box.querySelector('h3');if(!h)return;
       var said=h.textContent.trim(),host=box.closest('section'),picked=[].map.call(host.querySelectorAll('button.active,button.is-active,button[aria-pressed=true]'),function(b){return b.textContent.trim();}).filter(function(t,i,a){return a.indexOf(t)===i;}).slice(0,5);
       if(!picked.length)return;
-      var a=document.createElement('a');a.href='begin.html';a.className='sm-ask ans-send';a.setAttribute('data-talk','');a.textContent='Send us this answer';
+      var a=document.createElement('a');a.href='begin.html';a.className='sm-ask ans-send';a.setAttribute('data-talk','');a.textContent=T('Send us this answer');
       a.setAttribute('data-talk-topic','About '+(here||'Arusha')+'. We chose: '+picked.join(', ')+'. Your page answered: \u201c'+said+'\u201d We are');
       var p=document.createElement('p');p.style.margin='0';p.appendChild(a);box.appendChild(p);dress(a,'write');
     }).observe(box,{childList:true,subtree:true});

@@ -247,7 +247,7 @@
     });
   });
 
-  fetch('data/kilimanjaro-routes.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('route catalogue unavailable');return r.json();}).then(function(data){catalogue=data;renderNav();bindDecisionShortcuts();}).catch(function(){
+  fetch((document.documentElement.lang==='es'?'../':'')+'data/kilimanjaro-routes.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('route catalogue unavailable');return r.json();}).then(function(data){catalogue=data;renderNav();bindDecisionShortcuts();}).catch(function(){
     if(nav)nav.innerHTML='<p style="padding:1rem;font-size:12px">Route catalogue could not be loaded.</p>';
   });
 })();
