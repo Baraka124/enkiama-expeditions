@@ -1654,6 +1654,118 @@
    "page": "stonetown",
    "say": "An old arch in Stone Town, on the way home.",
    "light": 129
+  },
+  {
+   "id": "forodhani-guide",
+   "w": 1600,
+   "h": 1200,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/forodhani-guide-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "The old cannons at Forodhani. Everybody is listening except the cat.",
+   "light": 129
+  },
+  {
+   "id": "cafe-books",
+   "w": 1600,
+   "h": 1200,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/cafe-books-s.webp",
+   "g": "towns",
+   "page": "stonetown",
+   "say": "Coffee, under more books than anyone could read.",
+   "light": 117
+  },
+  {
+   "id": "banana-guide",
+   "w": 1600,
+   "h": 1200,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/banana-guide-s.webp",
+   "g": "towns",
+   "page": "society-and-culture",
+   "say": "A lesson among the banana plants.",
+   "light": 126
+  },
+  {
+   "id": "zanzibar-jetty",
+   "w": 1600,
+   "h": 1200,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/zanzibar-jetty-s.webp",
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "Zanzibar, the last five minutes of the day.",
+   "light": 138
+  },
+  {
+   "id": "lengai-arms",
+   "w": 1200,
+   "h": 1600,
+   "t": [
+    700,
+    933
+   ],
+   "s": "assets/images/album/lengai-arms-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Ol Doinyo Lengai, and no words for it.",
+   "light": 143
+  },
+  {
+   "id": "fire-meat",
+   "w": 1600,
+   "h": 1200,
+   "t": [
+    700,
+    525
+   ],
+   "s": "assets/images/album/fire-meat-s.webp",
+   "g": "towns",
+   "page": "society-and-culture",
+   "say": "Dinner stands around the fire, and so does everyone else.",
+   "light": 53
+  },
+  {
+   "id": "giraffes-two-heads",
+   "w": 1200,
+   "h": 1600,
+   "t": [
+    700,
+    933
+   ],
+   "s": "assets/images/album/giraffes-two-heads-s.webp",
+   "g": "west",
+   "page": "tanzania",
+   "say": "One giraffe, two opinions.",
+   "light": 119
+  },
+  {
+   "id": "giraffe-calf",
+   "w": 1200,
+   "h": 1600,
+   "t": [
+    700,
+    933
+   ],
+   "s": "assets/images/album/giraffe-calf-s.webp",
+   "g": "west",
+   "page": "tanzania",
+   "say": "The same two, a moment apart. Look for the second head.",
+   "light": 118
   }
  ]
 }
