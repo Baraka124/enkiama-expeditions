@@ -15,6 +15,9 @@
     else if(core.indexOf(' · ')>-1&&core.split(' · ').some(function(x){return D[x]!==undefined;}))out=core.split(' · ').map(function(x){return say(x);}).join(' · ');
     /* the few shapes that carry a number or a name inside */
     else if(/\.$/.test(core)&&D[core.slice(0,-1)]!==undefined)out=D[core.slice(0,-1)]+'.';
+    else if((m0=core.match(/^Onward: (.+)$/)))out='Después: '+say(m0[1]);
+    else if((m0=core.match(/^([\d,.]+) (million )?years(?:, opened by (.+))?$/)))out=(m0[2]?m0[1].replace(/\.0$/,'').replace('.',','):numbers(m0[1]))+(m0[2]?(m0[1]==='1'?' millón de':' millones de'):'')+' años'+(m0[3]?', '+numbers(m0[3])+' de grieta':'');
+    else if((m0=core.match(/^(\d+), in (\d{4})$/)))out=m0[1]+', en '+m0[2];
     else if((m0=core.match(/^(\d+) days$/)))out=m0[1]+' días';
     else if((m0=core.match(/^(\d+)-day (.+)$/)))out=m0[2]+', en '+m0[1]+' días';
     else if((m0=core.match(/^Night (\d+) of (\d+)$/)))out='Noche '+m0[1]+' de '+m0[2];

@@ -130,7 +130,7 @@
       '<span class="mh-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
-      '<p>If you develop cold or flu symptoms, chimp trekking should be skipped. Current ranger, viewing, access and lodge rules must be checked close to travel.</p>'+
+      '<p>If you have a cold or the flu, you do not go to the chimpanzees. We check the rangers’ rules, the paths and the lodge just before you travel.</p>'+
       '<a href="'+href+'">'+esc(label)+'</a>';
   }
 

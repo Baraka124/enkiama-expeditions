@@ -200,10 +200,10 @@
     var twin=document.querySelector('.mn-rest .lang');
     if(twin){var g=twin.cloneNode(true);g.className='eh-lang';trig.parentNode.insertBefore(g,t);}
   }
-  /* the desk: only on a device where Baraka has signed in. The sign-in itself guards the page, not this link */
-  if(trig&&window.EnkiamaDesk){
-    var dk=document.createElement('a');dk.className='eh-desk';dk.href='/admin.html';dk.textContent='Desk';
-    var by=trig.parentNode.querySelector('.eh-lang')||trig.parentNode.querySelector('.eh-talk');trig.parentNode.insertBefore(dk,by);
-  }
+  /* the desk: in the menu and the footer, never in the header, and only on a device where Baraka has signed in. The sign-in itself guards the page, not this link */
+  if(window.EnkiamaDesk)[['.mn-rest','eh-desk'],['.ef-end>span:last-child','ef-desk']].forEach(function(at){
+    var row=document.querySelector(at[0]),dk;if(!row)return;
+    dk=document.createElement('a');dk.className=at[1];dk.href='/admin.html';dk.textContent=T('Your desk');row.insertBefore(dk,row.querySelector('.lang'));
+  });
   window.EnkiamaTalk={open:open,whatsapp:wa};
 })();

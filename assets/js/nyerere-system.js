@@ -124,7 +124,7 @@
       '<span class="ny-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
-      '<p>Boat routes, walking availability, camp operation and flight schedules must still be checked close to travel.</p>'+
+      '<p>Boats, walks, camps and flights change with the season. We check all four before you travel.</p>'+
       '<a href="'+href+'">'+esc(label)+'</a>';
   }
 

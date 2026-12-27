@@ -27,7 +27,7 @@ body[data-page="home"] .lp-archive .lp-section-head{padding-inline:clamp(1.35rem
 .rl-alt{margin:0;font:400 15px/1.5 'Instrument Sans',sans-serif;color:rgba(15,23,18,.7)}
 .rl-alt b{font:400 clamp(24px,2.2vw,32px)/1 'Fraunces',serif;color:#556b44;margin-right:.35em;font-variant-numeric:lining-nums}
 .rl-why{margin:0;font:400 16px/1.7 'Instrument Sans',sans-serif;color:rgba(15,23,18,.82);max-width:52ch}
-.rl-scale{margin:.6rem 0 0;padding-inline:clamp(1.35rem,5vw,5rem);font:400 13px/1.5 'Instrument Sans',sans-serif;color:rgba(15,23,18,.62)}
+.rl-scale{margin:.6rem 0 0;padding-inline:clamp(1.35rem,5vw,5rem);font:400 16px/1.5 'Instrument Sans',sans-serif;color:rgba(15,23,18,.7)}
 @media(max-width:760px){
   .rl-stage{height:min(66svh,520px)}
   .rl-stop{width:15.5%}

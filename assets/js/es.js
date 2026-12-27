@@ -158,6 +158,7 @@
     'We will answer on WhatsApp, at {to}.':'Te contestaremos por WhatsApp, al {to}.','We will answer by email, at {to}.':'Te contestaremos por correo, a {to}.','We will call you on {to}.':'Te llamaremos al {to}.',
     ' and ':' y ','We have been reading about {p}{m}. We are ':'Hemos estado leyendo sobre {p}{m}. Somos ',', and thinking of {m}':', y pensando en {m}',
     'Write to us':'Escríbenos',
+    'Your desk':'Tu mesa',
     'Kilimanjaro':'el Kilimanjaro','the Great Rift':'el Gran Rift','the Serengeti':'el Serengeti','Ngorongoro':'el Ngorongoro','Tarangire':'Tarangire','Lake Manyara':'el lago Manyara','Ruaha':'Ruaha','Nyerere':'Nyerere','Mahale':'Mahale','Zanzibar':'Zanzíbar','Stone Town':'Stone Town',
     /* begin */
     'Ready when you are.':'Cuando quieras.','That address does not look quite right. Would you check it?':'Ese dato no parece del todo correcto. ¿Lo revisas?',

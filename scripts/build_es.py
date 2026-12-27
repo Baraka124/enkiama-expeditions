@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
          "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania",
-         "serengeti", "tarangire", "ngorongoro", "zanzibar",
+         "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown",
          "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"]
 # Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
-PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar",
+PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown",
           "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"}
 DATA = {"kilimanjaro": ("kilimanjaro-routes", "kilimanjaro-nights"), "kilimanjaro-route": "kilimanjaro-routes", "kilimanjaro-nights": None}
 # Names that are the same in both languages.
@@ -139,6 +139,8 @@ def place_words(page, text, words, missing):
                     walk(v, k in keys and k not in ("slug", "href", "key", "url", "camp_profile", "start_gate"))
         elif isinstance(value, list):
             for v in value:
+                if used and isinstance(v, str) and re.fullmatch(r"[a-z]+", v):
+                    said.append(v)                       # one plain word in a list, such as "lions"
                 walk(v, used)
         elif isinstance(value, str) and used and re.search(r"[A-Za-z]{2}", value) and not re.fullmatch(r"[a-z_-]+|.*\.html.*", value):
             said.append(value)
@@ -155,7 +157,7 @@ def place_words(page, text, words, missing):
             said += [route["start"][0], route["end"][0]] + [w for n in route["nights"] for w in (n[0], n[2])]
     missing += [x for x in said if x not in words and x not in SAME]
     blob = scripts.replace("\\'", "'") + "\n" + "\n".join(said)
-    found = {k: v for k, v in words.items() if k in blob and k != v and (len(k) > 3 or k in ("You", "May", "Few"))}
+    found = {k: v for k, v in words.items() if k in blob and k != v and (len(k) > 3 or k in ("You", "May", "Few", "Yes"))}
     return ("<script>window.EnkPlace=" + json.dumps(found, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
             '<script src="../assets/js/es-place.js"></script>\n')
 

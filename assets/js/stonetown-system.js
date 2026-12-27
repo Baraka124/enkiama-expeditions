@@ -104,7 +104,7 @@
       '<span class="st-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
-      '<p>Major-site access and conservation work can change, so specific interiors should be checked close to travel rather than hard-coded into the itinerary.</p>'+
+      '<p>Some old buildings close for repairs. We check which ones you can enter just before you travel.</p>'+
       '<a href="'+href+'">'+esc(label)+'</a>';
   }
 

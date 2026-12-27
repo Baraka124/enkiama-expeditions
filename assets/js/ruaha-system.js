@@ -119,7 +119,7 @@
       '<span class="rh-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
-      '<p>Flight schedules, camp openings and activity availability remain season-dependent.</p>'+
+      '<p>Flights, camps and walks change with the season. We check all three before you book.</p>'+
       '<a href="'+href+'">'+esc(label)+'</a>';
   }
 

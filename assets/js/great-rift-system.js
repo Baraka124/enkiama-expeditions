@@ -13,8 +13,8 @@
     if(!x||!panel)return;
     document.querySelectorAll('.rg-node').forEach(function(b){b.classList.toggle('active',b.dataset.slug===x.slug);});
     var status=x.activity_status==='conditional'
-      ? '<div><h4>Availability</h4><p>Conditional. Current volcanic, route and local safety conditions must be checked close to travel.</p></div>'
-      : '<div><h4>Why stop</h4><p>'+esc(x.fit)+'</p></div>';
+      ? '<div><h4>Availability</h4><p>Not always. The volcano is active, so we check it, the path and the guides just before you travel.</p></div>'
+      : '';
     panel.innerHTML=
       '<span class="rg-node__type">'+esc(x.role)+'</span>'+
       '<h3>'+esc(x.name)+'</h3>'+
@@ -43,7 +43,7 @@
 
   function renderFactors(){
     factors.innerHTML=data.decision_factors.map(function(f){
-      return '<article class="rg-choice"><span class="rg-choice__label">'+esc(f.label)+'</span><strong>'+esc(f.label)+'</strong><p>'+esc(f.note)+'</p></article>';
+      return '<article class="rg-choice"><strong>'+esc(f.label)+'</strong><p>'+esc(f.note)+'</p></article>';
     }).join('');
   }
 

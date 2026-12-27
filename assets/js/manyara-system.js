@@ -47,7 +47,7 @@
     document.querySelectorAll('.my-season-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.key===s.key);});
     seasonPanel.innerHTML=
       '<div class="my-season-panel__left"><span class="my-season__label">'+esc(s.months)+'</span><h3>'+esc(s.ecology)+'</h3></div>'+
-      '<div class="my-season-panel__right"><span class="my-season__label">Our advice</span><p>'+esc(s.planning_note)+'</p><p style="margin-top:1.2rem">Flamingo presence, shoreline conditions and visibility change with water levels; tree-climbing lions are never a guaranteed feature.</p></div>';
+      '<div class="my-season-panel__right"><span class="my-season__label">Our advice</span><p>'+esc(s.planning_note)+'</p><p style="margin-top:1.2rem">The flamingos and the shoreline move with the water, and nobody can promise you a lion in a tree.</p></div>';
   }
 
   function renderSeasons(){
@@ -119,7 +119,7 @@
       '<span class="my-kicker">Our first answer</span>'+
       '<h3>'+esc(title)+'</h3>'+
       '<p>'+esc(copy)+'</p>'+
-      '<p>Tree-climbing lions, flamingo concentrations and activity availability remain condition-dependent.</p>'+
+      '<p>Lions in trees and flamingos on the shore depend on the day. We check the activities before you book.</p>'+
       '<a href="'+href+'">'+esc(label)+'</a>';
   }
 

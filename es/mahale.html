@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montes Mahale &mdash; Enkiama Expeditions</title>
+<meta name="description" content="Montañas de bosque que caen al lago Tanganica, sin carreteras y con chimpancés salvajes. El lugar más exigente al que enviamos a alguien, y uno de los que más se recuerdan.">
+<link rel="canonical" href="https://enkiama.com/es/mahale.html">
+<meta name="theme-color" content="#0F1712">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/voice.css">
+<style>@layer enk-premium;</style>
+<link rel="preload" href="../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/menu.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enkiama Expeditions">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Montes Mahale &mdash; Enkiama Expeditions">
+<meta property="og:description" content="Montañas de bosque que caen al lago Tanganica, sin carreteras y con chimpancés salvajes. El lugar más exigente al que enviamos a alguien, y uno de los que más se recuerdan.">
+<meta property="og:url" content="https://enkiama.com/es/mahale.html">
+<meta property="og:image" content="https://enkiama.com/assets/enkiama-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Montes Mahale &mdash; Enkiama Expeditions">
+<meta name="twitter:description" content="Montañas de bosque que caen al lago Tanganica, sin carreteras y con chimpancés salvajes. El lugar más exigente al que enviamos a alguien, y uno de los que más se recuerdan.">
+<meta name="twitter:image" content="https://enkiama.com/assets/enkiama-share.jpg">
+
+<style>
+/* ── footer layout hoisted into <head> to prevent a flash of unstyled footer ── */
+footer .f-brand{margin-bottom:clamp(2.5rem,5vw,3.5rem);}
+footer .f-logo-img{height:34px;width:auto;display:block;opacity:.95;}
+footer .f-tagline{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0;margin-top:8px;}
+footer .f-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(1.8rem,3.5vw,3rem);margin-bottom:clamp(2.5rem,5vw,3.5rem);}
+footer .f-col{display:flex;flex-direction:column;gap:.65rem;}
+footer .f-col-h{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);opacity:.85;margin-bottom:.5rem;}
+footer .f-col a{font-family:'Instrument Sans',sans-serif;font-size:15px;letter-spacing:.02em;color:var(--muted);text-decoration:none;opacity:.8;}
+footer .f-col a:hover{opacity:1;color:var(--earth);}
+footer .f-contact a{color:var(--earth);text-decoration:none;}
+footer .f-base{border-top:1px solid rgba(190,158,104,0.07);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+footer .f-copy{font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--muted);opacity:0.78;letter-spacing:0;}
+@media (max-width:640px){
+  footer .f-base{flex-direction:column;align-items:flex-start;}
+  footer .f-col{gap:.15rem;}
+  footer .f-col a{padding:.62rem 0;line-height:1.35;}
+}
+
+:root{
+  --ink:#0F1712; --ink2:#131C16; --ink3:#18231B;
+  --bone:#EDE6D6; --bone2:#E4DBC7; --bone3:#D6CCB6;
+  --earth:#BE9E68; --ochre:#556B44; --sage:#7A9470; --muted:#ADA791;
+  --rule:rgba(190,158,104,0.11);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;hanging-punctuation:first last;scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(ellipse 100% 55% at 50% 0%, rgba(46,64,50,0.30) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 50% at 15% 42%, rgba(40,58,45,0.18) 0%, transparent 62%),
+    linear-gradient(168deg,#18251E 0%,#1C2921 45%,#1F2D24 100%);
+  color:var(--bone);font-family:'Instrument Sans',sans-serif;
+}
+::selection{background:rgba(85,107,68,0.85);color:#EDE6D6;}
+a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);outline-offset:3px;}
+
+.d-hero{position:relative;min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(3rem,8vh,6rem) clamp(1.5rem,5vw,4rem) clamp(3rem,6vh,4.5rem);overflow:hidden;}
+.d-hero-photo{position:absolute;inset:0;z-index:0;overflow:hidden;background:#141c17;}
+.d-hero-photo img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;}
+.d-hero-photo img.ph-loaded{opacity:1;}
+.d-hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg, rgba(8,12,9,0.82) 0%, rgba(8,12,9,0.34) 52%, rgba(8,12,9,0.12) 100%);}
+.d-hero-inner{position:relative;z-index:2;max-width:840px;}
+.d-swa{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--earth);opacity:.85;margin-bottom:.9rem;letter-spacing:0;}
+.d-eyebrow{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);margin-bottom:1.4rem;}
+.d-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.1rem,6.2vw,4rem);line-height:1.06;letter-spacing:-0.028em;text-wrap:balance;margin-bottom:1.5rem;
+  text-shadow:0 2px 24px rgba(8,12,9,0.78), 0 1px 3px rgba(8,12,9,0.55);}
+.d-title em{font-style:italic;color:var(--sage);}
+.d-lede{font-size:clamp(1.05rem,2.3vw,1.2rem);line-height:1.72;color:var(--bone2);max-width:56ch;text-wrap:pretty;
+  text-shadow:0 1px 16px rgba(8,12,9,0.6);}
+
+.d-sec{max-width:760px;margin:0 auto;padding:clamp(3.5rem,8vh,6rem) clamp(1.5rem,4vw,2rem);}
+.d-sec-eyebrow{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--sage);margin-bottom:1.3rem;}
+.d-sec-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.18;letter-spacing:-0.02em;color:var(--bone);text-wrap:balance;margin-bottom:1.6rem;}
+.d-sec-title em{font-style:italic;color:var(--sage);}
+.d-p{font-size:clamp(1.04rem,2.3vw,1.16rem);line-height:1.8;color:var(--bone3);margin-bottom:1.4rem;text-wrap:pretty;}
+.d-p:last-child{margin-bottom:0;}
+.d-p strong{color:var(--bone);font-weight:400;}
+.ochre-rule{position:relative;width:64px;height:1px;margin:0 0 2rem;}
+
+.d-faq{max-width:760px;margin:0 auto;padding:clamp(3rem,6vh,4.5rem) clamp(1.5rem,4vw,2rem);border-top:1px solid var(--rule);}
+.d-faq-h{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--bone);margin-bottom:2rem;}
+.d-faq-item{padding:1.6rem 0;border-bottom:1px solid rgba(190,158,104,0.07);}
+.d-faq-item:last-child{border-bottom:none;}
+.d-faq-q{font-family:'Fraunces',serif;font-size:clamp(1.1rem,2.4vw,1.3rem);color:var(--bone);margin-bottom:.7rem;line-height:1.35;}
+.d-faq-a{font-size:1.01rem;line-height:1.75;color:var(--bone3);}
+
+.d-pair{max-width:760px;margin:0 auto;padding:clamp(2.5rem,5vh,4rem) clamp(1.5rem,4vw,2rem);border-top:1px solid var(--rule);}
+.d-pair-h{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);margin-bottom:1.4rem;}
+.d-pair-links{display:flex;gap:1.8rem;flex-wrap:wrap;}
+.d-pair-links a{font-family:'Fraunces',serif;font-size:clamp(1.05rem,2.3vw,1.25rem);color:var(--bone3);text-decoration:none;position:relative;padding-bottom:3px;transition:color .4s;}
+.d-pair-links a::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--earth),rgba(190,158,104,0.2));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.d-pair-links a:hover{color:var(--bone);}
+.d-pair-links a:hover::after{transform:scaleX(1);}
+
+.d-cta{text-align:center;padding:clamp(3rem,7vh,5rem) 1.5rem;border-top:1px solid var(--rule);max-width:640px;margin:0 auto;}
+.d-cta-txt{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.2rem,2.8vw,1.55rem);line-height:1.5;color:var(--bone3);margin-bottom:2rem;text-wrap:balance;}
+.d-link{display:inline-block;font-variant-caps:all-small-caps;letter-spacing:0;font-size:15px;color:var(--earth);text-decoration:none;position:relative;padding-bottom:3px;}
+.d-link::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--earth),rgba(190,158,104,0.2));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.d-link:hover::after{transform:scaleX(1);}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+</style>
+<style id="mahale-system-v1">
+.mh-page{background:var(--ink);color:var(--bone);overflow:hidden}
+.mh-hero{min-height:90vh;display:grid;grid-template-columns:1.04fr .96fr;background:var(--ink);border-bottom:1px solid var(--rule)}
+.mh-hero__copy{padding:clamp(8rem,14vh,11rem) clamp(1.5rem,5vw,5rem) clamp(4.5rem,8vh,6rem);display:flex;flex-direction:column;justify-content:flex-end}
+.mh-eye,.mh-kicker,.mh-system__type,.mh-season__label,.mh-fit__label,.mh-health__label{font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth)}
+.mh-hero h1{font-family:'Fraunces',serif;font-size:clamp(58px,7.5vw,110px);font-weight:300;line-height:.9;letter-spacing:-.045em;max-width:8.8ch;margin:.9rem 0 1.6rem}
+.mh-hero h1 em{font-style:italic;color:#8ea17e}.mh-hero__lede{font-size:clamp(16px,1.45vw,20px);line-height:1.8;max-width:58ch;color:rgba(237,230,214,.8)}
+.mh-hero__media{position:relative;min-height:90vh;background:linear-gradient(160deg,#1c2a22,#0c1410);overflow:hidden}
+.mh-hero__frame{position:absolute;left:9%;right:9%;top:13%;bottom:10%;overflow:hidden}.mh-hero__frame img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.mh-hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,9,.03),rgba(8,12,9,.48))}
+.mh-hero__caption{position:absolute;left:9%;right:9%;bottom:5%;display:flex;justify-content:space-between;gap:1rem;border-top:1px solid rgba(237,230,214,.2);padding-top:.8rem;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(237,230,214,.62)}
+.mh-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bone2);color:var(--ink)}.mh-strip__item{padding:1.8rem clamp(1.2rem,3vw,2.5rem);border-right:1px solid rgba(15,23,18,.1)}.mh-strip__item:last-child{border-right:0}.mh-strip__item span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.mh-strip__item strong{display:block;font-family:'Fraunces',serif;font-size:21px;font-weight:300;margin-top:.45rem}
+.mh-thesis{display:grid;grid-template-columns:.66fr 1.34fr;background:var(--ink2)}.mh-thesis__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid var(--rule)}.mh-thesis__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.4rem}.mh-thesis__copy p{font-size:15px;line-height:1.85;color:rgba(237,230,214,.64)}
+.mh-thesis__grid{display:grid;grid-template-columns:1fr 1fr}.mh-thesis__item{padding:clamp(2.3rem,4vw,4rem);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}.mh-thesis__item:nth-child(2n){border-right:0}.mh-thesis__item:nth-last-child(-n+2){border-bottom:0}.mh-thesis__item strong{display:block;font-family:'Fraunces',serif;font-size:25px;font-weight:300;line-height:1.1;margin:.8rem 0}.mh-thesis__item p{font-size:15px;line-height:1.72;color:rgba(237,230,214,.62)}
+.mh-systems{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--bone2);color:var(--ink)}.mh-systems__head{display:grid;grid-template-columns:.58fr 1.42fr;gap:3rem;align-items:end;margin-bottom:2.6rem}.mh-systems__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5.2vw,72px);font-weight:300;line-height:.97;max-width:10ch}.mh-systems__head p{font-size:15px;line-height:1.8;color:rgba(15,23,18,.66);max-width:54ch}
+.mh-system-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}.mh-system-nav{background:#dcd3c0;padding:1rem}.mh-system{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(15,23,18,.12);padding:1.25rem 1rem;cursor:pointer;color:var(--ink)}.mh-system:last-child{border-bottom:0}.mh-system.active{background:rgba(85,107,68,.1)}
+.mh-system__top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.mh-system__name{font-family:'Fraunces',serif;font-size:24px;font-weight:300}.mh-system__window{font-size:14px;letter-spacing:0;text-transform:none;color:rgba(15,23,18,.56)}.mh-system__meta{font-size:14px;line-height:1.55;color:rgba(15,23,18,.56);margin-top:.5rem}
+.mh-system-panel{background:var(--bone2);padding:clamp(2.5rem,4vw,4rem);min-height:620px;display:flex;flex-direction:column}.mh-system-panel h3{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.96;margin:.7rem 0 1.3rem}.mh-system-panel__summary{font-size:14px;line-height:1.9;color:rgba(15,23,18,.7);max-width:60ch}
+.mh-system-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(15,23,18,.12);margin:2.2rem 0}.mh-system-stat{background:var(--bone2);padding:1.1rem}.mh-system-stat span{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.mh-system-stat strong{display:block;font-size:15px;line-height:1.45;margin-top:.35rem}
+.mh-system-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.mh-system-grid h4{font-family:'Fraunces',serif;font-size:20px;font-weight:300;margin-bottom:.55rem}.mh-system-grid p{font-size:15px;line-height:1.72;color:rgba(15,23,18,.63)}
+.mh-seasons{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--ink)}.mh-seasons__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.5rem}.mh-seasons__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.mh-seasons__head p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.62);max-width:54ch}
+.mh-season-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}.mh-season-tabs button{background:transparent;border:1px solid var(--rule);color:var(--bone);padding:.7rem .9rem;font:inherit;font-size:14px;cursor:pointer}.mh-season-tabs button.active{background:var(--bone);color:var(--ink)}
+.mh-season-panel{display:grid;grid-template-columns:.8fr 1.2fr;border:1px solid var(--rule)}.mh-season-panel__left,.mh-season-panel__right{padding:clamp(2.5rem,4vw,4rem)}.mh-season-panel__left{border-right:1px solid var(--rule)}.mh-season-panel h3{font-family:'Fraunces',serif;font-size:clamp(38px,4.5vw,60px);font-weight:300;line-height:.98;margin:.7rem 0}.mh-season-panel p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.66)}
+.mh-depth{display:grid;grid-template-columns:.66fr 1.34fr;background:var(--bone2);color:var(--ink)}.mh-depth__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid rgba(15,23,18,.12)}.mh-depth__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.3rem}.mh-depth__copy p{font-size:15px;line-height:1.85;color:rgba(15,23,18,.65)}
+.mh-depth__body{padding:clamp(3rem,5vw,5rem)}.mh-stay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}.mh-stay-card{background:var(--bone2);padding:1.5rem}.mh-stay-card span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.mh-stay-card strong{display:block;font-family:'Fraunces',serif;font-size:23px;font-weight:300;margin:.7rem 0}.mh-stay-card p{font-size:14px;line-height:1.7;color:rgba(15,23,18,.62)}
+.mh-access{margin-top:2.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(15,23,18,.12)}.mh-access article{background:var(--bone2);padding:1.5rem}.mh-access strong{font-family:'Fraunces',serif;font-size:21px;font-weight:300}.mh-access p{font-size:14px;line-height:1.7;color:rgba(15,23,18,.62);margin-top:.6rem}
+.mh-health{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--ink2)}.mh-health__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.4rem}.mh-health__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.mh-health__head p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.62);max-width:53ch}
+.mh-health-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}.mh-health-card{padding:1.8rem;background:var(--ink2);min-height:300px}.mh-health-card strong{font-family:'Fraunces',serif;font-size:23px;font-weight:300;line-height:1.08;display:block;margin:.8rem 0}.mh-health-card p{font-size:14px;line-height:1.7;color:rgba(237,230,214,.62)}
+.mh-fit{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--bone2);color:var(--ink)}.mh-fit__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.4rem}.mh-fit__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.mh-fit__head p{font-size:15px;line-height:1.8;color:rgba(15,23,18,.65);max-width:53ch}
+.mh-fit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}.mh-fit-card{padding:1.8rem;background:var(--bone2);min-height:300px;display:flex;flex-direction:column}.mh-fit-card strong{font-family:'Fraunces',serif;font-size:24px;font-weight:300;line-height:1.08;margin:.8rem 0}.mh-fit-card p{font-size:14px;line-height:1.7;color:rgba(15,23,18,.62)}.mh-fit-card small{margin-top:auto;padding-top:1.5rem;color:#75603f;font-size:14px;letter-spacing:0;text-transform:none}
+.mh-routes{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--ink)}.mh-routes__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.4rem}.mh-routes__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.mh-routes__head p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.62);max-width:53ch}
+.mh-route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}.mh-route{padding:2rem;background:var(--ink);min-height:350px;display:flex;flex-direction:column}.mh-route h3{font-family:'Fraunces',serif;font-size:28px;font-weight:300;line-height:1.08;margin:.8rem 0}.mh-route p{font-size:15px;line-height:1.72;color:rgba(237,230,214,.62)}.mh-route ol{margin:1.2rem 0 0 1rem;font-size:14px;line-height:1.8;color:rgba(237,230,214,.66)}.mh-route small{margin-top:auto;padding-top:1.5rem;font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth)}
+.mh-compose{display:grid;grid-template-columns:.7fr 1.3fr;background:var(--ink2)}.mh-compose__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid var(--rule)}.mh-compose__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.3rem}.mh-compose__copy p{font-size:15px;line-height:1.82;color:rgba(237,230,214,.64)}
+.mh-compose__panel{padding:clamp(3rem,5vw,5rem)}.mh-q{margin-bottom:2rem}.mh-q label{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth);margin-bottom:.7rem}.mh-opts{display:flex;gap:.55rem;flex-wrap:wrap}.mh-opts button{background:transparent;border:1px solid var(--rule);color:var(--bone);padding:.7rem .85rem;font:inherit;font-size:14px;cursor:pointer}.mh-opts button.active{background:var(--bone);color:var(--ink)}
+.mh-result{border-top:1px solid var(--rule);padding-top:1.5rem}.mh-result h3{font-family:'Fraunces',serif;font-size:30px;font-weight:300;margin:.6rem 0}.mh-result p{font-size:15px;line-height:1.72;color:rgba(237,230,214,.62)}.mh-result a{display:inline-block;margin-top:1rem;color:var(--earth);font-size:14px;letter-spacing:0;text-transform:none}
+.mh-explore{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bone2);color:var(--ink)}.mh-explore a{padding:2.5rem;text-decoration:none;color:var(--ink);border-right:1px solid rgba(15,23,18,.12)}.mh-explore a:last-child{border-right:0}.mh-explore span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.mh-explore strong{display:block;font-family:'Fraunces',serif;font-size:25px;font-weight:300;margin-top:.7rem}
+@media(max-width:1100px){.mh-hero,.mh-thesis,.mh-system-layout,.mh-season-panel,.mh-depth,.mh-compose{grid-template-columns:1fr}.mh-hero__media{min-height:62vh}.mh-thesis__copy,.mh-depth__copy,.mh-compose__copy{border-right:0;border-bottom:1px solid var(--rule)}.mh-systems__head,.mh-seasons__head,.mh-health__head,.mh-fit__head,.mh-routes__head{grid-template-columns:1fr;gap:1.2rem}.mh-season-panel__left{border-right:0;border-bottom:1px solid var(--rule)}.mh-stay-grid{grid-template-columns:1fr 1fr}.mh-health-grid,.mh-fit-grid{grid-template-columns:1fr 1fr}.mh-route-grid{grid-template-columns:1fr}.mh-explore{grid-template-columns:1fr 1fr}.mh-explore a:nth-child(2){border-right:0}}
+@media(max-width:680px){.mh-hero{min-height:0}.mh-hero__media{min-height:56vh}.mh-strip{grid-template-columns:1fr 1fr}.mh-strip__item:nth-child(2n){border-right:0}.mh-thesis__grid,.mh-system-stats,.mh-system-grid,.mh-stay-grid,.mh-access,.mh-health-grid,.mh-fit-grid{grid-template-columns:1fr}.mh-thesis__item{border-right:0}.mh-explore{grid-template-columns:1fr}.mh-explore a{border-right:0;border-bottom:1px solid rgba(15,23,18,.12)}}
+</style>
+<style id="phase1-mahale-editorial">
+
+/* Phase 1 · editorial de-cardification for MH */
+.mh-page{background:#0d1511}
+.mh-hero{min-height:90svh!important;position:relative!important;overflow:hidden!important}
+.mh-hero__copy{position:relative!important;z-index:3!important}
+.mh-hero__copy h1{font-size:clamp(56px,6.8vw,104px)!important;line-height:.93!important;letter-spacing:-.04em!important;max-width:9ch!important}
+.mh-hero__lede{max-width:48ch!important;line-height:1.8!important}
+.mh-hero__media,.mh-hero__img{min-height:90svh!important}
+.mh-hero__frame,.mh-hero__media figure{height:100%!important}
+.mh-hero__frame img,.mh-hero__media img{width:100%!important;height:100%!important;object-fit:cover!important}
+.mh-strip{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;padding:0 clamp(1.5rem,5vw,5rem)!important;border:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important;background:#101813!important}
+.mh-strip__item{padding:2rem 1.8rem 2.2rem!important;border:0!important;border-right:1px solid rgba(190,158,104,.11)!important}
+.mh-strip__item:last-child{border-right:0!important}
+
+.mh-thesis{padding:clamp(6rem,9vw,9rem) clamp(1.5rem,5vw,5rem)!important}
+.mh-thesis__copy{max-width:820px!important;margin-bottom:3rem!important}
+.mh-thesis__copy h2{font-size:clamp(44px,5vw,72px)!important;line-height:.98!important;max-width:10ch!important}
+.mh-thesis__grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;border-top:1px solid rgba(190,158,104,.14)!important;border-bottom:1px solid rgba(190,158,104,.14)!important}
+.mh-thesis__item{padding:2.4rem 2rem 3rem!important;border:0!important;background:transparent!important}
+.mh-thesis__item+.mh-thesis__item{border-left:1px solid rgba(190,158,104,.11)!important}
+.mh-thesis__item strong{font-family:'Fraunces',serif!important;font-weight:400!important;font-size:clamp(24px,2.4vw,34px)!important;line-height:1.08!important}
+
+.mh-systems,.mh-seasons,.mh-depth,.mh-health,.mh-fit,.mh-routes,.mh-compose{
+  padding:clamp(6rem,9vw,9rem) clamp(1.5rem,5vw,5rem)!important
+}
+.mh-systems__head,.mh-seasons__head,.mh-health__head,.mh-fit__head,.mh-routes__head{
+  display:grid!important;grid-template-columns:minmax(260px,.62fr) minmax(0,1.38fr)!important;
+  gap:clamp(3rem,8vw,8rem)!important;align-items:end!important;margin-bottom:3rem!important
+}
+.mh-systems__head h2,.mh-seasons__head h2,.mh-health__head h2,.mh-fit__head h2,.mh-routes__head h2,
+.mh-depth__copy h2,.mh-compose__copy h2{font-size:clamp(42px,5vw,70px)!important;line-height:.98!important;max-width:10ch!important}
+
+.mh-system-layout,.mh-zone-layout{display:grid!important;grid-template-columns:minmax(220px,.46fr) minmax(0,1.54fr)!important;gap:0!important;border-top:1px solid rgba(190,158,104,.14)!important;border-bottom:1px solid rgba(190,158,104,.14)!important}
+.mh-system-nav,.mh-zone-nav{border-right:1px solid rgba(190,158,104,.12)!important}
+.mh-system,.mh-zone{border:0!important;border-bottom:1px solid rgba(190,158,104,.10)!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;padding:1.4rem 1.2rem!important;text-align:left!important}
+.mh-system.active,.mh-zone.active{background:rgba(190,158,104,.06)!important}
+.mh-system-panel,.mh-zone-panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:clamp(2.5rem,5vw,5rem)!important}
+.mh-system-stats,.mh-zone-stats,.mh-system-grid,.mh-zone-grid{gap:0!important;border-top:1px solid rgba(190,158,104,.12)!important}
+.mh-system-stat,.mh-zone-stat,.mh-system-grid>div,.mh-zone-grid>div{padding:1.4rem 1.2rem!important;border:0!important;border-right:1px solid rgba(190,158,104,.10)!important;background:transparent!important}
+.mh-system-stat:last-child,.mh-zone-stat:last-child{border-right:0!important}
+
+.mh-season-tabs{display:flex!important;gap:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
+.mh-season-tabs button{border:0!important;border-radius:0!important;background:transparent!important;border-bottom:2px solid transparent!important;padding:1rem 1.4rem!important}
+.mh-season-tabs button.active{border-bottom-color:#be9e68!important}
+.mh-season-panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-bottom:1px solid rgba(190,158,104,.12)!important;padding:2.4rem 0!important}
+
+.mh-depth{display:grid!important;grid-template-columns:minmax(260px,.62fr) minmax(0,1.38fr)!important;gap:clamp(3rem,8vw,8rem)!important;align-items:start!important}
+.mh-depth__copy{position:sticky;top:7rem}
+.mh-depth__body{min-width:0}
+.mh-stay-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;border-top:1px solid rgba(190,158,104,.12)!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
+.mh-stay-card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:2rem 1.4rem!important}
+.mh-stay-card+.mh-stay-card{border-left:1px solid rgba(190,158,104,.10)!important}
+.mh-access,.mh-activities{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
+.mh-access article,.mh-activities article{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:2rem 1.4rem!important}
+.mh-access article+article,.mh-activities article+article{border-left:1px solid rgba(190,158,104,.10)!important}
+
+.mh-health-grid,.mh-fit-grid,.mh-route-grid{display:block!important}
+.mh-health-card,.mh-fit-card,.mh-route{
+  display:grid!important;grid-template-columns:160px minmax(0,.75fr) minmax(280px,1.25fr)!important;
+  gap:clamp(1.5rem,3vw,3rem)!important;align-items:start!important;
+  padding:2rem 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-top:1px solid rgba(190,158,104,.12)!important
+}
+.mh-health-card:last-child,.mh-fit-card:last-child,.mh-route:last-child{border-bottom:1px solid rgba(190,158,104,.12)!important}
+.mh-health-card strong,.mh-fit-card strong,.mh-route h3{font-family:'Fraunces',serif!important;font-weight:400!important;font-size:clamp(26px,2.8vw,38px)!important;line-height:1.05!important}
+.mh-fit-card small,.mh-route small{grid-column:2 / 4!important;color:rgba(237,230,214,.48)!important}
+.mh-route ol{grid-column:2 / 4!important;display:flex!important;gap:.55rem 1.2rem!important;flex-wrap:wrap!important;list-style:none!important;padding:0!important;margin:.5rem 0!important}
+.mh-route li{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:rgba(237,230,214,.52)!important}
+
+.mh-compose{display:grid!important;grid-template-columns:minmax(280px,.62fr) minmax(0,1.38fr)!important;gap:clamp(3rem,8vw,8rem)!important;background:#0b120e!important}
+.mh-compose__copy{position:sticky;top:7rem}
+.mh-compose__panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+.mh-q{padding:1.5rem 0!important;border:0!important;border-top:1px solid rgba(190,158,104,.13)!important}
+.mh-opts{gap:.5rem 1.1rem!important}
+.mh-q button{border:0!important;border-bottom:1px solid rgba(237,230,214,.24)!important;border-radius:0!important;background:transparent!important;padding:.4rem 0!important;color:rgba(237,230,214,.72)!important}
+.mh-q button.active,.mh-q button:hover{color:#ede6d6!important;border-bottom-color:#be9e68!important}
+.mh-result{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-top:1px solid rgba(190,158,104,.16)!important;padding:2rem 0 0!important}
+
+.mh-explore{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important}
+.mh-explore a{border:0!important;border-right:1px solid rgba(190,158,104,.11)!important;padding:2.4rem!important}
+.mh-explore a:last-child{border-right:0!important}
+
+@media(max-width:900px){
+  .mh-strip{grid-template-columns:1fr 1fr!important}
+  .mh-strip__item:nth-child(2){border-right:0!important}
+  .mh-thesis__grid{grid-template-columns:1fr 1fr!important}
+  .mh-thesis__item:nth-child(odd){border-left:0!important}
+  .mh-systems__head,.mh-seasons__head,.mh-health__head,.mh-fit__head,.mh-routes__head,.mh-depth,.mh-compose{grid-template-columns:1fr!important}
+  .mh-depth__copy,.mh-compose__copy{position:static}
+  .mh-system-layout,.mh-zone-layout{grid-template-columns:1fr!important}
+  .mh-system-nav,.mh-zone-nav{border-right:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
+  .mh-stay-grid{grid-template-columns:1fr 1fr!important}
+  .mh-health-card,.mh-fit-card,.mh-route{grid-template-columns:1fr!important;gap:.8rem!important}
+  .mh-fit-card small,.mh-route small,.mh-route ol{grid-column:1!important}
+  .mh-explore{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:560px){
+  .mh-strip,.mh-thesis__grid,.mh-stay-grid,.mh-access,.mh-activities,.mh-explore{grid-template-columns:1fr!important}
+  .mh-strip__item,.mh-thesis__item,.mh-stay-card,.mh-access article,.mh-activities article,.mh-explore a{border-left:0!important;border-right:0!important;border-bottom:1px solid rgba(190,158,104,.11)!important}
+}
+
+</style>
+
+<style id="phase5-mahale">
+.mh-hero{min-height:100svh!important;grid-template-columns:minmax(0,.72fr) minmax(360px,.48fr)!important}.mh-hero__img{background-position:56% 50%!important}.mh-hero__veil{background:linear-gradient(90deg,rgba(8,12,9,.86),rgba(8,12,9,.46) 36%,rgba(8,12,9,.06) 68%,rgba(8,12,9,.14)),linear-gradient(180deg,rgba(8,12,9,.02),rgba(8,12,9,.54))!important}
+.mh-hero h1{font-size:clamp(68px,8.4vw,126px)!important;max-width:7.3ch!important}.mh-hero__lede{max-width:44ch!important}
+.mh-lake-field{position:relative;min-height:clamp(700px,88svh,980px);overflow:hidden;background:#0c1512}.mh-lake-field__image{position:absolute;inset:0;background:url('../assets/images/w/mahale-1400.webp') 54% 52%/cover no-repeat;filter:saturate(.88) contrast(1.04)}.mh-lake-field__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,9,.03) 20%,rgba(7,11,9,.14) 52%,rgba(7,11,9,.72) 100%),linear-gradient(90deg,rgba(7,11,9,.62),rgba(7,11,9,.18) 44%,rgba(7,11,9,.02) 72%)}
+.mh-lake-field__copy{position:absolute;z-index:3;left:clamp(1.5rem,6vw,6rem);bottom:clamp(4.5rem,9vh,7.5rem);width:min(560px,44vw);color:#f1eadc}.mh-lake-field__copy h2{font-family:'Fraunces',serif;font-size:clamp(64px,8vw,120px);font-weight:300;line-height:.88;letter-spacing:-.05em;margin:.75rem 0 1.2rem}.mh-lake-field__copy h2 em{font-style:italic;color:#a3b293}.mh-lake-field__copy p{font-size:14px;line-height:1.85;max-width:44ch;color:rgba(241,234,220,.78)}
+.mh-lake-field__axis{position:absolute;z-index:3;top:clamp(1.5rem,3vw,2.8rem);left:clamp(1.5rem,6vw,6rem);right:clamp(1.5rem,6vw,6rem);display:flex;align-items:center;gap:.8rem;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(241,234,220,.68)}.mh-lake-field__axis i{height:1px;flex:1;background:rgba(241,234,220,.18)}
+.mh-thesis{grid-template-columns:minmax(300px,.48fr) minmax(0,1.52fr)!important}.mh-thesis__grid{grid-template-columns:1fr!important}.mh-thesis__item{display:grid;grid-template-columns:110px minmax(180px,.66fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:start;border-right:0!important}.mh-thesis__item strong{margin:0!important}.mh-thesis__item p{max-width:46ch}
+@media(max-width:900px){.mh-lake-field__copy{width:auto;right:1.5rem}.mh-thesis__item{grid-template-columns:1fr;gap:.5rem}}
+</style>
+<link rel="stylesheet" href="../assets/css/talk.css">
+<link rel="stylesheet" href="../assets/css/place.css">
+<script src="../assets/js/es.js" defer></script>
+<script src="../assets/js/talk.js" defer></script>
+<link rel="stylesheet" href="../assets/css/depth.css">
+<link rel="stylesheet" href="../assets/css/footer.css">
+<link rel="stylesheet" href="../assets/css/place-rest.css">
+<link rel="stylesheet" href="../assets/css/living.css">
+<script src="../assets/js/living.js" defer></script>
+<!-- LANG_START -->
+<link rel="alternate" hreflang="en" href="https://enkiama.com/mahale.html">
+<link rel="alternate" hreflang="es" href="https://enkiama.com/es/mahale.html">
+<link rel="alternate" hreflang="x-default" href="https://enkiama.com/mahale.html">
+<!-- LANG_END -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://enkiama.com/es/mahale.html", "name": "Montes Mahale &mdash; Enkiama Expeditions", "inLanguage": "es", "isPartOf": {"@id": "https://enkiama.com/#website"}, "about": {"@id": "https://enkiama.com/#organization"}}</script>
+</head>
+<body>
+<!-- ENKIAMA_HEADER_START -->
+<link rel="stylesheet" href="../assets/css/header.css">
+
+<div class="eh-bar" id="ehBar">
+  <a href="index.html" class="eh-logo" aria-label="Enkiama, inicio"><img src="../assets/logo-header.png" alt="Enkiama Tanzania"></a>
+  <button class="eh-trigger" id="ehTrigger" aria-expanded="false" aria-controls="ehOverlay"><span>Menú</span><span class="eh-mark"><span></span><span></span></span></button>
+</div>
+
+<div class="eh-overlay mn" id="ehOverlay" role="dialog" aria-modal="true" aria-label="Menú">
+  <button class="eh-close" id="ehClose" aria-label="Cerrar el menú"><span>Cerrar</span><span class="x"></span></button>
+  <div class="mn-main">
+    <nav class="mn-first" aria-label="Principal">
+      <a href="tanzania.html">Adónde ir</a>
+      <a href="kilimanjaro.html">Subir el Kilimanjaro</a>
+      <a href="journeys.html">Viajes</a>
+      <a href="together.html">Viajar juntos</a>
+      <a href="../compose.html">Dibuja un viaje</a>
+      <a href="family.html">La familia</a>
+      <p class="mn-act"><a class="mn-begin" href="begin.html">Empezar un viaje</a><a class="mn-wa" href="begin.html" data-talk>Escríbenos</a></p>
+    </nav>
+    <nav class="mn-places" aria-label="Lugares">
+      <h2>Norte</h2>
+      <ul>
+        <li><a href="kilimanjaro.html" data-place="kilimanjaro">Kilimanjaro</a></li>
+        <li><a href="arusha.html" data-place="arusha">Arusha</a></li>
+        <li><a href="tarangire.html" data-place="tarangire">Tarangire</a></li>
+        <li><a href="manyara.html" data-place="manyara">Lago Manyara</a></li>
+        <li><a href="ngorongoro.html" data-place="ngorongoro">Ngorongoro</a></li>
+        <li><a href="great-rift.html" data-place="great-rift">El Gran Rift</a></li>
+        <li><a href="serengeti.html" data-place="serengeti">Serengeti</a></li>
+      </ul>
+      <h2>Sur y oeste</h2>
+      <ul>
+        <li><a href="ruaha.html" data-place="ruaha">Ruaha</a></li>
+        <li><a href="nyerere.html" data-place="nyerere">Nyerere</a></li>
+        <li><a href="mahale.html" data-place="mahale">Mahale</a></li>
+      </ul>
+      <h2>Costa</h2>
+      <ul>
+        <li><a href="zanzibar.html" data-place="zanzibar">Zanzíbar</a></li>
+        <li><a href="stonetown.html" data-place="stonetown">Stone Town</a></li>
+      </ul>
+    </nav>
+    <div class="mn-map" aria-hidden="true">
+      <svg viewBox="0 0 1000 968" focusable="false">
+        <defs><clipPath id="mnTz"><path id="mnBorder" d="M325.4,753.1L313.5,747.0L310.6,746.9L309.7,744.2L307.2,742.4L290.2,739.9L285.1,732.0L282.0,729.8L265.3,729.0L256.8,722.8L253.3,723.3L247.7,721.2L243.3,723.6L239.5,722.7L237.6,719.2L237.6,714.8L239.5,711.2L226.2,707.7L219.6,710.2L216.2,709.6L205.8,700.4L204.5,691.2L196.3,685.7L190.0,684.2L188.5,680.9L180.3,684.2L175.5,680.3L173.3,680.3L168.0,683.4L164.2,683.4L153.8,677.6L147.8,671.4L142.5,663.4L138.1,654.6L133.7,638.4L127.4,622.8L108.5,593.7L102.2,568.6L95.9,554.3L77.9,531.6L71.0,525.8L58.7,519.5L44.2,507.6L37.9,492.5L29.4,480.7L24.1,453.4L26.0,447.8L35.1,433.9L36.0,427.3L34.5,419.8L26.0,399.6L22.5,385.5L15.6,372.9L10.9,358.2L10.5,350.7L17.5,328.9L17.8,316.8L38.3,316.5L46.8,318.0L51.2,310.2L52.4,309.3L56.5,309.9L70.4,301.1L74.5,293.1L83.0,284.9L89.3,269.3L94.0,264.5L97.1,258.7L99.3,257.3L103.4,258.6L102.5,251.2L106.9,243.9L107.8,237.8L111.0,234.4L114.5,234.2L114.5,233.2L117.6,232.3L125.8,226.1L126.1,223.8L122.6,222.0L126.1,218.5L132.4,215.8L133.0,213.9L135.6,215.1L140.0,213.4L142.8,204.4L142.8,202.1L140.9,200.1L141.5,198.0L138.1,193.4L142.2,187.3L134.0,188.6L129.9,186.5L125.8,187.0L125.2,184.6L117.0,180.3L112.6,184.3L111.3,180.7L106.3,176.1L109.1,170.0L109.4,166.5L115.7,158.3L108.8,161.1L106.0,160.2L106.3,158.0L110.0,153.8L114.5,142.0L118.6,136.5L120.1,135.4L125.8,136.2L128.9,132.1L136.5,134.7L143.1,131.5L144.4,128.1L143.7,122.2L147.5,108.5L144.7,103.3L141.5,102.9L142.2,95.4L139.6,95.0L142.2,92.6L141.5,91.0L143.1,86.8L142.2,82.4L143.1,80.0L142.2,77.9L142.8,65.4L140.6,66.3L139.3,65.3L137.1,59.3L134.0,55.2L134.6,48.9L125.2,45.5L118.6,41.2L118.6,37.2L114.8,28.1L110.7,26.3L111.3,23.5L109.7,20.8L111.9,18.5L114.8,19.7L121.7,18.8L125.8,19.7L130.2,15.3L138.1,11.9L142.5,13.4L419.9,13.4L419.9,15.8L421.2,16.5L424.3,16.7L738.6,193.2L740.2,195.4L743.6,216.8L741.1,217.7L740.8,220.6L737.0,221.7L732.9,226.5L732.9,228.4L735.4,230.1L734.8,234.4L740.8,234.2L744.3,235.6L749.6,246.9L875.9,337.8L876.2,343.1L872.1,345.8L876.2,347.2L875.9,352.5L871.5,359.8L871.5,351.9L868.6,358.0L866.8,357.9L868.3,360.2L868.6,366.9L865.8,367.2L864.6,369.4L864.6,370.6L868.6,369.4L869.6,373.6L865.5,377.9L860.8,386.2L862.4,386.2L863.6,384.5L864.2,385.5L859.5,398.6L855.7,402.0L857.0,404.8L856.1,409.6L850.4,419.4L847.6,421.3L848.8,421.8L848.2,427.7L842.5,436.9L841.6,446.6L839.7,449.7L837.8,458.0L841.3,465.1L844.7,467.7L845.3,471.5L843.5,476.7L844.4,483.9L848.8,488.8L849.8,491.6L854.2,494.9L860.5,495.8L856.4,492.9L860.8,494.6L875.9,509.7L878.7,517.6L880.3,518.6L881.9,517.2L881.9,526.2L883.4,528.0L882.8,524.9L888.2,527.1L897.9,528.7L905.8,541.2L904.5,543.2L905.2,551.6L903.9,551.5L900.8,556.8L898.9,554.4L895.1,557.1L893.5,562.3L889.4,565.1L889.4,568.3L886.0,568.4L888.2,573.8L886.3,578.5L883.8,580.6L881.2,593.7L883.1,601.9L882.2,604.4L883.8,607.5L879.4,613.6L883.8,610.9L886.0,605.1L888.5,608.7L886.9,610.0L892.0,609.9L896.0,614.5L894.2,620.6L895.4,628.6L897.3,627.4L897.0,630.1L888.8,647.5L886.9,647.5L887.5,653.4L886.6,652.8L886.0,655.2L882.8,652.8L883.8,655.2L881.9,656.4L884.1,663.4L883.4,671.2L883.8,673.6L888.5,680.9L888.2,692.0L895.7,695.6L896.7,700.1L899.8,702.0L902.7,707.7L905.8,710.3L902.7,710.5L896.7,704.8L892.9,705.7L891.3,708.2L897.9,708.2L896.4,710.6L900.1,711.8L899.5,716.7L900.8,717.6L900.1,721.0L901.4,721.6L900.8,728.2L907.1,725.3L913.7,733.8L914.0,736.5L912.4,739.9L914.0,742.1L913.4,749.7L911.2,752.1L907.1,752.8L906.8,756.5L910.5,755.9L911.2,754.6L914.0,756.4L914.0,758.9L916.8,761.7L918.4,768.1L920.6,770.4L920.0,773.2L922.2,775.9L922.5,779.4L918.1,782.7L923.1,783.1L927.9,792.2L925.6,794.9L923.1,794.6L926.3,798.4L919.7,801.0L920.6,805.9L917.8,809.0L920.0,808.5L924.1,803.6L929.4,804.4L937.3,808.2L942.7,816.9L943.3,824.6L944.9,822.2L943.6,816.7L946.4,816.9L956.2,820.0L955.6,824.7L956.5,827.0L954.9,827.9L955.2,829.1L958.7,829.9L960.0,827.7L965.0,831.3L965.6,828.9L968.2,828.9L962.2,826.5L965.0,822.8L971.6,829.6L975.1,836.8L981.7,836.5L982.0,834.7L979.2,832.6L982.0,831.6L983.9,835.6L980.8,839.8L983.0,839.8L981.7,843.6L983.0,847.0L975.7,854.6L966.6,858.9L958.7,867.2L945.5,876.6L934.8,881.2L926.0,887.3L900.8,892.4L882.2,906.8L878.1,908.6L868.3,905.4L862.7,907.4L848.2,908.0L836.2,916.4L832.4,915.8L827.1,917.5L812.9,929.7L800.3,924.7L792.1,917.6L788.0,917.0L784.3,918.2L779.8,915.1L764.4,918.2L758.1,922.1L753.4,935.6L754.3,939.0L752.8,941.1L738.9,949.1L732.3,949.9L726.3,952.4L723.5,956.5L719.7,956.8L712.1,953.1L705.8,954.6L694.8,952.5L688.5,948.5L685.1,942.9L682.2,944.7L674.0,945.4L666.5,943.6L658.3,953.1L653.3,956.0L644.1,957.6L639.7,956.1L638.1,953.1L627.7,953.1L620.5,955.5L615.8,954.3L612.3,954.9L610.4,952.7L609.5,944.1L596.9,937.7L592.2,937.4L592.2,933.8L589.6,931.4L579.6,929.7L574.2,935.0L568.2,936.8L568.9,938.7L564.8,944.1L557.8,946.4L554.1,945.6L553.7,947.2L550.6,944.4L545.9,945.3L544.3,943.9L504.3,943.6L504.0,937.1L497.4,926.2L489.8,922.4L486.4,923.0L484.5,919.3L486.0,917.6L483.5,915.5L482.3,911.1L479.4,909.4L473.4,902.2L472.2,892.4L476.6,884.6L477.2,872.9L478.8,870.2L476.6,867.5L477.5,863.8L474.4,856.5L472.5,856.1L470.6,852.7L471.9,847.6L469.4,841.2L471.2,830.7L465.9,813.6L466.8,809.0L462.1,800.5L448.9,784.9L447.6,780.5L445.1,779.6L426.8,762.0L420.9,759.2L415.2,765.6L416.8,769.5L415.8,775.3L412.0,780.3L407.9,776.2L396.6,768.6L389.4,771.0L381.2,769.5L374.6,772.1L370.8,771.8L367.6,770.4L363.5,764.0L357.2,760.0L354.1,761.3L350.0,760.7L347.5,762.2L341.5,760.1L330.2,750.7ZM935.7,597.2L937.0,598.7L935.4,607.5L929.1,621.6L925.6,620.9L923.1,621.8L920.6,626.8L915.6,628.6L912.4,628.0L908.6,624.4L911.5,623.8L912.4,621.8L917.8,617.8L919.7,612.6L928.5,610.6L925.0,609.4L931.0,606.2ZM904.9,481.5L907.4,486.4L907.1,490.3L904.9,492.9L901.7,494.0L898.6,492.9L896.0,490.3L893.5,479.7L891.6,480.3L892.9,485.7L890.1,485.2L890.1,482.1L885.0,475.4L883.4,474.2L882.2,475.0L882.8,476.7L881.9,476.0L881.2,477.3L881.9,480.6L874.6,472.6L872.7,467.1L875.9,463.2L873.4,452.7L874.0,444.8L874.6,444.0L875.6,446.0L881.9,439.3L883.1,430.1L884.7,428.4L888.5,435.9L888.2,444.0L889.7,450.6L892.6,457.4L895.1,459.2L894.2,464.0L895.4,467.1L893.5,470.0L895.7,470.0L897.3,471.8L897.9,469.8L901.1,470.5L900.8,464.1L903.3,468.6ZM913.4,401.7L914.0,395.0L918.4,395.3L915.3,390.4L920.0,390.7L920.6,389.8L917.8,388.0L922.5,387.4L924.1,388.3L925.6,386.2L921.6,386.4L917.8,383.9L915.6,384.0L914.0,381.9L922.5,383.3L922.2,379.4L920.0,380.1L920.3,377.2L917.8,377.3L918.4,372.1L920.3,372.6L920.6,371.5L916.5,369.2L918.4,366.3L917.1,366.9L916.8,364.1L919.7,364.5L920.0,363.2L916.5,360.4L917.1,355.5L919.7,359.2L921.6,357.3L927.9,361.7L929.1,364.7L929.4,361.4L930.4,360.4L931.0,362.2L931.6,360.7L931.9,356.2L933.2,357.0L934.1,364.1L930.4,367.5L930.4,376.9L931.3,376.9L931.3,374.8L932.6,375.2L931.9,387.4L926.9,401.0L926.0,401.2L925.6,398.9L924.1,403.2L920.9,405.1L921.9,403.2L919.0,404.2L918.4,403.2L914.0,402.9ZM922.2,628.7L926.9,628.6L927.2,629.8L920.3,637.4L918.7,637.2L918.7,633.5ZM877.2,432.9L878.1,440.5L875.9,440.8L875.9,433.6ZM907.7,399.9L911.5,404.1L914.3,404.8L914.9,407.0L911.2,406.0L907.1,401.0Z"/></clipPath></defs>
+        <g clip-path="url(#mnTz)">
+          <rect width="1000" height="968" fill="#1c3325"/>
+          <image class="mn-img on" data-img="default" data-href="../assets/images/w/hero-serengeti-1100-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="kilimanjaro" data-href="../assets/images/w/kilimanjaro-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="arusha" data-href="../assets/images/w/arusha-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="tarangire" data-href="../assets/images/w/tarangire-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="manyara" data-href="../assets/images/w/manyara-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="ngorongoro" data-href="../assets/images/w/ngorongoro-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="great-rift" data-href="../assets/images/w/great-rift-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="serengeti" data-href="../assets/images/w/serengeti-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="ruaha" data-href="../assets/images/w/ruaha-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="nyerere" data-href="../assets/images/w/nyerere-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="mahale" data-href="../assets/images/w/mahale-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="zanzibar" data-href="../assets/images/w/a-zanzibar-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+          <image class="mn-img" data-img="stonetown" data-href="../assets/images/w/stonetown-700.webp" x="0" y="0" width="1000" height="968" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+        <use href="#mnBorder" class="mn-edge"/>
+        <g class="mn-pin" data-place="kilimanjaro" data-name="Kilimanjaro" data-line="La montaña más alta de África y, a sus pies, tierra de café." transform="translate(713 195)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="arusha" data-name="Arusha" data-line="Una ciudad que trabaja, al pie del monte Meru. Aquí empieza la carretera del norte." transform="translate(655 223)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="tarangire" data-name="Tarangire" data-line="Elefantes, baobabs y un río del que depende toda la estación seca." transform="translate(595 273)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="manyara" data-name="Lago Manyara" data-line="Bosque, lago y flamencos bajo la pared del Rift." transform="translate(580 242)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="ngorongoro" data-name="Ngorongoro" data-line="Animales todo el año en el fondo de un volcán hundido." transform="translate(558 207)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="great-rift" data-name="El Gran Rift" data-line="El lago Natron, el Ol Doinyo Lengai y el norte volcánico." transform="translate(595 138)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="serengeti" data-name="Serengeti" data-line="Llanuras abiertas que cambian con la lluvia y con las manadas." transform="translate(492 130)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="ruaha" data-name="Ruaha" data-line="Grande, seco y lejos de todo el mundo." transform="translate(499 603)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="nyerere" data-name="Nyerere" data-line="Barcas, hipopótamos y elefantes en el Rufiji." transform="translate(787 607)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="mahale" data-name="Mahale" data-line="Bosque de chimpancés a orillas del lago Tanganica." transform="translate(57 471)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="zanzibar" data-name="Zanzíbar" data-line="Arrecife, agua templada y días lentos al final del camino." transform="translate(886 449)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+        <g class="mn-pin" data-place="stonetown" data-name="Stone Town" data-line="Puertas talladas, calles estrechas y la historia de un puerto comercial." transform="translate(874 468)"><circle class="hit" r="17"/><circle class="dot" r="6.5"/></g>
+      </svg>
+      <p class="mn-cap"><b id="mnName">Tanzania</b><span id="mnLine">Elige un lugar para verlo.</span></p>
+    </div>
+  </div>
+  <nav class="mn-rest" aria-label="Más">
+    <a href="../album.html">El álbum</a><a href="stories.html">Historias</a><a href="how.html">Cómo trabajamos</a><a href="care.html">Quién cuida de ti</a><a href="why.html">Por qué Enkiama</a><a href="../companions.html">Viajar en compañía</a><a href="../notes.html">Cuaderno de campo</a><a href="practical.html">Tanzania práctica</a><a href="faq.html">Preguntas sobre el safari</a><a class="lang" hreflang="en" lang="en" href="../mahale.html">English</a>
+  </nav>
+</div>
+<script src="../assets/js/header.js"></script>
+
+<script src="../assets/js/menu.js" defer></script>
+<!-- ENKIAMA_HEADER_END -->
+
+<main class="mh-page" id="main-content">
+<section class="pl pl--low" style="--em:2.95;--crop:50% 40%;--crop-m:52% 40%;">
+  <img class="pl-photo" src="../assets/images/places/mahale.webp" srcset="../assets/images/places/mahale-1100.webp 1100w, ../assets/images/places/mahale.webp 2200w" sizes="(max-width:860px) 170vw, 100vw" width="2200" height="1467" alt="Una chimpancé sentada en el bosque de Mahale con su cría" fetchpriority="high" decoding="async">
+  <h1><span class="pl-name">Mahale</span> <span class="pl-line">Bosque sobre el lago antiguo.</span></h1>
+</section>
+<p class="pl-by">Fotografía de <a href="https://unsplash.com/photos/grayscale-photo-of-two-monkeys-reXwAuEdkVM" rel="noopener">Ryan Al Bishri</a>, <a href="https://unsplash.com/license" rel="noopener">Licencia de Unsplash</a>, redimensionada.</p>
+<section class="pl-intro pl-intro--one">
+  <p class="pl-lede">Una avioneta, luego una barca, luego tus piernas. Al final puede haber chimpancés salvajes, o solo el bosque donde estaban hace una hora. El lago está en cualquier caso.</p>
+  <p class="pl-ask"><a class="end-go" href="begin.html" data-talk data-talk-topic="Estamos pensando en Mahale y los chimpancés. Somos">Pregunta si Mahale es para ti</a></p>
+</section>
+
+<section class="mh-strip pr pr-dark">
+  <div class="mh-strip__item"><span>Vienes por</span><strong>Chimpancés salvajes</strong></div>
+  <div class="mh-strip__item"><span>Encuentras</span><strong>Montaña, bosque, lago</strong></div>
+  <div class="mh-strip__item"><span>Quédate</span><strong>4–6 noches</strong></div>
+  <div class="mh-strip__item"><span>Cómo se llega</span><strong>Avioneta, y luego barca</strong></div>
+</section>
+
+<section class="mh-lake-field" aria-label="El lago y el bosque de Mahale">
+  <div class="mh-lake-field__image" aria-hidden="true"></div>
+  <div class="mh-lake-field__veil"></div>
+  <div class="mh-lake-field__copy">
+    <h2>Lago, y luego bosque.</h2>
+    <p>Mañanas cuesta arriba, sudando. Tardes en uno de los lagos más profundos de la tierra.</p>
+  </div>
+  <div class="mh-lake-field__axis"><span>Lago</span><i></i><span>Playa</span><i></i><span>Bosque</span><i></i><span>Montaña</span></div>
+</section>
+
+<section class="mh-thesis pr pr-dark">
+  <div class="mh-thesis__copy"><h2>Mañanas duras, tardes suaves.</h2><p>El bosque es empinado, húmedo y no está seguro de nada. El lago no te pide nada. Quédate lo suficiente para necesitar los dos.</p></div>
+  <div class="mh-thesis__grid">
+    <div class="mh-thesis__item"><span class="mh-kicker">Chimpancés</span><strong>Quizá.</strong><p>Los guardas saben dónde han dormido. Los chimpancés saben adónde van.</p></div>
+    <div class="mh-thesis__item"><span class="mh-kicker">Bosque</span><strong>Es empinado.</strong><p>Empinado, caluroso y resbaladizo. Si tus rodillas se quejan en casa, dínoslo antes.</p></div>
+    <div class="mh-thesis__item"><span class="mh-kicker">Lago</span><strong>Y luego, al agua.</strong><p>Agua clara, una barca, una playa con huellas que no son todas humanas.</p></div>
+    <div class="mh-thesis__item"><span class="mh-kicker">Protección</span><strong>Podrías ponerlos enfermos.</strong><p>Un resfriado tuyo puede matar a un chimpancé. Si tienes tos, no subes.</p></div>
+  </div>
+</section>
+
+<section class="dp" aria-labelledby="dpM"><div><h2 id="dpM">Cómo se llega, y para qué.</h2><ul class="dp-names"><li><button type="button" aria-pressed="true">La llegada</button></li><li><button type="button" aria-pressed="false">El bosque</button></li><li><button type="button" aria-pressed="false">Por encima de ti</button></li><li><button type="button" aria-pressed="false">Y a tu lado</button></li></ul></div><div class="dp-pics" aria-live="polite"><figure class="dp-pic"><img src="../assets/images/album/tanganyika-boat.webp" srcset="../assets/images/album/tanganyika-boat-s.webp 700w, ../assets/images/album/tanganyika-boat.webp 1700w" sizes="(max-width:860px) 100vw, 60vw" width="1700" height="1133" alt="En el lago Tanganica. No hay carretera a Mahale, y por esto a nadie le importa." loading="lazy" decoding="async"><figcaption>El lago Tanganica. El último tramo es en barca, y es lento, y te alegrarás. <small>Fotografía de <a href="https://www.pexels.com/photo/serene-boat-ride-on-lake-tanganyika-30893780/" rel="noopener">Amani Allan</a>, <a href="https://www.pexels.com/license/" rel="noopener">Licencia de Pexels</a>, redimensionada.</small></figcaption></figure><figure class="dp-pic"><img src="../assets/images/album/mahale-shore.webp" srcset="../assets/images/album/mahale-shore-s.webp 700w, ../assets/images/album/mahale-shore.webp 848w" sizes="(max-width:860px) 100vw, 60vw" width="848" height="636" alt="En Mahale el bosque baja hasta el agua." loading="lazy" decoding="async"><figcaption>Empieza donde acaba el agua y sube recto. </figcaption></figure><figure class="dp-pic"><img src="../assets/images/album/chimpanzee-green.webp" width="678" height="452" alt="En lo alto del bosque, con la cría bien agarrada." loading="lazy" decoding="async"><figcaption>A veces los oyes durante una hora y ves moverse las hojas. </figcaption></figure><figure class="dp-pic"><img src="../assets/images/album/mahale-chimpanzee.webp" srcset="../assets/images/album/mahale-chimpanzee-s.webp 700w, ../assets/images/album/mahale-chimpanzee.webp 1700w" sizes="(max-width:860px) 100vw, 60vw" width="1700" height="1133" alt="Una madre y su cría en Mahale." loading="lazy" decoding="async"><figcaption>Y a veces bajan, se sientan y cuidan de sus crías. Tú te quedas a distancia y con la mascarilla puesta. <small>Fotografía de <a href="https://unsplash.com/photos/grayscale-photo-of-two-monkeys-reXwAuEdkVM" rel="noopener">Ryan Al Bishri</a>, <a href="https://unsplash.com/license" rel="noopener">Licencia de Unsplash</a>, redimensionada.</small></figcaption></figure></div></section>
+<section class="mh-systems pr pr-light" id="systems">
+  <div class="mh-systems__head"><div><h2>Cuatro Mahales.</h2></div><p>Elige uno y mira qué te pide.</p></div>
+  <div class="mh-system-layout"><div class="mh-system-nav" id="mhSystemNav"></div><article class="mh-system-panel" id="mhSystemPanel" aria-live="polite"></article></div>
+</section>
+
+<section class="mh-seasons pr pr-dark" id="season">
+  <div class="mh-seasons__head"><div><h2>Abierto todo el año, sobre el papel.</h2></div><p>Con las lluvias largas, los caminos, el lago y algunos alojamientos tienen razones para decir que no.</p></div>
+  <div class="mh-season-tabs" id="mhSeasonTabs"></div>
+  <div class="mh-season-panel" id="mhSeasonPanel"></div>
+</section>
+
+<section class="mh-depth pr pr-light">
+  <div class="mh-depth__copy"><h2>Dos noches es un error.</h2><p>Una mala mañana y se acabó. Con cuatro noches puedes no verlos un día y seguir contento.</p></div>
+  <div class="mh-depth__body"><div class="mh-stay-grid" id="mhStayGrid"></div><div class="mh-access" id="mhAccess"></div></div>
+</section>
+
+<section class="mh-health pr pr-dark">
+  <div class="mh-health__head"><div><h2>Las normas, en letra grande.</h2></div><p>Los chimpancés se contagian de nuestros resfriados, y se mueren de ellos. Cómo te portes decide si seguirán aquí para el siguiente.</p></div>
+  <div class="mh-health-grid" id="mhHealthGrid"></div>
+</section>
+
+<section class="mh-fit pr pr-light">
+  <div class="mh-fit__head"><div><h2>Es incómodo. Bien.</h2></div><p>Si fuera fácil, estaría lleno. Ven con tiempo, piernas decentes y sin una idea fija del final.</p></div>
+  <div class="mh-fit-grid" id="mhFitGrid"></div>
+</section>
+
+<section class="mh-routes pr pr-dark">
+  <div class="mh-routes__head"><div><h2>Tres viajes que haríamos alrededor.</h2></div><p>Todavía no hemos traído a nadie aquí. Cuando lo hagamos, leerás lo que pasó de verdad, con chimpancés o sin ellos.</p></div>
+  <div class="mh-route-grid" id="mhRoutes"></div>
+</section>
+
+<section class="mh-compose pr pr-dark" id="mahale-composer">
+  <div class="mh-compose__copy"><h2>¿Es para ti?</h2><p>Cuatro preguntas. Muchas veces decimos «la próxima vez».</p></div>
+  <div class="mh-compose__panel">
+    <div class="mh-q" data-k="nights"><label>¿Cuántas noches en Mahale?</label><div class="mh-opts"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5+</button></div></div>
+    <div class="mh-q" data-k="fitness"><label>¿Cómo llevas caminar cuesta arriba con calor húmedo?</label><div class="mh-opts"><button data-v="comfortable">Bien</button><button data-v="moderate">En forma, sin más</button><button data-v="avoid">Prefiero algo más fácil</button></div></div>
+    <div class="mh-q" data-k="priority"><label>¿Qué te importa más?</label><div class="mh-opts"><button data-v="chimps">Chimpancés</button><button data-v="lake">Lago y descanso</button><button data-v="hiking">Caminar</button><button data-v="contrast">Justo lo contrario de un safari</button></div></div>
+    <div class="mh-q" data-k="experience"><label>¿Conoces Tanzania?</label><div class="mh-opts"><button data-v="first">Es mi primer viaje</button><button data-v="repeat">Ya conozco Tanzania</button><button data-v="active">Viajo a sitios difíciles</button></div></div>
+    <div class="mh-result" id="mhResult"><span class="mh-kicker">Nuestra primera respuesta</span><h3>Responde a las cuatro preguntas.</h3><p>Te lo diremos: ve, o la próxima vez.</p></div>
+  </div>
+</section>
+
+<section class="end end-dark"><h2>Lejos, empinado e incierto. ¿Te sigue interesando?</h2><div><a class="end-go" href="begin.html" data-talk data-talk-topic="Nos sigue interesando Mahale. Somos">Escribir a Enkiama</a><p>El fundador lo lee y te contesta él mismo, normalmente en un día. No te compromete a nada.</p></div></section>
+
+<section class="mh-explore pr pr-light">
+  <a href="ruaha.html"><span>Los animales del sur</span><strong>Ruaha →</strong></a>
+  <a href="nyerere.html"><span>Safari por el río</span><strong>Nyerere →</strong></a>
+  <a href="zanzibar.html"><span>Costa</span><strong>Zanzíbar →</strong></a>
+  <a href="../compose.html"><span>Empieza por lo que quieres</span><strong>Dibújalo →</strong></a>
+</section>
+</main>
+<script>window.EnkPlace={"Coast":"Costa","More":"Más","a week":"una semana","May":"mayo","June":"junio","October":"octubre","north":"norte","summit":"cumbre","There":"Allí","in the morning":"por la mañana","Nobody":"Nadie","A small plane":"En avioneta","The mountain":"La montaña","You are":"Sois","Chimpanzees":"Chimpancés","Stay":"Quédate","3 nights":"3 noches","4 nights":"4 noches","Light aircraft":"En avioneta","Water":"Agua","Time":"Tiempo","Season":"Temporada","Mar–May":"Mar–may","Our first answer":"Nuestra primera respuesta","June–October":"Junio–octubre","the dry months":"los meses secos","a second safari":"un segundo safari","For some":"Para algunos","Good":"Bien","What we would do":"Lo que haríamos nosotros","Unhurried":"Sin prisa","Best time":"Mejor época","How it feels":"Cómo se siente","What you give up":"A qué renuncias","Best for":"Para quién","Our advice":"Nuestro consejo","This part did not load. Refresh the page, or write to us and we will tell you.":"Esta parte no se ha cargado. Vuelve a cargar la página, o escríbenos y te lo contamos.","Good to know":"Conviene saber","What lives here":"Qué vive aquí","You":"Tú","2 nights":"2 noches","Jun–Aug":"Jun–ago","Sep–Oct":"Sep–oct","5–7 nights":"De 5 a 7 noches","Yes":"Sí","Two of you":"Dos","Departure":"La salida","Routes":"Rutas","Forest":"Bosque","8 days":"8 días","First time":"Es la primera vez","Route":"Ruta","Many":"Mucha","Few":"Poca","Lake":"Lago","Mountain":"Montaña","Nov–Jan":"Nov.–ene.","Feb–early Mar":"Feb.–principios de mar.","curious people":"la gente curiosa","Mid-Mar–May":"Mediados de mar.–may.","Usual way in":"Lo habitual para llegar","First time in Tanzania":"Primera vez en Tanzania","Light-aircraft connection":"Vuelo en avioneta","Air connection":"Conexión aérea","a long journey":"un viaje largo","Boat":"En barca","4–6 nights":"4–6 noches","The forest":"El bosque","Chimpanzee trekking":"Caminar hasta los chimpancés","why people come":"por lo que se viene","Easiest from June to October":"Más fácil de junio a octubre","A ranger leads you through the forest to wild chimpanzees who are used to people. Some days it takes an hour. Some days it takes all of them.":"Un guarda te lleva por el bosque hasta chimpancés salvajes acostumbrados a las personas. Unos días lleva una hora. Otros días lleva todas.","Chimpanzees first. Other monkeys and forest animals keep you company while you look.":"Los chimpancés, primero. Otros monos y animales del bosque te hacen compañía mientras buscas.","You watch them live. They may ignore you completely, and that is the best sign.":"Los ves vivir. Puede que no te hagan ni caso, y es la mejor señal.","You need to be fit enough, healthy that day, and willing to do what the ranger says.":"Hace falta estar en forma, no estar enfermo ese día y hacer lo que diga el guarda.","watching quietly":"mirar en silencio","Nobody can promise that you will find them, or that it will be easy.":"Nadie puede prometer que los encontrarás, ni que será fácil.","Montane forest":"Bosque de montaña","their home":"su casa","All year, with worse paths in the rain":"Todo el año, con peores caminos cuando llueve","Steep ridges, streams and thick forest. As far from the open plains as you can get.":"Crestas empinadas, arroyos y bosque cerrado. Lo más lejos que se puede estar de las llanuras.","Red colobus, red-tailed monkeys, vervets, bushbuck, bushpigs, and birds you hear before you see.":"Colobos rojos, monos de cola roja, vervets, antílopes jeroglíficos, potamoqueros, y aves que oyes antes de ver.","It is close, wet and physical. You see one thing at a time.":"Es cerrado, húmedo y físico. Ves las cosas de una en una.","Good closed shoes, something for the rain, and honesty about your knees.":"Buen calzado cerrado, algo para la lluvia, y sinceridad con tus rodillas.","Much of what lives here you will only hear.":"A muchos de los que viven aquí solo los oirás.","Lake Tanganyika":"Lago Tanganica","the afternoons":"las tardes","After the forest, the lake: clear, deep and warm. You swim where the camp says it is safe, or take a kayak, a mask or a chair.":"Después del bosque, el lago: claro, profundo y templado. Se nada donde el campamento dice que es seguro, o se coge un kayak, unas gafas de bucear o una silla.","Cichlids, fish eagles, kingfishers. Bring a mask.":"Cíclidos, pigargos, martines pescadores. Trae gafas de bucear.","Give the lake time of its own. It is half the reason to come.":"Dale al lago su propio tiempo. Es la mitad de la razón para venir.","Wind changes everything. The skipper decides each day.":"El viento lo cambia todo. El patrón decide cada día.","Some days the wind says no.":"Hay días en que el viento dice que no.","Mahale Mountains":"Los montes Mahale","up, and further up":"arriba, y más arriba","Easier in the dry months":"Más fácil en los meses secos","The mountains stand straight up behind the beach. The highest is Nkungwe.":"Las montañas se levantan rectas detrás de la playa. La más alta es el Nkungwe.","The forest changes as you climb, but you go for the effort and for the lake far below.":"El bosque cambia según subes, pero se va por el esfuerzo y por ver el lago allá abajo.","If you are fit, the mountain is worth days of its own.":"Si estás en forma, la montaña merece días propios.","You need time, fitness, a guide, and a path that is open that week.":"Hace falta tiempo, estar en forma, un guía y un camino que esté abierto esa semana.","strong legs":"las piernas fuertes","long stays":"las estancias largas","A summit costs you mornings with the chimpanzees. Short stays cannot have both.":"Una cumbre te cuesta mañanas con los chimpancés. En una estancia corta no caben las dos cosas.","Dry paths, and easier to reach.":"Caminos secos, y es más fácil llegar.","Good for the chimpanzees, the lake and the walking.":"Bueno para los chimpancés, el lago y las caminatas.","The end of the dry season. Fruit and water move the chimpanzees around, often in your favour.":"El final de la estación seca. La fruta y el agua mueven a los chimpancés, muchas veces a tu favor.","Many people say these are the best months. The chimpanzees have not confirmed it.":"Mucha gente dice que son los mejores meses. Los chimpancés no lo han confirmado.","The short rains. Green, humid, and the chimpanzees are still there.":"Las lluvias cortas. Verde, húmedo, y los chimpancés siguen ahí.","Fewer visitors. Rain and wind can change a day.":"Menos visitantes. La lluvia y el viento pueden cambiar un día.","Warm, wet and loud with birds.":"Cálido, mojado y ruidoso de aves.","If heat and mud do not bother you.":"Si el calor y el barro no te molestan.","The long rains. Harder to reach, harder to walk, and some camps close.":"Las lluvias largas. Cuesta más llegar, cuesta más caminar, y algunos campamentos cierran.","We would not plan it without checking the camp, the flight and the boat first.":"No lo organizaríamos sin comprobar antes el campamento, el vuelo y la barca.","Too short":"Demasiado poco","One bad morning and it is over. Too far to come for that.":"Una mala mañana y se acabó. Está demasiado lejos para eso.","The least":"Lo mínimo","Enough if the flights fit and you are here for the chimpanzees only.":"Suficiente si los vuelos encajan y vienes solo por los chimpancés.","Several mornings in the forest, and real time in the water.":"Varias mañanas en el bosque, y tiempo de verdad en el agua.","Forest, lake, a longer walk, and a day of nothing.":"Bosque, lago, una caminata más larga y un día de nada.","Light aircraft + boat":"Avioneta + barca","A small plane to the west, and then a boat to the camp. There is no road to the door.":"Una avioneta hacia el oeste, y después una barca hasta el campamento. No hay carretera hasta la puerta.","Via Kigoma + boat":"Por Kigoma + barca","If you want to see Kigoma, or if the flights work better that way.":"Si quieres ver Kigoma, o si los vuelos encajan mejor así.","Remote 4x4 access":"Por tierra, en 4x4","Rarely":"Casi nunca","There is a track in the dry season. We would not send you on it.":"Hay una pista en la estación seca. No te mandaríamos por ella.","Respiratory health":"Resfriados y toses","If you have a cold, you do not go.":"Si tienes un resfriado, no vas.","They catch our illnesses, and they can die of them.":"Se contagian de nuestras enfermedades, y pueden morir de ellas.","Viewing distance":"Distancia","Keep the distance the ranger tells you, always.":"Mantén siempre la distancia que te diga el guarda.","It protects them, and it protects you.":"Los protege a ellos, y te protege a ti.","Small groups":"Grupos pequeños","Few people at a time, and not for long.":"Poca gente a la vez, y no mucho rato.","They need most of the day without us.":"Necesitan pasar casi todo el día sin nosotros.","Food and noise":"Comida y ruido","Do not feed any animal, eat near the chimpanzees or copy their calls.":"No des de comer a ningún animal, no comas cerca de los chimpancés ni imites sus gritos.","It changes how they behave, and it can make them ill.":"Cambia su manera de comportarse, y puede ponerlos enfermos.","Only if the chimpanzees matter more to you than lions.":"Solo si los chimpancés te importan más que los leones.","You know Tanzania":"Ya conoces Tanzania","You know the plains. This is the opposite.":"Conoces las llanuras. Esto es lo contrario.","Forest in the morning, lake in the afternoon. Wonderful, if you both like to walk.":"Bosque por la mañana, lago por la tarde. Una maravilla, si a los dos os gusta caminar.","You like a hard walk":"Te gustan las caminatas duras","Come. The paths go up.":"Ven. Los caminos suben.","Only 7 or 8 days":"Solo 7 u 8 días","No, unless Mahale is the trip":"No, salvo que Mahale sea el viaje","In a week you would spend more time reaching it than being there.":"En una semana tardarías más en llegar que lo que ibas a estar.","Only Mahale":"Solo Mahale","Air / Kigoma access":"Por aire / por Kigoma","Boat to camp":"Barca al campamento","4–6 nights Mahale":"4–6 noches en Mahale","the lake":"el lago","active people":"la gente activa","Forest and lake, and nowhere else to be.":"Bosque y lago, y ningún otro sitio al que ir.","the west":"el oeste","plains and then forest":"llanuras y luego bosque","Remote plains with lions, and then the forest and the lake.":"Llanuras lejanas con leones, y después el bosque y el lago.","Coast / departure":"Costa / vuelta a casa","lions and chimpanzees":"leones y chimpancés","far from everyone":"lejos de todos","Two of the hardest places to reach, in one journey. It takes time and it is not cheap.":"Dos de los lugares más difíciles de alcanzar, en un solo viaje. Lleva tiempo y no es barato.","Look at the whole country →":"Mirar el país entero →","Four nights.":"Cuatro noches.","Stay long enough for more than one morning in the forest and one afternoon in the water.":"Quédate lo bastante para tener más de una mañana en el bosque y más de una tarde en el agua.","See the four Mahales →":"Ver los cuatro Mahales →","Next time.":"La próxima vez.","With two nights, one bad morning is the whole trip. It is too far to come for that.":"Con dos noches, una mala mañana es el viaje entero. Está demasiado lejos para eso.","Three nights, for the chimpanzees.":"Tres noches, por los chimpancés.","Go up every morning you can and leave the rest for another life.":"Sube todas las mañanas que puedas y deja lo demás para otra vida.","More than one chance to find them, and time to be in the lake, not only cross it.":"Más de una oportunidad de encontrarlos, y tiempo para estar en el lago y no solo cruzarlo.","Five nights. Now it is an expedition.":"Cinco noches. Ahora sí es una expedición.","Forest, lake, a longer walk, a day of nothing. No single morning has to be perfect.":"Bosque, lago, una caminata más larga, un día de nada. Ninguna mañana tiene que ser perfecta.","We would send you somewhere else.":"Te mandaríamos a otro sitio.","To see the chimpanzees you must climb, in heat, on steep paths. If you do not want that, there is no other way to do it.":"Para ver a los chimpancés hay que subir, con calor, por caminos empinados. Si no te apetece, no hay otra manera de hacerlo.","See other journeys →":"Ver otros viajes →","Some days the walk is short. Some days it is not. Nobody knows at breakfast.":"Unos días la caminata es corta. Otros no. En el desayuno no lo sabe nadie.","You are coming for the chimpanzees. We plan everything around them, and they are free to ignore it.":"Vienes por los chimpancés. Lo organizamos todo alrededor de ellos, y ellos son libres de no hacer caso.","You want the lake as well, and after the forest there is no better place to end up.":"También quieres el lago, y después del bosque no hay mejor sitio donde acabar.","The longer mountain walks need extra days, and we check the paths first.":"Las caminatas más largas piden días de más, y antes comprobamos los caminos.","Nothing here looks like the safari you had in mind. That is the reason to come.":"Nada de aquí se parece al safari que tenías en la cabeza. Esa es la razón para venir.","You know Tanzania already. This will feel like another country.":"Ya conoces Tanzania. Esto te parecerá otro país.","For a first journey, come only if the chimpanzees are the dream. It does not fit at the end of a northern safari.":"En un primer viaje, ven solo si los chimpancés son el sueño. No cabe al final de un safari por el norte.","If you have a cold or the flu, you do not go to the chimpanzees. We check the rangers’ rules, the paths and the lodge just before you travel.":"Con un resfriado o con gripe no se va a ver a los chimpancés. Las normas de los guardas, los caminos y el alojamiento los comprobamos justo antes de tu viaje.","birds":"las aves","chimpanzees":"los chimpancés","craft":"la artesanía","forest":"el bosque","hikers":"la gente que camina","honesty":"la franqueza","honeymoons":"las lunas de miel","lions":"los leones","monkeys":"los monos","people":"la gente","photographs":"las fotos","quiet":"la calma","resting":"descansar","shade":"la sombra","swimming":"nadar","views":"las vistas","walking":"caminar"}</script>
+<script src="../assets/js/es-place.js"></script>
+
+<script src="../assets/js/mahale-system.js" defer></script>
+
+<footer class="ef">
+  <div class="ef-top">
+    <a class="ef-logo" href="index.html" aria-label="Enkiama, inicio"><img src="../assets/logo-footer.png" alt="Enkiama Tanzania" width="160" height="46" loading="lazy"></a>
+    <a class="ef-write" href="begin.html" data-talk>Escríbenos</a>
+  </div>
+  <nav class="ef-down" aria-label="Lugares, de la montaña al mar">
+    <svg viewBox="0 0 1200 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60.0C30,48.0 38,18.0 50,14.0C92,14 108,60 150,60C192,60 208,73.5 250,73.5C292,73.5 308,75.3 350,75.3C392,75.3 408,81.3 450,81.3C492,81.3 508,83.4 550,83.4C592,83.4 608,84.2 650,84.2C692,84.2 708,88.4 750,88.4C792,88.4 808,92.5 850,92.5C892,92.5 908,109.7 950,109.7C992,109.7 1008,116.7 1050,116.7C1092,116.7 1108,118 1150,118L1200,118.0"/></svg>
+    <ul>
+      <li style="--n:0.111"><a href="kilimanjaro.html">Kilimanjaro</a><span>5.895 m</span></li>
+      <li style="--n:0.476"><a href="ngorongoro.html">Ngorongoro</a><span>2.300 m</span></li>
+      <li style="--n:0.583"><a href="serengeti.html">Serengeti</a><span>1.500 m</span></li>
+      <li style="--n:0.598"><a href="arusha.html">Arusha</a><span>1.400 m</span></li>
+      <li style="--n:0.645"><a href="tarangire.html">Tarangire</a><span>1.100 m</span></li>
+      <li style="--n:0.662"><a href="ruaha.html">Ruaha</a><span>1.000 m</span></li>
+      <li style="--n:0.668"><a href="manyara.html">Lago Manyara</a><span>960 m</span></li>
+      <li style="--n:0.702"><a href="mahale.html">Mahale</a><span>775 m</span></li>
+      <li style="--n:0.734"><a href="great-rift.html">El Gran Rift</a><span>610 m</span></li>
+      <li style="--n:0.871"><a href="nyerere.html">Nyerere</a><span>100 m</span></li>
+      <li style="--n:0.926"><a href="stonetown.html">Stone Town</a><span>0 m</span></li>
+      <li style="--n:0.937"><a href="zanzibar.html">Zanzíbar</a><span>0 m</span></li>
+    </ul>
+  </nav>
+  <nav class="ef-cols" aria-label="Todas las páginas">
+    <div><h2>Decidir</h2><ul><li><a href="tanzania.html">Adónde ir, mes a mes</a></li><li><a href="journeys.html">Cuatro maneras de viajar</a></li><li><a href="../compose.html">Dibuja el tuyo</a></li><li><a href="../experience-view.html">Tanzania en ocho escenas</a></li><li><a href="../album.html">El álbum</a></li></ul></div>
+    <div><h2>Subir</h2><ul><li><a href="kilimanjaro-nights.html">Noche a noche</a></li><li><a href="kilimanjaro-ready.html">Prepararse</a></li><li><a href="kilimanjaro-park.html">Sin la cumbre</a></li><li><a href="climb-together.html">Subir con otros</a></li></ul></div>
+    <div><h2>Venir juntos</h2><ul><li><a href="together.html">Cuatro maneras de compartirlo</a></li><li><a href="summer.html">Un verano con el fundador</a></li><li><a href="your-group.html">Trae a tu grupo</a></li><li><a href="../companions.html">Viajes con plaza libre</a></li></ul></div>
+    <div><h2>Conocernos</h2><ul><li><a href="why.html">Por qué Enkiama</a></li><li><a href="family.html">La familia</a></li><li><a href="how.html">Cómo trabajamos</a></li><li><a href="care.html">Quién cuida de ti</a></li><li><a href="stories.html">Viajes que ya ocurrieron</a></li><li><a href="partners.html">Dónde dormís</a></li><li><a href="foundation.html">La Mereu Foundation</a></li></ul></div>
+    <div><h2>Antes de salir</h2><ul><li><a href="practical.html">Papeles, salud, equipaje</a></li><li><a href="faq.html">Preguntas</a></li><li><a href="terms.html">Cómo se reserva</a></li><li><a href="../society-and-culture.html">Aquí vive gente</a></li><li><a href="../notes.html">Cosas que comprobamos</a></li><li><a href="barua.html">Cuando hayas vuelto</a></li></ul></div>
+  </nav>
+  <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span><a href="privacy.html">Privacidad</a><a href="../photographs.html">Fotografías</a><a class="lang" hreflang="en" lang="en" href="../mahale.html">English</a></span></p>
+</footer>
+<style>
+.grain-layer{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.02;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");}
+</style>
+<script>
+(function(){
+  if(!document.querySelector('.grain-layer')){
+    var el=document.createElement('div');el.className='grain-layer';document.body.appendChild(el);
+  }
+})();
+</script>
+
+
+
+<!-- ENKIAMA_PAGETRANS_START -->
+<style>
+/* Cross-document view transitions (modern browsers) */
+@view-transition{navigation:auto;}
+::view-transition-old(root){animation:pt-fade-out .4s cubic-bezier(.4,0,.2,1) both;}
+::view-transition-new(root){animation:pt-fade-in .5s cubic-bezier(.16,1,.3,1) both;}
+@keyframes pt-fade-out{to{opacity:0;transform:translateY(-8px);}}
+@keyframes pt-fade-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* JS-fallback fade veil for browsers without cross-doc VT */
+.pt-veil{position:fixed;inset:0;z-index:99990;background:var(--ink,#0F1712);opacity:0;pointer-events:none;
+  transition:opacity .45s cubic-bezier(.4,0,.2,1);}
+.pt-veil.pt-show{opacity:1;pointer-events:all;}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none;}
+  .pt-veil{transition:none;}
+}
+
+/* ══════ MOBILE: nothing may cause sideways scroll ══════ */
+@media (max-width:820px){
+  html,body{overflow-x:hidden;max-width:100%;}
+  .hero-ghost,.ph-ghost,.curate-pg,.eh-watermark{max-width:100vw;overflow:hidden;}
+  .worlds-track,.world-panel{max-width:100vw;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // If browser supports cross-document view transitions, the @view-transition CSS handles it. Done.
+  var supportsCrossDoc = 'CSSViewTransitionRule' in window || (window.CSS && CSS.supports && CSS.supports('view-transition-name: none'));
+  // Fallback: for internal links, fade out via veil before navigating
+  if(reduce) return;
+  var veil=document.createElement('div');veil.className='pt-veil';document.body.appendChild(veil);
+  // only intercept same-origin internal .html links
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a');
+    if(!a)return;
+    var href=a.getAttribute('href');
+    if(!href||href.startsWith('#')||href.startsWith('http')||href.startsWith('mailto')||href.startsWith('tel')||a.target==='_blank')return;
+    // only .html or internal pages
+    if(!/\.html($|\?|#)/.test(href) && href!=='/' && !href.startsWith('/'))return;
+    // if cross-doc VT is natively supported, let the browser handle it (don't double up)
+    if(document.startViewTransition && supportsCrossDoc) return;
+    // otherwise do the veil fade
+    e.preventDefault();
+    veil.classList.add('pt-show');
+    setTimeout(function(){window.location.href=href;},420);
+  });
+  // fade veil OUT on page load (arriving)
+  window.addEventListener('pageshow',function(){veil.classList.remove('pt-show');});
+})();
+</script>
+<!-- ENKIAMA_PAGETRANS_END -->
+
+<script>
+(function(){var r=[].slice.call(document.querySelectorAll('.ochre-rule'));
+ var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(red||!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('drawn');});return;}
+ var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}});},{threshold:0.6});
+ r.forEach(function(e){io.observe(e);});
+ function sweep(){var vh=window.innerHeight;document.querySelectorAll('.reveal').forEach(function(e){if(!e.classList.contains('in')&&e.getBoundingClientRect().top<vh*0.92)e.classList.add('in');});}
+ var t=null;window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;sweep();},200);},{passive:true});
+ setTimeout(sweep,1500);setTimeout(sweep,3200);
+})();
+</script>
+<script src="../assets/js/enkiama.js" defer></script>
+</body>
+</html>

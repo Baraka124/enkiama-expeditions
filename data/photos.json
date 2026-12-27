@@ -1631,11 +1631,6 @@
       "shows": "Wildebeest on the crater floor",
       "origin": "to-confirm"
     },
-    "assets/images/worlds/culture.webp": {
-      "shows": "Maasai men around a fire",
-      "origin": "to-confirm",
-      "note": "Looks computer-generated. Confirm, or replace with a real photograph."
-    },
     "assets/images/worlds/rift.webp": {
       "shows": "Flamingos at Lake Natron. Most of the lesser flamingos of East Africa are born here.",
       "origin": "licensed",
@@ -1694,6 +1689,24 @@
       "shows": "A pool above the valley, on the edge of the Rift",
       "origin": "permission",
       "changes": "Cropped"
+    },
+    "assets/images/worlds/market.webp": {
+      "shows": "The vegetable side of Kilombero market, in Arusha.",
+      "origin": "licensed",
+      "by": "Adamshaha2030",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Busy_Vegetable_Section_at_Kilombero_Market.jpg",
+      "changes": "resized"
+    },
+    "assets/images/worlds/market-1100.webp": {
+      "shows": "The vegetable side of Kilombero market, in Arusha.",
+      "origin": "licensed",
+      "by": "Adamshaha2030",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Busy_Vegetable_Section_at_Kilombero_Market.jpg",
+      "changes": "resized"
     }
   }
 }
