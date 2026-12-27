@@ -3,1571 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kilimanjaro Routes &amp; Expedition Planning &mdash; Enkiama Expeditions</title>
-<meta name="description" content="Compare all seven Kilimanjaro routes by time, approach, overnight format, acclimatisation character and trade-offs, with preparation and verification-led expedition planning from Enkiama.">
+<title>Kilimanjaro: seven routes on the real mountain — Enkiama Expeditions</title>
+<meta name="description" content="Walk up the seven real routes of Kilimanjaro, camp by camp, on the measured mountain: how much air is left, what each one gives and what it takes. Planned privately.">
 <link rel="canonical" href="https://enkiama.com/kilimanjaro.html">
+<meta name="enkiama-page" id="phase5-kilimanjaro" content="mountain">
 <meta name="theme-color" content="#0F1712">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/images/kilimanjaro.jpg" fetchpriority="high">
-
-<link rel="stylesheet" href="assets/css/voice.css">
-<style>@layer enk-premium;</style>
-<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/menu.css">
-<style>
-/* ── footer layout hoisted into <head> to prevent a flash of unstyled footer ── */
-footer .f-brand{margin-bottom:clamp(2.5rem,5vw,3.5rem);}
-footer .f-logo-img{height:34px;width:auto;display:block;opacity:.95;}
-footer .f-tagline{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0;margin-top:8px;}
-footer .f-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(1.8rem,3.5vw,3rem);margin-bottom:clamp(2.5rem,5vw,3.5rem);}
-footer .f-col{display:flex;flex-direction:column;gap:.65rem;}
-footer .f-col-h{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);opacity:.85;margin-bottom:.5rem;}
-footer .f-col a{font-family:'Instrument Sans',sans-serif;font-size:15px;letter-spacing:.02em;color:var(--muted);text-decoration:none;opacity:.8;}
-footer .f-col a:hover{opacity:1;color:var(--earth);}
-footer .f-contact a{color:var(--earth);text-decoration:none;}
-footer .f-base{border-top:1px solid rgba(190,158,104,0.07);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;}
-footer .f-copy{font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--muted);opacity:0.78;letter-spacing:0;}
-@media (max-width:640px){
-  footer .f-base{flex-direction:column;align-items:flex-start;}
-  footer .f-col{gap:.15rem;}
-  footer .f-col a{padding:.62rem 0;line-height:1.35;}
-}
-
-:root{
-  --ink:#0F1712; --ink2:#131C16; --ink3:#18231B;
-  --bone:#EDE6D6; --bone2:#E4DBC7; --bone3:#D6CCB6;
-  --earth:#BE9E68; --ochre:#556B44; --sage:#7A9470; --muted:#ADA791;
-  --rule:rgba(190,158,104,0.11);
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;hanging-punctuation:first last;scroll-behavior:smooth;}
-body{
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(120,140,160,0.06) 0%, transparent 55%),
-    linear-gradient(168deg,#0C1410 0%,#0F1712 50%,#131C16 100%);
-  color:var(--bone);font-family:'Instrument Sans',sans-serif;
-  font-kerning:normal;font-feature-settings:"kern" 1,"liga" 1;
-}
-::selection{background:rgba(85,107,68,0.85);color:#EDE6D6;}
-::-moz-selection{background:rgba(85,107,68,0.85);color:#EDE6D6;}
-a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);outline-offset:3px;}
-
-/* ── HERO ── */
-.k-hero{position:relative;min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;
-  padding:clamp(3rem,8vh,6rem) clamp(1.5rem,5vw,4rem) clamp(3rem,7vh,5rem);overflow:hidden;}
-.k-hero-photo{position:absolute;inset:0;z-index:0;overflow:hidden;}
-.k-hero-photo .ph-frame{position:absolute;inset:0;}
-.k-hero-photo .ph-frame img{width:100%;height:100%;object-fit:cover;}
-.k-hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(0deg, rgba(8,12,9,0.80) 0%, rgba(8,12,9,0.30) 48%, rgba(8,12,9,0.10) 100%);}
-.k-hero-inner{position:relative;z-index:2;max-width:820px;}
-.k-title,.k-hero-lede{text-shadow:0 2px 24px rgba(8,12,9,0.8), 0 1px 3px rgba(8,12,9,0.6);}
-.k-eyebrow{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);margin-bottom:1.5rem;}
-.k-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.05;letter-spacing:-0.03em;text-wrap:balance;margin-bottom:1.6rem;}
-.k-title em{font-style:italic;color:var(--sage);}
-.k-hero-lede{font-size:clamp(1.05rem,2.3vw,1.2rem);line-height:1.7;color:var(--bone2);max-width:54ch;text-wrap:pretty;}
-
-/* ── generic section ── */
-.k-sec{max-width:760px;margin:0 auto;padding:clamp(4rem,9vh,7rem) clamp(1.5rem,4vw,2rem);}
-.k-sec-eyebrow{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);margin-bottom:1.4rem;}
-.k-sec-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;letter-spacing:-0.02em;color:var(--bone);text-wrap:balance;margin-bottom:1.8rem;}
-.k-sec-title em{font-style:italic;color:var(--sage);}
-.k-p{font-size:clamp(1.05rem,2.3vw,1.18rem);line-height:1.8;color:var(--bone3);margin-bottom:1.5rem;text-wrap:pretty;}
-.k-p:last-child{margin-bottom:0;}
-.k-p strong{color:var(--bone);font-weight:400;}
-.k-rule{width:60px;height:1px;background:linear-gradient(90deg,var(--earth),transparent);margin:0 0 2.2rem;}
-
-/* the stance — a pulled statement */
-.k-stance{background:rgba(24,35,27,0.3);border-left:1px solid rgba(190,158,104,0.3);
-  padding:clamp(1.8rem,4vw,2.6rem) clamp(1.8rem,4vw,2.8rem);margin:2.5rem 0;}
-.k-stance p{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.45;color:var(--bone);text-wrap:pretty;}
-
-/* porter welfare — the wedge, given weight */
-.k-porters{background:linear-gradient(168deg, rgba(24,35,27,0.4), rgba(15,23,18,0.2));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
-
-/* the honest-route + days comparison */
-.k-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;margin-top:2.5rem;}
-.k-col{border:1px solid var(--rule);border-radius:2px;padding:1.8rem;}
-.k-col-h{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--bone);margin-bottom:.9rem;line-height:1.3;}
-.k-col-p{font-size:.98rem;line-height:1.65;color:var(--bone3);}
-.k-col-tag{display:inline-block;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);margin-bottom:1rem;}
-
-/* commitments list */
-.k-commit{list-style:none;display:flex;flex-direction:column;gap:1.3rem;margin-top:2rem;}
-.k-commit li{display:flex;gap:1.1rem;align-items:flex-start;font-size:clamp(1rem,2.2vw,1.1rem);line-height:1.6;color:var(--bone3);}
-.k-commit li::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--earth);margin-top:.6rem;opacity:.7;}
-.k-commit strong{color:var(--bone);font-weight:400;}
-
-/* CTA */
-.k-cta{text-align:center;padding:clamp(4rem,9vh,7rem) 1.5rem;border-top:1px solid var(--rule);max-width:640px;margin:0 auto;}
-.k-cta-txt{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.5;color:var(--bone3);margin-bottom:2.2rem;text-wrap:balance;}
-.k-cta-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;}
-.k-link{display:inline-flex;align-items:center;gap:.5rem;font-variant-caps:all-small-caps;letter-spacing:0;font-size:15px;
-  color:var(--earth);text-decoration:none;position:relative;padding-bottom:3px;}
-.k-link::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;
-  background:linear-gradient(90deg,var(--earth),rgba(190,158,104,0.2));transform:scaleX(0);transform-origin:left;
-  transition:transform .5s cubic-bezier(.16,1,.3,1);}
-.k-link:hover::after{transform:scaleX(1);}
-
-.reveal{opacity:0;transform:translateY(20px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
-.reveal.in{opacity:1;transform:translateY(0);}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
-
-/* photo placeholder look (dark panel until real photo drops in) */
-.ph-frame{background:#141c17;}
-.ph-frame img{opacity:0;transition:opacity 1.2s ease;}
-.ph-frame img.ph-loaded{opacity:1;}
-</style>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enkiama Expeditions">
 <meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="es_ES">
-<meta property="og:title" content="Kilimanjaro Routes &amp; Expedition Planning — Enkiama Expeditions">
-<meta property="og:description" content="Seven Kilimanjaro routes compared with clear trade-offs, preparation logic and verification-led expedition planning.">
+<meta property="og:title" content="Kilimanjaro: seven routes on the real mountain">
+<meta property="og:description" content="Walk up the seven real routes of Kilimanjaro, camp by camp, on the measured mountain: how much air is left, what each one gives and what it takes. Planned privately.">
 <meta property="og:url" content="https://enkiama.com/kilimanjaro.html">
 <meta property="og:image" content="https://enkiama.com/assets/enkiama-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Enkiama — Tanzania, curated">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kilimanjaro Routes &amp; Expedition Planning — Enkiama Expeditions">
-<meta name="twitter:description" content="Seven Kilimanjaro routes compared with clear trade-offs, preparation logic and verification-led expedition planning.">
+<meta name="twitter:title" content="Kilimanjaro: seven routes on the real mountain">
+<meta name="twitter:description" content="Walk up the seven real routes of Kilimanjaro, camp by camp, on the measured mountain: how much air is left, what each one gives and what it takes. Planned privately.">
 <meta name="twitter:image" content="https://enkiama.com/assets/enkiama-share.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Enkiama Expeditions">
+<meta name="publisher" content="Enkiama Expeditions">
+<meta name="geo.region" content="TZ">
+<meta name="geo.placename" content="Tanzania">
+<meta name="ICBM" content="-6.369028, 34.888822">
+<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["TravelAgency","Organization"],
+      "@type": [
+        "TravelAgency",
+        "Organization"
+      ],
       "@id": "https://enkiama.com/#organization",
       "name": "Enkiama Expeditions",
       "alternateName": "Enkiama",
       "url": "https://enkiama.com/",
-      "logo": {"@type":"ImageObject","url":"https://enkiama.com/assets/logo-full.png","width":960,"height":440},
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://enkiama.com/assets/logo-full.png",
+        "width": 960,
+        "height": 440
+      },
       "image": "https://enkiama.com/assets/enkiama-share.jpg",
+      "description": "Private Tanzania safari journeys, composed for one group at a time across the Serengeti, Ngorongoro, Kilimanjaro and Zanzibar. Written with you, for English- and Spanish-speaking travellers.",
       "slogan": "Curated, never sold.",
       "foundingDate": "2025-10",
-      "knowsLanguage": ["en","es","sw"],
-      "areaServed": {"@type":"Country","name":"Tanzania"},
-      "contactPoint": {"@type":"ContactPoint","contactType":"customer service","url": "https://enkiama.com/begin.html","availableLanguage":["English","Spanish","Swahili"]}
+      "knowsLanguage": [
+        "en",
+        "es",
+        "sw"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Tanzania"
+      },
+      "serviceType": [
+        "Safari tours",
+        "Bespoke travel",
+        "Luxury travel curation",
+        "Private guided safari"
+      ],
+      "sameAs": [],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "url": "https://enkiama.com/begin.html",
+        "availableLanguage": [
+          "English",
+          "Spanish",
+          "Swahili"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://enkiama.com/#website",
+      "url": "https://enkiama.com/",
+      "name": "Enkiama Expeditions",
+      "publisher": {
+        "@id": "https://enkiama.com/#organization"
+      },
+      "inLanguage": [
+        "en",
+        "es"
+      ]
     },
     {
       "@type": "WebPage",
-      "@id": "https://enkiama.com/kilimanjaro.html#page",
+      "@id": "https://enkiama.com/kilimanjaro.html#webpage",
       "url": "https://enkiama.com/kilimanjaro.html",
-      "name": "Kilimanjaro Routes & Expedition Planning",
-      "description": "A decision-led guide to seven Kilimanjaro routes, route trade-offs, preparation and verification-led expedition planning.",
-      "isPartOf": {"@id": "https://enkiama.com/#organization"},
-      "about": {
-        "@type": "TouristAttraction",
-        "name": "Mount Kilimanjaro",
-        "address": {"@type":"PostalAddress","addressCountry":"TZ"}
+      "name": "Climb Kilimanjaro",
+      "isPartOf": {
+        "@id": "https://enkiama.com/#website"
       },
-      "inLanguage": "en"
+      "about": {
+        "@id": "https://enkiama.com/#organization"
+      },
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://enkiama.com/kilimanjaro.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://enkiama.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kilimanjaro",
+          "item": "https://enkiama.com/kilimanjaro.html"
+        }
+      ],
+      "@id": "https://enkiama.com/kilimanjaro.html#breadcrumb"
     }
   ]
 }
 </script>
-<style id="kili-system-v1">
-.km-page{background:var(--ink);color:var(--bone);overflow:hidden}
-.km-hero{position:relative;min-height:94vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:end;overflow:hidden;background:#101713}
-.km-hero__img{position:absolute;inset:0;background:url('assets/images/w/kilimanjaro-1400.webp') center 48%/cover no-repeat;filter:saturate(.92) contrast(1.02)}
-.km-hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,9,.92) 0%,rgba(8,12,9,.58) 43%,rgba(8,12,9,.12) 72%,rgba(8,12,9,.32)),linear-gradient(180deg,rgba(8,12,9,.08),rgba(8,12,9,.72))}
-.km-hero__copy{position:relative;z-index:2;padding:clamp(8rem,14vh,11rem) clamp(1.5rem,5vw,5rem) clamp(4.5rem,8vh,6.5rem);max-width:920px}
-.km-eye,.km-route__tag,.km-strip__label,.km-standard__label,.km-exp__tag,.km-compare__eyebrow{font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth)}
-.km-hero h1{font-family:'Fraunces',serif;font-size:clamp(56px,7.4vw,112px);font-weight:300;line-height:.9;letter-spacing:-.045em;max-width:9ch;margin:.9rem 0 1.5rem}
-.km-hero h1 em{font-style:italic;color:#8ea17e}
-.km-hero__lede{font-size:clamp(16px,1.45vw,20px);line-height:1.78;max-width:56ch;color:rgba(237,230,214,.82)}
-.km-hero__aside{position:relative;z-index:2;padding:0 clamp(1.5rem,4vw,4rem) clamp(4.5rem,8vh,6.5rem);justify-self:end;width:min(100%,470px)}
-.km-hero__aside div{border-top:1px solid rgba(237,230,214,.22);padding-top:1rem;display:grid;grid-template-columns:92px 1fr;gap:1.3rem}
-.km-hero__aside strong{font-family:'Fraunces',serif;font-size:20px;font-weight:300;line-height:1.28}.km-hero__aside p{font-size:15px;line-height:1.75;color:rgba(237,230,214,.62);margin-top:.6rem}
-.km-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bone2);color:var(--ink);border-bottom:1px solid rgba(15,23,18,.12)}
-.km-strip__item{padding:1.8rem clamp(1.2rem,3vw,2.5rem);border-right:1px solid rgba(15,23,18,.1)}.km-strip__item:last-child{border-right:0}
-.km-strip__item strong{display:block;font-family:'Fraunces',serif;font-size:22px;font-weight:300;margin-top:.4rem}
-.km-intro{display:grid;grid-template-columns:.72fr 1.28fr;background:var(--ink)}
-.km-intro__left{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid var(--rule)}
-.km-intro__left h2{font-family:'Fraunces',serif;font-size:clamp(42px,5.2vw,74px);font-weight:300;line-height:.98;letter-spacing:-.035em;max-width:9ch;margin:.8rem 0 1.4rem}
-.km-intro__left p{font-size:15px;line-height:1.85;color:rgba(237,230,214,.65);max-width:44ch}
-.km-intro__right{padding:clamp(4.5rem,7vw,7rem);display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
-.km-intro__point{background:var(--ink);padding:2rem}.km-intro__point span{font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth)}
-.km-intro__point strong{display:block;font-family:'Fraunces',serif;font-size:24px;font-weight:300;line-height:1.12;margin:.8rem 0}.km-intro__point p{font-size:15px;line-height:1.7;color:rgba(237,230,214,.62)}
-.km-atlas{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--bone2);color:var(--ink)}
-.km-atlas__head{display:grid;grid-template-columns:.6fr 1.4fr;gap:3rem;align-items:end;margin-bottom:2.8rem}
-.km-atlas__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5.4vw,76px);font-weight:300;line-height:.96;letter-spacing:-.035em;max-width:10ch}
-.km-atlas__head p{font-size:15px;line-height:1.8;color:rgba(15,23,18,.66);max-width:50ch}
-.km-atlas__layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}
-.km-atlas__nav{background:#dcd3c0;padding:1.2rem}
-.km-route{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(15,23,18,.12);padding:1.25rem .9rem;cursor:pointer;color:var(--ink)}
-.km-route:last-child{border-bottom:0}.km-route.active{background:rgba(85,107,68,.10)}
-.km-route__top{display:flex;align-items:center;justify-content:space-between;gap:1rem}.km-route__name{font-family:'Fraunces',serif;font-size:24px;font-weight:300}.km-route__days{font-size:14px;letter-spacing:0;text-transform:none;color:rgba(15,23,18,.58)}
-.km-route__meta{margin-top:.55rem;font-size:14px;line-height:1.5;color:rgba(15,23,18,.58)}
-.km-route__panel{background:var(--bone2);padding:clamp(2.4rem,4vw,4rem);min-height:620px;display:flex;flex-direction:column}
-.km-route__panel h3{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,72px);font-weight:300;line-height:.96;letter-spacing:-.035em;margin:.7rem 0 1.4rem}
-.km-route__summary{font-size:14px;line-height:1.9;color:rgba(15,23,18,.72);max-width:60ch}
-.km-route__stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(15,23,18,.12);margin:2.4rem 0}
-.km-route__stat{background:var(--bone2);padding:1.1rem}.km-route__stat span{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.km-route__stat strong{display:block;margin-top:.35rem;font-size:15px;line-height:1.4}
-.km-route__why{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.km-route__why h4{font-family:'Fraunces',serif;font-size:20px;font-weight:300;margin-bottom:.55rem}.km-route__why p{font-size:15px;line-height:1.7;color:rgba(15,23,18,.64)}
-.km-route__stages{margin-top:auto;padding-top:2rem}.km-route__stages-label{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f;margin-bottom:.8rem}.km-route__line{display:flex;gap:.55rem;flex-wrap:wrap}.km-route__line span{font-size:14px;padding:.45rem .6rem;border:1px solid rgba(15,23,18,.16)}
-.km-products{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--ink2)}
-.km-products__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.4rem}.km-products__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5.2vw,72px);font-weight:300;line-height:.98}.km-products__head p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.62);max-width:52ch}
-.km-products__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.km-product{padding:2rem;min-height:300px;background:var(--ink2);display:flex;flex-direction:column}.km-product strong{font-family:'Fraunces',serif;font-size:28px;font-weight:300;line-height:1.08;margin:.9rem 0}.km-product p{font-size:15px;line-height:1.72;color:rgba(237,230,214,.62)}.km-product small{margin-top:auto;padding-top:2rem;color:var(--earth);font-size:14px;letter-spacing:0;text-transform:none}
-.km-standards{display:grid;grid-template-columns:.7fr 1.3fr;background:var(--bone2);color:var(--ink)}
-.km-standards__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid rgba(15,23,18,.12)}.km-standards__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5.1vw,72px);font-weight:300;line-height:.98;max-width:10ch;margin:.8rem 0 1.4rem}.km-standards__copy p{font-size:15px;line-height:1.85;color:rgba(15,23,18,.67)}
-.km-standards__grid{display:grid;grid-template-columns:1fr 1fr}.km-standard{padding:2.2rem;border-right:1px solid rgba(15,23,18,.1);border-bottom:1px solid rgba(15,23,18,.1)}.km-standard:nth-child(2n){border-right:0}.km-standard:nth-last-child(-n+2){border-bottom:0}.km-standard strong{display:block;font-family:'Fraunces',serif;font-size:25px;font-weight:300;margin:.8rem 0}.km-standard p{font-size:15px;line-height:1.72;color:rgba(15,23,18,.62)}
-.km-expeditions{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--ink)}
-.km-expeditions__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.5rem}.km-expeditions__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5.2vw,72px);font-weight:300;line-height:.98}.km-expeditions__head p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.62);max-width:52ch}
-.km-expeditions__grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.km-exp{position:relative;min-height:460px;overflow:hidden;text-decoration:none;color:var(--bone);background:var(--ink2)}
-.km-exp__img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.74}.km-exp__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,10,.08) 30%,rgba(8,13,10,.92) 100%)}
-.km-exp__copy{position:absolute;z-index:2;left:1.4rem;right:1.4rem;bottom:1.4rem}.km-exp__copy h3{font-family:'Fraunces',serif;font-size:clamp(28px,3vw,42px);font-weight:300;line-height:1.04;margin:.6rem 0}.km-exp__copy p{font-size:14px;line-height:1.65;color:rgba(237,230,214,.66)}
-.km-exp--upcoming .km-exp__img{filter:saturate(.88)}
-.km-composer{display:grid;grid-template-columns:.72fr 1.28fr;background:var(--bone2);color:var(--ink)}
-.km-composer__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid rgba(15,23,18,.12)}.km-composer__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,72px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.4rem}.km-composer__copy p{font-size:15px;line-height:1.8;color:rgba(15,23,18,.67)}
-.km-composer__panel{padding:clamp(3rem,5vw,5rem)}.km-question{margin-bottom:2rem}.km-question label{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#75603f;margin-bottom:.7rem}.km-options{display:flex;flex-wrap:wrap;gap:.55rem}.km-options button{background:transparent;border:1px solid rgba(15,23,18,.18);padding:.7rem .85rem;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.km-options button.active{background:var(--ink);color:var(--bone)}
-.km-result{border-top:1px solid rgba(15,23,18,.14);padding-top:1.6rem;margin-top:1.4rem}.km-result h3{font-family:'Fraunces',serif;font-size:30px;font-weight:300;margin:.6rem 0}.km-result p{font-size:15px;line-height:1.72;color:rgba(15,23,18,.64)}.km-result a{display:inline-block;margin-top:1rem;color:var(--ink);font-size:14px;letter-spacing:0;text-transform:none}
-@media(max-width:1050px){.km-hero,.km-intro,.km-atlas__layout,.km-standards,.km-composer{grid-template-columns:1fr}.km-hero__aside{justify-self:start}.km-intro__left,.km-standards__copy,.km-composer__copy{border-right:0;border-bottom:1px solid var(--rule)}.km-strip{grid-template-columns:1fr 1fr}.km-products__grid{grid-template-columns:1fr 1fr}.km-expeditions__grid{grid-template-columns:1fr}.km-exp{min-height:56vh}.km-atlas__head,.km-products__head,.km-expeditions__head{grid-template-columns:1fr;gap:1.2rem}}
-@media(max-width:680px){.km-hero{min-height:90vh}.km-strip{grid-template-columns:1fr}.km-strip__item{border-right:0;border-bottom:1px solid rgba(15,23,18,.1)}.km-intro__right,.km-standards__grid,.km-products__grid{grid-template-columns:1fr}.km-route__stats{grid-template-columns:1fr 1fr}.km-route__why{grid-template-columns:1fr}.km-atlas{padding-inline:1rem}.km-atlas__nav{padding:.7rem}.km-exp{min-height:50vh}}
-</style>
-
-<style id="phase5-kilimanjaro">
-.km-hero{min-height:100svh!important;grid-template-columns:minmax(0,.74fr) minmax(360px,.46fr)!important}.km-hero__img{background-position:54% 47%!important}.km-hero__veil{background:linear-gradient(90deg,rgba(8,12,9,.88),rgba(8,12,9,.48) 36%,rgba(8,12,9,.06) 67%,rgba(8,12,9,.14)),linear-gradient(180deg,rgba(8,12,9,.02),rgba(8,12,9,.55))!important}.km-hero h1{font-size:clamp(68px,8.5vw,128px)!important;max-width:7.5ch!important}.km-hero__lede{max-width:44ch!important}
-.km-altitude-field{position:relative;min-height:clamp(720px,90svh,1000px);overflow:hidden;background:#0d1511}.km-altitude-field__image{position:absolute;inset:0;background:url('assets/images/w/kilimanjaro-1400.webp') 52% 48%/cover no-repeat;filter:saturate(.84) contrast(1.05)}.km-altitude-field__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,9,.05) 10%,rgba(7,11,9,.03) 36%,rgba(7,11,9,.20) 64%,rgba(7,11,9,.76) 100%),linear-gradient(90deg,rgba(7,11,9,.54),rgba(7,11,9,.16) 46%,rgba(7,11,9,.02) 72%)}
-.km-altitude-field__copy{position:absolute;z-index:3;left:clamp(1.5rem,6vw,6rem);bottom:clamp(4.5rem,9vh,7.5rem);width:min(570px,44vw);color:#f1eadc}.km-altitude-field__copy h2{font-family:'Fraunces',serif;font-size:clamp(64px,8vw,122px);font-weight:300;line-height:.88;letter-spacing:-.05em;margin:.75rem 0 1.2rem}.km-altitude-field__copy h2 em{font-style:italic;color:#a7b699}.km-altitude-field__copy p{font-size:14px;line-height:1.85;max-width:44ch;color:rgba(241,234,220,.78)}
-.km-altitude-field__scale{position:absolute;z-index:3;top:clamp(1.5rem,3vw,3rem);left:clamp(1.5rem,6vw,6rem);right:clamp(1.5rem,6vw,6rem);display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;gap:1rem;align-items:center;color:rgba(241,234,220,.70);font-size:14px;letter-spacing:0;text-transform:none}.km-altitude-field__scale i{height:1px;background:rgba(241,234,220,.20)}.km-altitude-field__scale b{font-family:'Fraunces',serif;font-size:20px;font-weight:300;color:#f1eadc;letter-spacing:0;text-transform:none}
-.km-intro{grid-template-columns:minmax(300px,.48fr) minmax(0,1.52fr)!important}.km-intro__right{grid-template-columns:1fr!important}.km-intro__point{display:grid!important;grid-template-columns:70px minmax(200px,.7fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:start}.km-intro__point strong{margin:0!important}.km-intro__point p{max-width:47ch}
-@media(max-width:900px){.km-altitude-field__copy{width:auto;right:1.5rem}.km-altitude-field__scale{grid-template-columns:auto 1fr auto}.km-altitude-field__scale i:nth-of-type(n+2),.km-altitude-field__scale span:nth-of-type(n+2){display:none}.km-intro__point{grid-template-columns:1fr;gap:.5rem}}
-</style>
-<style id="phase27a-kilimanjaro-flagship">
-/* Phase 27A · Kilimanjaro is a flagship expedition dossier, not another destination page. */
-.km-page{background:#0b120e}
-
-/* Quiet dossier navigation: one continuous rail, never a card row. */
-.km-dossier-index{
-  display:flex;
-  align-items:center;
-  gap:0;
-  overflow-x:auto;
-  scrollbar-width:none;
-  padding:0 clamp(1.5rem,5vw,5rem);
-  background:#101813;
-  border-top:1px solid rgba(190,158,104,.12);
-  border-bottom:1px solid rgba(190,158,104,.12);
-  white-space:nowrap;
-}
-.km-dossier-index::-webkit-scrollbar{display:none}
-.km-dossier-index>span{
-  flex:0 0 auto;
-  padding:1.05rem 2.2rem 1.05rem 0;
-  margin-right:1rem;
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  color:var(--earth);
-}
-.km-dossier-index a{
-  flex:0 0 auto;
-  display:inline-flex;
-  gap:.6rem;
-  align-items:center;
-  padding:1.05rem 1.25rem;
-  color:rgba(237,230,214,.62);
-  text-decoration:none;
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  border-left:1px solid rgba(190,158,104,.08);
-  transition:color .3s ease,background .3s ease;
-}
-.km-dossier-index a b{font-weight:400;color:rgba(190,158,104,.55)}
-.km-dossier-index a:hover,.km-dossier-index a:focus-visible{color:var(--bone);background:rgba(237,230,214,.035)}
-
-/* Route atlas: turn navigation + panel into a decision instrument. */
-.km-atlas__layout{
-  gap:clamp(2rem,5vw,5rem)!important;
-  background:transparent!important;
-  border:0!important;
-  align-items:start;
-}
-.km-atlas__nav{
-  counter-reset:km-route-order;
-  padding:0!important;
-  background:transparent!important;
-  border-top:1px solid rgba(15,23,18,.22);
-}
-.km-route{
-  counter-increment:km-route-order;
-  position:relative;
-  display:grid!important;
-  grid-template-columns:34px minmax(0,1fr)!important;
-  gap:.25rem .9rem!important;
-  padding:1.05rem 0 1.15rem!important;
-  border:0!important;
-  border-bottom:1px solid rgba(15,23,18,.14)!important;
-  background:transparent!important;
-}
-.km-route::before{
-  content:"0" counter(km-route-order);
-  grid-column:1;
-  grid-row:1 / span 2;
-  padding-top:.15rem;
-  font-size:14px;
-  letter-spacing:0;
-  color:rgba(15,23,18,.4);
-}
-.km-route__top,.km-route__meta{grid-column:2}
-.km-route__top{align-items:baseline!important}
-.km-route__name{font-size:clamp(22px,2.2vw,30px)!important;line-height:1!important}
-.km-route__days{font-size:14px!important}
-.km-route__meta{font-size:14px!important;margin-top:.25rem!important}
-.km-route.active::after{
-  content:'';
-  position:absolute;
-  left:0;right:0;bottom:-1px;
-  height:2px;
-  background:linear-gradient(90deg,#556B44 0 34%,rgba(85,107,68,.08) 70%,transparent);
-}
-.km-route.active .km-route__name{color:#33422d}
-
-.km-route__panel{
-  position:sticky;
-  top:6.2rem;
-  min-height:0!important;
-  padding:0 0 0 clamp(1.5rem,4vw,4rem)!important;
-  background:transparent!important;
-  border-left:1px solid rgba(15,23,18,.16);
-}
-.km-route__panel h3{font-size:clamp(58px,7vw,98px)!important;max-width:8ch;margin:.65rem 0 1.3rem!important}
-.km-route__summary{font-size:15px!important;max-width:55ch!important}
-.km-route__stats{
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:0!important;
-  margin:2rem 0!important;
-  background:transparent!important;
-  border-top:1px solid rgba(15,23,18,.16);
-  border-bottom:1px solid rgba(15,23,18,.16);
-}
-.km-route__stat{
-  padding:1rem 1rem 1rem 0!important;
-  background:transparent!important;
-  border-right:1px solid rgba(15,23,18,.12);
-}
-.km-route__stat+.km-route__stat{padding-left:1rem!important}
-.km-route__stat:last-child{border-right:0}
-.km-route__why{
-  gap:clamp(1.5rem,4vw,4rem)!important;
-  padding:1.5rem 0;
-  border-bottom:1px solid rgba(15,23,18,.14);
-}
-.km-route__why h4{font-size:18px!important}
-.km-route__stages{margin-top:1.5rem!important;padding-top:0!important}
-.km-route__line{
-  position:relative;
-  display:flex!important;
-  flex-wrap:nowrap!important;
-  gap:0!important;
-  overflow-x:auto;
-  scrollbar-width:none;
-  padding:1.55rem 0 .25rem;
-}
-.km-route__line::-webkit-scrollbar{display:none}
-.km-route__line::before{
-  content:'';
-  position:absolute;
-  left:0;right:0;top:.66rem;height:1px;
-  background:linear-gradient(90deg,rgba(85,107,68,.6),rgba(85,107,68,.12));
-}
-.km-route__line span{
-  position:relative;
-  flex:0 0 clamp(110px,12vw,150px);
-  padding:.65rem .8rem 0 0!important;
-  border:0!important;
-  font-size:14px!important;
-  line-height:1.45;
-}
-.km-route__line span::before{
-  content:'';
-  position:absolute;
-  top:-1.08rem;left:0;
-  width:6px;height:6px;border-radius:50%;
-  background:#556B44;
-  box-shadow:0 0 0 4px #E4DBC7;
-}
-
-/* Expedition formats: editorial register instead of four package cards. */
-.km-products__grid{
-  display:block!important;
-  counter-reset:km-format;
-  border:0!important;
-  border-top:1px solid var(--rule)!important;
-  background:transparent!important;
-}
-.km-product{
-  counter-increment:km-format;
-  display:grid!important;
-  grid-template-columns:56px minmax(190px,.55fr) minmax(0,1fr) minmax(150px,.34fr)!important;
-  gap:clamp(1rem,3vw,3rem)!important;
-  min-height:0!important;
-  padding:1.8rem 0 2rem!important;
-  background:transparent!important;
-  border-bottom:1px solid var(--rule);
-  align-items:start;
-}
-.km-product::before{
-  content:"0" counter(km-format);
-  font-size:14px;
-  letter-spacing:0;
-  color:rgba(190,158,104,.55);
-  padding-top:.35rem;
-}
-.km-product>.km-eye{display:none}
-.km-product strong{margin:0!important;font-size:clamp(24px,2.6vw,36px)!important}
-.km-product p{margin:0!important;max-width:52ch}
-.km-product small{margin:0!important;padding:.35rem 0 0!important;line-height:1.5}
-
-/* Operational standard: behaves like a specification. */
-.km-standards{grid-template-columns:minmax(300px,.52fr) minmax(0,1.48fr)!important}
-.km-standards__copy{
-  position:sticky;
-  top:5.8rem;
-  align-self:start;
-  border-right:1px solid rgba(15,23,18,.12)!important;
-}
-.km-standards__grid{
-  display:block!important;
-  counter-reset:km-standard;
-  padding:clamp(3rem,5vw,5rem);
-}
-.km-standard{
-  counter-increment:km-standard;
-  display:grid!important;
-  grid-template-columns:42px minmax(120px,.28fr) minmax(190px,.62fr) minmax(0,1fr)!important;
-  gap:clamp(.8rem,2.4vw,2.2rem)!important;
-  align-items:start;
-  padding:1.55rem 0 1.75rem!important;
-  border:0!important;
-  border-bottom:1px solid rgba(15,23,18,.13)!important;
-}
-.km-standard:first-child{border-top:1px solid rgba(15,23,18,.13)!important}
-.km-standard::before{
-  content:"0" counter(km-standard);
-  font-size:14px;
-  letter-spacing:0;
-  color:rgba(15,23,18,.38);
-  padding-top:.25rem;
-}
-.km-standard__label{padding-top:.2rem}
-.km-standard strong{margin:0!important;font-size:clamp(20px,2vw,27px)!important}
-.km-standard p{margin:0!important;max-width:48ch!important}
-
-/* Evidence: one credible public dossier is stronger than three incomplete cards. */
-.km-expeditions{
-  padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem)!important;
-}
-.km-expedition-feature{
-  display:grid;
-  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
-  min-height:620px;
-  margin-top:2.6rem;
-  color:var(--bone);
-  text-decoration:none;
-  border-top:1px solid var(--rule);
-  border-bottom:1px solid var(--rule);
-}
-.km-expedition-feature__media{
-  min-height:620px;
-  background:
-    linear-gradient(180deg,rgba(8,12,9,.03),rgba(8,12,9,.34)),
-    url('assets/images/w/kilimanjaro-1400.webp') 54% 38%/cover no-repeat;
-}
-.km-expedition-feature__copy{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:clamp(3rem,6vw,6rem);
-  border-left:1px solid var(--rule);
-}
-.km-expedition-feature h3{
-  font-family:'Fraunces',serif;
-  font-size:clamp(52px,6vw,86px);
-  font-weight:300;
-  line-height:.94;
-  letter-spacing:-.04em;
-  margin:.85rem 0 1rem;
-}
-.km-expedition-feature__lead{
-  font-family:'Fraunces',serif;
-  font-size:clamp(18px,2vw,26px);
-  font-weight:300;
-  line-height:1.35;
-  max-width:25ch;
-  color:rgba(237,230,214,.82);
-}
-.km-expedition-feature__meta{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  margin:2rem 0 1.6rem;
-  border-top:1px solid var(--rule);
-}
-.km-expedition-feature__meta span{
-  padding:1rem 1rem 1rem 0;
-  border-bottom:1px solid var(--rule);
-  font-size:14px;
-  line-height:1.55;
-  color:rgba(237,230,214,.64);
-}
-.km-expedition-feature__meta span:nth-child(2n){padding-left:1rem;border-left:1px solid var(--rule)}
-.km-expedition-feature__meta b{
-  display:block;
-  margin-bottom:.25rem;
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  color:var(--earth);
-  font-weight:400;
-}
-.km-expedition-feature__cta{
-  align-self:flex-start;
-  padding-bottom:.35rem;
-  border-bottom:1px solid rgba(190,158,104,.4);
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  color:var(--earth);
-}
-
-/* Composer remains a decision aid, not a playful quiz. */
-.km-composer__panel{border-top:1px solid var(--rule)}
-.km-question{
-  display:grid!important;
-  grid-template-columns:minmax(180px,.55fr) minmax(0,1.45fr)!important;
-  gap:1.5rem!important;
-  padding:1.35rem 0!important;
-  margin:0!important;
-  border-bottom:1px solid var(--rule);
-  align-items:center;
-}
-.km-question label{margin:0!important}
-.km-result{margin-top:2rem!important}
-
-@media(max-width:1000px){
-  .km-route__panel{position:static}
-  .km-products__grid .km-product{
-    grid-template-columns:44px minmax(170px,.5fr) minmax(0,1.1fr)!important;
-  }
-  .km-product small{grid-column:2 / 4}
-  .km-standards{grid-template-columns:1fr!important}
-  .km-standards__copy{position:static;border-right:0!important;border-bottom:1px solid rgba(15,23,18,.12)!important}
-  .km-expedition-feature{grid-template-columns:1fr}
-  .km-expedition-feature__copy{border-left:0;border-top:1px solid var(--rule)}
-}
-@media(max-width:760px){
-  .km-dossier-index{padding:0 1.15rem}
-  .km-dossier-index>span{display:none}
-  .km-atlas__layout{grid-template-columns:1fr!important;gap:2rem!important}
-  .km-route__panel{padding:1.5rem 0 0!important;border-left:0;border-top:1px solid rgba(15,23,18,.16)}
-  .km-route__panel h3{font-size:clamp(48px,14vw,72px)!important}
-  .km-route__stats{grid-template-columns:1fr 1fr!important}
-  .km-route__stat:nth-child(2){border-right:0}
-  .km-route__stat:nth-child(n+3){border-top:1px solid rgba(15,23,18,.12)}
-  .km-route__why{grid-template-columns:1fr!important}
-  .km-product{
-    grid-template-columns:34px minmax(0,1fr)!important;
-    gap:.65rem 1rem!important;
-  }
-  .km-product strong{grid-column:2}
-  .km-product p,.km-product small{grid-column:2!important}
-  .km-standards__grid{padding:2.5rem 1.5rem}
-  .km-standard{
-    grid-template-columns:34px minmax(0,1fr)!important;
-    gap:.55rem 1rem!important;
-  }
-  .km-standard__label,.km-standard strong,.km-standard p{grid-column:2}
-  .km-expedition-feature{min-height:0}
-  .km-expedition-feature__media{min-height:52svh}
-  .km-expedition-feature__copy{padding:2.5rem 1.5rem}
-  .km-expedition-feature__meta{grid-template-columns:1fr}
-  .km-expedition-feature__meta span:nth-child(2n){padding-left:0;border-left:0}
-  .km-question{grid-template-columns:1fr!important;gap:.75rem!important}
-}
-</style>
-<style id="phase27b-atlas-comparison">
-.km-route__compare{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(15,23,18,.12)}
-.km-route__compare-links{display:flex;gap:.65rem 1.2rem;flex-wrap:wrap}
-.km-route__compare-links a{
-  color:#435438;text-decoration:none;
-  font-size:14px;letter-spacing:0;text-transform:none;
-  padding-bottom:.25rem;border-bottom:1px solid rgba(85,107,68,.28);
-}
-.km-route__compare-links a:hover,.km-route__compare-links a:focus-visible{border-bottom-color:#556B44}
-</style>
-<style id="phase27c-altitude-safety">
-.km-intro__left .km-intro__source{
-  display:block;
-  margin-top:1.4rem;
-  padding-top:1rem;
-  border-top:1px solid rgba(190,158,104,.14);
-  max-width:48ch;
-  font-size:14px;
-  line-height:1.65;
-  letter-spacing:0;
-  text-transform:none;
-  color:rgba(237,230,214,.48);
-}
-.km-standard:first-child .km-standard__label{color:#556B44}
-</style>
-<style id="phase27c5-flagship-consolidation">
-/* 27C.5 · consolidate Kilimanjaro into one controlled flagship reading system. */
-.km-atlas{
-  padding:clamp(5.5rem,8vw,8rem) clamp(1.25rem,4vw,4rem)!important;
-}
-.km-atlas__inner{
-  width:min(1380px,100%);
-  margin:0 auto;
-}
-.km-atlas__head{
-  grid-template-columns:minmax(300px,.72fr) minmax(320px,.78fr)!important;
-  gap:clamp(3rem,7vw,7rem)!important;
-  margin-bottom:2.4rem!important;
-}
-.km-atlas__head h2{max-width:11ch}
-.km-atlas__head>p{
-  justify-self:end;
-  align-self:end;
-  max-width:48ch!important;
-  font-size:15px!important;
-}
-
-/* Seven-route register: every route remains visible and intentional. */
-.km-atlas__register{
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:0;
-  margin:0 0 clamp(3rem,5vw,4.5rem);
-  border-top:1px solid rgba(15,23,18,.18);
-  border-bottom:1px solid rgba(15,23,18,.18);
-  counter-reset:km-route-order;
-}
-.km-atlas__register .km-route{
-  min-width:0;
-  min-height:132px;
-  padding:1.1rem .9rem 1.2rem!important;
-  border:0!important;
-  border-right:1px solid rgba(15,23,18,.12)!important;
-  background:transparent!important;
-  display:flex!important;
-  flex-direction:column!important;
-  gap:.35rem!important;
-  align-items:flex-start!important;
-  text-align:left;
-}
-.km-atlas__register .km-route:last-child{border-right:0!important}
-.km-atlas__register .km-route::before{
-  position:static!important;
-  display:block;
-  content:"0" counter(km-route-order);
-  font-size:14px;
-  letter-spacing:0;
-  color:rgba(15,23,18,.38);
-  margin-bottom:.5rem;
-}
-.km-atlas__register .km-route__top,
-.km-atlas__register .km-route__meta{display:block!important;grid-column:auto!important}
-.km-atlas__register .km-route__name{
-  display:block;
-  font-size:clamp(18px,1.55vw,25px)!important;
-  line-height:1.02!important;
-  max-width:9ch;
-}
-.km-atlas__register .km-route__days{
-  display:block;
-  margin-top:.4rem;
-  font-size:14px!important;
-  color:#75603f;
-}
-.km-atlas__register .km-route__meta{
-  margin-top:auto!important;
-  font-size:14px!important;
-  line-height:1.45;
-  color:rgba(15,23,18,.48);
-}
-.km-atlas__register .km-route.active{
-  background:rgba(85,107,68,.055)!important;
-}
-.km-atlas__register .km-route.active::after{
-  left:0!important;right:0!important;bottom:-1px!important;height:2px!important;
-  background:#556B44!important;
-}
-
-/* Selected route becomes one coherent decision brief — no orphaned sticky column. */
-.km-route__panel{
-  position:relative!important;
-  top:auto!important;
-  padding:0!important;
-  border-left:0!important;
-  min-height:0!important;
-  display:grid;
-  grid-template-columns:minmax(260px,.74fr) minmax(0,1.26fr);
-  gap:clamp(2.5rem,6vw,6rem);
-  align-items:start;
-}
-.km-route__identity{grid-column:1;align-self:start;min-width:0}
-.km-route__detail{grid-column:2;min-width:0}
-.km-route__panel h3{
-  font-size:clamp(56px,6.2vw,88px)!important;
-  line-height:.92!important;
-  max-width:8ch;
-  margin:.65rem 0 1rem!important;
-}
-.km-route__summary{
-  font-family:'Fraunces',serif;
-  font-size:clamp(20px,2vw,28px)!important;
-  line-height:1.35!important;
-  max-width:28ch!important;
-  color:rgba(15,23,18,.72)!important;
-}
-.km-route__dossier-link{margin-top:1.6rem!important}
-.km-route__dossier-link a{
-  display:inline-block;
-  padding-bottom:.35rem;
-  border-bottom:1px solid rgba(85,107,68,.28);
-  color:#435438;
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  text-decoration:none;
-}
-.km-route__stats{
-  margin:0 0 1.6rem!important;
-}
-.km-route__stat span{font-size:14px!important}
-.km-route__stat strong{
-  font-size:clamp(15px,1.2vw,16px)!important;
-  line-height:1.35!important;
-}
-.km-route__why{
-  padding:1.6rem 0 1.8rem!important;
-  margin-bottom:1rem;
-}
-.km-route__why h4{
-  font-size:clamp(22px,2vw,29px)!important;
-  line-height:1.08;
-  margin-bottom:.65rem!important;
-}
-.km-route__why p{
-  font-size:15px!important;
-  line-height:1.75!important;
-  max-width:48ch;
-}
-
-/* Stage trace: actual ascent sequence rather than tiny debugging labels. */
-.km-route__stages{padding-top:.4rem!important}
-.km-route__stages-label{font-size:14px!important;margin-bottom:1.1rem!important}
-.km-route__line{
-  display:grid!important;
-  grid-template-columns:repeat(auto-fit,minmax(92px,1fr))!important;
-  overflow:visible!important;
-  gap:0!important;
-  padding:2.15rem 0 .4rem!important;
-}
-.km-route__line::before{
-  top:.76rem!important;
-  background:linear-gradient(90deg,#556B44 0 65%,rgba(85,107,68,.16) 100%)!important;
-}
-.km-route__line span{
-  min-width:0;
-  flex:auto!important;
-  padding:.65rem .9rem 0 0!important;
-  font-size:14px!important;
-  line-height:1.4!important;
-  color:rgba(15,23,18,.62);
-}
-.km-route__line span::before{
-  width:8px!important;height:8px!important;top:-1.53rem!important;
-}
-.km-route__line span[data-phase="summit"]{
-  font-family:'Fraunces',serif;
-  font-size:15px!important;
-  color:#33422d;
-}
-.km-route__line span[data-phase="summit"]::before{
-  width:12px!important;height:12px!important;top:-1.65rem!important;background:#33422d!important;
-}
-.km-route__line span[data-phase="finish"]::before{background:#75603f!important}
-
-/* Tighten comparison so it reads as a continuation, not another module. */
-.km-route__compare{margin-top:1.35rem!important}
-.km-route__compare-links a{font-size:14px!important}
-
-/* Mountain-specific visual language: different assets, different editorial purpose. */
-.km-mountain-scenes{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  background:#0d1511;
-  border-top:1px solid rgba(190,158,104,.11);
-  border-bottom:1px solid rgba(190,158,104,.11);
-}
-.km-mountain-scene{
-  position:relative;
-  min-height:clamp(520px,68vw,760px);
-  margin:0;
-  overflow:hidden;
-}
-.km-mountain-scene+.km-mountain-scene{border-left:1px solid rgba(190,158,104,.11)}
-.km-mountain-scene__media{position:absolute;inset:0;background-size:cover;background-position:center}
-.km-mountain-scene--highland .km-mountain-scene__media{
-  background-image:
-    linear-gradient(180deg,rgba(8,13,10,.05),rgba(8,13,10,.72)),
-    url('assets/images/w/kilimanjaro-highland-table-1400.webp');
-}
-.km-mountain-scene--coffee .km-mountain-scene__media{
-  background-image:
-    linear-gradient(180deg,rgba(8,13,10,.02),rgba(8,13,10,.72)),
-    url('assets/images/w/kilimanjaro-coffee-blossoms-1400.webp');
-}
-.km-mountain-scene figcaption{
-  position:absolute;
-  z-index:2;
-  left:clamp(1.5rem,4vw,4rem);
-  right:clamp(1.5rem,4vw,4rem);
-  bottom:clamp(2rem,4vw,4rem);
-  color:var(--bone);
-  max-width:42ch;
-}
-.km-mountain-scene figcaption strong{
-  display:block;
-  margin:.7rem 0 .8rem;
-  font-family:'Fraunces',serif;
-  font-size:clamp(28px,3.2vw,46px);
-  font-weight:300;
-  line-height:1.02;
-}
-.km-mountain-scene figcaption p{
-  font-size:15px;
-  line-height:1.75;
-  color:rgba(237,230,214,.7);
-}
-
-/* Reduce dashboard feel in the hero summary strip. */
-.km-strip{
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:0!important;
-  border-top:0!important;
-  border-bottom:1px solid rgba(15,23,18,.13);
-}
-.km-strip__item{
-  padding:1.35rem clamp(1rem,2.2vw,2rem)!important;
-  min-height:0!important;
-}
-.km-strip__item strong{font-size:clamp(14px,1.45vw,18px)!important;line-height:1.35}
-.km-strip__label{font-size:14px!important}
-
-/* Readability: expertise should not require squinting. */
-.km-intro__left p,
-.km-intro__point p,
-.km-standards__copy p,
-.km-standard p{font-size:15px!important;line-height:1.78!important}
-.km-intro__point strong{font-size:clamp(21px,2vw,28px)!important}
-.km-intro__point span{font-size:14px!important}
-
-/* Control vertical appetite in long dark/light transitions. */
-.km-intro__left,.km-standards__copy{padding-block:clamp(4rem,6vw,6rem)!important}
-.km-intro__point{padding-block:1.55rem!important}
-.km-standards__grid{padding-block:clamp(2.5rem,4vw,4rem)!important}
-.km-expeditions{padding-top:clamp(4.5rem,6vw,6rem)!important}
-
-/* Wide displays remain editorial rather than stretched. */
-@media(min-width:1500px){
-  .km-atlas__inner{width:min(1420px,86vw)}
-  .km-route__panel{grid-template-columns:minmax(320px,.68fr) minmax(0,1.32fr)}
-}
-@media(max-width:1050px){
-  .km-atlas__register{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-  .km-atlas__register .km-route:nth-child(4){border-right:0!important}
-  .km-atlas__register .km-route:nth-child(n+5){border-top:1px solid rgba(15,23,18,.12)!important}
-  .km-route__panel{grid-template-columns:1fr!important;gap:2rem}
-  .km-route__identity,.km-route__detail{grid-column:1!important}
-  .km-route__panel h3{max-width:none}
-  .km-mountain-scenes{grid-template-columns:1fr}
-  .km-mountain-scene+.km-mountain-scene{border-left:0;border-top:1px solid rgba(190,158,104,.11)}
-}
-@media(max-width:680px){
-  .km-atlas{padding-inline:1.15rem!important}
-  .km-atlas__head{grid-template-columns:1fr!important;gap:1rem!important}
-  .km-atlas__head>p{justify-self:start}
-  .km-atlas__register{
-    display:flex;
-    overflow-x:auto;
-    scrollbar-width:none;
-    border-bottom:1px solid rgba(15,23,18,.18);
-  }
-  .km-atlas__register::-webkit-scrollbar{display:none}
-  .km-atlas__register .km-route{
-    flex:0 0 150px;
-    min-height:118px;
-    border-top:0!important;
-  }
-  .km-route__panel h3{font-size:clamp(48px,14vw,68px)!important}
-  .km-route__summary{font-size:20px!important}
-  .km-route__line{
-    display:block!important;
-    padding:0 0 0 2rem!important;
-    position:relative;
-  }
-  .km-route__line::before{
-    left:.55rem!important;right:auto!important;top:0!important;bottom:0!important;
-    width:1px!important;height:auto!important;
-    background:linear-gradient(180deg,#556B44,rgba(85,107,68,.16))!important;
-  }
-  .km-route__line span{
-    display:block;
-    padding:0 0 1.25rem!important;
-    font-size:14px!important;
-  }
-  .km-route__line span::before{
-    top:.15rem!important;left:-1.7rem!important;
-  }
-  .km-route__line span[data-phase="summit"]::before{top:.05rem!important}
-  .km-mountain-scene{min-height:62svh}
-  .km-strip{grid-template-columns:1fr 1fr!important}
-}
-</style>
-<style id="phase27c6-atlas-rebuild">
-/* 27C.6 · evidence-led rebuild after rendered screenshot review. */
-
-/* The fixed header must not blur editorial content beneath it on this page. */
-.eh-bar.scrolled{
-  background:rgba(13,19,15,.985)!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-.eh-bar{
-  transform:translateY(0);
-  will-change:transform;
-}
-.eh-bar.km-yield{
-  transform:translateY(calc(-100% - 12px));
-  pointer-events:none;
-}
-@media(prefers-reduced-motion:reduce){
-  .eh-bar{transition:none!important}
-}
-#routes{scroll-margin-top:88px}
-
-/* Route index is editorially grouped, not seven equal boxes. */
-.km-atlas__register{
-  display:grid!important;
-  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
-  gap:clamp(2rem,5vw,5rem)!important;
-  margin:0 0 clamp(3rem,5vw,4.5rem)!important;
-  border:0!important;
-  counter-reset:none!important;
-}
-.km-route-group{min-width:0}
-.km-route-group__head{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:1rem;
-  padding:0 0 .85rem;
-  border-bottom:1px solid rgba(15,23,18,.2);
-}
-.km-route-group__head span{
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  color:#75603f;
-}
-.km-route-group__head small{
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  color:rgba(15,23,18,.42);
-}
-.km-route-group__list{display:block}
-.km-route-group__list .km-route{
-  counter-increment:none!important;
-  position:relative;
-  min-height:0!important;
-  width:100%;
-  padding:1.15rem 0 1.25rem!important;
-  border:0!important;
-  border-bottom:1px solid rgba(15,23,18,.12)!important;
-  background:transparent!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto!important;
-  gap:.35rem 1rem!important;
-  align-items:baseline!important;
-  text-align:left;
-}
-.km-route-group__list .km-route::before{display:none!important}
-.km-route-group__list .km-route::after{
-  content:'';
-  position:absolute;
-  left:0;bottom:-1px;
-  width:0;height:2px;
-  background:#556B44;
-  transition:width .35s ease;
-}
-.km-route-group__list .km-route.active::after{width:100%}
-.km-route-group__list .km-route.active{background:transparent!important}
-.km-route-group__list .km-route__name{
-  grid-column:1;
-  font-family:'Fraunces',serif;
-  font-size:clamp(24px,2.25vw,34px)!important;
-  line-height:1!important;
-  max-width:none!important;
-  color:var(--ink);
-}
-.km-route-group--specific .km-route__name{
-  font-size:clamp(20px,1.8vw,28px)!important;
-}
-.km-route-group__list .km-route__days{
-  grid-column:2;
-  grid-row:1;
-  margin:0!important;
-  font-size:14px!important;
-  letter-spacing:0;
-  text-transform:none;
-  color:#75603f;
-}
-.km-route-group__list .km-route__meta{
-  grid-column:1 / -1!important;
-  display:block!important;
-  margin:0!important;
-  font-size:14px!important;
-  letter-spacing:0;
-  line-height:1.45;
-  color:rgba(15,23,18,.48);
-}
-
-/* Selected route: tighter editorial brief. */
-.km-route__panel{
-  padding-top:clamp(1rem,2vw,2rem)!important;
-  border-top:1px solid rgba(15,23,18,.18);
-}
-.km-route__identity{
-  padding-right:clamp(1rem,3vw,3rem);
-}
-.km-route__panel h3{
-  font-size:clamp(58px,5.7vw,82px)!important;
-}
-.km-route__summary{
-  font-size:clamp(20px,1.7vw,25px)!important;
-  line-height:1.38!important;
-}
-
-/* One continuous route-shape trace: max seven selected milestones, never wraps. */
-.km-route__line{
-  display:grid!important;
-  grid-template-columns:repeat(var(--km-trace-count,7),minmax(0,1fr))!important;
-  gap:0!important;
-  overflow:visible!important;
-  padding:2rem 0 .25rem!important;
-}
-.km-route__line span{
-  min-width:0!important;
-  padding:.65rem .6rem 0 0!important;
-  font-size:14px!important;
-  overflow-wrap:anywhere;
-}
-.km-route__trace-note{
-  margin:.8rem 0 0!important;
-  font-size:14px!important;
-  line-height:1.6;
-  letter-spacing:0;
-  color:rgba(15,23,18,.45)!important;
-}
-.km-route__line span[data-phase="summit"]{
-  font-size:15px!important;
-}
-
-/* Mountain context should support the expedition rather than dominate it. */
-.km-mountain-scenes{
-  grid-template-columns:1.3fr .7fr!important;
-}
-.km-mountain-scene{
-  min-height:clamp(420px,48vw,620px)!important;
-}
-.km-mountain-scene figcaption strong{
-  max-width:13ch;
-}
-.km-mountain-scene figcaption p{max-width:38ch}
-
-/* Reduce accumulated whitespace around atlas-to-context transition. */
-.km-atlas{padding-bottom:clamp(4.5rem,6vw,6rem)!important}
-.km-mountain-scenes{margin-top:0}
-
-@media(max-width:1050px){
-  .km-atlas__register{
-    grid-template-columns:1fr!important;
-    gap:2rem!important;
-  }
-  .km-route-group__list{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    column-gap:1.5rem;
-  }
-  .km-route-group__list .km-route:nth-child(odd){
-    border-right:0!important;
-  }
-}
-@media(max-width:680px){
-  .km-atlas__register{
-    display:block!important;
-    overflow:visible!important;
-  }
-  .km-route-group+.km-route-group{margin-top:2rem}
-  .km-route-group__head{padding-bottom:.7rem}
-  .km-route-group__list{
-    display:block!important;
-  }
-  .km-route-group__list .km-route{
-    min-height:0!important;
-    padding:1rem 0 1.05rem!important;
-  }
-  .km-route-group__list .km-route__name,
-  .km-route-group--specific .km-route__name{
-    font-size:clamp(24px,8vw,31px)!important;
-  }
-  .km-route__panel{padding-top:2rem!important}
-  .km-route__identity{padding-right:0}
-  .km-route__line{
-    display:block!important;
-    padding:0 0 0 2rem!important;
-  }
-  .km-mountain-scenes{grid-template-columns:1fr!important}
-  .km-mountain-scene{min-height:54svh!important}
-}
-</style>
-<style id="phase27d-premium-operations">
-.km-operations{
-  padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);
-  background:#101813;
-  color:var(--bone);
-  border-top:1px solid rgba(190,158,104,.1);
-  border-bottom:1px solid rgba(190,158,104,.1);
-}
-.km-operations__head{
-  display:grid;
-  grid-template-columns:minmax(280px,.6fr) minmax(0,1.4fr);
-  gap:clamp(2.5rem,7vw,7rem);
-  align-items:end;
-  margin-bottom:clamp(2.5rem,5vw,4rem);
-}
-.km-operations__head h2{
-  font-family:'Fraunces',serif;
-  font-size:clamp(44px,5.5vw,78px);
-  font-weight:300;
-  line-height:.95;
-  letter-spacing:-.035em;
-  max-width:8ch;
-  margin-top:.7rem;
-}
-.km-operations__head>p{
-  justify-self:end;
-  max-width:52ch;
-  font-size:15px;
-  line-height:1.8;
-  color:rgba(237,230,214,.65);
-}
-.km-operations__register{
-  border-top:1px solid rgba(190,158,104,.14);
-}
-.km-operation{
-  display:grid;
-  grid-template-columns:48px minmax(220px,.72fr) minmax(0,1.28fr);
-  gap:clamp(1rem,4vw,4rem);
-  align-items:start;
-  padding:1.7rem 0 1.9rem;
-  border-bottom:1px solid rgba(190,158,104,.11);
-}
-.km-operation>span{
-  font-size:14px;
-  letter-spacing:0;
-  color:rgba(190,158,104,.58);
-  padding-top:.25rem;
-}
-.km-operation small{
-  display:block;
-  margin-bottom:.55rem;
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  color:var(--earth);
-}
-.km-operation strong{
-  display:block;
-  font-family:'Fraunces',serif;
-  font-size:clamp(22px,2.25vw,31px);
-  font-weight:300;
-  line-height:1.08;
-  max-width:19ch;
-}
-.km-operation p{
-  max-width:56ch;
-  font-size:15px;
-  line-height:1.78;
-  color:rgba(237,230,214,.62);
-}
-.km-operations__boundary{
-  display:grid;
-  grid-template-columns:180px minmax(0,1fr);
-  gap:2rem;
-  padding-top:1.5rem;
-}
-.km-operations__boundary p{
-  max-width:66ch;
-  font-size:14px;
-  line-height:1.7;
-  color:rgba(237,230,214,.46);
-}
-@media(max-width:800px){
-  .km-operations__head{grid-template-columns:1fr;gap:1rem}
-  .km-operations__head>p{justify-self:start}
-  .km-operation{
-    grid-template-columns:32px minmax(0,1fr);
-    gap:.7rem 1rem;
-  }
-  .km-operation>div,.km-operation>p{grid-column:2}
-  .km-operations__boundary{grid-template-columns:1fr;gap:.65rem}
-}
-</style>
-<style id="phase27f-composer-continuity">
-.km-composer__panel{
-  position:relative;
-}
-.km-result{
-  padding-top:2rem!important;
-  margin-top:2rem!important;
-}
-.km-result__decision{
-  display:grid;
-  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
-  gap:clamp(1.5rem,4vw,4rem);
-  align-items:start;
-}
-.km-result__route h3{
-  font-size:clamp(36px,4vw,58px)!important;
-  line-height:.98!important;
-  margin:.55rem 0 .8rem!important;
-}
-.km-result__route>p{
-  font-size:15px!important;
-  line-height:1.75!important;
-}
-.km-result__facts{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  border-top:1px solid rgba(15,23,18,.15);
-  border-bottom:1px solid rgba(15,23,18,.15);
-}
-.km-result__facts div{
-  padding:1rem 1rem 1rem 0;
-  border-bottom:1px solid rgba(15,23,18,.1);
-}
-.km-result__facts div:nth-child(2n){padding-left:1rem;border-left:1px solid rgba(15,23,18,.1)}
-.km-result__facts div:nth-last-child(-n+2){border-bottom:0}
-.km-result__facts span{
-  display:block;
-  font-size:14px;
-  letter-spacing:0;
-  text-transform:none;
-  color:#75603f;
-}
-.km-result__facts strong{
-  display:block;
-  margin-top:.35rem;
-  font-size:15px;
-  font-weight:400;
-  line-height:1.4;
-}
-.km-result__reason{
-  margin:1.35rem 0 0;
-  padding-top:1.15rem;
-  border-top:1px solid rgba(15,23,18,.12);
-}
-.km-result__reason p{
-  max-width:62ch;
-  font-size:15px!important;
-  line-height:1.75!important;
-}
-.km-result__actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:.7rem 1.35rem;
-  align-items:center;
-  margin-top:1.5rem;
-}
-.km-result__continue{
-  display:inline-flex!important;
-  margin:0!important;
-  padding:.85rem 1.05rem;
-  background:var(--ink);
-  color:var(--bone)!important;
-  text-decoration:none;
-  font-size:14px!important;
-  letter-spacing:0!important;
-  text-transform:none;
-}
-.km-result__secondary{
-  margin:0!important;
-  font-size:14px!important;
-  letter-spacing:0!important;
-  text-transform:none;
-  color:rgba(15,23,18,.68)!important;
-}
-.km-result__boundary{
-  margin-top:1.1rem!important;
-  font-size:14px!important;
-  line-height:1.6!important;
-  color:rgba(15,23,18,.48)!important;
-}
-@media(max-width:760px){
-  .km-result__decision{grid-template-columns:1fr}
-  .km-result__facts{grid-template-columns:1fr}
-  .km-result__facts div,
-  .km-result__facts div:nth-child(2n){
-    padding: .9rem 0;
-    border-left:0;
-    border-bottom:1px solid rgba(15,23,18,.1);
-  }
-  .km-result__facts div:last-child{border-bottom:0}
-  .km-result__continue{width:100%;justify-content:center}
-}
-</style>
-<style id="phase28a-reading-flow-density">
-/* 28A · anchor safety + editorial density. No new product layer. */
-html{
-  scroll-padding-top:clamp(92px,9vh,116px);
-}
-:is(#routes,#formats,#standard,#operations,#evidence,#mountain-composer){
-  scroll-margin-top:clamp(92px,9vh,116px);
-}
-
-/* Keep long-form sections generous, but remove the accumulated empty vertical appetite. */
-.km-intro__left,
-.km-intro__right{
-  padding-block:clamp(3.75rem,5.4vw,5.4rem)!important;
-}
-.km-products,
-.km-expeditions,
-.km-composer{
-  padding-top:clamp(4.25rem,5.8vw,6rem)!important;
-  padding-bottom:clamp(4.25rem,5.8vw,6rem)!important;
-}
-.km-products__head,
-.km-expeditions__head{
-  margin-bottom:clamp(1.8rem,2.8vw,2.35rem)!important;
-}
-.km-product{
-  min-height:250px!important;
-  padding:1.65rem 1.75rem!important;
-}
-.km-product strong{
-  font-size:clamp(24px,2.1vw,29px)!important;
-  margin:.72rem 0!important;
-}
-.km-product small{padding-top:1.45rem!important}
-
-.km-standards__copy{
-  padding:clamp(3.75rem,5.4vw,5.5rem)!important;
-}
-.km-standard{
-  padding:clamp(1.55rem,2.4vw,2rem)!important;
-}
-.km-standard strong{
-  font-size:clamp(21px,2vw,25px)!important;
-  margin:.65rem 0!important;
-}
-
-.km-operations{
-  padding-top:clamp(4.25rem,5.8vw,6rem)!important;
-  padding-bottom:clamp(4.25rem,5.8vw,6rem)!important;
-}
-.km-operation{
-  padding-top:clamp(1.4rem,2vw,1.8rem)!important;
-  padding-bottom:clamp(1.4rem,2vw,1.8rem)!important;
-}
-.km-exp{
-  min-height:0!important;
-}
-
-/* Anchor targets should arrive as composed sections, not with their heading hidden at the top edge. */
-#routes .km-atlas__head,
-#operations .km-operations__head,
-#mountain-composer .km-composer__head{
-  scroll-margin-top:inherit;
-}
-
-@media(max-width:760px){
-  html{scroll-padding-top:82px}
-  :is(#routes,#formats,#standard,#operations,#evidence,#mountain-composer){scroll-margin-top:82px}
-  .km-intro__left,.km-intro__right{padding-block:3.5rem!important}
-  .km-products,.km-expeditions,.km-composer,.km-operations{
-    padding-top:3.75rem!important;
-    padding-bottom:3.75rem!important;
-  }
-  .km-product{min-height:0!important}
-}
-@media(max-height:520px) and (orientation:landscape){
-  html{scroll-padding-top:24px}
-  :is(#routes,#formats,#standard,#operations,#evidence,#mountain-composer){scroll-margin-top:24px}
-}
-</style>
-<style id="phase28b-mountain-intelligence">
-/* 28B · route choice should read like mountain geometry, not another facts dashboard. */
-.km-route__shape{
-  padding:1.15rem 0 1.45rem;
-  border-top:1px solid rgba(15,23,18,.12);
-  border-bottom:1px solid rgba(15,23,18,.12);
-  margin-bottom:1.25rem;
-}
-.km-route__shape-grid{
-  position:relative;
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:0;
-}
-.km-route__shape-grid::before{
-  content:'';
-  position:absolute;
-  left:0;right:0;top:1.7rem;height:1px;
-  background:linear-gradient(90deg,rgba(85,107,68,.38),rgba(117,96,63,.28));
-}
-.km-route__shape-part{
-  position:relative;
-  padding:0 .75rem 0 0;
-  min-width:0;
-}
-.km-route__shape-part::before{
-  content:'';
-  display:block;
-  width:8px;height:8px;border-radius:50%;
-  margin:1.43rem 0 .72rem;
-  background:#556B44;
-  box-shadow:0 0 0 4px var(--bone2);
-}
-.km-route__shape-part[data-shape="summit"]::before{background:#33422d;width:11px;height:11px;margin-top:1.32rem}
-.km-route__shape-part[data-shape="descent"]::before{background:#75603f}
-.km-route__shape-part span{
-  position:absolute;top:0;left:0;
-  font-size:14px;letter-spacing:0;text-transform:none;color:rgba(15,23,18,.42);
-}
-.km-route__shape-part strong{
-  display:block;
-  max-width:11ch;
-  font-family:'Fraunces',serif;
-  font-size:clamp(15px,1.3vw,19px);
-  font-weight:300;
-  line-height:1.12;
-  color:rgba(15,23,18,.82);
-}
-@media(max-width:760px){
-  .km-route__shape-grid{
-    grid-template-columns:1fr;
-    padding-left:1.5rem;
-  }
-  .km-route__shape-grid::before{
-    left:.35rem;right:auto;top:.3rem;bottom:.3rem;width:1px;height:auto;
-  }
-  .km-route__shape-part{padding:0 0 1.15rem}
-  .km-route__shape-part::before{
-    position:absolute;left:-1.42rem;top:.18rem;margin:0;
-    box-shadow:0 0 0 4px var(--bone2);
-  }
-  .km-route__shape-part span{position:static;display:block;margin-bottom:.22rem}
-  .km-route__shape-part strong{max-width:none}
-}
-</style>
-<style id="phase29b-mobile-rhythm">
-/* Phase 29B · one continuous mobile reading rhythm. */
-@media(max-width:680px){
-  .km-hero{min-height:82svh!important}
-  .km-hero__copy{padding-top:7rem!important;padding-bottom:3.25rem!important}
-  .km-hero__aside{padding-bottom:3.25rem!important}
-  .km-altitude-field{min-height:72svh!important}
-  .km-altitude-field__copy{bottom:3.2rem!important}
-  .km-intro__left,.km-intro__right,
-  .km-atlas,.km-products,.km-operations,.km-expeditions,.km-composer{
-    padding-top:3.75rem!important;padding-bottom:3.75rem!important
-  }
-  .km-route-group+.km-route-group{margin-top:1.35rem!important}
-  .km-route__panel{gap:1.35rem!important}
-  .km-route__stats{margin:1.35rem 0!important}
-  .km-mountain-scene{min-height:46svh!important}
-  .km-expedition-feature__media{min-height:44svh!important}
-}
-@media(max-height:520px) and (orientation:landscape){
-  .km-hero{min-height:620px!important}
-  .km-altitude-field{min-height:620px!important}
-  .km-dossier-index{position:static!important}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto!important}
-}
-</style>
-<style id="phase29c-decision-usefulness">
-.km-decision-ledger{
-  margin:0 0 clamp(2.8rem,4vw,3.8rem);
-  padding:1.5rem 0 0;
-  border-top:1px solid rgba(15,23,18,.2);
-}
-.km-decision-ledger__head{
-  display:grid;grid-template-columns:minmax(220px,.58fr) minmax(0,1.42fr);
-  gap:clamp(1.5rem,4vw,4rem);align-items:baseline;margin-bottom:1.15rem
-}
-.km-decision-ledger__head h3{
-  font-family:'Fraunces',serif;font-size:clamp(26px,2.8vw,39px);font-weight:300;
-  line-height:1.05;letter-spacing:-.025em;max-width:21ch
-}
-.km-decision-ledger__rows{border-top:1px solid rgba(15,23,18,.14)}
-.km-decision-ledger__rows button{
-  width:100%;display:grid;grid-template-columns:minmax(130px,.42fr) minmax(160px,.48fr) minmax(0,1fr);
-  gap:clamp(1rem,3vw,3rem);align-items:baseline;padding:1rem 0 1.05rem;
-  border:0;border-bottom:1px solid rgba(15,23,18,.12);background:transparent;color:var(--ink);
-  text-align:left;cursor:pointer;font:inherit
-}
-.km-decision-ledger__rows span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}
-.km-decision-ledger__rows strong{font-family:'Fraunces',serif;font-size:clamp(20px,2vw,28px);font-weight:300}
-.km-decision-ledger__rows small{font-size:14px;line-height:1.5;color:rgba(15,23,18,.56)}
-.km-decision-ledger__rows button:hover strong,.km-decision-ledger__rows button:focus-visible strong{color:#435438}
-.km-decision-ledger__rows button:focus-visible{outline:1px solid rgba(85,107,68,.55);outline-offset:4px}
-.km-decision-ledger__note{margin:1rem 0 0;max-width:78ch;font-size:14px;line-height:1.65;color:rgba(15,23,18,.48)}
-@media(max-width:680px){
-  .km-decision-ledger__head{grid-template-columns:1fr;gap:.55rem}
-  .km-decision-ledger__rows button{grid-template-columns:1fr auto;gap:.35rem 1rem;padding:.9rem 0}
-  .km-decision-ledger__rows span{grid-column:1}
-  .km-decision-ledger__rows strong{grid-column:1;grid-row:2}
-  .km-decision-ledger__rows small{grid-column:2;grid-row:1 / span 2;max-width:15ch;text-align:right}
-}
-</style>
+<link rel="stylesheet" href="assets/css/voice.css">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/menu.css">
+<link rel="stylesheet" href="assets/css/header.css">
 <link rel="stylesheet" href="assets/css/talk.css">
-<link rel="stylesheet" href="assets/css/place.css">
-<link rel="stylesheet" href="assets/css/place-sim.css">
-<script src="assets/js/place-sim.js" defer></script>
-<script src="assets/js/talk.js" defer></script>
-<link rel="stylesheet" href="assets/css/depth.css">
-<link rel="stylesheet" href="assets/css/footer.css">
-<link rel="stylesheet" href="assets/css/place-day.css">
-<script src="assets/js/place-day.js" defer></script>
-<link rel="stylesheet" href="assets/css/place-rest.css">
+<link rel="stylesheet" href="assets/css/house.css">
 <link rel="stylesheet" href="assets/css/mountain.css">
+<link rel="stylesheet" href="assets/css/footer.css">
+<script src="assets/js/talk.js" defer></script>
+<link rel="stylesheet" href="assets/css/kili.css">
+<script src="assets/js/kili-ground.js" defer></script>
+<script src="assets/js/kili-page.js" defer></script>
+<script src="assets/js/kilimanjaro-system.js" defer></script>
 <!-- LANG_START -->
 <link rel="alternate" hreflang="en" href="https://enkiama.com/kilimanjaro.html">
 <link rel="alternate" hreflang="es" href="https://enkiama.com/es/kilimanjaro.html">
 <link rel="alternate" hreflang="x-default" href="https://enkiama.com/kilimanjaro.html">
 <!-- LANG_END -->
 </head>
-<body>
+<body data-page="how">
+<a href="#main" class="skip-link" id="skipLink">Skip to content</a>
 <!-- ENKIAMA_HEADER_START -->
-<link rel="stylesheet" href="assets/css/header.css">
 
 <div class="eh-bar" id="ehBar">
   <a href="index.html" class="eh-logo" aria-label="Enkiama — home"><img src="assets/logo-header.png" alt="Enkiama Tanzania"></a>
@@ -1653,152 +238,52 @@ html{
 
 <script src="assets/js/menu.js" defer></script>
 <!-- ENKIAMA_HEADER_END -->
-
-<main class="km-page" id="main-content">
-<section class="pl pl--top" style="--em:4.036;--crop:50% 44%;--crop-m:60% 40%;">
-  <img class="pl-photo" src="assets/images/places/kilimanjaro.webp" srcset="assets/images/places/kilimanjaro-1100.webp 1100w, assets/images/places/kilimanjaro.webp 2200w" sizes="(max-width:860px) 170vw, 100vw" width="2200" height="1947" alt="Kilimanjaro rising above a band of cloud" fetchpriority="high" decoding="async">
-  <h1><span class="pl-name">Kilimanjaro</span> <span class="pl-line">Choose the mountain, not only the summit.</span></h1>
-</section>
-<section class="pl-intro">
-  <p class="pl-lede">Anyone can sell you a summit. What gets people there is time: which route, how many days, who watches over you, and who is allowed to turn you round.</p>
-  <div class="pl-note"><h2>There is no best route.</h2><p>There is a better and a worse one for you. We tell you which, before we talk about price or dates.</p></div>
-</section>
-
-<nav class="mt-way" aria-label="Kilimanjaro"><ul><li><a href="kilimanjaro.html" aria-current="page">The mountain</a></li><li><a href="kilimanjaro-nights.html">Night by night</a></li><li><a href="kilimanjaro-ready.html">Getting ready</a></li><li><a href="kilimanjaro-park.html">Without the summit</a></li><li><a href="kilimanjaro.html#routes">The seven routes</a></li></ul></nav>
-<section class="km-strip pr pr-light">
-  <div class="km-strip__item"><span class="km-strip__label">Ways up</span><strong>7 routes</strong></div>
-  <div class="km-strip__item"><span class="km-strip__label">Our pace</span><strong>7–9 mountain days</strong></div>
-  <div class="km-strip__item"><span class="km-strip__label">Who climbs</span><strong>Private · couple · family · small group</strong></div>
-  <div class="km-strip__item"><span class="km-strip__label">Afterwards</span><strong>Safari · Rift · coast</strong></div>
-</section>
-
-<section class="mt-doors"><h2>A climb is a journey of its own.</h2><ul><li><a href="kilimanjaro-nights.html"><h3>Night by night.</h3><p>Where you sleep on each of the seven routes, how much higher than the night before, and where every one of them asks too much.</p></a></li><li><a href="kilimanjaro-ready.html"><h3>Getting ready.</h3><p>Four months, one bag on a scale, and the four sentences your insurance must contain.</p></a></li><li><a href="kilimanjaro-park.html"><h3>Without the summit.</h3><p>The park for people who would rather not. Forest, giant plants, and two other mountains worth knowing.</p></a></li><li><a href="#routes"><h3>The seven routes.</h3><p>What each one gives you and what it takes. We would start with two of them.</p></a></li></ul></section>
-<nav class="km-dossier-index" aria-label="Kilimanjaro expedition dossier">
-  <span>On this page</span>
-  <a href="#altitude">Altitude</a>
-  <a href="#routes">Routes</a>
-  <a href="#formats">Formats</a>
-  <a href="#standard">Standard</a>
-  <a href="#mountain-composer">Direction</a>
-</nav>
-
-<section class="sm sm--air" data-sim="air" id="altitude">
-  <img class="sm-photo" src="assets/images/places/kilimanjaro-tall.webp" srcset="assets/images/places/kilimanjaro-tall-900.webp 900w, assets/images/places/kilimanjaro-tall.webp 1600w" sizes="100vw" width="1600" height="2778" loading="lazy" decoding="async" alt="">
-  <canvas aria-hidden="true"></canvas>
-  <div class="sm-body">
-    <h2>Climb, and watch one breath.</h2>
-    <div class="sm-now"><p class="sm-big"></p><p class="sm-say"></p><dl class="sm-facts"></dl></div>
-    <div class="sm-hand"><input type="range" min="1800" max="5895" step="5" value="1800" data-from="1800" data-to="5895" aria-label="Height on the mountain"><div class="sm-ends" aria-hidden="true"><span>Forest</span><span>Uhuru Peak</span></div><div class="sm-days" role="group" aria-label="Day"></div></div>
+<main id="main" class="hs" tabindex="-1">
+<section class="ki" id="mountain" aria-label="Kilimanjaro">
+  <div class="ki-stage">
+    <div class="ki-sky"></div><canvas class="ki-stars" aria-hidden="true"></canvas><div class="ki-glow" aria-hidden="true"></div>
+    <img class="ki-photo" src="assets/images/places/kilimanjaro.webp" srcset="assets/images/places/kilimanjaro-1100.webp 1100w, assets/images/places/kilimanjaro.webp 2200w" sizes="100vw" alt="Kilimanjaro rising above a band of cloud" width="2200" height="1947" loading="lazy" decoding="async">
+    <h1 class="ki-name">Kilimanjaro</h1>
+    <canvas class="ki-ground" aria-hidden="true"></canvas><div class="ki-marks" aria-hidden="true"></div>
+    <div class="ki-shade" aria-hidden="true"></div>
+    <div class="ki-hud" aria-hidden="true"><div><p class="ki-hud-route"></p><p class="ki-hud-m"></p><p><span class="ki-hud-t"></span></p><p><span class="ki-hud-a"></span> <span>of the air at the sea</span></p></div><canvas class="ki-breath"></canvas></div>
+  </div>
+  <div class="ki-track">
+    <div class="ki-top">
+      <p class="ki-line">Choose the mountain, not only the summit.</p>
+      <div class="ki-time"><div class="ki-clock-row"><p><span class="ki-clock"></span> <span>on the mountain</span></p><button class="ki-now-b" type="button">Now</button></div><input class="ki-hours" type="range" min="0" max="23.95" step="0.05" value="12" aria-label="Time of day on Kilimanjaro"><p class="ki-clock-say"></p></div>
+    </div>
+    <div class="ki-say"><div><p>Anyone can sell you a summit. What gets people there is time: which route, how many days, who watches over you, and who is allowed to turn you round.</p><p>There is no best route. There is a better and a worse one for you, and we tell you which before we talk about price or dates.</p></div></div>
+    <div class="ki-routes" id="routes">
+      <div class="ki-side"><h2>Seven ways up. We would start with two of them.</h2><div class="ki-pick" id="kmRouteNav" role="group" aria-label="Choose a route"></div><div class="ki-card" aria-live="polite"></div></div>
+      <div class="ki-turn"><span>Turn the mountain</span><button type="button" value="40" aria-label="Turn left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" value="-40" aria-label="Turn right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="ki-climb" id="altitude"></div>
   </div>
 </section>
-<section class="sm-after">
-  <p class="sm-line">The summit is the easy part to sell. The extra day is the part that gets you there.</p>
-  <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="How many days would you give us on Kilimanjaro? We are">Ask how many days you need</a><details><summary>How this is worked out</summary><p>Air pressure follows the model atmosphere published by John West in 1996 for high mountains, which puts the summit at about half of sea level. The oxygen share of the air stays at 21 per cent; there is simply less air. It describes the mountain, not you: how a body answers to height differs from person to person, and this is not medical advice.</p></details></div>
-</section>
-
-<!-- DAY_START (scripts/build_days.py) -->
-<section class="pd" id="day" data-scene="mountain" data-date="2027-08-20" data-lat="-3.33" data-lon="37.34" data-faces="north" data-rise="394" data-set="1115">
-  <canvas aria-hidden="true"></canvas>
-  <div class="pd-body">
-    <div class="pd-head"><h2>One day below the mountain.</h2><p>20 August, for those of you who are not climbing. Your knees will not come into it. Take the sun and move it.</p></div>
-    <ol class="pd-list">
-      <li class="pd-m"><time datetime="06:05">06:05</time><div><h3>Come outside. It is out.</h3><p>Kilimanjaro likes to show itself early, before the cloud. So we knock on your door. You will forgive us.</p></div></li>
-      <li class="pd-m"><time datetime="06:34">06:34</time><div><h3>The ice goes pink.</h3><p>It lasts a few minutes. Coffee can wait, and in any case you are about to find out how long coffee takes.</p></div></li>
-      <li class="pd-m"><time datetime="09:30">09:30</time><div><h3>One cup, from the tree.</h3><p>With a Chagga family in Kibosho. Pick it, pound it, roast it, drink it. It takes most of the morning, and you will never call it instant again.</p></div></li>
-      <li class="pd-m"><time datetime="12:45">12:45</time><div><h3>Lunch is bananas.</h3><p>Cooked, with meat, by somebody’s grandmother. Say yes to more. There will be more.</p></div></li>
-      <li class="pd-m"><time datetime="14:50">14:50</time><div><h3>A waterfall that ends conversations.</h3><p>Materuni, in the forest above the farms. You can swim. You will come out quickly.</p></div></li>
-      <li class="pd-m"><time datetime="17:20">17:20</time><div><h3>Back in Moshi.</h3><p>Baraka went to school here. Sit down, order something cold and watch the cloud.</p></div></li>
-      <li class="pd-m"><time datetime="18:35">18:35</time><div><h3>The curtain opens again.</h3><p>Often, about now. Somebody up there is putting on all the clothes they own.</p></div></li>
-    </ol>
-  </div>
-</section>
-<section class="pd-after"><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We would like a day like this below Kilimanjaro, without climbing. We are">Ask for a day like this</a><details><summary>What is real here</summary><p>Sunrise and sunset are calculated for that date in Moshi. The mountain is often clear early and late, and in cloud between. It has not promised anything, and neither do we.</p></details></section>
-<!-- DAY_END -->
-
-<section class="km-intro pr pr-dark">
-  <div class="km-intro__left"><p class="km-eye">How Enkiama thinks about the climb</p><h2>The route is only the first decision.</h2><p>Here you can compare time, routes, tents or huts, and what each one costs you. Guides, oxygen, medical kit and rescue are not listed yet, because we publish them only once we have checked them with the team that will take you.</p><p class="km-intro__source">What we say here about altitude follows the CDC Yellow Book, the reference that travel doctors use.</p></div>
-  <div class="km-intro__right">
-    <div class="km-intro__point"><span>01</span><strong>Acclimatisation first</strong><p>We would rather sell you one more day than one less. More days help the body adjust. No route can promise how yours will.</p></div>
-    <div class="km-intro__point"><span>02</span><strong>Symptoms change the plan</strong><p>One rule is simple: a climber with symptoms of altitude illness should not go up to sleep higher.</p></div>
-    <div class="km-intro__point"><span>03</span><strong>Descent is a safety decision</strong><p>If symptoms get worse despite rest or treatment at the same height, going down comes before the summit.</p></div>
-    <div class="km-intro__point"><span>04</span><strong>Medical boundary</strong><p>Nothing on this page judges your fitness, diagnoses altitude illness or replaces a doctor who knows high places.</p></div>
-  </div>
-</section>
-
-<section class="km-atlas pr pr-light" id="routes">
-  <div class="km-atlas__inner">
-    <div class="km-atlas__head"><div><h2>Seven ways up. We would start with two of them.</h2></div><p>All seven are open. That does not mean we recommend all seven. Look at how each one climbs, how busy it gets, where you sleep and what you give up.</p></div>
-    <section class="km-decision-ledger" aria-labelledby="kmDecisionTitle">
-      <div class="km-decision-ledger__head">
-        <h3 id="kmDecisionTitle">Start with what you cannot change.</h3>
-      </div>
-      <div class="km-decision-ledger__rows">
-        <button type="button" data-route-focus="machame"><span>7 mountain days</span><strong>Machame</strong><small>Classic southern route · busier trail</small></button>
-        <button type="button" data-route-focus="lemosho"><span>8 mountain days</span><strong>Lemosho</strong><small>Gradual western opening · strong all-round fit</small></button>
-        <button type="button" data-route-focus="northern-circuit"><span>9 mountain days</span><strong>Northern Circuit</strong><small>More mountain time · quieter northern traverse</small></button>
-        <button type="button" data-route-focus="marangu"><span>Huts matter</span><strong>Marangu</strong><small>The only hut-based route in this atlas</small></button>
-        <button type="button" data-route-focus="rongai"><span>Quieter at 7 days</span><strong>Rongai</strong><small>Northern approach · lower early traffic</small></button>
-        <button type="button" data-route-focus="umbwe"><span>Specialist profile</span><strong>Umbwe</strong><small>Steeper opening · less acclimatisation margin</small></button>
-      </div>
-      <p class="km-decision-ledger__note">Shira starts high, so it suits few people. All seven are below, side by side.</p>
-    </section>
-    <div class="km-atlas__register" id="kmRouteNav" aria-label="Kilimanjaro route register"></div>
-    <article class="km-route__panel" id="kmRoutePanel" aria-live="polite" aria-atomic="true" aria-label="Selected Kilimanjaro route"></article>
-  </div>
-</section>
-
-<section class="km-mountain-scenes pr pr-dark" aria-label="Kilimanjaro mountain context">
-  <figure class="km-mountain-scene km-mountain-scene--highland">
-    <div class="km-mountain-scene__media" aria-hidden="true"></div>
-    <figcaption><span class="km-eye">Before the upper mountain</span><strong>The mountain starts long before the snow.</strong><p>Villages, coffee, a good night, a proper briefing. The days around the climb are part of it.</p></figcaption>
-  </figure>
-  <figure class="km-mountain-scene km-mountain-scene--coffee">
-    <div class="km-mountain-scene__media" aria-hidden="true"></div>
-    <figcaption><span class="km-eye">Kilimanjaro highlands</span><strong>People live here.</strong><p>The lower mountain is farmed, planted and lived in. Most photographs forget to mention it.</p></figcaption>
-  </figure>
-</section>
-
-<section class="km-who" id="formats">
-  <h2>Who you climb with changes the climb.</h2>
-  <ul><li><h3>On your own terms.</h3><p>Your group and nobody else. The route, the pace and the days before and after are set around you. If one of you knows altitude and the other does not, we plan for both.</p></li>
+<nav class="mt-way" aria-label="Kilimanjaro"><ul><li><a href="kilimanjaro.html" aria-current="page">The mountain</a></li><li><a href="kilimanjaro-nights.html">Night by night</a></li><li><a href="kilimanjaro-ready.html">Getting ready</a></li><li><a href="kilimanjaro-park.html">Without the summit</a></li></ul></nav>
+<section class="hs-sand"><div class="ki-after"><h2>The summit is the easy part to sell. The extra day is the part that gets you there.</h2><div><a class="hs-btn" href="begin.html" data-talk data-talk-topic="How many days would you give us on Kilimanjaro? We are">Ask how many days you need</a><details><summary>What is real here</summary><p>The shape of the mountain was measured from space by NASA in 2000, one point every thirty metres. We draw it a fifth taller than it is, because a screen flattens mountains. The trails are from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, except the first stretch of two of them and two kilometres near Karanga, which we joined with a line. The sun is where it really is at that hour. The colours, the cloud and the moon are ours, and the ice is drawn where it usually lies. There is less of it every year.</p><p>Air pressure follows the model atmosphere published by John West in 1996 for high mountains, which puts the summit at about half of sea level. The oxygen share of the air stays at 21 per cent; there is simply less air. It describes the mountain, not you: how a body answers to height differs from person to person, and this is not medical advice.</p></details></div></div></section>
+<section id="mountain-composer"><div class="ki-ask"><div><h2>Four questions, one honest answer.</h2><p>It does not judge your fitness and it is not medical advice. It gives you two routes worth talking about.</p></div>
+  <div>
+    <div class="km-question" data-key="days"><label>How many mountain days can you give it?</label><div class="km-options"><button type="button" data-v="7">7 days</button><button type="button" data-v="8">8 days</button><button type="button" data-v="9">9+ days</button></div></div>
+    <div class="km-question" data-key="priority"><label>What matters most?</label><div class="km-options"><button type="button" data-v="acclimatisation">Acclimatisation</button><button type="button" data-v="scenery">Scenery</button><button type="button" data-v="quiet">Quieter trail</button><button type="button" data-v="classic">Classic route</button></div></div>
+    <div class="km-question" data-key="experience"><label>Previous high-altitude trekking?</label><div class="km-options"><button type="button" data-v="first">First time</button><button type="button" data-v="some">Some experience</button><button type="button" data-v="experienced">Experienced</button></div></div>
+    <div class="km-question" data-key="camp"><label>Camping or huts?</label><div class="km-options"><button type="button" data-v="camping">Camping</button><button type="button" data-v="huts">Prefer huts</button><button type="button" data-v="either">Either</button></div></div>
+    <div class="km-result" id="kmResult" aria-live="polite"><h3>Answer the four questions.</h3><p>The two routes will appear here.</p></div>
+  </div></div></section>
+<section class="hs-dark" id="standard"><h2>The route is only the first decision.</h2><ul class="hs-rows">
+<li><h3>Acclimatisation first</h3><p>We would rather sell you one more day than one less. More days help the body adjust. No route can promise how yours will.</p></li>
+<li><h3>Symptoms change the plan</h3><p>One rule is simple: a climber with symptoms of altitude illness should not go up to sleep higher.</p></li>
+<li><h3>Descent is a safety decision</h3><p>If symptoms get worse despite rest or treatment at the same height, going down comes before the summit.</p></li>
+<li><h3>Medical boundary</h3><p>Nothing on this page judges your fitness, diagnoses altitude illness or replaces a doctor who knows high places.</p></li></ul>
+<p class="ki-source">What we say here about altitude follows the CDC Yellow Book, the reference that travel doctors use.</p></section>
+<section class="hs-sand" id="operations"><div class="ki-ask"><div><h2>Six questions to ask anyone.</h2><p>Ask us, and ask the others you are talking to. If an answer is an adjective, ask again. Ours come in writing, with your plan, before you decide.</p><p><a class="hs-btn" href="begin.html" data-talk data-talk-topic="We are thinking of Kilimanjaro. Please answer the six questions: the tent, the meals, the toilet, the water, the crew and who decides. We are">Send us the six</a></p></div><ol class="ki-six"><li>What do we sleep in, and on? What happens when it storms?</li><li>Is there a table and a chair at 4,000 metres?</li><li>Which toilet, and how do we wash?</li><li>Where does the water come from, and how is it made safe?</li><li>How much does a porter carry, and what is he paid?</li><li>Who can stop the climb, and who walks down with whom?</li></ol></div></section>
+<section id="formats"><h2>Who you climb with changes the climb.</h2><ul class="hs-rows"><li><h3>On your own terms.</h3><p>Your group and nobody else. The route, the pace and the days before and after are set around you. If one of you knows altitude and the other does not, we plan for both.</p></li>
   <li><h3>As a family.</h3><p>Ages, pace, who has been high before, and what happens if one goes on and one goes down. We settle it at home, not at 4,700 metres.</p></li>
-  <li><h3>With a few others.</h3><p>One route, one date, a small group. You give up choosing the date. You gain company. <a href="climb-together.html">Climb with others</a></p></li></ul>
-</section>
-
-<section class="km-six" id="operations">
-  <div><h2>Six questions to ask anyone.</h2><p>Ask us, and ask the others you are talking to. If an answer is an adjective, ask again. Ours come in writing, with your plan, before you decide.</p><a class="end-go" href="begin.html" data-talk data-talk-topic="We are thinking of Kilimanjaro. Please answer the six questions: the tent, the meals, the toilet, the water, the crew and who decides. We are">Send us the six</a></div>
-  <ol><li>What do we sleep in, and on? What happens when it storms?</li><li>Is there a table and a chair at 4,000 metres?</li><li>Which toilet, and how do we wash?</li><li>Where does the water come from, and how is it made safe?</li><li>How much does a porter carry, and what is he paid?</li><li>Who can stop the climb, and who walks down with whom?</li></ol>
-</section>
-<style>
-.km-who,.km-six{padding:clamp(4.5rem,9vw,9rem) clamp(1.35rem,5vw,5rem)}.km-who{background:#12211a;color:#fbf3e2}.km-six{background:#f4eddf;color:#0f1712}
-.km-who ul{list-style:none;margin:clamp(2rem,4vw,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.6rem,4vw,4.5rem)}
-.km-who p,.km-six p{margin:1rem 0 0;max-width:30em;font-size:18px;line-height:1.5}.km-who a{color:inherit;text-decoration:underline;text-underline-offset:.25em}
-.km-six{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.4rem clamp(2rem,7vw,8rem);align-items:start}.km-six .end-go{margin-top:1.8rem}
-.km-six ol{margin:0;padding:0;list-style:none}.km-six li{padding:1.15rem 0;border-top:1px solid rgba(15,23,18,.22);font:400 clamp(21px,1.8vw,29px)/1.25 'Fraunces',serif}
-@layer enk-premium{:is(.km-who,.km-six) h2{margin:0!important;max-width:14em;font:400 clamp(40px,5vw,84px)/1 'Fraunces',serif!important;letter-spacing:-.03em!important;color:inherit!important;text-wrap:balance}.km-who h3{margin:0!important;font:400 clamp(25px,2.1vw,34px)/1.1 'Fraunces',serif!important;color:inherit!important}}
-@media(max-width:860px){.km-who ul,.km-six{grid-template-columns:minmax(0,1fr)}}
-</style>
-
-
-<section class="km-composer pr pr-light" id="mountain-composer">
-  <div class="km-composer__copy"><p class="km-eye">Route direction</p><h2>Four questions, one honest answer.</h2><p>It does not judge your fitness and it is not medical advice. It gives you two routes worth talking about.</p></div>
-  <div class="km-composer__panel">
-    <div class="km-question" data-key="days"><label>How many mountain days can you give it?</label><div class="km-options"><button data-v="7">7 days</button><button data-v="8">8 days</button><button data-v="9">9+ days</button></div></div>
-    <div class="km-question" data-key="priority"><label>What matters most?</label><div class="km-options"><button data-v="acclimatisation">Acclimatisation</button><button data-v="scenery">Scenery</button><button data-v="quiet">Quieter trail</button><button data-v="classic">Classic route</button></div></div>
-    <div class="km-question" data-key="experience"><label>Previous high-altitude trekking?</label><div class="km-options"><button data-v="first">First time</button><button data-v="some">Some experience</button><button data-v="experienced">Experienced</button></div></div>
-    <div class="km-question" data-key="camp"><label>Camping or huts?</label><div class="km-options"><button data-v="camping">Camping</button><button data-v="huts">Prefer huts</button><button data-v="either">Either</button></div></div>
-    <div class="km-result" id="kmResult"><span class="km-eye">Our first answer</span><h3>Answer the four questions.</h3><p>The route comparison will appear here.</p></div>
-  </div>
-</section>
-<section class="end end-dark"><h2>Tell us how many days you have. We will tell you which mountain that is.</h2><div><a class="end-go" href="begin.html" data-talk data-talk-topic="We are thinking of Kilimanjaro. We have">Write to Enkiama</a><p>The founder reads it and answers you himself, usually within a day. It commits you to nothing.</p></div></section>
-
+  <li><h3>With a few others.</h3><p>One route, one date, a small group. You give up choosing the date. You gain company. <a href="climb-together.html">Climb with others</a></p></li></ul></section>
+<section class="mt-doors"><h2>A climb is a journey of its own.</h2><ul><li><a href="kilimanjaro-nights.html"><h3>Night by night.</h3><p>Where you sleep on each of the seven routes, how much higher than the night before, and where every one of them asks too much.</p></a></li><li><a href="kilimanjaro-ready.html"><h3>Getting ready.</h3><p>Four months, one bag on a scale, and the four sentences your insurance must contain.</p></a></li><li><a href="kilimanjaro-park.html"><h3>Without the summit.</h3><p>The park for people who would rather not. Forest, giant plants, and two other mountains worth knowing.</p></a></li></ul></section>
+<section class="hs-dark"><div class="hs-ask"><div><h2>Tell us how many days you have. We will tell you which mountain that is.</h2><p style="margin:1.4rem 0 0;max-width:32em">The founder reads it and answers you himself, usually within a day. It commits you to nothing.</p></div><a class="hs-btn" href="begin.html" data-talk data-talk-topic="We are thinking of Kilimanjaro. We have">Write to Enkiama</a></div></section>
 </main>
-
-
-
-<script src="assets/js/kilimanjaro-reading-header.js" defer></script>
-<script src="assets/js/kilimanjaro-system.js" defer></script>
-
 <footer class="ef">
   <div class="ef-top">
     <a class="ef-logo" href="index.html" aria-label="Enkiama, home"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" width="160" height="46" loading="lazy"></a>
@@ -1830,162 +315,6 @@ html{
   </nav>
   <p class="ef-end"><span>Enkiama Expeditions, Tanzania</span><span><a href="privacy.html">Privacy</a><a href="photographs.html">Photographs</a><a class="lang" hreflang="es" lang="es" href="es/kilimanjaro.html">Español</a></span></p>
 </footer>
-
-
-
-<!-- ENKIAMA_PAGETRANS_START -->
-<style>
-/* Cross-document view transitions (modern browsers) */
-@view-transition{navigation:auto;}
-::view-transition-old(root){animation:pt-fade-out .4s cubic-bezier(.4,0,.2,1) both;}
-::view-transition-new(root){animation:pt-fade-in .5s cubic-bezier(.16,1,.3,1) both;}
-@keyframes pt-fade-out{to{opacity:0;transform:translateY(-8px);}}
-@keyframes pt-fade-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-
-/* JS-fallback fade veil for browsers without cross-doc VT */
-.pt-veil{position:fixed;inset:0;z-index:99990;background:var(--ink,#0F1712);opacity:0;pointer-events:none;
-  transition:opacity .45s cubic-bezier(.4,0,.2,1);}
-.pt-veil.pt-show{opacity:1;pointer-events:all;}
-@media(prefers-reduced-motion:reduce){
-  ::view-transition-old(root),::view-transition-new(root){animation:none;}
-  .pt-veil{transition:none;}
-}
-
-/* porter-welfare proof block */
-.k-standard{margin-top:2.5rem;border:1px solid rgba(190,158,104,0.2);border-radius:2px;padding:clamp(1.6rem,4vw,2.3rem);background:rgba(15,23,18,0.35);}
-.k-standard-eyebrow{font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);margin-bottom:1.4rem;}
-.k-standard-list{list-style:none;display:flex;flex-direction:column;gap:1.1rem;margin-bottom:1.6rem;}
-.k-standard-list li{display:flex;gap:1rem;align-items:flex-start;font-size:1.02rem;line-height:1.6;color:var(--bone3);}
-.k-standard-list li::before{content:'';flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--earth);margin-top:.6rem;opacity:.7;}
-.k-standard-note{font-family:'Fraunces',serif;font-style:italic;font-size:.98rem;line-height:1.6;color:var(--muted);}
-.k-standard-note a{color:var(--earth);text-decoration:none;border-bottom:1px solid rgba(190,158,104,0.3);transition:border-color .3s;}
-.k-standard-note a:hover{border-color:var(--earth);}
-
-/* ══════ CONTRAST FIX — small text needs a lighter green (ochre 3.10:1 fails; sage 5.47:1 passes) ══════ */
-.wr-eye,.dc-world,.wp-tag,.tl-tag,.tr-mark,.td-item-tag,.whn-step-tag,.pt-role,
-.ask-tag,.ps-tag,.ask-c-tag,.ch-preferred{
-  color:var(--sage,#7A9470) !important;}
-/* .eye is used at both sizes — only lift it when small */
-.eye{color:var(--sage,#7A9470);}
-
-/* ══════════ VARIABLE-FONT ARRIVAL ══════════
-   Fraunces carries an optical-size axis. Headings arrive at a lower
-   optical size (finer, more delicate) and settle into their true
-   weight as they land — a device that only works with a variable
-   font, and that almost nobody bothers to do. */
-.vf-arrive{
-  font-variation-settings:'opsz' 14, 'SOFT' 0;
-  transition:font-variation-settings 1.6s cubic-bezier(.16,1,.3,1);
-}
-.vf-arrive.in,
-.reveal.in.vf-arrive{
-  font-variation-settings:'opsz' 128, 'SOFT' 0;
-}
-@media (prefers-reduced-motion:reduce){
-  .vf-arrive,.vf-arrive.in{font-variation-settings:'opsz' 128;transition:none;}
-}
-
-/* ══════ FOOTER ══════ */
-footer{border-top:1px solid var(--rule);padding:clamp(3rem,6vw,4.5rem) clamp(1.5rem,4vw,3rem) 2.5rem;display:block;}
-.f-brand{margin-bottom:clamp(2.5rem,5vw,3.5rem);}
-.f-logo-img{height:34px;width:auto;display:block;opacity:.95;}
-.f-tagline{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0;margin-top:8px;}
-.f-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(1.8rem,3.5vw,3rem);margin-bottom:clamp(2.5rem,5vw,3.5rem);}
-.f-col{display:flex;flex-direction:column;gap:.65rem;}
-.f-col-h{font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;letter-spacing:0;font-size:14px;color:var(--earth);opacity:.85;margin-bottom:.5rem;}
-.f-col a{font-family:'Instrument Sans',sans-serif;font-size:15px;letter-spacing:.02em;color:var(--muted);text-decoration:none;opacity:.8;transition:opacity .3s ease,color .3s ease;}
-.f-col a:hover{opacity:1;color:var(--bone);}
-.f-base{border-top:1px solid rgba(190,158,104,0.07);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;}
-.f-contact a{font-family:'Instrument Sans',sans-serif;font-size:15px;color:rgba(237,230,214,0.4);text-decoration:none;transition:color .3s;}
-.f-contact a:hover{color:var(--earth);}
-.f-copy{font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--muted);opacity:0.78;letter-spacing:0;}
-@media (max-width:640px){
-  .f-base{flex-direction:column;align-items:flex-start;}
-  /* comfortable tap targets: footer links were ~28px, below the 44px guideline */
-  .f-col{gap:.15rem;}
-  .f-col a{padding:.62rem 0;line-height:1.35;}
-}
-/* ══════════ TONAL LIFT — the dark is deep, not flat ══════════ */
-body{
-  background:
-    radial-gradient(ellipse 100% 55% at 50% 0%, rgba(46,64,50,0.30) 0%, transparent 58%),
-    radial-gradient(ellipse 80% 50% at 15% 42%, rgba(40,58,45,0.18) 0%, transparent 62%),
-    radial-gradient(ellipse 85% 50% at 88% 72%, rgba(44,60,48,0.16) 0%, transparent 64%),
-    linear-gradient(168deg,#18251E 0%,#1C2921 45%,#1F2D24 100%) !important;
-}
-
-/* ══════ MOBILE: nothing may cause sideways scroll ══════ */
-@media (max-width:820px){
-  html,body{overflow-x:hidden;max-width:100%;}
-  .hero-ghost,.ph-ghost,.curate-pg,.eh-watermark{max-width:100vw;overflow:hidden;}
-  .worlds-track,.world-panel{max-width:100vw;}
-  img{max-width:100%;height:auto;}
-}
-</style>
-<script>
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // If browser supports cross-document view transitions, the @view-transition CSS handles it. Done.
-  var supportsCrossDoc = 'CSSViewTransitionRule' in window || (window.CSS && CSS.supports && CSS.supports('view-transition-name: none'));
-  // Fallback: for internal links, fade out via veil before navigating
-  if(reduce) return;
-  var veil=document.createElement('div');veil.className='pt-veil';document.body.appendChild(veil);
-  // only intercept same-origin internal .html links
-  document.addEventListener('click',function(e){
-    var a=e.target.closest && e.target.closest('a');
-    if(!a)return;
-    var href=a.getAttribute('href');
-    if(!href||href.startsWith('#')||href.startsWith('http')||href.startsWith('mailto')||href.startsWith('tel')||a.target==='_blank')return;
-    // only .html or internal pages
-    if(!/\.html($|\?|#)/.test(href) && href!=='/' && !href.startsWith('/'))return;
-    // if cross-doc VT is natively supported, let the browser handle it (don't double up)
-    if(document.startViewTransition && supportsCrossDoc) return;
-    // otherwise do the veil fade
-    e.preventDefault();
-    veil.classList.add('pt-show');
-    setTimeout(function(){window.location.href=href;},420);
-  });
-  // fade veil OUT on page load (arriving)
-  window.addEventListener('pageshow',function(){veil.classList.remove('pt-show');});
-})();
-</script>
-<!-- ENKIAMA_PAGETRANS_END -->
-
-<script>
-/* variable-font arrival: headings settle into their true optical size */
-(function(){
-  var els=[].slice.call(document.querySelectorAll('.vf-arrive'));
-  if(!els.length) return;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:0.25});
-  els.forEach(function(e){io.observe(e);});
-  // hero headings are already in view on load
-  setTimeout(function(){els.forEach(function(e){
-    var r=e.getBoundingClientRect();
-    if(r.top<window.innerHeight) e.classList.add('in');
-  });},250);
-})();
-</script>
-<script>
-/* ── safety net: no reveal element may remain invisible once passed ── */
-(function(){
-  function sweep(){
-    var vh=window.innerHeight;
-    document.querySelectorAll('.reveal,.vf-arrive').forEach(function(e){
-      if(e.classList.contains('in')) return;
-      if(e.getBoundingClientRect().top < vh*0.92) e.classList.add('in');
-    });
-  }
-  var t=null;
-  window.addEventListener('scroll',function(){ if(t)return; t=setTimeout(function(){t=null;sweep();},200); },{passive:true});
-  window.addEventListener('load',sweep);
-  setTimeout(sweep,1200);
-  setTimeout(sweep,3000);
-})();
-</script>
 <script src="assets/js/enkiama.js" defer></script>
 </body>
 </html>

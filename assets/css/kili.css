@@ -1,0 +1,100 @@
+/* Kilimanjaro: one picture that stays, and words that walk past it */
+.hs section.ki{--pad:clamp(1.35rem,4vw,4rem);--dark:.6;position:relative;padding:0;background:#12211a;color:#fbf3e2;isolation:isolate}
+.ki-stage{position:sticky;top:0;z-index:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;background:#12211a}
+.ki-stage>*{position:absolute;inset:0}
+.ki-sky{background:linear-gradient(180deg,#26343f 0%,#7d7d78 42%,#c9ab84 68%)}
+.ki-stars,.ki-ground{width:100%;height:100%;pointer-events:none}.ki-stars{opacity:0}
+.ki .ki-glow{inset:0 auto auto 0;width:0;height:0;opacity:0}
+.ki-glow::before{content:"";position:absolute;width:90vmax;height:90vmax;left:-45vmax;top:-45vmax;background:radial-gradient(closest-side,rgba(var(--c),.95) 0%,rgba(var(--c),.62) 3.2%,rgba(var(--c),.30) 9%,rgba(var(--c),.11) 32%,rgba(var(--c),0) 100%)}
+.ki-photo{display:none;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
+/* the name stands behind the mountain */
+.ki .ki-name{inset:auto 0 auto 0;top:calc(66px + 3.2svh);display:block;text-align:center;will-change:transform,opacity}
+@layer enk-premium{.hs .ki h1.ki-name{max-width:none!important;font:400 min(23.2vw,47svh)/1 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.05em!important;color:#fbf3e2!important;white-space:nowrap}}
+/* names on the ground */
+.ki-marks{pointer-events:none}.ki-marks span{position:absolute;left:0;top:0;font:500 16px/1.2 'Instrument Sans',sans-serif;color:#fff;text-shadow:0 0 10px rgba(6,14,10,.95),0 0 3px rgba(6,14,10,.8);white-space:nowrap;transition:opacity .3s}
+/* what the climb feels like, in three numbers */
+.ki .ki-hud{inset:auto var(--pad) clamp(1.4rem,4svh,2.6rem) auto;display:flex;align-items:flex-end;gap:1.6rem;opacity:0;transition:opacity .5s;pointer-events:none;text-align:right}
+.ki-hud::before{content:"";position:absolute;z-index:-1;inset:-5rem -6rem -5rem -7rem;background:radial-gradient(closest-side,rgba(10,20,15,.72),rgba(10,20,15,.4) 55%,rgba(10,20,15,0))}.ki-hud.on{opacity:1}.ki-hud p{margin:0;font:400 16px/1.35 'Instrument Sans',sans-serif;text-shadow:0 1px 8px rgba(6,14,10,.7)}
+.ki-hud .ki-hud-m{font:400 clamp(34px,3.4vw,58px)/1 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.03em;font-feature-settings:'tnum'}
+.ki-breath{width:112px;height:112px;flex:none}
+/* the walk */
+.ki-track{position:relative;z-index:1}
+.ki-top{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem 4rem;padding:0 var(--pad) clamp(1.8rem,5svh,3.4rem);background:linear-gradient(0deg,rgba(10,20,15,calc(.34 + .3*var(--dark))) 0%,rgba(10,20,15,0) 46%)}
+.ki-line{margin:0;max-width:11em;font:400 clamp(32px,3.9vw,66px)/1.04 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.022em;text-wrap:balance}
+.ki-time{width:min(25rem,36vw)}.ki-time p{margin:0;font-size:17px;line-height:1.45}
+.ki-time .ki-clock-row{display:flex;align-items:baseline;gap:1rem;justify-content:space-between}
+.ki-clock{font:400 clamp(34px,3.4vw,54px)/1 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.03em;font-feature-settings:'tnum'}
+.ki-now-b{min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 16px/1 'Instrument Sans',sans-serif;text-decoration:underline;text-underline-offset:.35em;cursor:pointer}
+.ki-hours{--p:50%;appearance:none;-webkit-appearance:none;display:block;width:100%;height:46px;margin:.2rem 0 .3rem;background:none;cursor:grab}
+.ki-hours::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.4) var(--p))}.ki-hours::-moz-range-track{height:3px;background:linear-gradient(90deg,#fbf3e2 var(--p),rgba(251,243,226,.4) var(--p))}
+.ki-hours::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border:0;border-radius:50%;background:#e6cf9f;box-shadow:0 0 0 7px rgba(230,207,159,.25)}.ki-hours::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#e6cf9f}
+.ki :is(a,button,input):focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+.ki-say{display:flex;align-items:center;min-height:130vh;min-height:130svh;padding:0 var(--pad)}
+.ki-say>div{max-width:min(33rem,42vw)}
+.ki-say p{margin:0;font:400 clamp(24px,2.35vw,40px)/1.28 'Fraunces',serif;letter-spacing:-.012em;text-shadow:0 1px 22px rgba(8,16,12,.55);text-wrap:pretty}.ki-say p+p{margin-top:1.1em;font:400 clamp(18px,1.4vw,22px)/1.5 'Instrument Sans',sans-serif}
+.ki .ki-shade{opacity:0;background:linear-gradient(90deg,rgba(10,20,15,.86) 0%,rgba(10,20,15,.70) 30%,rgba(10,20,15,0) 62%)}
+/* seven routes you can turn */
+.ki-routes{position:relative;min-height:120vh;min-height:120svh;padding:0 var(--pad);display:flex;align-items:center;cursor:grab;touch-action:pan-y}
+.ki-routes.held{cursor:grabbing}
+.ki-side{width:min(40rem,42vw);cursor:auto;padding:7rem 0 4rem}
+@layer enk-premium{.hs .ki h2{max-width:12em!important;font-size:clamp(32px,3.3vw,58px)!important}.hs .ki-card h3{font-size:clamp(30px,2.9vw,48px)!important}}
+.ki-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;margin:1.6rem 0 1.8rem}
+.ki-pick button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;min-height:48px;padding:.55rem 0;border:0;border-top:1px solid rgba(251,243,226,.26);background:none;color:inherit;text-align:left;cursor:pointer;font:400 16px/1.2 'Instrument Sans',sans-serif}
+.ki-pn{font:400 clamp(20px,1.55vw,25px)/1.15 'Fraunces',serif}
+.ki-pick button:hover .ki-pn{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.ki-pick button[aria-pressed=true]{border-top-color:#ffd275;color:#ffd275}
+.ki-card dl,.ki-words dl{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;margin:1rem 0 0}.ki dt{font:400 16px/1.3 'Instrument Sans',sans-serif}.ki dd{margin:.1rem 0 0;font:500 18px/1.3 'Instrument Sans',sans-serif}
+.ki-first{margin:.5rem 0 0;color:#ffd275;font-size:17px}
+.ki-gives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;margin-top:1.4rem}.ki-gives h4{margin:0;font:400 16px/1.3 'Instrument Sans',sans-serif}.ki-gives p{margin:.25rem 0 0;font:400 clamp(18px,1.3vw,21px)/1.4 'Fraunces',serif}
+.ki-go{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem;margin:1.6rem 0 0;font-size:17px}
+.ki a.ki-walk{display:inline-flex;align-items:center;min-height:54px;padding:.5rem 1.7rem;background:#e6cf9f;color:#12211a;font:500 18px/1.2 'Instrument Sans',sans-serif;text-decoration:none}
+.ki-turn{position:absolute;right:var(--pad);bottom:calc(10svh + 1.6rem);display:flex;align-items:center;gap:.5rem;font-size:16px}
+.ki-turn button{width:48px;height:48px;border:1px solid rgba(251,243,226,.55);border-radius:50%;background:rgba(10,20,15,.42);color:#fbf3e2;cursor:pointer;display:grid;place-items:center}.ki-turn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ki-turn span{margin-right:.6rem;text-shadow:0 1px 8px rgba(6,14,10,.8)}
+.ki-step{display:flex;align-items:center;min-height:125vh;min-height:125svh;padding:0 var(--pad)}
+.ki-step[data-kind=top]{min-height:165vh;min-height:165svh}
+.ki-words{max-width:min(28rem,38vw);text-shadow:0 1px 16px rgba(8,16,12,.6)}
+.ki-words p{margin:0}.ki-when{font-size:17px}
+@layer enk-premium{.hs .ki-words h3{margin:.3rem 0 0!important;font-size:clamp(44px,5vw,88px)!important;line-height:.98!important;letter-spacing:-.03em!important;font-variation-settings:'opsz' 144!important}}
+.ki-words .ki-alt{margin-top:.5rem;font:400 clamp(24px,2vw,34px)/1.1 'Fraunces',serif;color:#ffd275}
+.ki-words .ki-text{margin-top:1.1rem;font-size:clamp(18px,1.4vw,22px);line-height:1.5}
+.ki .far dd{color:#ffc79a}.ki-words .ki-far{margin-top:.7rem;max-width:24em;font-size:17px;line-height:1.45;color:#ffc79a}
+/* the bar at the top lets the mountain through */
+body.ki-in:has(.ki) .eh-bar{background:linear-gradient(180deg,rgba(10,20,15,.55),rgba(10,20,15,0))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important}
+/* no graphics: the photograph, and the same words */
+.ki-still-on .ki-photo{display:block}.ki-still-on :is(.ki-ground,.ki-stars,.ki-glow,.ki-hud,.ki-turn,.ki-time,.ki-marks){display:none!important}.ki-still-on .ki-name{mix-blend-mode:normal}
+/* after the climb */
+.ki-after{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem clamp(2rem,7vw,8rem);align-items:end}
+.ki-after details{margin-top:1.1rem}.ki-after summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-size:17px;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}.ki-after details p{margin:.4rem 0 .9rem;max-width:38em;font-size:17px;line-height:1.55}
+/* four questions */
+.ki-ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2.4rem clamp(2rem,7vw,8rem);align-items:start}
+.ki-ask>div>p{margin:1.2rem 0 0;max-width:27em}
+.km-question{padding:1rem 0 1.1rem;border-top:1px solid rgba(15,23,18,.28)}.km-question label{display:block;font-size:17px}
+.km-options{display:flex;flex-wrap:wrap;gap:0 2rem;margin-top:.1rem}
+.km-options button{min-height:48px;padding:0;border:0;background:none;color:#0f1712;font:400 clamp(21px,1.7vw,28px)/1.2 'Fraunces',serif;cursor:pointer}
+.km-options button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.km-options button[aria-pressed=true]{text-decoration:underline;text-decoration-color:#8d3f1c;text-decoration-thickness:3px;text-underline-offset:.28em}
+.km-result{padding-top:1.4rem;border-top:4px solid #0f1712}.km-result p{margin:.7rem 0 0;max-width:36em}.km-result .ki-links{display:flex;flex-wrap:wrap;gap:.4rem 2rem;align-items:center;margin-top:1.1rem}
+.km-result :is(a,button){min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 18px/1.3 'Instrument Sans',sans-serif;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;cursor:pointer;display:inline-flex;align-items:center}
+.km-result .ki-small{font-size:16px;color:#2c372f}
+.ki-six{margin:0;padding:0;list-style:none}.ki-six li{padding:1.15rem 0;border-top:1px solid rgba(15,23,18,.26);font:400 clamp(21px,1.8vw,29px)/1.25 'Fraunces',serif}
+.ki-source{margin:1.6rem 0 0;font-size:16px}
+#routes,#mountain-composer,#formats,#operations,#standard{scroll-margin-top:0}
+.hs section#mountain-composer,.hs section#operations,.hs section#formats,.hs section#standard{scroll-margin-top:40px}
+@media(max-aspect-ratio:1/1){
+  @layer enk-premium{.hs .ki h1.ki-name{font-size:23.6vw!important}.hs .ki h2{font-size:clamp(27px,7.4vw,40px)!important}.hs .ki-words h3{font-size:clamp(42px,12vw,64px)!important}}
+  .ki .ki-name{top:calc(84px + 5svh)}
+  .ki-top{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:1.4rem;padding-bottom:1.8rem;background:linear-gradient(0deg,rgba(10,20,15,.78) 0%,rgba(10,20,15,.45) 34%,rgba(10,20,15,0) 58%)}.ki-line{font-size:clamp(30px,8.8vw,48px)}.ki-time{width:100%}
+  .ki-say,.ki-step{align-items:flex-end;padding-bottom:7svh}.ki .ki-shade{background:linear-gradient(0deg,rgba(10,20,15,.95) 0%,rgba(10,20,15,.82) 40%,rgba(10,20,15,0) 66%)}.ki-say>div,.ki-words{max-width:none}
+  .ki-say p{font-size:clamp(23px,6.4vw,32px)}
+  .ki-routes{align-items:flex-end;min-height:100svh;padding-top:44svh}
+  .ki-side{width:auto;flex:1;min-width:0;margin:0 calc(-1*var(--pad));padding:3.4rem var(--pad) 2rem;background:linear-gradient(180deg,rgba(10,20,15,0) 0,rgba(10,20,15,.80) 4rem,rgba(10,20,15,.93) 12rem)}
+  .ki-pick{display:flex;gap:0 1.5rem;margin:1rem calc(-1*var(--pad)) .9rem;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.ki-pick::-webkit-scrollbar{display:none}
+  .ki-pick button{flex:none;display:block;min-height:58px;padding:.5rem 0;border-top:2px solid rgba(251,243,226,.26)}.ki-pick span{display:block;white-space:nowrap}.ki-pd{margin-top:.2rem}
+  .ki-turn{top:calc(34svh - 24px);bottom:auto}.ki-turn span{display:none}.ki-card h3{display:none}.ki-card dl{margin-top:.6rem;gap:.4rem 1.6rem}.ki-gives{margin-top:.9rem;gap:.7rem}.ki-go{margin-top:1rem}.ki-first{margin:.2rem 0 0}
+  .ki-gives{grid-template-columns:minmax(0,1fr)}
+  .ki .ki-hud{inset:84px var(--pad) auto auto;align-items:flex-start;gap:.9rem}.ki-breath{width:74px;height:74px}.ki-hud p{font-size:16px}
+}
+@media(max-width:860px){.ki-after,.ki-ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.ki-side{width:46vw;padding:2rem 0}.ki-time p.ki-clock-say,.ki-breath{display:none}.ki-words{max-width:44vw}@layer enk-premium{.hs .ki h1.ki-name{font-size:19vw!important}.hs .ki-words h3{font-size:38px!important}}.ki-gives{grid-template-columns:minmax(0,1fr)}.ki-pick{gap:0 1.2rem}.ki .ki-pd{display:none}}
+@media(max-height:520px) and (orientation:landscape){body:has(.ki) .eh-bar{position:absolute!important}.hs section#mountain-composer{scroll-margin-top:0}}

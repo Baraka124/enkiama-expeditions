@@ -21,7 +21,7 @@ PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stor
 # Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
 PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar",
           "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"}
-DATA = {"kilimanjaro": "kilimanjaro-routes", "kilimanjaro-route": "kilimanjaro-routes", "kilimanjaro-nights": None}
+DATA = {"kilimanjaro": ("kilimanjaro-routes", "kilimanjaro-nights"), "kilimanjaro-route": "kilimanjaro-routes", "kilimanjaro-nights": None}
 # Names that are the same in both languages.
 SAME = {"Enkiama Tanzania", "Tanzania", "Kilimanjaro", "Arusha", "Tarangire", "Ngorongoro", "Serengeti",
         "Ruaha", "Nyerere", "Mahale", "Stone Town", "Gazeti", "Nyika", "Bonde", "Bonde la Ufa", "Utamaduni",
@@ -127,7 +127,9 @@ def place_words(page, text, words, missing):
     own = own.read_text(encoding="utf-8") if own.exists() else scripts
     said += re.findall(r'data-note="([^"]+)"', text)
     keys = set(re.findall(r"\b[a-z]{1,2}\.([a-z_]+)", own)) | set(re.findall(r"data\.([a-z_]+)", own))
-    if page in ("kilimanjaro", "kilimanjaro-route"):
+    if page == "kilimanjaro":
+        keys = {"name", "overnight", "crowds", "gives", "takes"}
+    if page == "kilimanjaro-route":
         keys |= {"fit", "note", "reason", "label", "badge", "stages", "summary", "caution", "variants"}
 
     def walk(value, used):
@@ -141,15 +143,19 @@ def place_words(page, text, words, missing):
         elif isinstance(value, str) and used and re.search(r"[A-Za-z]{2}", value) and not re.fullmatch(r"[a-z_-]+|.*\.html.*", value):
             said.append(value)
 
-    source = DATA.get(page, page)
-    if source and (ROOT / f"data/{source}.json").exists():
-        walk(json.loads((ROOT / f"data/{source}.json").read_text(encoding="utf-8")), True)
+    source = DATA.get(page, page) or ()
+    for f in (source,) if isinstance(source, str) else source:
+        if f == "kilimanjaro-nights":
+            for route in json.loads((ROOT / f"data/{f}.json").read_text(encoding="utf-8"))["routes"]:
+                said += [route["start"][0], route["end"][0]] + [w for n in route["nights"] for w in (n[0], n[2])]
+        elif (ROOT / f"data/{f}.json").exists():
+            walk(json.loads((ROOT / f"data/{f}.json").read_text(encoding="utf-8")), True)
     for inside in re.findall(r'<script type="application/json"[^>]*>(.*?)</script>', text, re.S):
         for route in json.loads(inside)["routes"]:      # the nights of every climb
             said += [route["start"][0], route["end"][0]] + [w for n in route["nights"] for w in (n[0], n[2])]
     missing += [x for x in said if x not in words and x not in SAME]
     blob = scripts.replace("\\'", "'") + "\n" + "\n".join(said)
-    found = {k: v for k, v in words.items() if k in blob and k != v and (len(k) > 3 or k in ("You", "May"))}
+    found = {k: v for k, v in words.items() if k in blob and k != v and (len(k) > 3 or k in ("You", "May", "Few"))}
     return ("<script>window.EnkPlace=" + json.dumps(found, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
             '<script src="../assets/js/es-place.js"></script>\n')
 

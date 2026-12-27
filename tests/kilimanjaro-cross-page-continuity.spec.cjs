@@ -7,7 +7,7 @@ test.describe('Phase 29A · Kilimanjaro cross-page continuity', () => {
     await expect(page.locator('#routeBackToAtlas')).toHaveAttribute('href', 'kilimanjaro.html?route=machame#routes');
     await page.locator('#routeBackToAtlas').click();
     await expect(page).toHaveURL(/kilimanjaro\.html\?route=machame#routes$/);
-    await expect(page.locator('.km-route[data-slug="machame"]')).toHaveClass(/active/);
+    await expect(page.locator('.km-route[data-slug="machame"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#kmRoutePanel h3')).toHaveText('Machame');
   });
 
@@ -17,7 +17,7 @@ test.describe('Phase 29A · Kilimanjaro cross-page continuity', () => {
     await expect(page).toHaveURL(/\?route=rongai#routes$/);
     await expect(page.locator('#kmRoutePanel h3')).toHaveText('Rongai');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page.locator('.km-route[data-slug="rongai"]')).toHaveClass(/active/);
+    await expect(page.locator('.km-route[data-slug="rongai"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#kmRoutePanel h3')).toHaveText('Rongai');
   });
 

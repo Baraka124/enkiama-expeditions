@@ -50,7 +50,7 @@
         {"at": "20:30", "h": "No moon. Stay near the lamp.", "p": "And somebody walks you to your tent. See the first item of the day."}
       ]
     },
-    "kilimanjaro": {
+    "kilimanjaro-park": {
       "date": "2027-08-20", "lat": -3.33, "lon": 37.34, "faces": "north", "scene": "mountain", "after": "sm-after",
       "title": "One day below the mountain.",
       "intro": "20 August, for those of you who are not climbing. Your knees will not come into it. Take the sun and move it.",

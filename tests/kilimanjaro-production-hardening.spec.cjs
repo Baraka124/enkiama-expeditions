@@ -30,14 +30,8 @@ test.describe('Phase 29D · Kilimanjaro production hardening', () => {
     expect(routes.some(r=>r.slug===selected)).toBeTruthy();
   });
 
-  test('keyboard can traverse decision shortcuts and atlas controls', async ({ page }) => {
+  test('the keyboard can choose a route', async ({ page }) => {
     await page.goto('/kilimanjaro.html#routes',{waitUntil:'domcontentloaded'});
-    const shortcut=page.locator('[data-route-focus="machame"]');
-    await shortcut.focus();
-    await expect(shortcut).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('.km-route[data-slug="machame"]')).toHaveAttribute('aria-pressed','true');
-
     const atlas=page.locator('.km-route[data-slug="lemosho"]');
     await atlas.focus();
     await expect(atlas).toBeFocused();

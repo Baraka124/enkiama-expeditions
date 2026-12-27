@@ -9,7 +9,8 @@ for (const [width, height] of [[360, 640], [390, 844], [768, 1024], [1440, 900],
       await page.evaluate(() => document.fonts.ready);
       const g = await page.evaluate(() => {
         const b = q => { const r = document.createRange(); r.selectNodeContents(document.querySelector(q)); const x = r.getBoundingClientRect(); return { l: x.left, r: x.right, t: x.top, b: x.bottom, w: x.width }; };
-        return { name: b('.pl-name'), line: b('.pl-line'), lede: b('.pl-lede'), hero: document.querySelector('.pl').getBoundingClientRect().bottom };
+        const k = document.querySelector('.ki');               // Kilimanjaro opens with the mountain itself
+        return k ? { name: b('.ki-name'), line: b('.ki-line'), lede: b('.ki-say p'), hero: innerHeight } : { name: b('.pl-name'), line: b('.pl-line'), lede: b('.pl-lede'), hero: document.querySelector('.pl').getBoundingClientRect().bottom };
       });
       expect(g.name.l, p).toBeGreaterThanOrEqual(-6);
       expect(g.name.r, p).toBeLessThanOrEqual(width + 2);
@@ -36,14 +37,6 @@ test('no block of text is cut off or squeezed on phones', async ({ page }) => {
 
 const set = (page, v) => page.evaluate(v => { const r = document.querySelector('.sm input[type=range]'); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
 
-test('Kilimanjaro: the air is the published figure', async ({ page }) => {
-  await page.goto('/kilimanjaro.html');
-  await set(page, 5895);
-  await expect(page.locator('.sm-big')).toHaveText('5,895 m');
-  await expect(page.locator('.sm-facts')).toContainText('49%');
-  await expect(page.locator('.sm-facts')).toContainText('81°C');
-});
-
 test('Zanzibar: the tide agrees with published tables', async ({ page }) => {
   await page.goto('/zanzibar.html');
   /* tide-forecast.com and tidetime.org, East Africa Time; heights above a table datum 2.05 m below average */
@@ -61,7 +54,7 @@ test('Ngorongoro: sunrise is right and the shadow is geometry', async ({ page })
   expect(noon).toBeGreaterThan(95);
 });
 
-for (const [p, v] of [['kilimanjaro', 5895], ['ngorongoro', 430], ['serengeti', 7], ['zanzibar', 660], ['tarangire', 8], ['ruaha', 20], ['great-rift', 4]]) {
+for (const [p, v] of [['ngorongoro', 430], ['serengeti', 7], ['zanzibar', 660], ['tarangire', 8], ['ruaha', 20], ['great-rift', 4]]) {
   test(`${p}: the scene fits, answers the keyboard and leads to a letter`, async ({ page }) => {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     for (const [width, height] of [[360, 640], [390, 844], [1366, 768], [1920, 1080]]) {

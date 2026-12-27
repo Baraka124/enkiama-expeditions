@@ -97,15 +97,3 @@ test('all seven route dossiers stay contained at 390px', async ({ page }) => {
   }
 });
 
-test('flagship atlas exposes all seven routes and selected-route peers', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-
-  await expect(page.locator('#kmRouteNav .km-route')).toHaveCount(7);
-  await expect(page.locator('#kmRoutePanel .km-route__compare-links a')).toHaveCount(2);
-  const atlasTraceCount = await page.locator('#kmRoutePanel .km-route__line span').count();
-  expect(atlasTraceCount).toBeGreaterThanOrEqual(5);
-  expect(atlasTraceCount).toBeLessThanOrEqual(7);
-  await expect(page.locator('#kmRoutePanel .km-route__line span[data-phase="summit"]')).toHaveCount(1);
-  await expect(page.locator('#kmRoutePanel .km-route__line span[data-phase="finish"]')).toHaveCount(1);
-});

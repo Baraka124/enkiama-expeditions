@@ -182,8 +182,9 @@ for (const viewport of viewports) {
           ).toBeGreaterThanOrEqual(-4);
         }
 
+        // Kilimanjaro is the other: one word, as wide as the mountain, checked in places.spec.cjs.
         // Home is the exception: its H1 is the country's name set as an image, checked in home-hero.spec.cjs.
-        if (path !== 'index.html' && viewport.width <= 640 && metrics.h1FontSize) {
+        if (path !== 'index.html' && path !== 'kilimanjaro.html' && viewport.width <= 640 && metrics.h1FontSize) {
           expect(
             metrics.h1FontSize,
             `${path} mobile H1 exceeds the Enkiama typography ceiling`

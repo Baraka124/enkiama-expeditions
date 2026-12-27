@@ -3,98 +3,6 @@ const fs = require('fs');
 const path = require('path');
 
 
-test('Kilimanjaro atlas is one controlled seven-route decision surface on desktop', async ({ page }) => {
-  await page.setViewportSize({ width: 1792, height: 1000 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-
-  const atlas = page.locator('.km-atlas__inner');
-  const register = page.locator('#kmRouteNav');
-  const panel = page.locator('#kmRoutePanel');
-
-  await expect(register.locator('.km-route')).toHaveCount(7);
-  await expect(panel.locator('.km-route__identity')).toHaveCount(1);
-  await expect(panel.locator('.km-route__detail')).toHaveCount(1);
-
-  const geometry = await page.evaluate(() => {
-    const a = document.querySelector('.km-atlas__inner').getBoundingClientRect();
-    const p = document.querySelector('#kmRoutePanel').getBoundingClientRect();
-    const nav = document.querySelector('#kmRouteNav').getBoundingClientRect();
-    const computed = getComputedStyle(document.querySelector('#kmRoutePanel'));
-    return {
-      atlasWidth: a.width,
-      viewport: window.innerWidth,
-      panelWidth: p.width,
-      navWidth: nav.width,
-      panelPosition: computed.position,
-    };
-  });
-
-  expect(geometry.atlasWidth).toBeLessThanOrEqual(1500);
-  expect(geometry.atlasWidth).toBeLessThan(geometry.viewport * 0.92);
-  expect(geometry.panelWidth).toBeLessThanOrEqual(geometry.atlasWidth + 1);
-  expect(geometry.navWidth).toBeLessThanOrEqual(geometry.atlasWidth + 1);
-  expect(geometry.panelPosition).not.toBe('sticky');
-});
-
-test('all seven Kilimanjaro routes retain meaningful visible authority', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-
-  const routes = page.locator('#kmRouteNav .km-route');
-  await expect(routes).toHaveCount(7);
-
-  await expect(page.locator('.km-route-group')).toHaveCount(2);
-  await expect(page.locator('.km-route-group--primary .km-route')).toHaveCount(3);
-  await expect(page.locator('.km-route-group--specific .km-route')).toHaveCount(4);
-
-  for (let i = 0; i < 7; i++) {
-    const route = routes.nth(i);
-    await expect(route.locator('.km-route__name')).not.toBeEmpty();
-    await expect(route.locator('.km-route__days')).not.toBeEmpty();
-    const box = await route.boundingBox();
-    expect(box.width).toBeGreaterThan(180);
-    expect(box.height).toBeGreaterThan(55);
-  }
-});
-
-test('selected route uses a clear middle typographic tier and structured ascent trace', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-
-  const title = page.locator('#kmRoutePanel h3');
-  const summary = page.locator('#kmRoutePanel .km-route__summary');
-  const metric = page.locator('#kmRoutePanel .km-route__stat strong').first();
-
-  const sizes = await page.evaluate(() => ({
-    title: parseFloat(getComputedStyle(document.querySelector('#kmRoutePanel h3')).fontSize),
-    summary: parseFloat(getComputedStyle(document.querySelector('#kmRoutePanel .km-route__summary')).fontSize),
-    metric: parseFloat(getComputedStyle(document.querySelector('#kmRoutePanel .km-route__stat strong')).fontSize),
-  }));
-
-  expect(sizes.title).toBeGreaterThan(sizes.summary * 1.8);
-  expect(sizes.summary).toBeGreaterThan(sizes.metric * 1.25);
-
-  const traceCount = await page.locator('#kmRoutePanel .km-route__line span').count();
-  expect(traceCount).toBeGreaterThanOrEqual(5);
-  expect(traceCount).toBeLessThanOrEqual(7);
-  await expect(page.locator('#kmRoutePanel .km-route__line span[data-phase="summit"]')).toHaveCount(1);
-  await expect(page.locator('#kmRoutePanel .km-route__line span[data-phase="finish"]')).toHaveCount(1);
-});
-
-test('Kilimanjaro visual language uses more than the summit hero image', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-
-  await expect(page.locator('.km-mountain-scenes')).toBeVisible();
-  await expect(page.locator('.km-mountain-scene')).toHaveCount(2);
-
-  const backgrounds = await page.locator('.km-mountain-scene__media').evaluateAll(nodes =>
-    nodes.map(node => getComputedStyle(node).backgroundImage)
-  );
-  expect(backgrounds.some(bg => bg.includes('kilimanjaro-highland-table'))).toBeTruthy();
-  expect(backgrounds.some(bg => bg.includes('kilimanjaro-coffee-blossoms'))).toBeTruthy();
-});
-
 test('Kilimanjaro atlas remains contained and readable at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
@@ -133,20 +41,6 @@ test('capture Kilimanjaro visual diagnostics', async ({ page }, testInfo) => {
   await page.locator('#routes').screenshot({
     path: testInfo.outputPath('kilimanjaro-mobile-atlas.png'),
   });
-});
-
-
-test('Kilimanjaro header yields during downward reading and returns on upward intent', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-
-  await page.evaluate(() => window.scrollTo(0, document.querySelector('#routes').offsetTop + 260));
-  await page.waitForTimeout(180);
-  await expect(page.locator('#ehBar')).toHaveClass(/km-yield/);
-
-  await page.evaluate(() => window.scrollBy(0, -180));
-  await page.waitForTimeout(180);
-  await expect(page.locator('#ehBar')).not.toHaveClass(/km-yield/);
 });
 
 
@@ -227,7 +121,7 @@ test('27G public metadata contains no unverified legacy Kilimanjaro claims', asy
 
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /seven Kilimanjaro routes/i
+    /seven real routes/i
   );
 });
 
@@ -260,10 +154,8 @@ test('27G flagship remains readable in 844x390 mobile landscape', async ({ page 
   const metrics = await page.evaluate(() => ({
     viewport: window.innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
-    routeGroups: document.querySelectorAll('.km-route-group').length,
   }));
   expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport + 2);
-  expect(metrics.routeGroups).toBe(2);
 
   await page.locator('#routes').scrollIntoViewIfNeeded();
   await expect(page.locator('#kmRouteNav .km-route')).toHaveCount(7);
@@ -276,7 +168,7 @@ test('27G route catalogue failure degrades without breaking the flagship shell',
   await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('#kmRouteNav')).toContainText('Route catalogue could not be loaded.');
-  await expect(page.locator('.pl')).toBeVisible();
+  await expect(page.locator('.ki-name')).toBeVisible();
   await expect(page.locator('#mountain-composer')).toBeVisible();
 });
 
@@ -290,65 +182,6 @@ test('27G route dossier exposes a clear fallback when route data fails', async (
   await expect(page.locator('#routeError')).toBeVisible();
   await expect(page.locator('#routeError')).toContainText('could not be loaded');
 });
-
-test('27G reduced-motion mode removes flagship reveal dependency', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'networkidle' });
-
-  const state = await page.evaluate(() => {
-    const reveal = document.querySelector('.reveal');
-    const header = document.querySelector('#ehBar');
-    return {
-      revealOpacity: reveal ? getComputedStyle(reveal).opacity : null,
-      revealTransform: reveal ? getComputedStyle(reveal).transform : null,
-      headerTransition: header ? getComputedStyle(header).transitionDuration : null,
-    };
-  });
-
-  if (state.revealOpacity !== null) expect(Number(state.revealOpacity)).toBeGreaterThan(0.99);
-  if (state.revealTransform !== null) expect(state.revealTransform).toBe('none');
-  expect(state.headerTransition === '0s' || state.headerTransition === '0s, 0s').toBeTruthy();
-});
-
-test('27G capture flagship release surfaces', async ({ page }, testInfo) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/kilimanjaro.html#mountain-composer', { waitUntil: 'networkidle' });
-
-  await page.locator('.km-question[data-key="days"] button[data-v="8"]').click();
-  await page.locator('.km-question[data-key="priority"] button[data-v="acclimatisation"]').click();
-  await page.locator('.km-question[data-key="experience"] button[data-v="first"]').click();
-  await page.locator('.km-question[data-key="camp"] button[data-v="camping"]').click();
-  await page.locator('#mountain-composer').screenshot({
-    path: testInfo.outputPath('27g-composer-desktop.png'),
-  });
-
-  await page.locator('#kmResult .km-result__continue').click();
-  await page.waitForURL(/begin\.html\?kilimanjaro=direction/);
-  await page.locator('#enquire').screenshot({
-    path: testInfo.outputPath('27g-begin-kilimanjaro-desktop.png'),
-  });
-
-  await page.setViewportSize({ width: 844, height: 390 });
-  await page.goto('/kilimanjaro.html', { waitUntil: 'networkidle' });
-  await page.locator('#routes').screenshot({
-    path: testInfo.outputPath('27g-atlas-mobile-landscape.png'),
-  });
-});
-
-
-test('27G flagship preloads hero, and no section guesses its own height', async ({ page }) => {
-  await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
-
-  await expect(page.locator('link[rel="preload"][as="image"][href="assets/images/kilimanjaro.jpg"]')).toHaveCount(1);
-
-  const visibility = await page.evaluate(() => ({
-    composer: getComputedStyle(document.querySelector('.km-composer')).contentVisibility,
-  }));
-  // guessed heights made links into the page land in the wrong place
-  expect(visibility.composer).toBe('visible');
-});
-
 
 test('27G short landscape lets the Kilimanjaro header scroll away instead of cutting content', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
@@ -378,36 +211,14 @@ test('27G Kilimanjaro Begin intro acknowledges the carried route instead of rest
 });
 
 
-test('28A direct route hash lands below the Kilimanjaro reading header', async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto('/kilimanjaro.html#routes', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(220);
-
-  const geometry = await page.evaluate(() => {
-    const target = document.querySelector('#routes').getBoundingClientRect();
-    const heading = document.querySelector('#routes .km-atlas__head').getBoundingClientRect();
-    const header = document.querySelector('#ehBar').getBoundingClientRect();
-    return {
-      targetTop: target.top,
-      headingTop: heading.top,
-      headerBottom: header.bottom,
-      headerYielded: document.querySelector('#ehBar').classList.contains('km-yield')
-    };
-  });
-
-  expect(geometry.targetTop).toBeGreaterThanOrEqual(70);
-  expect(geometry.headingTop).toBeGreaterThanOrEqual(70);
-  expect(geometry.headerYielded).toBeFalsy();
-});
-
 test('28A composer hash returns as a composed section rather than under the masthead', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/kilimanjaro.html#mountain-composer', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(220);
+  await expect(page.locator('.ki-real')).toHaveCount(1, { timeout: 20000 }); await page.waitForTimeout(400);
 
-  const top = await page.locator('#mountain-composer').evaluate(el => el.getBoundingClientRect().top);
+  const top = await page.locator('#mountain-composer h2').evaluate(el => el.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(70);
-  expect(top).toBeLessThan(200);
+  expect(top).toBeLessThan(320);
   await expect(page.locator('#mountain-composer .km-question')).toHaveCount(4);
 });
 
@@ -507,30 +318,6 @@ test('28B all seven Kilimanjaro routes expose the shared five-part mountain shap
       expect(route.mountain_shape[key].note.length).toBeGreaterThan(20);
     }
   }
-});
-
-test('28B atlas renders five-part mountain shape for selected route', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/kilimanjaro.html#routes', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(180);
-
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part')).toHaveCount(5);
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part[data-shape="opening"] strong')).toContainText('Forest opening');
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part[data-shape="summit"] strong')).toContainText('Barafu');
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part[data-shape="descent"] strong')).toContainText('Mweka');
-});
-
-test('28B switching route updates mountain shape rather than leaving generic geometry', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/kilimanjaro.html#routes', { waitUntil: 'networkidle' });
-
-  await page.locator('#kmRouteNav .km-route[data-slug="northern-circuit"]').click();
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part[data-shape="traverse"] strong')).toContainText('Northern traverse');
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part[data-shape="summit"] strong')).toContainText('School Hut');
-
-  await page.locator('#kmRouteNav .km-route[data-slug="rongai"]').click();
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part[data-shape="traverse"] strong')).toContainText('Mawenzi / Saddle');
-  await expect(page.locator('#kmRoutePanel .km-route__shape-part[data-shape="descent"] strong')).toContainText('Marangu');
 });
 
 test('28B full route dossier renders mountain-shape intelligence from the same data source', async ({ page }) => {

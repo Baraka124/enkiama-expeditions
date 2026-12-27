@@ -62,8 +62,8 @@ test('Kilimanjaro altitude and safety copy remains contained at 390px', async ({
   const metrics = await page.evaluate(() => ({
     viewport: window.innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
-    intro: document.querySelector('.km-intro')?.getBoundingClientRect(),
-    standards: document.querySelector('.km-who')?.getBoundingClientRect(),
+    intro: document.querySelector('#standard')?.getBoundingClientRect(),
+    standards: document.querySelector('#formats')?.getBoundingClientRect(),
   }));
 
   expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport + 2);

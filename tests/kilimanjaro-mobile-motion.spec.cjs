@@ -3,18 +3,18 @@ const { test, expect } = require('@playwright/test');
 test.describe('Phase 29B · Kilimanjaro mobile and motion stability', () => {
   test('small scroll jitter does not oscillate the reading header', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/kilimanjaro.html?route=machame#routes', { waitUntil: 'domcontentloaded' });
+    await page.goto('/kilimanjaro-route.html?route=machame', { waitUntil: 'domcontentloaded' });
     // The page jumps to #routes once fonts and layout settle; measure only after it has landed.
     await page.waitForLoadState('load');
     await expect.poll(async () => {
       const a = await page.evaluate(() => scrollY); await page.waitForTimeout(250);
-      return a > 400 && a === await page.evaluate(() => scrollY);
+      return a === await page.evaluate(() => scrollY);
     }).toBe(true);
 
     // Direct hash landings intentionally keep the reading header visible until
     // real user intent is detected. Release that landing lock before testing
     // directional hysteresis rather than relying on programmatic scroll alone.
-    await page.locator('body').dispatchEvent('pointerdown');
+    await page.locator('body').dispatchEvent('pointerdown'); await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' })); await page.waitForTimeout(150); await page.evaluate(() => window.scrollBy(0, -60)); await page.waitForTimeout(150);
 
     await page.evaluate(() => window.scrollBy(0, 12));
     await page.waitForTimeout(80);

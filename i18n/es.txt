@@ -7009,7 +7009,7 @@ Choose the mountain, not only the summit.
 = Elige la montaña, no solo la cumbre.
 
 Anyone can sell you a summit. What gets people there is time: which route, how many days, who watches over you, and who is allowed to turn you round.
-= Una cumbre te la vende cualquiera. Lo que hace llegar a la gente es el tiempo: qué ruta, cuántos días, quién te vigila y quién puede decirte que te des la vuelta.
+= Una cumbre te la vende cualquiera. Lo que hace llegar a la gente es el tiempo: qué ruta, cuántos días, quién cuida de ti y quién puede decirte que te des la vuelta.
 
 There is no best route.
 = No hay una ruta mejor.
@@ -8939,4 +8939,174 @@ What we say here about altitude follows the CDC Yellow Book, the reference that 
 
 high vehicle access
 = se llega alto en coche
+
+# ── Kilimanjaro, the real mountain ──
+
+Kilimanjaro: seven routes on the real mountain — Enkiama Expeditions
+= Kilimanjaro: siete rutas sobre la montaña real — Enkiama Expeditions
+
+Kilimanjaro: seven routes on the real mountain
+= Kilimanjaro: siete rutas sobre la montaña real
+
+Walk up the seven real routes of Kilimanjaro, camp by camp, on the measured mountain: how much air is left, what each one gives and what it takes. Planned privately.
+= Sube las siete rutas reales del Kilimanjaro, campamento a campamento, sobre la montaña medida: cuánto aire queda, qué da y qué quita cada una. Un viaje privado.
+
+on the mountain
+= en la montaña
+
+Now
+= Ahora
+
+Time of day on Kilimanjaro
+= Hora del día en el Kilimanjaro
+
+There is no best route. There is a better and a worse one for you, and we tell you which before we talk about price or dates.
+= No hay una ruta mejor. Hay una mejor y una peor para ti, y te decimos cuál antes de hablar de precio o de fechas.
+
+Choose a route
+= Elige una ruta
+
+Turn the mountain
+= Gira la montaña
+
+Turn left
+= Girar a la izquierda
+
+Turn right
+= Girar a la derecha
+
+The shape of the mountain was measured from space by NASA in 2000, one point every thirty metres. We draw it a fifth taller than it is, because a screen flattens mountains. The trails are from
+= La forma de la montaña la midió la NASA desde el espacio en el año 2000, un punto cada treinta metros. La dibujamos una quinta parte más alta de lo que es, porque las pantallas aplanan las montañas. Los senderos son de los
+
+OpenStreetMap contributors
+= colaboradores de OpenStreetMap
+
+, except the first stretch of two of them and two kilometres near Karanga, which we joined with a line. The sun is where it really is at that hour. The colours, the cloud and the moon are ours, and the ice is drawn where it usually lies. There is less of it every year.
+= , salvo el primer tramo de dos de ellos y dos kilómetros cerca de Karanga, que hemos unido con una línea. El sol está donde está de verdad a esa hora. Los colores, las nubes y la luna son nuestros, y el hielo está dibujado donde suele haberlo. Cada año hay menos.
+
+The two routes will appear here.
+= Aquí aparecerán las dos rutas.
+
+of the air at the sea
+= del aire que hay en el mar
+
+People on the trail
+= Gente en el camino
+
+What it gives
+= Qué da
+
+What it takes
+= Qué quita
+
+What it takes:
+= Qué quita:
+
+Walk it
+= Súbela
+
+Read the whole route
+= Leer la ruta entera
+
+We would start here.
+= Nosotros empezaríamos por esta.
+
+More than doctors advise for one night. We say so, and we plan around it.
+= Más de lo que aconsejan los médicos para una noche. Lo decimos, y lo tenemos en cuenta en el plan.
+
+The night nobody sleeps
+= La noche que no se duerme
+
+You walked here in the dark, slowly, behind somebody’s boots. Then the sky goes orange behind Mawenzi, and nobody says anything for a while.
+= Has llegado a oscuras, despacio, detrás de las botas de alguien. Luego el cielo se pone naranja detrás del Mawenzi, y durante un rato nadie dice nada.
+
+The last morning
+= La última mañana
+
+The crew sings. They have learned your name by now. Then a hot shower, which you will describe to people for years.
+= El equipo canta. A estas alturas ya se saben tu nombre. Luego, una ducha caliente de la que vas a hablar durante años.
+
+Night. The moon is ours. The rest was measured.
+= De noche. La luna la ponemos nosotros. Lo demás está medido.
+
+The first light finds the ice before it finds you.
+= La primera luz llega al hielo antes que a ti.
+
+The sun has gone. The ice keeps it a little longer.
+= El sol se ha ido. El hielo lo guarda un poco más.
+
+Early. This is when it likes to be seen.
+= Temprano. Es cuando le gusta que la vean.
+
+Late light, and the shadows go down into the valleys.
+= Última luz, y las sombras bajan por los valles.
+
+Full day. By now it is often behind cloud, down there.
+= Pleno día. A estas horas, desde abajo, suele estar entre nubes.
+
+Look at this one too:
+= Mira también esta:
+
+See it on the mountain
+= Verla en la montaña
+
+Continue this mountain conversation
+= Seguir hablando de esta montaña
+
+Few at first, many at the end
+= Poca al principio, mucha al final
+
+Almost nobody in the north
+= Casi nadie en el norte
+
+Many
+= Mucha
+
+Few
+= Poca
+
+Few at first
+= Poca al principio
+
+Time. It starts low, in the forest, and waits a week before it asks the hard question.
+= Tiempo. Empieza abajo, en el bosque, y espera una semana antes de hacerte la pregunta difícil.
+
+The last days are shared with half the mountain.
+= Los últimos días los compartes con media montaña.
+
+The longest and the calmest. You walk round the back, where Kenya is, and some mornings you meet nobody.
+= La más larga y la más tranquila. Das la vuelta por detrás, por donde está Kenia, y hay mañanas en que no te cruzas con nadie.
+
+Nine days, and what nine days cost.
+= Nueve días, y lo que cuestan nueve días.
+
+The most mountain you can put into seven days: forest, lava, and the great wall at Barranco.
+= Toda la montaña que cabe en siete días: bosque, lava y la gran pared de Barranco.
+
+Company. A lot of it.
+= Compañía. Mucha.
+
+The dry side, from the north, with Mawenzi in front of you. Good when it rains in the south.
+= El lado seco, por el norte, con el Mawenzi delante. Buena cuando llueve en el sur.
+
+Less changes along the way.
+= Por el camino cambian menos cosas.
+
+A bed and a roof every night. It is the only route that has them.
+= Cama y techo todas las noches. Es la única ruta que los tiene.
+
+You go down the way you came up, and the last jump is the biggest on the mountain.
+= Bajas por donde has subido, y el último salto es el mayor de la montaña.
+
+Wide views from the first hour, because a car takes you up to the plateau.
+= Vistas anchas desde la primera hora, porque un coche te sube a la meseta.
+
+Nobody asked your body about the car.
+= Nadie le preguntó a tu cuerpo por el coche.
+
+The steepest and the quietest beginning. For people who have been high before.
+= El comienzo más empinado y el más tranquilo. Para quien ya ha estado alto.
+
+Margin. It climbs before your body has agreed.
+= Margen. Sube antes de que tu cuerpo haya dicho que sí.
 

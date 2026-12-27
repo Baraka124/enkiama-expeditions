@@ -17,7 +17,7 @@
       "descent": "Mweka",
       "overnight": "Camping",
       "acclimatisation": "Excellent",
-      "crowds": "Low early · moderate after convergence",
+      "crowds": "Few at first, many at the end",
       "scenery": "Exceptional",
       "profile": [
         "first high-altitude climb",
@@ -138,7 +138,9 @@
           "label": "Mweka",
           "note": "Separate descent corridor on the southern side."
         }
-      }
+      },
+      "gives": "Time. It starts low, in the forest, and waits a week before it asks the hard question.",
+      "takes": "The last days are shared with half the mountain."
     },
     {
       "slug": "northern-circuit",
@@ -151,7 +153,7 @@
       "descent": "Mweka",
       "overnight": "Camping",
       "acclimatisation": "Exceptional",
-      "crowds": "Very low on northern traverse",
+      "crowds": "Almost nobody in the north",
       "scenery": "Exceptional · 360° mountain context",
       "profile": [
         "maximum acclimatisation",
@@ -267,7 +269,9 @@
           "label": "Mweka",
           "note": "Crosses the mountain to the southern descent corridor."
         }
-      }
+      },
+      "gives": "The longest and the calmest. You walk round the back, where Kenya is, and some mornings you meet nobody.",
+      "takes": "Nine days, and what nine days cost."
     },
     {
       "slug": "machame",
@@ -280,7 +284,7 @@
       "descent": "Mweka",
       "overnight": "Camping",
       "acclimatisation": "Very good at 7 days",
-      "crowds": "High",
+      "crowds": "Many",
       "scenery": "Excellent · varied",
       "profile": [
         "classic route",
@@ -396,7 +400,9 @@
           "label": "Mweka",
           "note": "Returns by a separate southern descent line."
         }
-      }
+      },
+      "gives": "The most mountain you can put into seven days: forest, lava, and the great wall at Barranco.",
+      "takes": "Company. A lot of it."
     },
     {
       "slug": "rongai",
@@ -409,7 +415,7 @@
       "descent": "Marangu",
       "overnight": "Camping",
       "acclimatisation": "Very good at 7 days",
-      "crowds": "Low",
+      "crowds": "Few",
       "scenery": "Very good · Mawenzi emphasis",
       "profile": [
         "quieter trail",
@@ -514,7 +520,9 @@
           "label": "Marangu",
           "note": "Descends the south-eastern corridor to Marangu Gate."
         }
-      }
+      },
+      "gives": "The dry side, from the north, with Mawenzi in front of you. Good when it rains in the south.",
+      "takes": "Less changes along the way."
     },
     {
       "slug": "marangu",
@@ -527,7 +535,7 @@
       "descent": "Marangu",
       "overnight": "Mountain huts",
       "acclimatisation": "Moderate · better at 6 days",
-      "crowds": "High",
+      "crowds": "Many",
       "scenery": "Good",
       "profile": [
         "huts",
@@ -627,7 +635,9 @@
           "label": "Marangu",
           "note": "Returns through Horombo and Mandara to the same gate."
         }
-      }
+      },
+      "gives": "A bed and a roof every night. It is the only route that has them.",
+      "takes": "You go down the way you came up, and the last jump is the biggest on the mountain."
     },
     {
       "slug": "shira",
@@ -640,7 +650,7 @@
       "descent": "Mweka",
       "overnight": "Camping",
       "acclimatisation": "Compromised by high start",
-      "crowds": "Low early",
+      "crowds": "Few at first",
       "scenery": "Excellent",
       "profile": [
         "experienced",
@@ -754,7 +764,9 @@
           "label": "Mweka",
           "note": "Separate southern descent corridor."
         }
-      }
+      },
+      "gives": "Wide views from the first hour, because a car takes you up to the plateau.",
+      "takes": "Nobody asked your body about the car."
     },
     {
       "slug": "umbwe",
@@ -767,7 +779,7 @@
       "descent": "Mweka",
       "overnight": "Camping",
       "acclimatisation": "Demanding early profile",
-      "crowds": "Low",
+      "crowds": "Few",
       "scenery": "Dramatic",
       "profile": [
         "experienced",
@@ -872,7 +884,9 @@
           "label": "Mweka",
           "note": "Uses the standard southern descent corridor."
         }
-      }
+      },
+      "gives": "The steepest and the quietest beginning. For people who have been high before.",
+      "takes": "Margin. It climbs before your body has agreed."
     }
   ],
   "schema": "enkiama.kilimanjaro.routes.v2",

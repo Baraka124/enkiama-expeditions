@@ -17,6 +17,7 @@
     else if(/\.$/.test(core)&&D[core.slice(0,-1)]!==undefined)out=D[core.slice(0,-1)]+'.';
     else if((m0=core.match(/^(\d+) days$/)))out=m0[1]+' días';
     else if((m0=core.match(/^(\d+)-day (.+)$/)))out=m0[2]+', en '+m0[1]+' días';
+    else if((m0=core.match(/^Night (\d+) of (\d+)$/)))out='Noche '+m0[1]+' de '+m0[2];
     else if((m0=core.match(/^(\d+) of (\d+)$/)))out=m0[1]+' de '+m0[2];
     else if((m0=core.match(/^(See the whole|The whole|Full) (.+) route( →)?$/)))out=(m0[1]==='See the whole'?'Ver la ruta ':'La ruta ')+m0[2]+' entera'+(m0[3]||'');
     else if((m0=core.match(/^(.+) Route on Kilimanjaro — Enkiama$/)))out='Ruta '+m0[1]+' del Kilimanjaro: Enkiama';
