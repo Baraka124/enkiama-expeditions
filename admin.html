@@ -213,6 +213,11 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 #planDesk .lbl{font-size:14px;letter-spacing:0;text-transform:none;color:var(--bone2)}#planDesk .in{font-size:16px;min-height:46px}#planDesk .act,#bkList .act{font-size:14px;letter-spacing:0;text-transform:none;min-height:42px}#planDesk .act{color:#e6cf9f;border-color:rgba(230,207,159,.55)}#planDesk .act:hover{background:rgba(230,207,159,.12)}#planDesk .act.no{color:#e0a596;border-color:rgba(224,165,150,.5)}#planDesk .act:disabled{opacity:.4;cursor:default}#planDesk .act.go{background:#e6cf9f;color:#12211a}
 .pd-half{grid-template-columns:1fr 1fr}.pd-wide{grid-column:span 2}.pd-add{align-self:end}.pd-route{list-style:none;margin:0 0 1.2rem;padding:0}.pd-route li{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule-md)}.pd-route li span{flex:1 1 9rem;font:400 20px/1.2 'Fraunces',serif}.pd-route strong{min-width:5.2em;text-align:center;font-weight:500}
 .pd-day{margin:0 0 1.4rem;padding:1.1rem 0 1.3rem;border:0;border-top:1px solid var(--rule-md)}.pd-day legend{float:left;width:100%;margin-bottom:.9rem;font:400 21px/1.2 'Fraunces',serif;color:#e6cf9f}.pd-day legend+*{clear:both}.pd-tight{margin:1rem 0}.pd-check{display:flex;gap:.6rem;align-items:center;align-self:end;min-height:46px;cursor:pointer}.pd-check input{width:20px;height:20px;accent-color:#e6cf9f}
+.po{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);align-items:start;color-scheme:dark}.po-see{position:sticky;top:130px}.po canvas{display:block;width:100%;max-height:calc(100vh - 170px);object-fit:contain;object-position:left top;height:auto}.po-do{display:grid;gap:1.2rem}#posterDesk [hidden]{display:none}#posterDesk .lbl{font-size:16px;letter-spacing:0;text-transform:none;color:var(--bone2)}#posterDesk .in{font-size:17px;min-height:48px;width:100%}
+.po-pick{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}.po-pick button{min-height:46px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--bone);font:400 23px/1.2 'Fraunces',serif;cursor:pointer;opacity:.72}.po-pick button[aria-pressed=true]{opacity:1;border-color:#e6cf9f}.po-end{display:flex;flex-wrap:wrap;gap:.7rem}#posterDesk .act{color:var(--bone);border:1px solid #e6cf9f;background:none;opacity:1;font-size:16px;min-height:48px;letter-spacing:0;text-transform:none;padding:.6rem 1.2rem}
+.po-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:2.4rem}.po-photos button{padding:0;border:0;background:none;cursor:pointer;outline-offset:2px}.po-photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.po-photos button[aria-pressed=true]{outline:3px solid #e6cf9f}#posterDesk .act.go{background:#e6cf9f;color:#0f1712}#posterDesk button:focus-visible{outline:3px solid #fff}@media(max-width:760px){.po{grid-template-columns:1fr}.po-see{position:static}.po canvas{max-height:none}}
+/* the desk is read on a phone, often outside: nothing here is smaller than it needs to be */
+.tab{font-size:17px!important;letter-spacing:0!important;text-transform:none!important}.signout{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;min-height:44px}.topbar-l .ldg,.topbar-l .sep{display:none!important}.topbar-l #whoami{font-size:15px!important;font-variant-caps:normal!important;letter-spacing:0!important}.view-eye{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;font-variant-caps:normal!important}.view-sub{font-size:18px!important;line-height:1.5!important;font-style:normal!important}@media(max-width:760px){.topbar-l #whoami{display:none!important}.signout{padding:.4rem .8rem!important}}
 .pd-more{margin:.6rem 0 0}.pd-more summary{min-height:44px;display:flex;align-items:center;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:.3em}.pd-owes{list-style:none;margin:.8rem 0 1.2rem;padding:0}.pd-owes li{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:space-between;align-items:center;padding:.6rem 0;border-top:1px solid rgba(58,46,24,.3)}#planDesk #pdMoney h3{margin:1.8rem 0 .4rem;color:var(--ink-hand)}#pdMoney :is(.lbl,.view-sub){color:var(--ink-hand)}.pd-climb{margin:1.6rem 0 1.4rem;padding:1.3rem 1.5rem 1.2rem;border:1px solid #e6cf9f}.pd-climb .form-row{margin-bottom:.5rem}.pd-word{margin-top:.9rem}
 .pd-state,.pd-replies{padding:1.3rem 1.5rem;margin-bottom:1.6rem;background:var(--leaf);color:var(--ink-hand)}#planDesk .pd-replies h3{margin:0 0 .8rem;color:var(--ink-hand)}.pd-replies div+div{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(58,52,40,.2)}.pd-words{white-space:pre-wrap;font:400 18px/1.5 'Fraunces',serif}#planDesk .pd-state .act{color:var(--ink-hand);border-color:var(--ink-hand)}#planDesk .pd-state .act.go{background:#1c3325;color:#fbf3e2}
 #planDesk .log-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}#planDesk .log-in{flex:1 1 16rem;min-height:42px;font-size:15px}.pd-end{position:sticky;bottom:0;margin:2rem -1.8rem -1.9rem;padding:1.1rem 1.8rem;background:#1c3325;border-top:1px solid var(--rule-md)}
@@ -339,6 +344,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
     <button class="tab" data-view="companions">Companions <span class="count" id="cCom" style="display:none"></span></button>
     <button class="tab" data-view="journeys">Open journeys <span class="count" id="cInt" style="display:none"></span></button>
     <button class="tab" data-view="bookings">Plans <span class="count" id="cPlan" style="display:none"></span></button>
+    <button class="tab" data-view="posters">Posters</button>
     <button class="tab" data-view="analytics">Analytics</button>
   </div>
 
@@ -471,6 +477,14 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
       <div id="planDesk" hidden></div>
     </div>
 
+    <div class="view" id="v-posters">
+      <div class="view-head">
+        <h1 class="view-h">Posters</h1>
+        <p class="view-sub">A picture for Instagram in your own words. On your phone, Share opens Instagram directly.</p>
+      </div>
+      <div id="posterDesk"></div>
+    </div>
+
     <div class="view" id="v-analytics">
       <div class="view-head">
         <span class="view-eye">Your own data</span>
@@ -502,9 +516,11 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 <div class="toast" id="toast"></div>
 
 <script src="assets/js/plan-places.js"></script>
+<script src="assets/js/trip-map.js"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { planDesk } from './assets/js/plan-desk.js';
+import { posters } from './assets/js/posters.js';
 
 const SUPABASE_URL = 'https://trhwjbavwiiqujcsjppo.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyaHdqYmF2d2lpcXVqY3NqcHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4NzcyMDgsImV4cCI6MjEwMDQ1MzIwOH0.mUudEPwBTBR8paCM2Zd0NH5eX61YJ10DP6k9SXejwPQ';
@@ -573,6 +589,7 @@ function showView(name){
   if(name==='analytics') loadAnalytics();
   if(name==='today') renderToday();
   if(name==='bookings') loadBookings();
+  if(name==='posters') (window.__posters ||= posters({ sb, esc, toast })).open();
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showView(t.dataset.view)));
 

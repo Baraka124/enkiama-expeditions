@@ -1,7 +1,7 @@
 /* The desk where a plan is written: choose the places and nights, let the days be drafted, change every word, then send.
    The database (supabase/006_proposals.sql) decides what may be sent; this page only helps to get there. */
 const P = window.EnkiamaPlaces;
-const ROUTES = {
+export const ROUTES = {
   'The north, 8 days': 'arusha 1, tarangire 2, ngorongoro 1, serengeti 3',
   'The north and the sea, 12 days': 'arusha 1, tarangire 2, ngorongoro 1, serengeti 3, stonetown 1, zanzibar 3',
   'The north with Lake Natron, 11 days': 'arusha 1, tarangire 2, great-rift 2, serengeti 3, ngorongoro 1, arusha 1',
