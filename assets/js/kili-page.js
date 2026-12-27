@@ -7,7 +7,7 @@
   var K=window.EnkGround,mix=K.mix,clamp=K.clamp,step=K.step,E=K.E,R=Math.PI/180,es=document.documentElement.lang==='es',base=/\/es\/[^/]*$/.test(location.pathname)?'../':'';
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s){return root.querySelector(s);};
   var stage=$('.ki-stage'),cv=$('.ki-ground'),sky=$('.ki-sky'),stars=$('.ki-stars'),glow=$('.ki-glow'),name=$('.ki-name'),top=$('.ki-top'),sayE=$('.ki-say'),nightE=$('.ki-night'),here=document.querySelector('.ki-here'),lid=$('.ki-lid'),routesE=$('.ki-routes'),climb=$('.ki-climb'),shade=$('.ki-shade'),hud=$('.ki-hud'),marks=$('.ki-marks'),clock=$('.ki-clock'),clockSay=$('.ki-clock-say'),hours=$('.ki-hours'),pick=$('.ki-pick'),card=$('.ki-card');
-  var G=null,data=null,nights=null,route='lemosho',L=null,steps=[],keys=[],pos=0,goal=0,turn=0,turnTo=0,tilt=0,rise=0,seen=true,raf=0,last=0,t0=performance.now(),W=0,H=0,dpr=1,scale=1,slow=0,az=null,hourNow=null,free=false,dirty=true,drift=!calm,tall=false,weak=false,fine=-1,here0=null,naz=null,going=false;
+  var G=null,data=null,nights=null,route='lemosho',L=null,steps=[],keys=[],pos=0,goal=0,turn=0,turnTo=0,tilt=0,rise=0,seen=true,raf=0,last=0,t0=performance.now(),W=0,H=0,dpr=1,scale=1,slow=0,az=null,hourNow=null,free=false,dirty=true,drift=!calm,tall=false,weak=false,fine=-1,small=false,asked2=false,here0=null,naz=null,going=false;
   var ORDER=['lemosho','northern-circuit','machame','rongai','marangu','shira','umbwe'];
   /* from where each route is best seen, as a bearing */
   var SIDE={'lemosho':238,'northern-circuit':292,'machame':214,'rongai':62,'marangu':132,'shira':262,'umbwe':198};
@@ -184,6 +184,7 @@
     if(keys[3]){var nw=nightOf().a;if(naz==null)naz=nw;nw=near(naz,nw);naz+=(nw-naz)*(calm?1:1-Math.exp(-dt*2.6));if(Math.abs(nw-naz)<.05)naz=nw;keys[3].a=naz;}
     if(fine>=0&&fine<1){fine=Math.min(1,fine+dt/1.6);G.fineOn(fine);dirty=true;}
     if(rise<1)rise=Math.min(1,rise+(calm?1:dt/1.5));
+    if(!asked2&&goal>FIRST-.6&&!weak){asked2=true;EnkStand.load(base).catch(function(){});}   /* the camps come with the first steps, not before */
     var F=here0?hereFrame(dt):frame(),li=G.draw(F);paintSky(F,li);listen(F,dt);if(here0){paintHere(F);if(going&&!here0.busy)dirty=true;going=here0.busy;if(dirty||here0.busy){dirty=false;raf=requestAnimationFrame(run);}else if(drift&&performance.now()-touched<25000)setTimeout(function(){if(!raf&&seen)raf=requestAnimationFrame(run);},40);return;}under();paintTop(F);paintHud(F);paintMarks(F);shade.style.opacity=(tall?step(.35,1,F.p):step(.2,1,F.p)*(1-.35*step(.6,1,Math.abs(((F.p+.5)%1)-.5)*2))).toFixed(3);root.style.setProperty('--dark',(1-step(-6,10,F.sun.h)).toFixed(2));
     /* a machine that cannot keep up gets a lighter picture, then a still one */
     if(real>0){slow=slow*.85+real*.15;if(slow>46&&scale>.4){scale*=.8;slow=20;size();}else if(slow>90)drift=false;}
@@ -228,13 +229,13 @@
   if(PLAN){topDay=PLAN.top;hours0();}else (function(){var v=readDay(new URLSearchParams(location.search).get('top'));if(!v){try{v=readDay(sessionStorage.getItem('enkiama.kilimanjaro.top'));}catch(e){}}topDay=v||nextMoon(today0+50*DAY,true);hours0();})();
 
   /* ── standing there ── */
-  var atlas=null,NAMES=[['Uhuru Peak',[0,5.86*E,0]],['Mawenzi',[11.25,5.1*E,2.05]],['Shira Plateau',[-11.8,3.7*E,-4.6]],['Moshi',[-1.4,.95*E,27.4]]],hName=here.querySelector('.ki-here-name'),hSay=here.querySelector('.ki-here-say'),hRange=here.querySelector('input'),hClock=here.querySelector('.ki-here-clock'),hMarks=here.querySelector('.ki-here-marks'),hPhone=here.querySelector('.ki-phone'),back=here.querySelector('.ki-back');
+  var NAMES=[['Uhuru Peak',[0,5.86*E,0]],['Mawenzi',[11.25,5.1*E,2.05]],['Shira Plateau',[-11.8,3.7*E,-4.6]],['Moshi',[-1.4,.95*E,27.4]]],hName=here.querySelector('.ki-here-name'),hSay=here.querySelector('.ki-here-say'),hRange=here.querySelector('input'),hClock=here.querySelector('.ki-here-clock'),hMarks=here.querySelector('.ki-here-marks'),hPhone=here.querySelector('.ki-phone'),back=here.querySelector('.ki-back');
   function blink(f){if(calm){f();return;}lid.classList.add('on');setTimeout(function(){f();setTimeout(function(){lid.classList.remove('on');},60);},380);}
   function stand(i,from){
     if(!G||!G.ok||here0)return;var s=steps[i],p=G.on(L,s.s),y=G.foot(p[0],p[2]),N=climbOf(route),top0=s.kind==='top',name=top0?'Uhuru Peak':N.nights[s.i][0];
     var az=top0?100*R:Math.atan2(-p[0],p[2]);
     blink(function(){
-      atlas=atlas||EnkStand.atlas();G.plants(EnkStand.around({x:p[0],z:p[2],m:s.alt,look:az,foot:G.foot,E:E,camp:!top0,few:weak}),atlas);
+      G.plants([],null);var it=EnkStand.around({x:p[0],z:p[2],m:s.alt,look:az,foot:G.foot,E:E,camp:!top0,few:weak||small});EnkStand.load(base).then(function(A){if(here0&&here0.i===i){G.plants(it,A);dirty=true;wake();}}).catch(function(){});
       var pts=NAMES.map(function(n){return n.concat('');});steps.forEach(function(q,j){if(q.kind==='night'&&j!==i&&N.nights[q.i][0]!==name&&(j===i-1||j===i+1||(steps[i+1]&&steps[i+1].kind==='top'&&j===i+2))){var c=G.on(L,q.s);pts.push([N.nights[q.i][0],[c[0],G.foot(c[0],c[2])+.004,c[2]],j<i?'you slept here':'where you go next']);}});
       if(top0)pts=pts.filter(function(q){return q[0]!=='Uhuru Peak';});
       here0={i:i,p:p,y:y,yaw:az,yawTo:az,el:top0?.02:.07,elTo:top0?.02:.07,top:top0,day:topDay+(top0?-1:s.off)*DAY,from:from,pts:pts,busy:true,alt:s.alt};
@@ -302,7 +303,7 @@
   words.catch(function(){pick.innerHTML='';pick.append(el('p','','Route catalogue could not be loaded.'));});
   function still(){root.classList.add('ki-still-on');function f(){var k=clamp(scrollY/Math.max(1,innerHeight)*1.5,0,1);name.style.opacity=1-k;shade.style.opacity=k;}addEventListener('scroll',f,{passive:true});f();}
   try{
-    var small=innerWidth<861||(navigator.deviceMemory&&navigator.deviceMemory<=4);
+    small=innerWidth<861||(navigator.deviceMemory&&navigator.deviceMemory<=4);
     /* no graphics card: fewer points, a smaller picture, and the cloud stands still */
     weak=(function(){var c=document.createElement('canvas').getContext('webgl2');if(!c)return true;var i=c.getExtension('WEBGL_debug_renderer_info'),n=i?String(c.getParameter(i.UNMASKED_RENDERER_WEBGL)):'';var x=c.getExtension('WEBGL_lose_context');if(x)x.loseContext();return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);})();
     if(weak){small=true;drift=false;scale=.6;}

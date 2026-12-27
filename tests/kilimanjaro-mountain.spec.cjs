@@ -131,3 +131,14 @@ test('the fine ground arrives after the mountain, agrees with it, and draws', as
   });
   expect(out.before).toBe(-1); expect(out.on).toBe(1); expect(out.err).toBe(0); expect(out.diff).toBeGreaterThan(3); expect(Math.abs(out.mean[0] - out.mean[1])).toBeLessThan(16); expect(bad).toEqual([]);   // more to see, in the same light
 });
+
+test('every camp has what grows at its height, room to look, and a shadow for each thing', async ({ page }) => {
+  await page.goto('/404.html'); await page.addScriptTag({ url: '/assets/js/kili-stand.js' });
+  const out = await page.evaluate(async () => {
+    const o = {}; for (const m of [2895, 3505, 3976, 4672, 5895]) { const L = EnkStand.around({ x: .3, z: 2, m, look: 0, foot: () => 4, E: 1.22, camp: m < 5000 }), n = k => L.filter(p => p[5] === k).length, ids = new Set(L.filter(p => p[5] < 16).map(p => p[9]));
+      o[m] = { trees: n(0) + n(1) + n(12), groundsels: n(3) + n(11), tents: n(6), mess: n(14), rocks: n(5) + n(8) + n(9), orphans: L.filter(p => p[5] === 16 && !ids.has(p[9])).length, wall: L.filter(p => p[5] < 16 && p[4] > .0009 && p[8] < 9 && Math.abs(Math.atan2(p[0] - .3, 2 - p[2])) < .12 && ![2, 4, 7, 10, 13].includes(p[5])).length, bad: L.flat().filter(v => typeof v === 'number' && !Number.isFinite(v)).length }; }
+    const im = await EnkStand.load('/'); return { o, im: im.map(i => i.naturalWidth) };
+  });
+  expect(out.im).toEqual([2048, 1024]); expect(out.o[2895].trees).toBeGreaterThan(150); expect(out.o[4672].trees + out.o[4672].groundsels).toBe(0); expect(out.o[3976].groundsels).toBeGreaterThan(60); expect(out.o[4672].rocks).toBeGreaterThan(500); expect(out.o[5895].tents).toBe(0);
+  for (const m of [2895, 3505, 3976, 4672]) { expect(out.o[m].tents).toBe(6); expect(out.o[m].mess).toBe(1); } for (const k in out.o) { expect(out.o[k].orphans, k).toBe(0); expect(out.o[k].bad, k).toBe(0); expect(out.o[k].wall, k).toBe(0); }
+});
