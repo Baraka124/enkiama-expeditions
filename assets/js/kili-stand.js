@@ -2,7 +2,7 @@
    (scripts/kilimanjaro/plants.py) and lit here by the sun, the moon and the lamp of that hour. */
 (function(){
   /* the order in the picture, and how many metres each square of it shows */
-  var TREE=0,TALL=1,HEATHER=2,GROUNDSEL=3,ROSETTE=4,ROCK=5,TENT=6,GRASS=7,STONES=8,BOULDER=9,SILVER=10,POLE=11,OLD=12,FERN=13,MESS=14,LOBELIA=15,SHADOW=16;
+  var TREE=0,TALL=1,HEATHER=2,GROUNDSEL=3,ROSETTE=4,ROCK=5,TENT=6,GRASS=7,STONES=8,BOULDER=9,SILVER=10,POLE=11,OLD=12,FERN=13,MESS=14,LOBELIA=15,SHADOW=16,SIGN=17;
   var SIZE=[21,17.5,2.5,5.2,1.75,2.4,3.5,.95,2.9,2.3,1.35,4.3,11.5,2,5.2,2.05],FOOT=[2.2,2.4,2.1,1.1,1.1,2.0,3.0,.55,2.5,1.8,1.2,.8,2.6,1.3,4.0,.8];
   function rnd(s){return function(){s=s*16807%2147483647;return s/2147483647;};}
   var got=null;
@@ -25,7 +25,14 @@
       var t=o.look+q[0]+(r()-.5)*.08,d=q[1]+r()*1.5,x=o.x+Math.sin(t)*d/1000,z=o.z-Math.cos(t)*d/1000,clear=q[2]?.0052:.0037;
       var gone={};L.forEach(function(p){if(p[5]===SHADOW)return;var a=Math.hypot(p[0]-x,p[2]-z)<clear&&p[5]!==TENT&&p[5]!==MESS;var dx=p[0]-o.x,dz=p[2]-o.z,b=p[5]!==TENT&&p[5]!==MESS&&p[8]<d+(p[4]>.0014?9:0)&&Math.abs((((Math.atan2(dx,-dz)-t)+9.4248)%6.2832)-3.1416)<(q[2]?.10:.15)&&p[4]>.0006;if(a||b)gone[p[9]]=1;});L=L.filter(function(p){return !gone[p[9]];});
       one(q[2]?MESS:TENT,x,z,q[2]?1:.95+r()*.1,i===2||i===5?-1:.95+r()*.1,d,.004);});}
+    if(o.sign){/* it stands on the most level spot beside the view */var here=o.foot(o.x,o.z)/E*1000,off=0,low=9;for(var a=o.sign[0];a<=o.sign[1];a+=.03)[-a,a].forEach(function(v){var h=Math.abs(o.foot(o.x+Math.sin(o.look+v)*o.sign[2]/1000,o.z-Math.cos(o.look+v)*o.sign[2]/1000)/E*1000-here-.12);if(h<low){low=h;off=v;}});var t=o.look+off,d=o.sign[2],x=o.x+Math.sin(t)*d/1000,z=o.z-Math.cos(t)*d/1000,gone={};L.forEach(function(p){if(p[5]!==SHADOW&&(Math.hypot(p[0]-x,p[2]-z)<.0021||(p[8]<d&&Math.abs((((Math.atan2(p[0]-o.x,-(p[2]-o.z))-t)+9.4248)%6.2832)-3.1416)<.26)))gone[p[9]]=1;});L=L.filter(function(p){return !gone[p[9]];});
+      id++;L.push([x,o.foot(x,z)-.00006*E,z,.00275,.00275,SIGN,1,false,d,id],[x,o.foot(x,z)+.00002*E,z,.0017,.0012,SHADOW,(o.foot(x+.0008,z)-o.foot(x-.0008,z))/.0016,(o.foot(x,z+.0008)-o.foot(x,z-.0008))/.0016,d,id]);}
     return L.sort(function(a,b){return (b[5]===SHADOW)-(a[5]===SHADOW)||b[8]-a[8];});
   }
-  window.EnkStand={load:load,around:around};
+  /* the sign at Uhuru: our own planks, and three lines painted on them */
+  function sign(base,lines){return new Promise(function(ok,no){var i=new Image();i.onerror=function(){no(new Error('sign'));};i.onload=function(){(document.fonts&&document.fonts.load?document.fonts.load('600 60px "Instrument Sans"').catch(function(){}):Promise.resolve()).then(function(){
+    var c=document.createElement('canvas');c.width=c.height=1024;var g=c.getContext('2d');g.drawImage(i,0,0,1024,1024);g.globalCompositeOperation='source-atop';g.textAlign='center';g.textBaseline='middle';
+    [[357,-.004],[493,.005],[632,-.003]].forEach(function(b,k){var s=String(lines[k]||''),z=k===1?88:82;do{z-=2;g.font='600 '+z+'px "Instrument Sans",sans-serif';}while(g.measureText(s).width>650&&z>26);g.save();g.translate(512,b[0]+3);g.rotate(b[1]);g.fillStyle='rgba(20,11,5,.75)';g.fillText(s,-2.5,-3);g.fillStyle='rgba(255,232,158,.97)';g.fillText(s,0,0);g.restore();});
+    ok(c);});};i.src=base+'assets/kilimanjaro/sign.webp';});}
+  window.EnkStand={load:load,around:around,sign:sign};
 })();

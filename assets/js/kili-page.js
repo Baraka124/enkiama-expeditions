@@ -235,7 +235,7 @@
     if(!G||!G.ok||here0)return;var s=steps[i],p=G.on(L,s.s),y=G.foot(p[0],p[2]),N=climbOf(route),top0=s.kind==='top',name=top0?'Uhuru Peak':N.nights[s.i][0];
     var az=top0?100*R:Math.atan2(-p[0],p[2]);
     blink(function(){
-      G.plants([],null);var it=EnkStand.around({x:p[0],z:p[2],m:s.alt,look:az,foot:G.foot,E:E,camp:!top0,few:weak||small});EnkStand.load(base).then(function(A){if(here0&&here0.i===i){G.plants(it,A);dirty=true;wake();}}).catch(function(){});
+      G.plants([],null);var it=EnkStand.around({x:p[0],z:p[2],m:s.alt,look:az,foot:G.foot,E:E,camp:!top0,sign:top0?(tall?[.05,.12,8.4]:[.27,.55,5.6]):null,few:weak||small});Promise.all([EnkStand.load(base),top0?EnkStand.sign(base,['UHURU PEAK',es?'5.895 m':'5,895 m',PLAN?PLAN.names:es?'Lo más alto de África':'The top of Africa']):null]).then(function(q){var A=q[0];if(q[1])G.sign(q[1]);if(here0&&here0.i===i){G.plants(it,A);dirty=true;wake();}}).catch(function(){});
       var pts=NAMES.map(function(n){return n.concat('');});steps.forEach(function(q,j){if(q.kind==='night'&&j!==i&&N.nights[q.i][0]!==name&&(j===i-1||j===i+1||(steps[i+1]&&steps[i+1].kind==='top'&&j===i+2))){var c=G.on(L,q.s);pts.push([N.nights[q.i][0],[c[0],G.foot(c[0],c[2])+.004,c[2]],j<i?'you slept here':'where you go next']);}});
       if(top0)pts=pts.filter(function(q){return q[0]!=='Uhuru Peak';});
       here0={i:i,p:p,y:y,yaw:az,yawTo:az,el:top0?.02:.07,elTo:top0?.02:.07,top:top0,day:topDay+(top0?-1:s.off)*DAY,from:from,pts:pts,busy:true,alt:s.alt};

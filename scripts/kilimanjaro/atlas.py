@@ -17,3 +17,6 @@ for i,n in enumerate(N):
     print(n,'height of frame used %.2f'%((al[...,0]>.5).any(1).sum()/C),'width %.2f'%((al[...,0]>.5).any(0).sum()/C))
 c=np.clip(A[...,:3]*1.35,0,1)**(1/2.2);im=np.dstack([c,A[...,3]]);im=(im*255+.5).astype('u1');Image.fromarray(im).save(D+'camp.webp',quality=82,method=6,alpha_quality=80)
 Image.fromarray((np.clip(B,0,1)*255+.5).astype('u1')).resize((1024,1024),Image.BOX).save(D+'camp-n.webp',quality=86,method=6,use_sharp_yuv=True);print([os.path.getsize(D+f) for f in('camp.webp','camp-n.webp')])
+
+# the sign: python sign.py first
+a=cv2.resize(rd('spr/sign_c.exr'),(1024,1024));m=cv2.resize(rd('spr/sign_n.exr'),(512,512),interpolation=cv2.INTER_AREA);al=np.clip(a[...,3:],0,1);c=np.where(al>.02,a[...,:3]/np.maximum(al,1e-3),0);Image.fromarray((np.dstack([np.clip(c*1.35,0,1)**(1/2.2),al])*255+.5).astype('u1')).save(D+'sign.webp',quality=84,method=6);print(os.path.getsize(D+'sign.webp'))
