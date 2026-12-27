@@ -932,7 +932,7 @@ async function loadBookings(){
   el.innerHTML = BOOK.length ? BOOK.map(d=>{
     const mine=PROP.filter(x=>x.booking_id===d.id), cur=mine.find(x=>x.state==='sent'||x.state==='accepted'), draft=mine.find(x=>x.state==='draft');
     const news=REPL.filter(x=>x.status==='new'&&mine.some(m=>m.id===x.proposal_id));
-    const say = cur ? (cur.state==='accepted' ? `${esc(cur.answered_name)} said yes to version ${cur.version}` : `Version ${cur.version} is with the client${cur.valid_until<new Date().toISOString().slice(0,10)?', and its date has passed':', held until '+esc(cur.valid_until)}`) : 'Being written';
+    const say = cur ? (cur.state==='accepted' ? `${esc(cur.answered_name)} said yes to version ${cur.version}` : d.booked ? `Booked. Their page is open, version ${cur.version}` : `Version ${cur.version} is with the client${cur.valid_until<new Date().toISOString().slice(0,10)?', and its date has passed':', held until '+esc(cur.valid_until)}`) : d.booked ? 'Booked. Their page is closed' : 'Being written';
     const dep = d.depart_date ? new Date(d.depart_date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : '';
     const next = {accepted:['confirmed','The deposit has arrived'],confirmed:['travelling','They are in Tanzania'],travelling:['complete','They are home']}[d.status];
     return `

@@ -9,7 +9,7 @@ create function notify_arrival() returns trigger language plpgsql security defin
 create table bookings(id uuid primary key default gen_random_uuid(),token text not null unique default encode(gen_random_bytes(16),'hex'),traveller_name text not null,status text not null default 'planning',constraint bookings_status_check check(status in('planning','confirmed','travelling','complete','archived')));
 alter table bookings enable row level security;grant all on bookings to authenticated;
 create policy "operator all bookings" on bookings for all using(auth.uid()='${OP}'::uuid) with check(auth.uid()='${OP}'::uuid);`);
-for(const f of ['006_proposals','007_travellers_and_payments']){const sql=fs.readFileSync(new URL('../../supabase/'+f+'.sql',import.meta.url),'utf8');await db.exec(sql);await db.exec(sql);}
+for(const f of ['006_proposals','007_travellers_and_payments','008_already_booked']){const sql=fs.readFileSync(new URL('../../supabase/'+f+'.sql',import.meta.url),'utf8');await db.exec(sql);await db.exec(sql);}
 let bad=0;const ok=(n,c)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n)};
 const no=async(n,f,re)=>{try{await f();ok(n,false)}catch(e){ok(n+' ('+e.message.slice(0,90)+')',!re||re.test(e.message))}};
 const as=async(r,u)=>{await db.exec(`reset role;select set_config('app.u','${u||''}',false);`+(r?`set role ${r};`:''))};
@@ -59,5 +59,11 @@ const see=async prices=>{await as('authenticated',OP);const [d]=await q('select 
 g=await see('hidden');ok('hidden prices never leave',g.prices==='hidden'&&g.price===null&&g.deposit===null&&g.people.length===0&&g.payments.length===0&&!/2600|580|300|3980/.test(JSON.stringify(g)));ok('and cannot be accepted',(await ans(b2.token,g.version,'yes','Ana Gil','')).why==='price');ok('but can be answered',(await ans(b2.token,g.version,'change','Ana Gil','A question')).ok);
 g=await see('total');ok('only the total',g.people[0].lines.length===1&&g.people[0].lines[0].amount===2980&&!/-200|2600/.test(JSON.stringify(g)));ok('what we pay out is never sent',!/77123|costs/.test(JSON.stringify(g)));
 g=await see('full');ok('every line, when he wants it',g.people[0].lines.length===3);
+// agreed before it had a page
+await as('authenticated',OP);const [b3]=await q(`insert into bookings(traveller_name,booked,status) values('Booked',true,'confirmed') returning *`);const [p5]=await q('select * from new_proposal($1)',[b3.id]);
+await q(`update proposals set days=$2,included='["a"]',not_included='["b"]',guide='S',who_answers='B',price=3980,deposit=400,balance_due=current_date+60,if_plans_change='x',people=$3 where id=$1`,[p5.id,JSON.stringify([day,{title:'Home',words:'Fly.'}]),JSON.stringify(two)]);
+await as('anon');ok('a booked journey stays closed until it is opened',(await q('select get_proposal($1) g',[b3.token]))[0].g===null);
+await as('authenticated',OP);await q('select * from send_proposal($1)',[p5.id]);ok('it opens without a date that runs out, and stays confirmed',(await q('select status from bookings where id=$1',[b3.id]))[0].status==='confirmed');
+await as('anon');g=(await q('select get_proposal($1) g',[b3.token]))[0].g;ok('the client sees that it is booked',g.booked===true&&g.open===false);ok('a yes is not needed and writes nothing',(await ans(b3.token,1,'yes','Ana Gil','')).ok&&(await q('select get_proposal($1) g',[b3.token]))[0].g.answered_name===null);
 await as();await q(`update bookings set status='archived'`);await as('anon');ok('an archived journey closes the page',await get()===null);
 console.log(bad?bad+' FAILED':'all good');

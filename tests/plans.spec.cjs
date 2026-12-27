@@ -190,3 +190,18 @@ test('desk: what the preview shows follows the choice about prices, and the mone
   await page.selectOption('#pdPrices', 'total'); [look] = await Promise.all([context.waitForEvent('page'), page.locator('[data-pd=look]').click()]); await expect(look.locator('#jyOne .jy-price')).toContainText('2.980'); await expect(look.locator('.jy-sum li')).toHaveCount(1); await expect(look.locator('main')).not.toContainText('Descuento');
   expect(errors).toEqual([]);
 });
+
+test('a journey booked elsewhere: its money counts, its page is closed, and nobody is asked for a yes', async ({ page, context }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); const asked = []; page.on('dialog', d => { asked.push(d.message()); d.accept(); });
+  const seeded = FAKE.replace("bookings:[], proposals:[]", `bookings:[{id:'b1',token:'${'a'.repeat(32)}',traveller_name:'Ana y Luis',journey_title:'El viaje',lang:'es',status:'planning',booked:false,depart_date:'2099-07-03',payments:[],costs:[]}], proposals:${JSON.stringify([{ ...GROUP, id: 'p1', booking_id: 'b1', state: 'draft', valid_until: null, prices: 'hidden' }])}`);
+  await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: seeded, headers: { 'access-control-allow-origin': '*' } })); await page.goto('/admin.html');
+  await page.locator('.tab[data-view=bookings]').click(); await page.locator('[data-plan=b1]').click(); await expect(page.locator('#pdReady')).toContainText('until when you hold it');
+  await page.locator('#pdBooked').check(); await expect(page.locator('#pdValid')).toBeHidden(); await expect(page.locator('#pdSend')).toHaveText('Open the page for them'); await expect(page.locator('#pdSend')).toBeEnabled(); await expect(page.locator('#pdReady')).toContainText('The page is closed'); await expect(page.locator('#pdSaved')).toHaveText('Saved'); await expect(page.locator('.pd-state')).toHaveCount(0);
+  const [look] = await Promise.all([context.waitForEvent('page'), page.locator('[data-pd=look]').click()]); await expect(look.locator('#jySaid')).toHaveText('Vuestro viaje está reservado.'); await expect(look.locator('#jyAnswer')).toBeHidden(); await expect(look.locator('#jyDays')).toContainText('días.'); await expect(look.locator('#jyPath')).toBeHidden(); expect(await look.locator('main').innerText()).not.toMatch(/reservado nada|dijo que sí|NaN|null/); await look.close();
+  await page.locator('[data-pd=close]').click(); await expect(page.locator('#bkList')).toContainText('Booked. Their page is closed'); expect(await page.evaluate(() => [window.__db.bookings[0].status, window.__db.proposals[0].state])).toEqual(['confirmed', 'draft']);
+  await page.locator('.tab[data-view=money]').click(); await expect(page.locator('#moneyDesk section').first().locator('li')).toHaveCount(2); await expect(page.locator('.mo-trips')).toContainText('Booked.');
+  await page.locator('.tab[data-view=bookings]').click(); await page.locator('[data-plan=b1]').click(); await page.locator('#pdSend').click(); expect(asked.at(-1)).toMatch(/^Open the page\?/); await expect(page.locator('.pd-state')).toContainText('Their page is open, version 3.'); expect(errors).toEqual([]);
+});
+test('client: a booked journey with its prices follows the payments', async ({ page }) => {
+  await client(page, { ...GROUP, booked: true, open: false, valid_until: null }); await expect(page.locator('#jySaid')).toHaveText('Vuestro viaje está reservado.'); await expect(page.locator('#jyAnswer')).toBeHidden(); await expect(page.locator('#jySteps li').first()).toContainText('El viaje está reservado'); await expect(page.locator('#jySteps')).toContainText('Recibido de 1 de 2.');
+});

@@ -116,7 +116,7 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
     const places = Object.keys(P).filter(k => k !== 'home').map(k => `<option value="${k}">${esc(P[k].en)}</option>`).join('');
     box.innerHTML = `<p><button class="pd-back" data-pd="close">All journeys</button></p>
 <h2 class="pd-h">${esc(B.traveller_name)}</h2>
-${sent ? `<div class="pd-state"><p><strong>${sent.state === 'accepted' ? `${esc(sent.answered_name)} said yes to version ${sent.version}, ${when(sent.answered_at)}.` : `Version ${sent.version} is with the client, held until ${esc(sent.valid_until)}.`}</strong></p>
+${sent ? `<div class="pd-state"><p><strong>${sent.state === 'accepted' ? `${esc(sent.answered_name)} said yes to version ${sent.version}, ${when(sent.answered_at)}.` : B.booked ? `Their page is open, version ${sent.version}.` : `Version ${sent.version} is with the client, held until ${esc(sent.valid_until)}.`}</strong></p>
 <div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div><div id="pdMoney"></div></div>` : ''}
 ${replies.length ? `<div class="pd-replies"><h3>What they answered</h3>${replies.map(r => `<div><p><strong>${esc(r.name)}</strong> ${r.kind === 'yes' ? 'said yes' : 'asks for a change'}, version ${r.version}, ${when(r.created_at)}</p>${r.message ? `<p class="pd-words">${esc(r.message)}</p>` : ''}</div>`).join('')}</div>` : ''}
 ${D ? form(places) : `<p><button class="act go" data-pd="version">Change it: write version ${sent.version + 1}</button></p><p class="view-sub">They keep seeing version ${sent.version} until you send the new one.</p>`}`;
@@ -131,7 +131,7 @@ ${D ? form(places) : `<p><button class="act go" data-pd="version">Change it: wri
 <ul class="pd-owes">${H.map(([n, t, pay]) => { const got = L.filter(x => x.who === n).reduce((a, x) => a + +x.amount, 0); let so = 0, next = ''; pay.forEach((v, i) => { so += +v; if (!next && got < so) next = `${sum(cents(so - got), sent.currency)} for the ${pay.length === 3 ? ['reservation', 'final arrangements', 'last payment'][i] : ['deposit', 'balance'][i]}`; }); return `<li><strong>${esc(n)}</strong><span>${sum(got, sent.currency)} of ${sum(t, sent.currency)}. ${next ? 'Next: ' + next + '.' : 'Everything is paid.'}</span></li>`; }).join('')}</ul>
 ${L.length ? `<ul class="pd-owes">${L.map((x, i) => `<li><span>${esc(x.on)}, ${esc(x.who)}, ${sum(+x.amount, sent.currency)}</span><button class="act no" data-unpay="${i}">Remove</button></li>`).join('')}</ul>` : ''}
 <div class="form-row"><div><label class="lbl" for="pmWho">From</label><select class="in log-in" id="pmWho">${H.map(h => `<option>${esc(h[0])}</option>`).join('')}</select></div><div><label class="lbl" for="pmSum">Amount</label><input class="in log-in" id="pmSum" type="number" min="0.01" step="0.01" inputmode="decimal"></div><div><label class="lbl" for="pmOn">Day it arrived</label><input class="in log-in" id="pmOn" type="date" value="${iso(new Date())}"></div></div>
-<p><button class="act go" data-pd="paid">Write it down</button> <span class="view-sub">They see it on their page.</span></p>`;
+<p><button class="act go" data-pd="paid">Write it down</button> <span class="view-sub">${sent.prices === 'hidden' ? 'Only you see it, while prices are hidden.' : 'They see it on their page.'}</span></p>`;
   }
   async function pay(list) {
     if (!await write(sb.from('bookings').update({ payments: list }).eq('id', B.id))) return false;
@@ -144,6 +144,7 @@ ${L.length ? `<ul class="pd-owes">${L.map((x, i) => `<li><span>${esc(x.on)}, ${e
   };
   const form = places => `<div class="form pd-form">
 <h3>Version ${D.version}</h3>
+<label class="pd-check pd-booked"><input type="checkbox" id="pdBooked"${B.booked ? ' checked' : ''}> This journey is already booked. They agreed outside the website</label><p class="view-sub" id="pdBookedSay"></p>
 <div class="form-row">${f('pdName', 'For whom', B.traveller_name)}${f('pdParty', 'Who they are', B.party_note, 'placeholder="two friends, first time in Tanzania"')}${f('pdContact', 'Email or WhatsApp', B.contact)}</div>
 <div class="form-row">${f('pdTitle', 'Name of the journey', B.journey_title, 'placeholder="The mountain and the sea"')}${f('pdDepart', 'First day in Tanzania', B.depart_date, 'type="date"')}<div><label class="lbl" for="pdLang">They read in</label><select class="in" id="pdLang"><option value="en">English</option><option value="es"${B.lang === 'es' ? ' selected' : ''}>Spanish</option></select></div></div>
 ${area('pdNote', 'Your letter to them', D.note, 5)}
@@ -160,7 +161,7 @@ ${area('pdNote', 'Your letter to them', D.note, 5)}
 <div class="field-mb"><label class="lbl" for="pdPrices">What they see of the prices</label><select class="in" id="pdPrices">${[['hidden', 'Nothing yet. You tell them yourself'], ['total', 'What each one pays, without lines or discounts'], ['full', 'Every line, discounts included']].map(([k, n]) => `<option value="${k}"${k === (D.prices || 'full') ? ' selected' : ''}>${n}</option>`).join('')}</select><p class="view-sub" id="pdPricesSay"></p></div>
 <div id="pdPeople"></div><p><button class="act" data-pd="person">Add a traveller with their own price</button></p>
 <div class="form-row">${f('pdPrice', 'Price for everything', D.price, 'type="number" min="1" step="0.01" inputmode="decimal"')}<div><label class="lbl" for="pdCur">Currency</label><select class="in" id="pdCur">${['EUR', 'USD', 'GBP'].map(c => `<option${c === D.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></div>${f('pdFor', 'The price is for', D.price_for, 'placeholder="the two of you, everything together"')}</div>
-<div class="form-row">${f('pdDep', 'Deposit', D.deposit, 'type="number" min="1" step="0.01" inputmode="decimal"')}${f('pdBal', 'Balance, or second payment, by', D.balance_due, 'type="date"')}${f('pdValid', 'You hold this plan until', D.valid_until, `type="date" min="${iso(new Date())}"`)}</div>
+<div class="form-row">${f('pdDep', 'Deposit', D.deposit, 'type="number" min="1" step="0.01" inputmode="decimal"')}${f('pdBal', 'Balance, or second payment, by', D.balance_due, 'type="date"')}<div${B.booked ? ' hidden' : ''}>${f('pdValid', 'You hold this plan until', D.valid_until, `type="date" min="${iso(new Date())}"`).replace(/^<div>|<\/div>$/g, '')}</div></div>
 ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
 <div class="pd-end"><p id="pdReady" aria-live="polite"></p><div class="log-row"><button class="act" data-pd="look">See it as they will</button><button class="act go" data-pd="send" id="pdSend">Send version ${D.version}</button><span id="pdSaved" class="view-sub" aria-live="polite"></span></div></div></div>`;
 
@@ -212,16 +213,18 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
   const lines = id => $(id).value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 40), num = id => $(id).value.trim() === '' ? null : +$(id).value;
   function read() {
     Object.assign(B, { traveller_name: $('pdName').value.trim() || B.traveller_name, party_note: $('pdParty').value.trim() || null, contact: $('pdContact').value.trim() || null, journey_title: $('pdTitle').value.trim() || null, depart_date: $('pdDepart').value || null, lang: $('pdLang').value });
+    B.booked = $('pdBooked').checked; $('pdValid').closest('div').hidden = B.booked; $('pdBookedSay').textContent = B.booked ? 'They are not asked for a yes. Its payments count in Money now, and its page stays closed until you open it.' : '';
+    if (B.booked && ['planning', 'proposed', 'accepted'].includes(B.status)) B.status = 'confirmed';
     B.return_date = B.depart_date && D.days.length ? plus(B.depart_date, D.days.length - 1) : null;
-    D.prices = $('pdPrices').value; $('pdPricesSay').textContent = D.prices === 'hidden' ? 'While nothing is shown, they can write to you but cannot say yes.' : D.people?.length ? 'Everybody with the link sees this for everybody.' : '';
+    D.prices = $('pdPrices').value; $('pdPricesSay').textContent = D.prices === 'hidden' ? 'While nothing is shown, they can write to you' + (B.booked ? '.' : ' but cannot say yes.') : D.people?.length ? 'Everybody with the link sees this for everybody.' : '';
     Object.assign(D, { note: $('pdNote').value.trim(), guide: $('pdGuide').value.trim(), who_answers: $('pdWho').value.trim(), included: lines('pdYes'), not_included: lines('pdNo'), price: num('pdPrice'), currency: $('pdCur').value, price_for: $('pdFor').value.trim(), deposit: num('pdDep'), balance_due: $('pdBal').value || null, valid_until: $('pdValid').value || null, if_plans_change: $('pdIf').value.trim() });
   }
-  function gaps() { const m = missing(D); if (!B.depart_date) m.push('the first day'); if (!B.journey_title) m.push('a name for the journey'); return m; }
-  function ready() { const m = gaps(); $('pdReady').textContent = m.length ? 'Before you can send it: ' + m.join('; ') + '.' : 'Everything is there. Read it once as they will, then send it.'; $('pdSend').disabled = !!m.length; }
+  function gaps() { const m = missing(D).filter(x => !(B.booked && x === 'until when you hold it')); if (!B.depart_date) m.push('the first day'); if (!B.journey_title) m.push('a name for the journey'); return m; }
+  function ready() { const m = gaps(); $('pdReady').textContent = m.length ? `Before you can ${B.booked ? 'open' : 'send'} it: ` + m.join('; ') + '.' : B.booked ? 'Everything is there. The page is closed. Nobody can read it until you open it.' : 'Everything is there. Read it once as they will, then send it.'; $('pdSend').disabled = !!m.length; $('pdSend').textContent = B.booked ? (sent ? `Put version ${D.version} in its place` : 'Open the page for them') : `Send version ${D.version}`; }
   function later() { dirty = true; read(); ready(); $('pdSaved').textContent = 'Writing…'; clearTimeout(timer); timer = setTimeout(save, 900); }
   function save() {
     clearTimeout(timer); if (!D || !dirty) return saving; dirty = false; read();
-    const b = B, d = D, rowB = { traveller_name: b.traveller_name, party_note: b.party_note, contact: b.contact, journey_title: b.journey_title, depart_date: b.depart_date, return_date: b.return_date, lang: b.lang };
+    const b = B, d = D, rowB = { traveller_name: b.traveller_name, party_note: b.party_note, contact: b.contact, journey_title: b.journey_title, depart_date: b.depart_date, return_date: b.return_date, lang: b.lang, booked: !!b.booked, ...(b.booked ? { status: b.status } : {}) };
     const rowD = {}; for (const k of ['note', 'days', 'included', 'not_included', 'who_answers', 'guide', 'price', 'currency', 'price_for', 'deposit', 'balance_due', 'if_plans_change', 'valid_until', 'people', 'prices']) if (k !== 'people' || d.people) rowD[k] = d[k];
     const copy = JSON.parse(JSON.stringify(rowD));
     return saving = saving.then(async () => {
@@ -274,11 +277,11 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
       }
       case 'day': { const l = D.days[D.days.length - 1]; D.days.push({ place: l ? l.place : 'arusha', title: '', words: '', sleep: '', meals: '', fly: false, img: '' }); days(); return later(); }
       case 'copy': try { await navigator.clipboard.writeText(link(B)); toast('Link copied'); } catch (_) { toast('Select the link and copy it by hand'); } return;
-      case 'look': read(); try { localStorage.setItem('enkiama.look', JSON.stringify({ booking: { ...B, token: undefined, contact: undefined }, proposal: { ...asSeen(D, B.lang), state: 'sent', open: true, lang: B.lang } })); } catch (_) { toast('This browser does not allow the preview'); return; } window.open('journey.html#look', 'enkiama-look'); return;
+      case 'look': read(); try { localStorage.setItem('enkiama.look', JSON.stringify({ booking: { ...B, token: undefined, contact: undefined }, proposal: { ...asSeen(D, B.lang), booked: !!B.booked, payments: D.prices === 'hidden' ? [] : B.payments || [], state: 'sent', open: !B.booked, lang: B.lang } })); } catch (_) { toast('This browser does not allow the preview'); return; } window.open('journey.html#look', 'enkiama-look'); return;
       case 'version': { D = await draft(); if (D) open(B.id); return; }
       case 'send': {
         if (!await flush()) return; if (gaps().length) return;
-        if (!confirm(`Send version ${D.version}? After this it cannot be edited, only replaced by a new version.${sent ? ` It takes the place of version ${sent.version}${sent.state === 'accepted' ? ', to which they had said yes' : ''}.` : ''}`)) return;
+        if (!confirm(B.booked && !sent ? 'Open the page? From now on, whoever has the link can read it. We send nobody anything: you give them the link.' : `Send version ${D.version}? After this it cannot be edited, only replaced by a new version.${sent ? ` It takes the place of version ${sent.version}${sent.state === 'accepted' ? ', to which they had said yes' : ''}.` : ''}`)) return;
         t.disabled = true; const { error } = await sb.rpc('send_proposal', { p_id: D.id }); if (error) { t.disabled = false; toast('Not sent: ' + error.message); return; }
         audit('plan sent, version ' + D.version, 'bookings', B.id); D = null; toast('Ready. Now give them the link.'); await onChange(); return open(B.id);
       }

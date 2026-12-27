@@ -156,9 +156,9 @@
   }
   function path(b,p){
     var T=list(b.timeline);
-    if(!T.length&&p&&p.state==='accepted'){var in_=['confirmed','travelling','complete'].indexOf(b.status)>-1,gone=['travelling','complete'].indexOf(b.status)>-1;
-      T=[{what:L('You said yes','Dijisteis que sí'),when:L('Version ','Versión ')+p.version,done:true},{what:L('The deposit','La señal'),when:money(+p.deposit,p.currency),done:in_},{what:L('Visa and insurance','Visado y seguro'),when:L('We go through both with you','Los repasamos con vosotros'),done:gone},{what:L('The rest of the price','El resto del precio'),when:L('By ','Antes del ')+day(p.balance_due),done:gone},{what:L('You land','Aterrizáis'),when:b.depart_date?day(b.depart_date):'',done:gone}];}
-    if(list(p&&p.people).length&&p.state==='accepted'&&!list(b.timeline).length){
+    if(!T.length&&p&&(p.state==='accepted'||p.booked)&&p.prices!=='hidden'){var in_=['confirmed','travelling','complete'].indexOf(b.status)>-1,gone=['travelling','complete'].indexOf(b.status)>-1;
+      T=[p.booked?{what:L('The journey is booked','El viaje está reservado'),when:'',done:true}:{what:L('You said yes','Dijisteis que sí'),when:L('Version ','Versión ')+p.version,done:true},{what:L('The deposit','La señal'),when:money(+p.deposit,p.currency),done:in_},{what:L('Visa and insurance','Visado y seguro'),when:L('We go through both with you','Los repasamos con vosotros'),done:gone},{what:L('The rest of the price','El resto del precio'),when:L('By ','Antes del ')+day(p.balance_due),done:gone},{what:L('You land','Aterrizáis'),when:b.depart_date?day(b.depart_date):'',done:gone}];}
+    if(list(p&&p.people).length&&(p.state==='accepted'||p.booked)&&!list(b.timeline).length){
       var H=p.people.length,sum=function(i){return money(p.people.reduce(function(n,h){return n+ +h.pay[i];},0),p.currency);},st=function(i){var r=reach(p,i);return sum(i)+L(' for everybody. ',' entre todos. ')+(r===H?L('Received.','Recibido.'):L('Received from '+r+' of '+H+'.','Recibido de '+r+' de '+H+'.'));};
       T=[T[0],{what:L('The reservation','La reserva'),when:st(0),done:reach(p,0)===H},{what:L('The final arrangements','La organización definitiva'),when:st(1)+L(' By ',' Como tarde, el ')+day(p.balance_due)+'.',done:reach(p,1)===H},T[2],T[4],{what:L('The last payment','El último pago'),when:st(2)+L(' In the first week of your journey.',' Durante la primera semana de vuestra aventura.'),done:reach(p,2)===H}];}
     if(!T.length)return;var next=-1;$('jySteps').textContent='';
@@ -198,10 +198,10 @@
     $('jyTitle').textContent=b.journey_title||L('Your journey','Vuestro viaje');document.title=$('jyTitle').textContent+': Enkiama';
     var dates=b.depart_date&&b.return_date?day(b.depart_date,{day:'numeric',month:'long'})+L(' to ',' a ')+day(b.return_date):'';
     $('jyFor').textContent=(b.example?b.traveller_name+', ':L('For ','Para ')+b.traveller_name+(b.party_note?', ':''))+dot(b.party_note||'')+(dates?' '+dates.charAt(0).toUpperCase()+dates.slice(1)+'.':'');
-    $('jyDays').textContent=p&&p.state==='sent'?L('A plan for you to read. Nothing is booked yet.','Un plan para leer. Todavía no hay nada reservado.'):count(b);
+    $('jyDays').textContent=p&&p.state==='sent'&&!p.booked?L('A plan for you to read. Nothing is booked yet.','Un plan para leer. Todavía no hay nada reservado.'):count(b);
     var note=p&&p.note||b.welcome_note;if(note){$('jyNote').textContent=note;$('jyLetter').hidden=false;}
     $('loading').hidden=$('notfound').hidden=$('offline').hidden=true;$('content').hidden=false;
-    if(p){climb(D,b);road(D,b);cost(p,b);if(p.state==='sent')answer(b,p,pretend);else said(b,p);}
+    if(p){climb(D,b);road(D,b);cost(p,b);if(p.booked){$('jySaid').textContent=L('Your journey is booked.','Vuestro viaje está reservado.');$('jySaidNext').textContent=L('This page stays with you until you are home. If something changes, you will see it here.','Esta página os acompaña hasta que volváis a casa. Si algo cambia, lo veréis aquí.');$('jyYesSaid').hidden=false;}else if(p.state==='sent')answer(b,p,pretend);else said(b,p);}
     var u=!D.length&&b.itinerary_url&&safe(b.itinerary_url);if(u){$('jyOpen').href=u;$('jyPlan').hidden=false;}
     path(b,p);
     list(b.practical).forEach(function(x){row($('jyFacts'),x.label||'',x.detail||'');$('jyKnow').hidden=false;});
