@@ -1,5 +1,13 @@
 /* Places a plan can stop at: where they are, their photographs, and first words for a draft, in both languages.
    [title, words] for the day you arrive, then for a day you stay. The desk edits every word before anything is sent. */
+/* The days a plan spends on Kilimanjaro: the first run of days there that carries a route. */
+window.EnkiamaClimb=function(days){
+  days=Array.isArray(days)?days:[];
+  for(var i=0;i<days.length;i++)if(days[i].place==='kilimanjaro'&&!days[i].home){for(var j=i;j<days.length&&days[j].place==='kilimanjaro'&&!days[j].home;)j++;var r='';for(var k=i;k<j&&!r;k++)r=days[k].route||'';return {from:i,n:j-i,route:r};}
+  return null;
+};
+/* the last bed before the summit */
+window.EnkiamaHighBed=function(route){var h=0;route.nights.forEach(function(n,i){if(n[1]>=route.nights[h][1]&&n[1]>4400)h=i;});return h;};
 window.EnkiamaPlaces={
   arusha:{en:'Arusha',es:'Arusha',lon:36.683,lat:-3.387,img:['kilombero-market','duluti-canoe','arusha-fruit'],
     d:{en:[['You land.','Someone is waiting with your name. Dinner, and sleep. The rest can wait until tomorrow.'],['A day in Arusha.','The market in the morning, and an easy afternoon. A good day to be a little late for everything.']],

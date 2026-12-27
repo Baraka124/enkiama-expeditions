@@ -8,6 +8,7 @@ const ROUTES = {
   'The south and the sea, 11 days': 'arusha 1, ruaha 3, nyerere 3, zanzibar 3',
   'Kilimanjaro and the sea, 13 days': 'moshi 1, kilimanjaro 7, moshi 1, zanzibar 3'
 };
+const CLIMBS = [['lemosho', 'Lemosho'], ['northern-circuit', 'Northern Circuit'], ['machame', 'Machame'], ['rongai', 'Rongai'], ['marangu', 'Marangu, in huts'], ['shira', 'Shira'], ['umbwe', 'Umbwe']];
 const FLOWN = new Set(['ruaha', 'nyerere', 'mahale', 'stonetown', 'zanzibar']);
 const START = {
   en: { yes: ['Every bed in this plan', 'Your guide and the car', 'Park fees', 'The meals written under each day', 'The flights inside Tanzania named in this plan', 'Airport pick-up and return'],
@@ -35,6 +36,16 @@ export function draftDays(route, lang) {
   const h = P.home.d[lang][0]; if (route.length) days.push({ place: route[route.length - 1][0], title: h[0], words: h[1], sleep: '', meals: '', fly: false, img: '', home: true });
   return days;
 }
+/* The camps of a route as days of a plan. A word already written stays with its camp or its summit. */
+export function campDays(route, nights, lang, before = []) {
+  const N = nights.routes.find(r => r.slug === route), hi = window.EnkiamaHighBed(N), es = lang === 'es', huts = route === 'marangu', img = P.kilimanjaro.img;
+  const bed = n => { const bare = n.replace(' Hut', ''); return huts ? (es ? `Refugio ${bare}` : `${bare} Hut`) : es ? `Campamento ${bare}, en vuestra tienda` : `${bare} camp, in your tent`; };
+  return N.nights.map((n, i) => ({ place: 'kilimanjaro', route,
+    title: i === hi + 1 ? (es ? `La cumbre, y bajar hasta ${n[0]}.` : `The top, and down to ${n[0]}.`) : n[0] + '.',
+    words: i === hi + 1 ? (es ? 'Salís antes de medianoche y llegáis arriba con la luz. Luego, a bajar, mucho, para dormir más abajo.' : 'You start before midnight and reach the top with the light. Then down, a long way, to sleep lower.') : n[2],
+    sleep: bed(n[0]), meals: es ? 'Desayuno, comida y cena' : 'Breakfast, lunch and dinner', fly: !i && !!(before[0] && before[0].fly), img: img[i % img.length],
+    note: before[i]?.note || '', top: i === hi + 1 ? (before.find(d => d.top)?.top || '') : '' }));
+}
 export function missing(p) {
   const e = s => !String(s || '').trim(), m = [], D = p.days || [];
   if (!D.length) m.push('the days');
@@ -55,6 +66,8 @@ export function missing(p) {
 
 export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
   const box = document.getElementById('planDesk'), list = document.getElementById('planList');
+  let camps = null;
+  const nightsOf = async lang => { camps ||= {}; return camps[lang] ||= await fetch('data/kilimanjaro-nights' + (lang === 'es' ? '.es' : '') + '.json').then(r => { if (!r.ok) throw new Error('camps'); return r.json(); }); };
   let B = null, D = null, sent = null, timer = null, saving = Promise.resolve(true), dirty = false;
   const link = b => location.origin + '/journey.html?k=' + b.token;
   const f = (id, label, v, more = '') => `<div><label class="lbl" for="${id}">${label}</label><input class="in" id="${id}" value="${esc(v ?? '')}" ${more}></div>`;
@@ -77,7 +90,7 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
     const { data: rs } = await sb.from('proposal_replies').select('*').order('created_at', { ascending: false });
     const mine = new Map(ps.map(p => [p.id, p.version]));
     paint((rs || []).filter(r => mine.has(r.proposal_id)).map(r => ({ ...r, version: mine.get(r.proposal_id) }))); if (dirty) later();
-    list.hidden = true; box.hidden = false; box.scrollIntoView({ block: 'start' });
+    nightsOf('en').then(() => { if (D && !box.hidden) mountain(); }).catch(() => {}); list.hidden = true; box.hidden = false; box.scrollIntoView({ block: 'start' });
   }
   async function draft() {
     const { data, error } = await sb.rpc('new_proposal', { p_booking: B.id });
@@ -121,6 +134,19 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
 
   let stops = [];
   function route() { $('pdStops').innerHTML = stops.map(([k, n], i) => `<li><span>${esc(P[k].en)}</span><button class="act" data-stop="${i}" data-by="-1" aria-label="One night less in ${esc(P[k].en)}">−</button><strong>${n} ${n === 1 ? 'night' : 'nights'}</strong><button class="act" data-stop="${i}" data-by="1" aria-label="One night more in ${esc(P[k].en)}">+</button><button class="act no" data-stop="${i}" data-by="0" aria-label="Remove ${esc(P[k].en)}">Remove</button></li>`).join(''); }
+  /* the mountain inside the days: which route, whether the nights fit, and a word at each camp */
+  function mountain() {
+    const c = window.EnkiamaClimb(D.days); box.querySelectorAll('.pd-climb,.pd-word').forEach(e => e.remove()); if (!c) return;
+    const N = camps?.en?.routes?.find?.(r => r.slug === c.route), hi = N ? window.EnkiamaHighBed(N) : -1, ok = N && N.nights.length === c.n;
+    const top = ok && B.depart_date ? new Date(plus(B.depart_date, c.from + hi + 1) + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    const first = $('pdDays').querySelector(`[data-day="${c.from}"]`); if (!first) return;
+    first.insertAdjacentHTML('beforebegin', `<div class="pd-climb"><div class="form-row"><div><label class="lbl" for="pdClimb">Route on Kilimanjaro</label><select class="in" id="pdClimb"><option value="">Not chosen yet</option>${CLIMBS.map(([k, n]) => `<option value="${k}"${k === c.route ? ' selected' : ''}>${n}</option>`).join('')}</select></div><div class="pd-add">${c.route ? '<button class="act go" data-pd="camps">Write the camps</button>' : ''}</div></div>
+<p class="view-sub" id="pdClimbSay">${!c.route ? 'Choose the route, and they will see their own climb on the real mountain.' : !N ? '' : ok ? `They will see their own climb on the real mountain.${top ? ` The summit is on ${top}.` : ' Write the first day in Tanzania, and it gets their dates.'}` : `This route sleeps ${N.nights.length} nights on the mountain, and here there are ${c.n}. Until they match, they will not see the climb. “Write the camps” puts it right.`}</p></div>`);
+    if (ok) for (let i = 0; i < c.n; i++) {
+      const box2 = $('pdDays').querySelector(`[data-day="${c.from + i}"] .log-row`), d = D.days[c.from + i];
+      box2.insertAdjacentHTML('beforebegin', `${i === hi + 1 ? `<div class="pd-word"><label class="lbl" for="d${c.from + i}top">Your word to them on the summit</label><textarea class="in" id="d${c.from + i}top" data-k="top" rows="2" maxlength="300">${esc(d.top || '')}</textarea></div>` : ''}<div class="pd-word"><label class="lbl" for="d${c.from + i}note">Your word to them at ${esc(N.nights[i][0])}, if you want one</label><textarea class="in" id="d${c.from + i}note" data-k="note" rows="2" maxlength="300">${esc(d.note || '')}</textarea></div>`);
+    }
+  }
   function days() {
     const opts = k => Object.keys(P).filter(x => x !== 'home').map(x => `<option value="${x}"${x === k ? ' selected' : ''}>${esc(P[x].en)}</option>`).join('');
     $('pdDays').innerHTML = D.days.map((d, i) => `<fieldset class="pd-day" data-day="${i}"><legend>Day ${i + 1}${B.depart_date ? `, ${new Date(plus(B.depart_date, i) + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}` : ''}</legend>
@@ -128,7 +154,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
 <label class="lbl" for="d${i}words">What happens</label><textarea class="in" id="d${i}words" data-k="words" rows="2">${esc(d.words)}</textarea>
 <div class="form-row pd-tight">${i < D.days.length - 1 ? `<div><label class="lbl" for="d${i}sleep">They sleep at</label><input class="in" id="d${i}sleep" data-k="sleep" list="pdBeds" value="${esc(d.sleep)}"></div>` : '<div></div>'}<div><label class="lbl" for="d${i}meals">Meals</label><input class="in" id="d${i}meals" data-k="meals" value="${esc(d.meals)}" placeholder="breakfast, lunch, dinner"></div><label class="pd-check"><input type="checkbox" data-k="fly"${d.fly ? ' checked' : ''}> They fly here</label></div>
 <div class="log-row"><button class="act" data-move="-1"${i ? '' : ' disabled'} aria-label="Move day ${i + 1} up">Up</button><button class="act" data-move="1"${i < D.days.length - 1 ? '' : ' disabled'} aria-label="Move day ${i + 1} down">Down</button>${i && D.days[i - 1].sleep && !d.sleep && i < D.days.length - 1 ? '<button class="act" data-move="same">Same bed as the night before</button>' : ''}<button class="act no" data-move="0">Remove</button></div></fieldset>`).join('') || '<p class="view-sub">No days yet. Choose a route above and write the days.</p>';
-    beds();
+    beds(); mountain();
   }
   const beds = () => { $('pdBeds').innerHTML = [...new Set(D.days.map(d => d.sleep).filter(Boolean))].map(s => `<option value="${esc(s)}">`).join(''); };
   const lines = id => $(id).value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 40), num = id => $(id).value.trim() === '' ? null : +$(id).value;
@@ -161,6 +187,8 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
   box.addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'pdRoute' && t.value) { stops = ROUTES[t.value].split(', ').map(s => { const [k, n] = s.split(' '); return [k, +n]; }); route(); }
+    if (t.id === 'pdClimb') { const c = window.EnkiamaClimb(D.days); for (let i = c.from; i < c.from + c.n; i++) D.days[i].route = t.value; mountain(); later(); }
+    if (t.dataset.k === 'place') mountain();
     if (t.dataset.k === 'sleep') beds(); if (t.id === 'pdDepart') days();
     if (t.id === 'pdLang') { const o = START[t.value === 'es' ? 'en' : 'es'], n = START[t.value]; [['pdWho', 'who'], ['pdIf', 'if']].forEach(([id, k]) => { if ($(id).value === o[k]) $(id).value = n[k]; }); [['pdYes', 'yes'], ['pdNo', 'no']].forEach(([id, k]) => { if ($(id).value === o[k].join('\n')) $(id).value = n[k].join('\n'); }); later(); }
   });
@@ -178,6 +206,12 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
       case 'write': if (!stops.length) { toast('Choose a route or add a place first'); return; }
         if (D.days.length && !confirm('Write the days again? What you have written in the days now will be replaced.')) return;
         D.days = draftDays(stops, $('pdLang').value); days(); return later();
+      case 'camps': {
+        const c = window.EnkiamaClimb(D.days); if (!c?.route) return;
+        if (!confirm('Write the camps of this route? The days on the mountain are written again, and there will be as many as the route needs. What you wrote to them at each camp stays.')) return;
+        let N; try { N = await nightsOf($('pdLang').value); } catch (_) { toast('Could not read the camps. Check the connection.'); return; }
+        D.days.splice(c.from, c.n, ...campDays(c.route, N, $('pdLang').value, D.days.slice(c.from, c.from + c.n))); days(); return later();
+      }
       case 'day': { const l = D.days[D.days.length - 1]; D.days.push({ place: l ? l.place : 'arusha', title: '', words: '', sleep: '', meals: '', fly: false, img: '' }); days(); return later(); }
       case 'copy': try { await navigator.clipboard.writeText(link(B)); toast('Link copied'); } catch (_) { toast('Select the link and copy it by hand'); } return;
       case 'look': read(); try { localStorage.setItem('enkiama.look', JSON.stringify({ booking: { ...B, token: undefined, contact: undefined }, proposal: { ...D, state: 'sent', open: true, lang: B.lang } })); } catch (_) { toast('This browser does not allow the preview'); return; } window.open('journey.html#look', 'enkiama-look'); return;

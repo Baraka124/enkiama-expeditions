@@ -114,3 +114,9 @@ test('the sound is silent until asked, grows with height, and stops when told', 
     for (const h of [1900, 5400]) { s.set({ h, walk: 0, hour: 12 }); await wait(3500); let q = 0, n = 0; const d = new Float32Array(2048); for (let i = 0; i < 25; i++) { a.getFloatTimeDomainData(d); d.forEach(v => { q += v * v; n++; }); await wait(60); } out.push(Math.sqrt(q / n)); } s.stop(); return out; });
   expect(loud[0]).toBeGreaterThan(0); expect(loud[1]).toBeGreaterThan(loud[0] * 1.8); expect(loud[1]).toBeLessThan(.6);
 });
+
+for (const url of ['/kilimanjaro.html', '/journey.html#climb']) test(`the mountain leaves with its own section ${url}`, async ({ page }) => {
+  test.setTimeout(90000); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(url); await expect(page.locator('.ki-real')).toHaveCount(1, { timeout: 40000 });
+  for (const back of [900, 500, 100, -200]) { const over = await page.evaluate(b => { const k = document.querySelector('.ki'); scrollTo({ top: k.getBoundingClientRect().bottom + scrollY - b, behavior: 'instant' }); return document.querySelector('.ki-stage').getBoundingClientRect().bottom - k.getBoundingClientRect().bottom; }, back); expect(over).toBeLessThanOrEqual(1); }
+  const held = await page.evaluate(() => { const k = document.querySelector('.ki'); scrollTo({ top: k.getBoundingClientRect().top + scrollY + 4000, behavior: 'instant' }); return document.querySelector('.ki-stage').getBoundingClientRect().top; }); expect(Math.abs(held)).toBeLessThanOrEqual(1);
+});

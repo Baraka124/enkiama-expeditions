@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="assets/css/house.css">
 <link rel="stylesheet" href="assets/css/footer.css">
 <link rel="stylesheet" href="assets/css/trip.css">
+<link rel="stylesheet" href="assets/css/kili.css">
 <script src="assets/js/talk.js" defer></script>
 <script src="assets/js/house.js" defer></script>
 <style>
@@ -148,11 +149,47 @@
 <!-- ENKIAMA_HEADER_END -->
 <main id="main" class="hs jy" tabindex="-1">
 <section class="hs-hero journey-state journey-state--loading" id="loading"><h1>Opening your journey.</h1><p>One moment.</p></section>
-<section class="hs-hero journey-state journey-state--notfound" id="notfound" hidden><h1>This page needs its own link.</h1><p>Yours is in the letter we sent you. If you cannot find it, or it no longer opens, ask us and we send you a new one.</p><p class="jy-do"><a class="hs-btn" href="begin.html" data-talk data-talk-topic="Please send me the link to my journey again. ">Ask for my link</a> <a href="#example" id="jySee">See an example</a></p></section>
+<section class="hs-hero journey-state journey-state--notfound" id="notfound" hidden><h1>This page needs its own link.</h1><p>Yours is in the letter we sent you. If you cannot find it, or it no longer opens, ask us and we send you a new one.</p><p class="jy-do"><a class="hs-btn" href="begin.html" data-talk data-talk-topic="Please send me the link to my journey again. ">Ask for my link</a> <a href="#example" id="jySee">See an example</a> <a href="#climb">See a climb</a></p></section>
 <section class="hs-hero journey-state" id="offline" hidden><h1>We could not open it just now.</h1><p>Your link may be perfectly good. Check the connection and try again.</p><p class="jy-do"><button class="hs-btn" id="jyAgain" type="button">Try again</button></p></section>
 <div id="content" hidden>
 <section class="hs-hero hs-pic"><img id="jyPic" src="assets/images/album/lengai-plain.webp" alt="" width="1700" height="1138" decoding="async"><h1 id="jyTitle"></h1><p id="jyFor"></p><p class="jy-days" id="jyDays"></p></section>
 <section class="hs-desk" id="jyLetter" hidden><div class="hs-two"><h2 data-t="letter">A letter from Baraka.</h2><div class="hs-form jy-paper"><p id="jyNote"></p><p class="jy-sign">Baraka</p></div></div></section>
+<section class="ki" id="jyClimb" data-wait hidden aria-label="Kilimanjaro">
+  <div class="ki-stage">
+    <div class="ki-sky"></div><canvas class="ki-stars" aria-hidden="true"></canvas><div class="ki-glow" aria-hidden="true"></div>
+    <img class="ki-photo" src="assets/images/places/kilimanjaro.webp" srcset="assets/images/places/kilimanjaro-1100.webp 1100w, assets/images/places/kilimanjaro.webp 2200w" sizes="100vw" alt="Kilimanjaro rising above a band of cloud" width="2200" height="1947" loading="lazy" decoding="async">
+    <p class="ki-name"></p>
+    <canvas class="ki-ground" aria-hidden="true"></canvas><div class="ki-marks" aria-hidden="true"></div>
+    <div class="ki-shade" aria-hidden="true"></div><div class="ki-lid" aria-hidden="true"></div>
+    <div class="ki-hud" aria-hidden="true"><div><p class="ki-hud-route"></p><p class="ki-hud-m"></p><p><span class="ki-hud-t"></span></p><p><span class="ki-hud-a"></span> <span>of the air at the sea</span></p></div><canvas class="ki-breath"></canvas></div>
+  </div>
+  <div class="ki-track">
+    <div class="ki-tools"><button class="ki-ear" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 010 6M18 6.5a7.6 7.6 0 010 11"/></svg><span>Sound</span></button></div>
+    <div class="ki-top">
+      <p class="ki-line">Your mountain, right now.</p>
+      <div class="ki-time"><div class="ki-clock-row"><p><span class="ki-clock"></span> <span>on the mountain</span></p><button class="ki-now-b" type="button">Now</button></div><input class="ki-hours" type="range" min="0" max="23.95" step="0.05" value="12" aria-label="Time of day on Kilimanjaro"><p class="ki-clock-say"></p></div>
+    </div>
+    <div class="ki-say"><div><p>This is the real Kilimanjaro, on your dates. Every camp is one of yours.</p><p>Watch it together, if you can. It is better with the sound on.</p></div></div>
+    <div class="ki-routes">
+      <div class="ki-side"><h2>This is your way up.</h2><div class="ki-pick" role="group" aria-label="Choose a route"></div><div class="ki-card" aria-live="polite"></div></div>
+      <div class="ki-turn"><span>Turn the mountain</span><button type="button" value="40" aria-label="Turn left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" value="-40" aria-label="Turn right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="ki-night"><div>
+      <h2>Your last night.</h2><p>You leave camp before midnight. This is the sky you will have, if the clouds agree.</p>
+      <label class="ki-date-l"><span>The morning you reach the top</span><input class="ki-date" type="date"></label>
+      <p class="ki-moons"><button class="ki-full" type="button">Next full moon</button><button class="ki-dark" type="button">Next dark sky</button></p>
+      <div class="ki-night-out" aria-live="polite"></div>
+      <p class="ki-go"><a class="hs-btn ki-night-ask" href="begin.html" data-talk data-talk-topic="We are thinking of Kilimanjaro. We are">Ask about this night</a></p>
+    </div></div>
+    <div class="ki-climb"></div>
+  </div>
+</section>
+<div class="ki-here" role="dialog" aria-modal="true" aria-label="Standing on the mountain" hidden>
+  <div class="ki-here-marks" aria-hidden="true"></div>
+  <div class="ki-here-top"><p class="ki-here-name"></p><p class="ki-here-say"></p></div>
+  <div class="ki-here-tools"><button class="ki-phone" type="button" aria-pressed="false">Look with your phone</button><button class="ki-ear" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 010 6M18 6.5a7.6 7.6 0 010 11"/></svg><span>Sound</span></button><button class="ki-back" type="button">Back to the climb</button></div>
+  <div class="ki-here-hand"><button type="button" data-look="-.6" aria-label="Look left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><div><p class="ki-here-clock"></p><input type="range" min="17.2" max="31.5" step="0.05" value="18.4" aria-label="Time, from evening to morning"></div><button type="button" data-look=".6" aria-label="Look right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
+</div>
 <div class="tr-road jy-road" id="jyRoad" hidden><div class="tr-map" id="jyMap" aria-hidden="true"></div><div id="jyDaysList"></div></div>
 <section class="hs-sand" id="jyPlan" hidden><div class="hs-ask"><h2>The whole plan, day by day.</h2><a class="hs-btn" id="jyOpen" target="_blank" rel="noopener">Open the plan</a></div></section>
 <section id="jyCare" hidden><h2 data-t="care">Who looks after you.</h2><ul class="hs-rows"><li><h3 data-t="guide">Your guide</h3><div><p id="jyGuide"></p></div></li><li><h3 data-t="who">Day and night</h3><div><p id="jyWho"></p></div></li></ul></section>

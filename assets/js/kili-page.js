@@ -1,8 +1,10 @@
 /* The Kilimanjaro page: you scroll, and you climb. The ground, the trails and the sun are real (kili-ground.js); this file only walks. */
 (function(){
   'use strict';
+  /* PLAN is null on the public page. In a private plan it carries {names, route, top (day of the summit, ms), notes, word}: their climb, and nothing to choose. */
+  function begin(PLAN){
   var root=document.querySelector('.ki');if(!root||!window.EnkGround)return;
-  var K=window.EnkGround,mix=K.mix,clamp=K.clamp,step=K.step,E=K.E,R=Math.PI/180,es=document.documentElement.lang==='es',base=es?'../':'';
+  var K=window.EnkGround,mix=K.mix,clamp=K.clamp,step=K.step,E=K.E,R=Math.PI/180,es=document.documentElement.lang==='es',base=/\/es\/[^/]*$/.test(location.pathname)?'../':'';
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s){return root.querySelector(s);};
   var stage=$('.ki-stage'),cv=$('.ki-ground'),sky=$('.ki-sky'),stars=$('.ki-stars'),glow=$('.ki-glow'),name=$('.ki-name'),top=$('.ki-top'),sayE=$('.ki-say'),nightE=$('.ki-night'),here=document.querySelector('.ki-here'),lid=$('.ki-lid'),routesE=$('.ki-routes'),climb=$('.ki-climb'),shade=$('.ki-shade'),hud=$('.ki-hud'),marks=$('.ki-marks'),clock=$('.ki-clock'),clockSay=$('.ki-clock-say'),hours=$('.ki-hours'),pick=$('.ki-pick'),card=$('.ki-card');
   var G=null,data=null,nights=null,route='lemosho',L=null,steps=[],keys=[],pos=0,goal=0,turn=0,turnTo=0,tilt=0,rise=0,seen=true,raf=0,last=0,t0=performance.now(),W=0,H=0,dpr=1,scale=1,slow=0,az=null,hourNow=null,free=false,dirty=true,drift=!calm,tall=false,weak=false,here0=null,naz=null,going=false;
@@ -37,12 +39,13 @@
   }
   function paintCard(){
     var r=byslug(route),A;card.textContent='';card.id='kmRoutePanel';
-    var dl=el('dl');facts(dl,[['Days',String(r.recommended_days)],['Overnight',r.overnight],['People on the trail',r.crowds]]);
+    var dl=el('dl');facts(dl,[['Days',String(PLAN?climbOf(route).nights.length+1:r.recommended_days)],['Overnight',r.overnight],['People on the trail',r.crowds]]);
     var g=el('div','ki-gives');[['What it gives',r.gives],['What it takes',r.takes]].forEach(function(x){var d=el('div');d.append(el('h4','',x[0]),el('p','',x[1]));g.append(d);});
     var go=el('p','ki-go');A=el('a','ki-walk','Walk it');A.href='#altitude';A.addEventListener('click',function(e){e.preventDefault();climb.firstElementChild.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});});
-    var B=el('a','',"Read the whole route");B.href='kilimanjaro-route.html?route='+route;go.append(A,B);
-    card.append(el('h3','',r.name));if(r.stance==='preferred')card.append(el('p','ki-first','We would start here.'));card.append(dl,g,go);
+    var B=el('a','',"Read the whole route");B.href='kilimanjaro-route.html?route='+route;go.append(A);if(!PLAN)go.append(B);
+    card.append(el('h3','',r.name));if(r.stance==='preferred'&&!PLAN)card.append(el('p','ki-first','We would start here.'));card.append(dl,g,go);
   }
+  function word(b,t){if(!t)return;var q=el('blockquote','ki-word');q.setAttribute('data-raw','');q.append(el('p','',t),el('footer','','Baraka'));b.append(q);}
   function standButton(){var b=el('button','ki-standb','Stand here');b.type='button';b.addEventListener('click',function(){stand(steps.findIndex(function(s){return s.el.contains(b);}),b);});return b;}
   function stepCard(kind,k){
     var N=climbOf(route),a=el('article','ki-step');a.dataset.kind=kind;var b=el('div','ki-words');a.append(b);
@@ -50,8 +53,8 @@
       var n=N.nights[k],up=k?n[1]-N.nights[k-1][1]:null,from=Math.max(k?N.nights[k-1][1]:0,nights.advice.above),far=n[1]>nights.advice.above&&n[1]-from>nights.advice.step+nights.advice.rounding;
       b.append(el('p','ki-when','Night '+(k+1)+' of '+N.nights.length),el('p','ki-day',''),el('h3','',n[0]),el('p','ki-alt',num(n[1])+' m'),el('p','ki-text',n[2]));
       var dl=el('dl');facts(dl,[up===null?['Before this','a hotel bed']:up<0?['Down from last night',num(-up)+' m']:['Up from last night',num(up)+' m',far]]);b.append(dl);
-      if(far)b.append(el('p','ki-far','More than doctors advise for one night. We say so, and we plan around it.'));b.append(standButton());
-    }else if(kind==='top'){b.append(el('p','ki-when','The night nobody sleeps'),el('p','ki-day',''),el('h3','','Uhuru Peak'),el('p','ki-alt','5,895 m'),el('p','ki-text','You walked here in the dark, slowly, behind somebody’s boots. Then the sky goes orange behind Mawenzi, and nobody says anything for a while.'),standButton());}
+      if(far)b.append(el('p','ki-far','More than doctors advise for one night. We say so, and we plan around it.'));word(b,PLAN&&PLAN.notes[k]);b.append(standButton());
+    }else if(kind==='top'){b.append(el('p','ki-when','The night nobody sleeps'),el('p','ki-day',''),el('h3','','Uhuru Peak'),el('p','ki-alt','5,895 m'),el('p','ki-text','You walked here in the dark, slowly, behind somebody’s boots. Then the sky goes orange behind Mawenzi, and nobody says anything for a while.'));if(PLAN){var ow=el('p','ki-ours',(es?'Esta es vuestra mañana, ':'This is your morning, ')+PLAN.names+'.');ow.setAttribute('data-raw','');b.append(ow);}word(b,PLAN&&PLAN.word);b.append(standButton());}
     else{b.append(el('p','ki-when','The last morning'),el('h3','',N.end[0]),el('p','ki-alt',num(N.end[1])+' m'),el('p','ki-text','The crew sings. They have learned your name by now. Then a hot shower, which you will describe to people for years.'));}
     return a;
   }
@@ -168,7 +171,10 @@
 
   /* ── the hand and the wheel ── */
   function wake(){if(!raf&&seen){last=0;raf=requestAnimationFrame(run);}}
-  function size(){var r=stage.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);dpr=Math.min(window.devicePixelRatio||1,W<861?2:1.75)*scale;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);breath.width=breath.height=Math.round(112*Math.min(2,window.devicePixelRatio||1));var sk=weak?.6:Math.min(2,window.devicePixelRatio||1);stars.width=Math.round(W*sk);stars.height=Math.round(H*sk);plan();dirty=true;wake();}
+  /* their names stand behind the mountain, as large as they fit */
+  function fit(){if(!PLAN)return;var a=100,w;name.style.setProperty('font-size',a+'px','important');name.style.width='max-content';w=name.getBoundingClientRect().width;name.style.width='';name.style.setProperty('font-size',Math.min(a*innerWidth*(innerWidth<861?.89:.945)/Math.max(1,w),innerHeight*(innerHeight>innerWidth?.3:.44))+'px','important');}
+  if(PLAN){name.setAttribute('data-raw','');name.textContent=PLAN.names;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}
+  function size(){fit();var r=stage.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);dpr=Math.min(window.devicePixelRatio||1,W<861?2:1.75)*scale;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);breath.width=breath.height=Math.round(112*Math.min(2,window.devicePixelRatio||1));var sk=weak?.6:Math.min(2,window.devicePixelRatio||1);stars.width=Math.round(W*sk);stars.height=Math.round(H*sk);plan();dirty=true;wake();}
   function run(t){
     raf=0;var dt=last?Math.min(.1,(t-last)/1000):.016,real=last?t-last:0;last=t;if(!G||!G.ok)return;
     goal=where();var k=calm?1:1-Math.exp(-dt*7);pos+=(goal-pos)*k;if(Math.abs(goal-pos)<.0004)pos=goal;
@@ -206,8 +212,9 @@
     else if(lit>.06)say=es?'Una luna fina, que tiene su propio horario.':'A thin moon, and it keeps its own hours.';
     else say=es?'Sin luna. Más estrellas de las que has visto nunca, y una fila de lucecitas.':'No moon. More stars than you have ever seen, and a line of small lamps.';
     if(lit>.06)say+=' '+(!up.length?(es?'Se habrá ido antes de que empieces.':'It has gone before you start.'):all?(es?'Sube contigo hasta arriba.':'It goes with you all the way to the top.'):up[0]<24.2?(es?'Se pone a las '+clock2(up[up.length-1])+'.':'It sets at '+clock2(up[up.length-1])+'.'):(es?'Sale a las '+clock2(up[0])+'.':'It rises at '+clock2(up[0])+'.'));
+    if(PLAN&&es)say=say.replace('Quizá no necesites','Quizá no necesitéis').replace('de las que has visto','de las que habéis visto').replace('antes de que empieces','antes de que empecéis').replace('Sube contigo','Sube con vosotros');
     b.push(el('p','ki-night-day',said2(topDay,{weekday:'long',year:'numeric'})));var dl=el('dl');facts(dl,[[es?'Sale el sol':'Sunrise',hhmm(rises)],[es?'Luna':'Moon',Math.round(lit*100)+'%']]);b.push(dl,el('p','',say));
-    var wet=(m===3&&dd>14)||m===4||m===5,short=m===11||(m===10&&dd>24);if(wet)b.push(el('p','ki-far',es?'Es la época de las lluvias largas. Antes, hablaríamos.':'This is the season of the long rains. We would talk first.'));else if(short)b.push(el('p','ki-far',es?'Son las lluvias cortas. Muchas veces bien, a veces mojado.':'The short rains. Often fine, sometimes wet.'));
+    var wet=!PLAN&&(m===3&&dd>14)||m===4||m===5,short=!PLAN&&(m===11||(m===10&&dd>24));if(wet)b.push(el('p','ki-far',es?'Es la época de las lluvias largas. Antes, hablaríamos.':'This is the season of the long rains. We would talk first.'));else if(short)b.push(el('p','ki-far',es?'Son las lluvias cortas. Muchas veces bien, a veces mojado.':'The short rains. Often fine, sometimes wet.'));
     nOut.textContent='';b.forEach(function(x){nOut.append(x);});
     var r=byslug(route).name,when0=said2(topDay,{year:'numeric'});nAsk.setAttribute('data-talk-topic',es?'Estamos pensando en el Kilimanjaro, por la ruta '+r+', para llegar arriba el '+when0+'. Somos':'We are thinking of Kilimanjaro by the '+r+' route, reaching the top on '+when0+'. We are');
   }
@@ -217,7 +224,7 @@
   dateI.addEventListener('change',function(){var t=readDay(dateI.value);if(t)setDay(t,true);else dateI.value=iso(topDay);});
   $('.ki-full').addEventListener('click',function(){setDay(nextMoon(Math.max(topDay+20*DAY,first),true),true);});
   $('.ki-dark').addEventListener('click',function(){var l=K2.moon(when(topDay,2)).lit;setDay(nextMoon(Math.max(topDay+(l<.05?20:1)*DAY,first),false),true);});
-  (function(){var v=readDay(new URLSearchParams(location.search).get('top'));if(!v){try{v=readDay(sessionStorage.getItem('enkiama.kilimanjaro.top'));}catch(e){}}topDay=v||nextMoon(today0+50*DAY,true);hours0();})();
+  if(PLAN){topDay=PLAN.top;hours0();}else (function(){var v=readDay(new URLSearchParams(location.search).get('top'));if(!v){try{v=readDay(sessionStorage.getItem('enkiama.kilimanjaro.top'));}catch(e){}}topDay=v||nextMoon(today0+50*DAY,true);hours0();})();
 
   /* ── standing there ── */
   var atlas=null,NAMES=[['Uhuru Peak',[0,5.86*E,0]],['Mawenzi',[11.25,5.1*E,2.05]],['Shira Plateau',[-11.8,3.7*E,-4.6]],['Moshi',[-1.4,.95*E,27.4]]],hName=here.querySelector('.ki-here-name'),hSay=here.querySelector('.ki-here-say'),hRange=here.querySelector('input'),hClock=here.querySelector('.ki-here-clock'),hMarks=here.querySelector('.ki-here-marks'),hPhone=here.querySelector('.ki-phone'),back=here.querySelector('.ki-back');
@@ -283,14 +290,14 @@
   $('.ki-now-b').addEventListener('click',function(){free=false;hourNow=null;dirty=true;wake();});
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',function(){size();});
   setInterval(function(){if(hourNow==null&&seen&&pos<1){dirty=true;wake();}},30000);
-  new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(!seen&&snd&&snd.state.on)hear(false);document.body.classList.toggle('ki-in',seen&&root.getBoundingClientRect().bottom>90);wake();}).observe(root);
-  addEventListener('scroll',function(){document.body.classList.toggle('ki-in',root.getBoundingClientRect().bottom>90);},{passive:true});document.body.classList.add('ki-in');
+  new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(!seen&&snd&&snd.state.on)hear(false);inside();wake();}).observe(root);
+  function inside(){var r=root.getBoundingClientRect();document.body.classList.toggle('ki-in',r.top<90&&r.bottom>90);}addEventListener('scroll',inside,{passive:true});inside();
 
   /* ── begin ── */
   function get(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
   function land(){if(!location.hash)return;var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({behavior:'instant',block:'start'});}
-  var asked=new URLSearchParams(location.search).get('route');if(!asked){try{asked=sessionStorage.getItem('enkiama.kilimanjaro.route');}catch(e){}}
-  var words=Promise.all([get('data/kilimanjaro-routes.json'),get('data/kilimanjaro-nights.json')]).then(function(x){data=x[0];nights=x[1];choose(byslug(asked)?asked:'lemosho');land();document.dispatchEvent(new CustomEvent('kili:routes',{detail:data}));});
+  var asked=PLAN?PLAN.route:new URLSearchParams(location.search).get('route');if(!asked){try{asked=sessionStorage.getItem('enkiama.kilimanjaro.route');}catch(e){}}
+  var words=Promise.all([get('data/kilimanjaro-routes.json'),get('data/kilimanjaro-nights'+(PLAN&&es?'.es':'')+'.json')]).then(function(x){data=x[0];nights=x[1];choose(byslug(asked)?asked:'lemosho');land();document.dispatchEvent(new CustomEvent('kili:routes',{detail:data}));});
   words.catch(function(){pick.innerHTML='';pick.append(el('p','','Route catalogue could not be loaded.'));});
   function still(){root.classList.add('ki-still-on');function f(){var k=clamp(scrollY/Math.max(1,innerHeight)*1.5,0,1);name.style.opacity=1-k;shade.style.opacity=k;}addEventListener('scroll',f,{passive:true});f();}
   try{
@@ -305,4 +312,7 @@
       ORDER.forEach(function(s){G.L[s]=G.line(s,x[1].routes[s]);});G.ok=true;L=G.L[route];paintClimb();root.classList.add('ki-real');get('data/stars.json').then(function(d){K2.load(d);dirty=true;wake();}).catch(function(){});land();pos=where();wake();
     }).catch(function(e){if(window.console)console.warn(e);still();});
   }catch(e){G=null;still();}
+  }
+  window.EnkKiliBegin=begin;
+  var here=document.querySelector('.ki');if(here&&!here.hasAttribute('data-wait'))begin(null);
 })();

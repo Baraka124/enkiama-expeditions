@@ -31,7 +31,7 @@
     return head+out+tail;
   }
   function text(n){
-    if(last.get(n)===n.data||!n.parentNode||/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))return;
+    if(last.get(n)===n.data||!n.parentNode||n.parentNode.closest&&n.parentNode.closest('[data-raw]')||/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))return;
     var s=say(n.data);last.set(n,s);if(s!==n.data)n.data=s;
   }
   function label(e){['aria-label','aria-valuetext','title','alt'].forEach(function(a){var v=e.getAttribute(a),s;if(v&&(s=say(v))!==v)e.setAttribute(a,s);});}
@@ -39,10 +39,10 @@
     if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
     label(n);var w=document.createTreeWalker(n,5);while(w.nextNode()){var x=w.currentNode;if(x.nodeType===3)text(x);else label(x);}
   }
-  new MutationObserver(function(L){L.forEach(function(m){if(m.type==='childList')[].forEach.call(m.addedNodes,all);else if(m.type==='characterData')text(m.target);else label(m.target);});})
-    .observe(document.querySelector('main')||document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','aria-valuetext','title','alt']});
-  var H=document.querySelector('title');if(H)new MutationObserver(function(){var s=say(document.title);if(s!==document.title)document.title=s;}).observe(H,{childList:true,characterData:true,subtree:true});
-  var C=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  var eye=new MutationObserver(function(L){L.forEach(function(m){if(m.type==='childList')[].forEach.call(m.addedNodes,all);else if(m.type==='characterData')text(m.target);else label(m.target);});}),only=window.EnkPlaceRoot?[].slice.call(document.querySelectorAll(window.EnkPlaceRoot)):[document.querySelector('main')||document.body];
+  only.forEach(function(n){eye.observe(n,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','aria-valuetext','title','alt']});if(window.EnkPlaceRoot)all(n);});
+  var H=document.querySelector('title');if(H&&!window.EnkPlaceRoot)new MutationObserver(function(){var s=say(document.title);if(s!==document.title)document.title=s;}).observe(H,{childList:true,characterData:true,subtree:true});
+  var C=!window.EnkPlaceRoot&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
   if(C)['fillText','strokeText','measureText'].forEach(function(f){var o=C[f];C[f]=function(s){arguments[0]=say(String(s));return o.apply(this,arguments);};});
   window.EnkSay=say;
 })();

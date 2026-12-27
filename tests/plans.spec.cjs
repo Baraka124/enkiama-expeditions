@@ -101,3 +101,37 @@ test('client: no key, no connection, and the example', async ({ page }) => {
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   await page.route('**/rest/v1/rpc/**', r => r.abort()); await page.goto('/journey.html?k=' + 'b'.repeat(32)); await expect(page.locator('#offline h1')).toBeVisible();
 });
+
+test('desk to client: a plan with Kilimanjaro becomes their own climb', async ({ page, context }) => {
+  test.setTimeout(120000); const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('dialog', d => d.accept());
+  await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: FAKE, headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/admin.html'); await page.locator('.tab[data-view=enquiries]').click(); await page.locator('#enqList [data-planfor=e1]').click();
+  await page.selectOption('#pdRoute', { label: 'Kilimanjaro and the sea, 13 days' }); await page.locator('[data-pd=write]').click(); await expect(page.locator('.pd-day')).toHaveCount(13);
+  await page.fill('#pdDepart', '2099-07-03'); await page.locator('#pdDepart').blur(); await expect(page.locator('#pdClimbSay')).toContainText('Choose the route');
+  await page.selectOption('#pdClimb', 'machame'); await expect(page.locator('#pdClimbSay')).toContainText('sleeps 6 nights on the mountain, and here there are 7'); await expect(page.locator('.pd-word')).toHaveCount(0);
+  await page.locator('[data-pd=camps]').click(); await expect(page.locator('.pd-day')).toHaveCount(12); await expect(page.locator('#pdClimbSay')).toContainText('The summit is on Thursday 9 July.');
+  await expect(page.locator('#d3title')).toHaveValue('Barranco.'); await expect(page.locator('#d3sleep')).toHaveValue('Campamento Barranco, en vuestra tienda'); await expect(page.locator('#d6title')).toHaveValue('La cumbre, y bajar hasta Mweka.');
+  await expect(page.locator('.pd-word')).toHaveCount(7); await page.fill('#d3note', 'Mañana, <la pared>.'); await page.fill('#d6top', 'Escríbeme desde arriba.');
+  await page.locator('[data-pd=camps]').click(); await expect(page.locator('#d3note')).toHaveValue('Mañana, <la pared>.'); await expect(page.locator('#d6top')).toHaveValue('Escríbeme desde arriba.');   // the words stay
+  const [look] = await Promise.all([context.waitForEvent('page'), page.locator('[data-pd=look]').click()]); look.on('pageerror', e => errors.push(e.message));
+  await expect(look.locator('.ki-name')).toHaveText('Ana Gil', { timeout: 20000 }); await expect(look.locator('.ki-step')).toHaveCount(8, { timeout: 20000 });
+  await expect(look.locator('.ki-step').first()).toContainText('Noche 1 de 6'); await expect(look.locator('.ki-step').first()).toContainText('4 de julio'); await expect(look.locator('.ki-step[data-kind=top]')).toContainText('9 de julio');
+  await expect(look.locator('.ki-word')).toHaveCount(2); await expect(look.locator('.ki-word p').first()).toHaveText('Mañana, <la pared>.'); await expect(look.locator('.ki-step[data-kind=top] .ki-word p')).toHaveText('Escríbeme desde arriba.');
+  await expect(look.locator('.ki-ours')).toHaveText('Esta es vuestra mañana, Ana Gil.'); await expect(look.locator('.ki-night h2')).toHaveText('Vuestra última noche.'); await expect(look.locator('.ki-pick')).toBeHidden(); await expect(look.locator('.ki-date')).toBeHidden();
+  const left = await look.evaluate(() => { const o = [], w = document.createTreeWalker(document.querySelector('.ki'), 4); while (w.nextNode()) { const e = w.currentNode.parentElement; if (!/STYLE|SCRIPT/.test(e.tagName) && !e.closest('[hidden],.ki-pick,.ki-date-l,.ki-moons,.ki-go')) o.push(w.currentNode.data.trim()); } return o.filter(s => /\b(the|and|with|your|when|see|night|days?|from|you|sunrise|moon)\b/i.test(s)); }); expect(left).toEqual([]);
+  expect(await look.evaluate(() => /[?&](route|top)=/.test(location.href))).toBe(false); expect(errors).toEqual([]);
+});
+
+test('client: a climb with the wrong number of nights is not drawn, and the rest of the plan stays', async ({ page }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  const D = [0, 1, 2].map(i => ({ place: 'kilimanjaro', route: 'lemosho', title: 'Camp ' + i, words: 'Walk.', sleep: 'Tent', note: i ? '' : 'Slowly.' })); await client(page, { ...PLAN, days: [...D, { place: 'moshi', title: 'Home.', words: 'Fly.', home: true }] });
+  await expect(page.locator('.tr-ch')).toHaveCount(4); await expect(page.locator('.jy-word')).toContainText('Slowly.'); await page.waitForTimeout(500); await expect(page.locator('#jyClimb')).toBeHidden(); expect(errors).toEqual([]);
+});
+
+for (const width of [390, 1366]) test(`the invented climb shows what a client receives, ${width}`, async ({ page }) => {
+  test.setTimeout(90000); const errors = []; page.on('pageerror', e => errors.push(e.message)); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width, height: 850 });
+  await page.goto('/journey.html#climb'); await expect(page.locator('.ki-real')).toHaveCount(1, { timeout: 40000 }); await expect(page.locator('.ki-name')).toHaveText('Ana and Tom');
+  const n = await page.locator('.ki-name').evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.left, b.right, innerWidth]; }); expect(n[0]).toBeGreaterThanOrEqual(0); expect(n[1]).toBeLessThanOrEqual(n[2]); expect(n[1] - n[0]).toBeGreaterThan(n[2] * .6);
+  await expect(page.locator('.ki-night-out')).toContainText('A full moon.'); await expect(page.locator('.ki-step')).toHaveCount(9); await expect(page.locator('#jyPrice')).toHaveText('One price.');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); expect(errors).toEqual([]);
+});

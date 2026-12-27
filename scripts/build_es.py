@@ -195,6 +195,34 @@ def journeys(words, missing):
     return json.dumps(say(data), ensure_ascii=False, indent=1)
 
 
+def plan_climb(words, missing):
+    """The climb inside a private plan, in Spanish and in the plural: i18n/es-plan.txt over i18n/es.txt."""
+    ours, line, own = dict(words), None, []
+    page_of_plan = (ROOT / "journey.html").read_text(encoding="utf-8")
+    for row in (ROOT / "i18n/es-plan.txt").read_text(encoding="utf-8").splitlines():
+        if row.startswith("= ") and line:
+            if line not in words and line not in page_of_plan:
+                missing.append("i18n/es-plan.txt: " + line)
+            ours[line], line = row[2:].strip(), None
+            own += [k for k in ours if k not in words and k not in own]
+        elif row.strip() and not row.startswith("#"):
+            line = row.strip()
+    nights = json.loads((ROOT / "data/kilimanjaro-nights.json").read_text(encoding="utf-8"))
+    for route in nights["routes"]:
+        for end in (route["start"], route["end"]):
+            end[0] = ours.get(end[0], end[0])
+        for n in route["nights"]:
+            n[2] = ours[n[2]]
+    page = place_words("kilimanjaro", (ROOT / "kilimanjaro.html").read_text(encoding="utf-8"), ours, [])
+    found = json.loads(re.search(r"window\.EnkPlace=(\{.*?\})</script>", page, re.S)[1].replace("<\\/", "</"))
+    for w in (*filter(None, own), "Turn the mountain", "Turn left", "Turn right", "Sound", "Look left", "Look right", "Back to the climb", "Look with your phone", "Now", "on the mountain", "of the air at the sea",
+              "Time of day on Kilimanjaro", "Time, from evening to morning", "Standing on the mountain", "Crispin Jones"):
+        if w in ours:
+            found[w] = ours[w]
+    return (json.dumps(nights, ensure_ascii=False, separators=(",", ":")) + "\n",
+            "/* Written by scripts/build_es.py. The words of the climb, for a private plan in Spanish. */\nwindow.EnkPlaceRoot='.ki,.ki-here';window.EnkPlace=" + json.dumps(found, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+
 def main():
     check, words, stale, missing = "--check" in sys.argv, catalogue(), [], []
 
@@ -217,6 +245,9 @@ def main():
         missing += [f"{page}.html: {x}" for x in dict.fromkeys(gone)]
         put(ROOT / f"es/{page}.html", new)
     put(ROOT / "data/journeys.es.json", journeys(words, missing))
+    nights, said = plan_climb(words, missing)
+    put(ROOT / "data/kilimanjaro-nights.es.json", nights)
+    put(ROOT / "assets/js/kili-es.js", said)
     put(ROOT / "sitemap.xml", sitemap((ROOT / "sitemap.xml").read_text(encoding="utf-8")))
     missing += script_words()
     if missing:
