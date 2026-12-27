@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const DAYS = ['serengeti', 'ngorongoro', 'tarangire', 'kilimanjaro', 'zanzibar'];
+const DAYS = ['serengeti', 'ngorongoro', 'tarangire', 'kilimanjaro-park', 'zanzibar'];
 const open = async (page, p) => { await page.goto(`/${p}.html`); await page.waitForFunction(() => window.EnkiamaPlaceDay); };
 
 test('every day: the clock says sunrise when the sun is on the horizon', async ({ page }) => {
