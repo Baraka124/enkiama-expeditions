@@ -337,7 +337,7 @@ test('27G capture flagship release surfaces', async ({ page }, testInfo) => {
 });
 
 
-test('27G flagship preloads hero and defers heavy below-fold rendering', async ({ page }) => {
+test('27G flagship preloads hero, and no section guesses its own height', async ({ page }) => {
   await page.goto('/kilimanjaro.html', { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('link[rel="preload"][as="image"][href="assets/images/kilimanjaro.jpg"]')).toHaveCount(1);
@@ -345,7 +345,8 @@ test('27G flagship preloads hero and defers heavy below-fold rendering', async (
   const visibility = await page.evaluate(() => ({
     composer: getComputedStyle(document.querySelector('.km-composer')).contentVisibility,
   }));
-  expect(visibility.composer).toBe('auto');
+  // guessed heights made links into the page land in the wrong place
+  expect(visibility.composer).toBe('visible');
 });
 
 

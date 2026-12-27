@@ -99,4 +99,9 @@
   window.addEventListener('hashchange',phase28aAnchorLanding);
   if(document.readyState==='complete')phase28aAnchorLanding();
   else window.addEventListener('load',phase28aAnchorLanding,{once:true});
+  /* data and fonts can still move the page after that: stay on the section until the reader moves */
+  if(window.ResizeObserver&&location.hash){
+    var settle=new ResizeObserver(function(){if(anchorLandingLocked)phase28aAnchorLanding();});
+    settle.observe(document.body);setTimeout(function(){settle.disconnect();},6000);
+  }
 })();
