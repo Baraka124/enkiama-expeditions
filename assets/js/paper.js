@@ -1,15 +1,13 @@
-/* Gazeti: a front page for one reader. Everything on it follows from what they choose.
-   Sunrise and sunset are computed for the central Serengeti, new moons with Meeus' series (minutes),
-   rain is the usual monthly amount in Tarangire, the herds are where they usually are.
-   The order of the days comes from paper-plan.js. */
+/* Gazeti: a newspaper for one reader, with one page for each day of the journey they choose.
+   Sunrise and sunset are computed for each night's bed, new moons with Meeus' series (minutes),
+   the herds are where they usually are that month.
+   The order of the days comes from paper-plan.js, the words and pictures from paper-pages.js. */
 (function(){
   'use strict';
   var root=document.getElementById('paper');if(!root)return;
-  var ES=window.EnkPaper,P=window.EnkiamaPlan,R=Math.PI/180,D=864e5,EAT=108e5,form=root.querySelector('form'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var BASE=document.currentScript.src.replace(/js\/paper\.js.*$/,'images/'),ES=window.EnkPaper,P=window.EnkiamaPlan,G=window.EnkiamaPages,cur=0,R=Math.PI/180,D=864e5,EAT=108e5,form=root.querySelector('form'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var MON='January February March April May June July August September October November December'.split(' '),DAY='Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
   var N='no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four'.split(' ');
-  var RAIN=[85,97,130,166,46,5,0,0,1,14,71,99];
-  var HERD=[['Herds still in the south.','Short grass, new grass, and most of the wildebeest in one place.'],['Half a million births expected.','The calves come in the south within a few weeks of each other. The lions have been informed.'],['Herds spread across the south.','Few visitors come this month. Their loss.'],['Herds on the move, roads permitting.','The long rains. Some camps close, and we will tell you which.'],['Long columns reported in the centre.','Nobody can say which day they pass. Anyone who does is guessing.'],['First river ahead.','The herds are usually in the west, looking at the Grumeti and thinking about it.'],['Front of the herd nears the north.','The rest is late. It is always late.'],['Half the herd may be in Kenya.','The other half is on our side of the river, considering its options.'],['Crossings possible in the north.','Before breakfast, or not at all. The river does not take bookings.'],['Herds turn for home.','The north empties of people faster than it empties of animals.'],['Rain in the south, and they can smell it.','The month nobody advertises.'],['Herds coming home.','The southern plains turn green before they fill.']];
   var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   function $(q){return root.querySelector(q);}
   /* the headline is set letter by letter, like type */
@@ -20,25 +18,10 @@
       w.split('').forEach(function(c){var b=document.createElement('span');b.textContent=c;s.appendChild(b);});
       e.appendChild(s);if(i<all.length-1)e.appendChild(document.createTextNode(' '));
     });
-    if(calm||!old||!e.animate)return;
+    if(calm||set.still||!old||!e.animate)return;
     [].forEach.call(e.querySelectorAll('.gz-w>span'),function(b,i){if(old.charAt(i)===t.charAt(i)&&i<3)return;b.animate([{opacity:0,transform:'translateY(.32em) rotateX(-70deg)'},{opacity:1,transform:'none'}],{duration:420,delay:i*16,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});});
   }
-  var NS='http://www.w3.org/2000/svg',herd=[],bars=[];
-  (function(){var s=7,g=$('.gz-herd g'),r=$('.gz-rain svg'),i;function rnd(){return (s=s*16807%2147483647)/2147483647;}
-    for(i=0;i<70;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('r',1.25);g.appendChild(c);var a=rnd()*6.28,q=Math.sqrt(rnd());herd.push([c,Math.cos(a)*q,Math.sin(a)*q]);}
-    for(i=0;i<12;i++){var b=document.createElementNS(NS,'rect'),h=Math.max(2.4,RAIN[i]/166*48);b.setAttribute('x',3+i*9.7);b.setAttribute('width',6.4);b.setAttribute('y',54-h);b.setAttribute('height',h);r.appendChild(b);bars.push(b);}
-  })();
-  var WHERE=[[50,46,14],[52,47,12],[48,44,16],[44,36,18],[40,29,18],[26,24,15],[36,17,18],[46,9,14],[47,9,14],[50,12,16],[54,24,20],[52,40,18]];
-  function pictures(m,s,mid){
-    var x=function(q){return 4+q*112;},a=x((s[0]-240)/960),b=x((s[1]-240)/960);
-    $('.gz-sun .arc').setAttribute('d','M'+a.toFixed(1)+' 46C'+(a+(b-a)*.2).toFixed(1)+' -8 '+(b-(b-a)*.2).toFixed(1)+' -8 '+b.toFixed(1)+' 46');
-    var c=$('.gz-sun circle');c.setAttribute('cx',a);c.setAttribute('cy',46);
-    var age=(((mid-moonNear(mid))/(29.530588861*D))%1+1)%1,w=Math.cos(age*2*Math.PI),l=age<.5;
-    $('.gz-moon .lit').setAttribute('d','M30 4A24 24 0 0 '+(l?1:0)+' 30 52A'+(Math.abs(w)*24).toFixed(2)+' 24 0 0 '+(l?(w>0?0:1):(w>0?1:0))+' 30 4Z');
-    var when=(ES?ES.day(dt(mid)):long(dt(mid)).replace(/^\w+ /,'')).match(/^(\S+) (.*)$/),mt=$('.gz-moon text');mt.textContent='';[when[1],when[2]].forEach(function(t,i){var u=document.createElementNS(NS,'tspan');u.setAttribute('x',62);u.setAttribute('dy',i?17:-7);u.textContent=t;mt.appendChild(u);});
-    herd.forEach(function(h,i){var q=WHERE[m];h[0].style.transform='translate('+(q[0]+h[1]*q[2]*1.9).toFixed(1)+'px,'+(q[1]+h[2]*q[2]*.62).toFixed(1)+'px)';});
-    bars.forEach(function(r,i){r.setAttribute('class',i===m?'on':'');});
-  }
+  var NS='http://www.w3.org/2000/svg';
   function put(q,t){var e=$(q);if(e&&e.textContent!==t)e.textContent=t;}
   function word(n){return N[n]||String(n);}
   function Cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
@@ -56,10 +39,11 @@
   }
   function moonNear(t){var k=Math.round((t-Date.UTC(2000,0,6,18,14))/(29.530588861*D)),b=newMoon(k);[k-1,k+1].forEach(function(q){var x=newMoon(q);if(Math.abs(x-t)<Math.abs(b-t))b=x;});return b;}
   /* minutes after midnight, Tanzanian time */
-  function sun(t){
+  function sun(t,lat,lon){
+    lat=lat==null?-2.4:lat;lon=lon==null?34.8:lon;
     var n=(t+9*36e5)/D-10957.5,g=(357.528+.9856003*n)*R,L=280.46+.9856474*n,l=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R;
-    var dec=Math.asin(Math.sin(e)*Math.sin(l)),ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l))/R,eq=((L-ra+180)%360+360)%360-180,p=-2.4*R;
-    var h=Math.acos((Math.sin(-.833*R)-Math.sin(p)*Math.sin(dec))/(Math.cos(p)*Math.cos(dec)))/R,noon=720+180-4*34.8-4*eq;
+    var dec=Math.asin(Math.sin(e)*Math.sin(l)),ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l))/R,eq=((L-ra+180)%360+360)%360-180,p=lat*R;
+    var h=Math.acos((Math.sin(-.833*R)-Math.sin(p)*Math.sin(dec))/(Math.cos(p)*Math.cos(dec)))/R,noon=720+180-4*lon-4*eq;
     return [noon-4*h,noon+4*h];
   }
   function clock(m){m=Math.round(m);return Math.floor(m/60)+':'+two(m%60);}
@@ -89,7 +73,7 @@
     for(var i=0;i<8;i++){
       var climbs=i<p.up,a=climbs?up:low,late=meet&&!climbs&&i>=(p.up||Math.ceil(v.people/2)),x0=late?meet.at/n:0,x1=p.out&&i===(p.up<v.people?v.people-1:0)?(p.out.at+p.out.n)/n:1,y=[];
       if(!a.length)a=up;
-      for(var q=0;q<=Q;q++){var x=x0+(x1-x0)*q/Q;y.push(196-high(a,x*n)/top*178+(i-(v.people-1)/2)*6.4);}
+      for(var q=0;q<=Q;q++){var x=x0+(x1-x0)*q/Q;y.push(196-high(a,x*n)/top*178+(i-(v.people-1)/2)*9.5);}
       out.push({y:y,a:x0,z:x1,o:i<v.people?1:0});
     }
     return out;
@@ -140,24 +124,24 @@
     if(s.early)t+=' '+T('One of you goes home from here, with company to the airport.');
     return t.trim();
   }
+  /* what is inside: every stop, and the day its page begins */
   function table(v,p,span){
-    var ol=$('.gz-plan ol'),i=0;ol.textContent='';
+    var ol=$('.gz-plan ol');ol.textContent='';
     p.stops.forEach(function(s){
-      var li=document.createElement('li'),d=document.createElement('p'),h=document.createElement('h5'),t=document.createElement('p');
-      d.className='gz-when';d.textContent=span(dt(v.t+s.at*D),dt(v.t+(s.at+s.n)*D));h.textContent=NAME[s.id];
+      var li=document.createElement('li'),b=document.createElement('button'),d=document.createElement('span'),h=document.createElement('b'),t=document.createElement('p');
+      b.type='button';d.textContent=span(dt(v.t+s.at*D),dt(v.t+(s.at+s.n)*D));h.textContent=NAME[s.id];
       if(s.who){var w=document.createElement('i');w.textContent=s.who==='up'?(p.up===1?T('who climbs'):T('those who climb')):(p.rest===1?T('who does not'):T('those who do not'));h.appendChild(document.createTextNode(' '));h.appendChild(w);}
-      t.textContent=line(s,v);li.appendChild(d);li.appendChild(h);li.appendChild(t);ol.appendChild(li);i++;
+      b.appendChild(d);b.appendChild(document.createTextNode(' '));b.appendChild(h);b.addEventListener('click',function(){turn(s.at+1);});
+      t.textContent=line(s,v);li.appendChild(b);li.appendChild(t);ol.appendChild(li);
     });
   }
-  function radio(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
   function read(){
     var f=form.elements,d=f.when.value.split('-').map(Number);
     var t=d.length===3&&d[0]>2000?Date.UTC(d[0],d[1]-1,d[2])-EAT:first;
-    return {name:f.name.value.trim().slice(0,28),t:t,arr:f.arr.value,nights:+f.nights.value,people:+f.people.value,trips:[].map.call(form.querySelectorAll('input[name=trip]:checked'),function(e){return e.value;}),climb:radio('climb'),parks:radio('parks'),back:radio('back'),end:radio('end'),late:f.late.checked,early:f.early.checked,cake:f.cake.checked};
+    return {name:f.name.value.trim().slice(0,28),t:t,arr:f.arr.value,nights:+f.nights.value,people:+f.people.value,trips:[].map.call(form.querySelectorAll('input[name=trip]:checked'),function(e){return e.value;}),climb:f.climb.value,parks:f.parks.value,back:f.back.value,end:f.end.value,late:f.late.checked,early:f.early.checked,cake:f.cake.checked};
   }
-  function tick(n,val){var e=form.querySelector('input[name="'+n+'"][value="'+val+'"]');if(e)e.checked=true;}
   function show(v){
-    form.elements.nights.value=v.nights;['climb','parks','back','end'].forEach(function(n){tick(n,v[n]);});
+    form.elements.nights.value=v.nights;['climb','parks','back','end'].forEach(function(n){form.elements[n].value=v[n];});
     [].forEach.call(form.querySelectorAll('input[name=trip]'),function(e){e.checked=v.trips.indexOf(e.value)>-1;});
   }
   var LEFT={natron:T('Lake Natron'),villages:T('the Maasai valley'),trips:T('some of the first outings'),beach:T('the beach'),mountain:T('the summit'),serengeti:T('the Serengeti'),town:T('Stone Town')};
@@ -177,8 +161,8 @@
     show(v);
     /* offer only what is possible from here */
     var solo=v.people===1;p=P.stops(v);
-    function opt(n,val,on,txt){var e=form.querySelector('input[name="'+n+'"][value="'+val+'"]');e.parentNode.hidden=!on;if(txt)e.nextElementSibling.firstChild.textContent=txt;}
-    opt('climb','0',1,solo?T('Not this time'):T('Nobody'));opt('climb','1',!solo);opt('climb','2',v.people>2);opt('climb','all',1,solo?T('I do'):v.people===2?T('Both of us'):T('All of us'));
+    function opt(n,val,on,txt){var e=form.querySelector('select[name="'+n+'"] option[value="'+val+'"]'),i;if(e){e.hidden=e.disabled=!on;if(txt)e.textContent=txt;}else{i=form.querySelector('input[name="'+n+'"]');i.parentNode.hidden=!on;}}
+    opt('climb','0',1,solo?T('I will not climb Kilimanjaro'):T('Nobody climbs Kilimanjaro'));opt('climb','1',!solo);opt('climb','2',v.people>2);opt('climb','all',1,solo?T('I climb Kilimanjaro'):v.people===2?T('We both climb Kilimanjaro'):T('We all climb Kilimanjaro'));
     opt('back','natron',p.north);opt('late','1',!solo&&!(p.up===v.people));opt('early','1',!solo);
     var free=!p.up||(p.rest&&!p.late),row=$('.gz-r-trips');row.classList.toggle('off',!free);[].forEach.call(row.querySelectorAll('input'),function(e){e.disabled=!free;});
     put('#gzHint',!free?(p.rest?T('The mountain has these days. The others land when it is over.'):T('The mountain has these days.')):p.up?T('For whoever stays low. Up to three.'):v.arr==='am'?T('Up to three. You land early, so a short one fits the same day.'):T('Up to three, from the morning after you land.'));
@@ -188,50 +172,94 @@
   /* every sentence on the page; es.js carries the Spanish edition */
   function span(a,b){return a.getUTCMonth()===b.getUTCMonth()?a.getUTCDate()+'–'+b.getUTCDate()+' '+MON[b.getUTCMonth()]:a.getUTCDate()+' '+MON[a.getUTCMonth()]+' – '+b.getUTCDate()+' '+MON[b.getUTCMonth()];}
   function write(c){
-    var v=c.v,p=c.p,one=v.people===1,W=Cap(word(v.people)),rest=p.rest,up=p.up,r=c.rain,L=[],mon=MON[c.mm],sea=v.end!=='home',ends=p.total-p.endAt;
+    var v=c.v,p=c.p,one=v.people===1,W=Cap(word(v.people)),rest=p.rest,up=p.up,L=[],mon=MON[c.mm],sea=v.end!=='home',ends=p.total-p.endAt;
     var a=(v.name?v.name+(one?' lands':' and company land'):one?'Our reader lands':'The party lands')+' near Kilimanjaro on '+long(c.start)+(v.arr==='am'?', early enough for breakfast. Nobody is asked to do anything clever before lunch.':', after dark. Dinner has been kept warm, and nobody mentions the plan until morning.');
     if(up)a+=' '+(rest?'Those who climb go':one?'Our climber goes':'Everyone goes')+' up slowly, because the air is thin and hurry does not help.'+(rest?(p.late?' The others arrive when it is over.':' The others stay low and insist that it is just as tiring.'):'');
     L.push(a);
-    L.push(Cap(nights(p.wild))+' among animals follow, with the sun up at '+c.up_at+' and gone by '+c.down_at+'. '+(v.parks==='short'?'It is a short visit, so it keeps to two places and does them properly. ':v.parks==='herds'?'The route goes where the herds usually are in '+mon+'. The herds have not signed anything. ':'')+(v.back==='fly'?'':'The way back goes down through the Rift Valley, because the same road twice is a pity.'));
-    L.push(sea?'The last '+nights(ends)+' '+(v.end==='sea'?'belong to Zanzibar: the old town first, then a beach and no plan.':'are in Stone Town, where the streets were not designed to be understood.'):'They fly home from the mainland, with red dust in every pocket.');
+    L.push(Cap(nights(p.wild))+' among animals follow. '+(v.parks==='herds'?'The route goes where the herds usually are in '+mon+'. The herds have not signed anything. ':'')+(v.back==='fly'?'':'The way back goes down through the Rift Valley, because the same road twice is a pity. ')+(sea?'The last '+nights(ends)+' '+(v.end==='sea'?'belong to Zanzibar: the old town first, then a beach and no plan.':'are in Stone Town, where the streets were not designed to be understood.'):'They fly home from the mainland, with red dust in every pocket.'));
     return {
       one_copy:'One copy, for '+(v.name||'you'),date:full(c.start),nights:Cap(nights(v.nights)),land:long(c.start),
       early:c.days>1?'Printed '+c.days+' days early':'Printed just in time',
       head:one?(v.name?v.name+' leaves for Tanzania.':'One leaves for Tanzania.'):W+' leave for Tanzania.',
-      deck:up?(rest?Cap(word(up))+' will climb Kilimanjaro. The other'+(rest>1?'s are':' is')+' said to be resting.':(one?'The plan includes':up===2?'Both plan to climb':'All of them plan to climb')+' Kilimanjaro. Knees have been consulted.'):sea?'Animals first, then the sea. Shoes optional towards the end.':'No beach, no summit. Just animals, and the people who can read them.',
+      deck:up?(rest?Cap(word(up))+' will climb Kilimanjaro. The other'+(rest>1?'s have':' has')+' other plans.':(one?'Kilimanjaro first':up===2?'Both climb Kilimanjaro first':'All of them climb Kilimanjaro first')+', and the animals after it.'):sea?'Animals first, then the sea.':'Animals, and the people who can read them.',
       cols:L,
-      moon:c.inTrip?['No moon on '+long(c.nm)+'.','That is the night for stars. We would try to have you far from any lamp.']:['Moon expected.',(c.gap>0?'It will be shrinking':'It will be growing')+' while you are among the animals. The nearest dark night is '+long(c.nm)+'. Moving the trip a few days would catch it.'],
-      sun:['Sun up at '+c.up_at+'.','Down at '+c.down_at+', and dark twenty minutes later. Tea comes to your tent before six. You will not mind. Not much.'],
-      herd:HERD[c.mm],
-      rain:[r<2?'No rain usual in '+mon+'.':r+' mm of rain usual in '+mon+'.',r<20?'Dust, golden grass, and everyone at the river. Bring a scarf.':r<120?'Showers, then sun. Everything is green, including your shoes.':'It pours, mostly in the afternoon. The country is empty and very beautiful.'],
       fix:'This is a first edition. Baraka will correct it, and he usually improves it.',
       map:W+(one?' traveller':' travellers')+(up?', '+word(up)+' climbing Kilimanjaro first':'')+(p.late?', some arriving later':'')+(p.early?', one leaving early':'')+(sea?', ending by the sea':''),
       msg:(one?'One person':W+' people')+', '+nights(v.nights)+' from '+full(c.start)+', landing in the '+(v.arr==='am'?'morning':'evening')+'. '+(up?(up===v.people?(one?'I climb':'We all climb'):Cap(word(up))+' of us climb'+(up===1?'s':''))+' Kilimanjaro. ':'')+'The route: '+c.route+'.'+(p.late?' Some of us arrive later.':'')+(p.early?' One of us has to leave early.':'')+(v.cake?' There is a birthday on the way.':'')+' ',
       said:'Your page has been set again. '
     };
   }
-  function print(e){
-    var v=settle(e&&e.target),p=P.plan(v),mid=v.t+(p.low+Math.max(1,p.wild)/2)*D,mm=dt(mid).getUTCMonth(),s=sun(mid),nm=moonNear(mid),route=[];
-    p.stops.forEach(function(q){if(q.who!=='low'&&route[route.length-1]!==NAME[q.id])route.push(NAME[q.id]);});
-    var w=(ES?ES.write:write)({v:v,p:p,start:dt(v.t),nm:dt(nm),mm:mm,rain:RAIN[mm],up_at:clock(s[0]),down_at:clock(s[1]),route:route.join(', '),
-      days:Math.round((v.t-Date.now())/D),gap:Math.round((nm-mid)/D),inTrip:nm>v.t&&nm<v.t+v.nights*D});
-    [].forEach.call(form.querySelectorAll('.gz-pick select'),function(q){q.previousElementSibling.textContent=q.options[q.selectedIndex].text;});
-    put('.gz-day span',w.land);
-    put('.gz-for',w.one_copy);put('.gz-date',w.date);put('.gz-n',w.nights);put('.gz-early',w.early);
-    set('.gz-head',w.head);put('.gz-deck',w.deck);
-    pictures(mm,s,mid);
-    ['.gz-a','.gz-b','.gz-c'].forEach(function(q,i){put(q,w.cols[i]);});
-    ['moon','sun','herd','rain'].forEach(function(k){put('.gz-'+k+' h4',w[k][0]);put('.gz-'+k+' p',w[k][1]);});
-    put('.gz-fix p',w.fix);svg.setAttribute('aria-label',w.map);
-    names(p);var wk=$('.gz-walk');wk.max=p.total;if(map.classList.contains('on'))wk.dispatchEvent(new Event('input'));table(v,p,ES?ES.span:span);go(shape(v,p));
-    $('.gz-send').setAttribute('data-talk-topic',w.msg);
-    var say=$('.gz-say');clearTimeout(print.t);print.t=setTimeout(function(){say.textContent=w.said+w.head;},900);
+  var LL={moshi:[-3.35,37.34],mountain:[-3.08,37.35],arusha:[-3.39,36.68],last:[-3.39,36.68],karatu:[-3.34,35.67],mto:[-3.37,35.86],central:[-2.4,34.8],south:[-2.99,35],west:[-2.2,34],north:[-1.65,34.9],natron:[-2.45,36.05],selela:[-3.2,35.95],escarp:[-3.4,35.8],town:[-6.16,39.19],coast:[-5.73,39.3]};
+  var CAMPS=[T('Machame Camp'),T('Shira'),T('Barranco'),T('Karanga'),T('Barafu'),T('Mweka')];
+  var HERDS={south:T('The herds are usually in the south, with their calves.'),central:T('The herds are usually moving through the centre. The roads are wet.'),west:T('The herds are usually in the west, looking at the river.'),north:T('The herds are usually in the north, and some days they cross the river.'),back:T('The herds are usually on their way back south, after the rain.')};
+  var WHEN=['south','south','south','central','central','west','north','north','north','north','back','south'];
+  var page=$('.gz-page'),stack=$('.gz-stack'),state=null,cover=false;
+  function metres(h){return ES?String(h).replace(/(\d)(\d{3})$/,'$1.$2'):h.toLocaleString('en');}
+  /* a photograph arrives in ink and turns to colour, as if it were drying */
+  function picture(fig,id,small){
+    var i=fig.querySelector('img'),c=G.PIC[id],k=fig.querySelector('figcaption');if(fig.dataset.id===id)return;fig.dataset.id=id;fig.classList.remove('dry');
+    i.alt=c[2];if(k)k.textContent=c[2];i.style.objectPosition=c[3];if(cover)i.loading='eager';i.removeAttribute('srcset');i.src=BASE+c[small||innerWidth<700?1:0];
+    clearTimeout(fig.t);fig.t=setTimeout(function(){fig.classList.add('dry');},calm?0:650);
   }
-  /* the photograph is alive: ink until it is held or pointed at, then colour */
-  var film=$('.gz-film video'),fb=$('.gz-film button'),want=!calm&&!(navigator.connection&&navigator.connection.saveData),near=false;
-  function roll(){if(want&&near){if(!film.src)film.src=film.dataset.src;var p=film.play();if(p&&p.catch)p.catch(function(){});}else film.pause();fb.setAttribute('aria-pressed',String(!want));}
-  fb.addEventListener('click',function(){want=!want;near=true;roll();});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){near=e[0].isIntersecting;roll();},{threshold:.2}).observe(film);
+  /* tonight: the bed, the sun and the moon of that date, at that place */
+  function tonight(s,v){
+    var q=s.s,camp=q.id==='mountain',h=camp?CAMP[s.k]:BED[q.id],t=v.t+(q.at+s.k)*D,l=LL[q.id],u=sun(t,l[0],l[1]),x=function(m){return 4+(m-240)/960*112;},a=x(u[0]),b=x(u[1]);
+    put('.gz-bed h4',camp?CAMPS[s.k]:NAME[q.id]);put('.gz-bed p',h?T('Tonight you sleep at {h} metres.',{h:metres(h)}):T('Tonight you sleep by the sea.'));
+    var y=46-h/TOP*38,o=$('.gz-bed circle');o.setAttribute('cy',y.toFixed(1));o.setAttribute('cx',(4+h/TOP*26).toFixed(1));
+    put('.gz-sun h4',T('Sun up at {a}.',{a:clock(u[0])}));put('.gz-sun p',T('Down at {b}, and dark twenty minutes later.',{b:clock(u[1])}));
+    $('.gz-sun .arc').setAttribute('d','M'+a.toFixed(1)+' 46C'+(a+(b-a)*.2).toFixed(1)+' -8 '+(b-(b-a)*.2).toFixed(1)+' -8 '+b.toFixed(1)+' 46');$('.gz-sun circle').setAttribute('cx',a);$('.gz-sun circle').setAttribute('cy',46);
+    var night=t+21*36e5,age=(((night-moonNear(night))/(29.530588861*D))%1+1)%1,w=Math.cos(age*2*Math.PI),g=age<.5,pc=Math.round((1-w)*50);
+    $('.gz-moon .lit').setAttribute('d','M28 4A24 24 0 0 '+(g?1:0)+' 28 52A'+(Math.abs(w)*24).toFixed(2)+' 24 0 0 '+(g?(w>0?0:1):(w>0?1:0))+' 28 4Z');
+    put('.gz-moon h4',pc<3?T('No moon tonight.'):pc>97?T('Full moon.'):T('The moon is {p}% full.',{p:pc}));
+    put('.gz-moon p',pc<3?T('This is the night for stars.'):pc>97?T('Bright enough to see your own shadow.'):g?T('It is up when the sun goes, and sets in the night.'):T('It rises late. The evening belongs to the stars.'));
+    var more=camp?[T('{p}% of the air.',{p:Math.round(Math.exp(6.63268-.1112*h/1000-.00149*h*h/1e6)/760*100)}),T('Compared with the sea. It is why you walk slowly.')]:/^(central|south|west|north)$/.test(q.id)?[T('The herds.'),HERDS[WHEN[dt(t).getUTCMonth()]]]:null;
+    $('.gz-extra').hidden=!more;if(more){put('.gz-extra h4',more[0]);put('.gz-extra p',more[1]);var full_=camp?parseInt(more[0].replace(/\D/g,''),10)/5:20;[].forEach.call($('.gz-extra svg').children,function(e,i){e.setAttribute('class',i<full_?'':'no');if(camp){e.setAttribute('cx',5+i%5*10);e.setAttribute('cy',11+Math.floor(i/5)*10);e.setAttribute('r',3);}else{e.setAttribute('cx',4+(i*37%71)*1.3);e.setAttribute('cy',14+(i*29%31));e.setAttribute('r',1.7);}});}
+  }
+  /* set one page: 0 is the front page, then one for each day, and the day of the flight home */
+  function show_(n){
+    var v=state.v,p=state.p,w=state.w,all=p.total+1;cur=Math.max(0,Math.min(all,n));
+    var c=!cur,s=c?null:G.page(v,p,cur-1),home=s&&s.home;
+    page.classList.toggle('gz-cover',c);
+    put('.gz-date',c?w.date:Cap(ES?ES.full(dt(v.t+(cur-1)*D)):full(dt(v.t+(cur-1)*D))));put('.gz-n',c?w.nights:T('Day {n} of {m}',{n:cur,m:all}));
+    set('.gz-head',c?w.head:s.head);put('.gz-deck',c?w.deck:s.deck);
+    picture($('.gz-pic'),c?'road':s.pic);
+    put('.gz-a',c?w.cols[0]:home?w.fix:[s.text].concat(s.more).join(' '));put('.gz-b',c?w.cols[1]:'');
+    $('.gz-plan').hidden=!c;$('.gz-last').hidden=!home;$('.gz-tonight').hidden=c||home;if(!c&&!home)tonight(s,v);
+    var o=s&&s.other;$('.gz-else').hidden=!o;if(o){picture($('.gz-else figure'),o.pic,1);put('.gz-else h4',o.head);put('.gz-m',o.deck+' '+[o.text].concat(o.more).join(' '));}
+    put('.gz-where',c?T('The front page. {n} more inside, one for each day.',{n:all}):'');
+    put('.gz-next span',c?T('Open the paper'):cur===all?T('Back to the front page'):T('Turn the page'));$('.gz-prev').disabled=c;
+    var k=$('.gz-walk');k.max=all;k.value=cur;step();
+    /* the next picture is fetched before it is asked for */
+    if(cover&&cur<all){var f=G.page(v,p,cur),im=new Image();im.src=BASE+G.PIC[f.pic][innerWidth<700?1:0];}
+  }
+  /* the sheet is lifted by its edge and laid over */
+  var busy=0;
+  function copy(){var c=page.cloneNode(true);c.classList.add('gz-leaf');c.setAttribute('aria-hidden','true');c.inert=true;c.style.height=page.offsetHeight+'px';return c;}
+  function clear(){[].forEach.call(stack.querySelectorAll('.gz-leaf'),function(e){e.remove();});}
+  function turn(n){
+    var all=state.p.total+1;if(n>all)n=0;n=Math.max(0,n);if(n===cur)return;
+    var on=n>cur,from=calm||!page.animate?null:copy(),id=++busy;clear();
+    set.still=!!from;show_(n);set.still=false;
+    var y=$('.gz-fig').getBoundingClientRect().top-90,below=$('.gz-pic').getBoundingClientRect().bottom>innerHeight-60;if(y<-20||(y>0&&below))window.scrollBy({top:y,behavior:calm||Math.abs(y)>600?'instant':'smooth'});
+    root.classList.add('gz-read');
+    if(!from)return;
+    var leaf=on?from:copy(),ends=[{transform:'rotateY(0deg)',filter:'brightness(1)'},{transform:'rotateY(-62deg)',filter:'brightness(.9)',offset:.6},{transform:'rotateY(-91deg)',filter:'brightness(.72)'}];
+    if(!on){from.style.zIndex=2;stack.appendChild(from);}
+    leaf.style.zIndex=3;stack.appendChild(leaf);
+    leaf.animate(on?ends:[ends[2],{transform:'rotateY(-62deg)',filter:'brightness(.9)',offset:.4},ends[0]],{duration:on?760:680,easing:'cubic-bezier(.45,.05,.35,1)',fill:'both'}).onfinish=function(){if(id===busy)clear();};
+  }
+  function print(e){
+    var v=settle(e&&e.target),p=P.plan(v),mid=v.t+(p.low+Math.max(1,p.wild)/2)*D,route=[];
+    p.stops.forEach(function(q){if(q.who!=='low'&&route[route.length-1]!==NAME[q.id])route.push(NAME[q.id]);});
+    var w=(ES?ES.write:write)({v:v,p:p,start:dt(v.t),mm:dt(mid).getUTCMonth(),route:route.join(', '),days:Math.round((v.t-Date.now())/D)});
+    [].forEach.call(form.querySelectorAll('.gz-pick select'),function(q){q.previousElementSibling.textContent=q.options[q.selectedIndex].text;});
+    put('.gz-day span',w.land);put('.gz-for',w.one_copy);put('.gz-early',w.early);svg.setAttribute('aria-label',w.map);
+    state={v:v,p:p,w:w};names(p);table(v,p,ES?ES.span:span);go(shape(v,p));
+    /* a changed journey is announced on its front page */
+    show_(e&&e.target&&e.target.name!=='name'?0:cur);
+    [].forEach.call(document.querySelectorAll('#paper .gz-send'),function(a){a.setAttribute('data-talk-topic',w.msg);});
+    var say=$('.gz-say');clearTimeout(print.t);print.t=setTimeout(function(){say.textContent=e?w.said+w.head:'';},900);
+  }
   /* default: the first Saturday of the next July that is at least four months away */
   var y=new Date().getUTCFullYear();while(Date.UTC(y,6,1)-Date.now()<120*D)y++;
   var first=Date.UTC(y,6,1);while(new Date(first).getUTCDay()!==6)first+=D;first-=EAT;
@@ -240,11 +268,13 @@
   form.elements.when.addEventListener('click',function(){try{this.showPicker();}catch(e){}});
   /* an example until somebody touches it */
   form.addEventListener('input',function(){if(root.classList.contains('gz-own'))return;root.classList.add('gz-own');put('.gz-ex',T('This edition is yours. Nobody else has it.'));put('.gz-kind',T('Tomorrow\u2019s news, today'));});
-  /* walk along the lines: which night, who sleeps where, and how high */
-  var walk=$('.gz-walk'),at=$('.gz-at'),tell=$('.gz-night');
+  /* the lines are also the way in: touch a day and its page opens */
+  var walk=$('.gz-walk'),at=$('.gz-at'),tell=$('.gz-night'),first_=tell.textContent;
   function step(){
-    var p=names.p,v=read(),n=+walk.value-1,seen=[],x=(6+(n+.5)/p.total*988)/10;
-    at.style.left=x+'%';map.classList.add('on');
+    var p=names.p,v=state.v,n=cur-1,seen=[];
+    map.classList.toggle('on',cur>0);
+    at.style.left=(6+Math.min(p.total,n+.5)/p.total*988)/10+'%';
+    if(cur<1||n>=p.total){tell.textContent=cur<1?first_:T('The last page');walk.setAttribute('aria-valuetext',cur<1?w_():T('The last page'));return;}
     [[true,p.up],[false,p.rest]].forEach(function(g){
       if(!g[1])return;
       var s=p.stops.filter(function(q){return (!q.who||(q.who==='up')===g[0])&&n>=q.at&&n<q.at+q.n;})[0];
@@ -254,17 +284,23 @@
     });
     var one=v.people===1;
     tell.textContent=T('Night {n}, {d}.',{n:n+1,d:(ES?ES.day(dt(v.t+n*D)):long(dt(v.t+n*D)))})+' '+seen.map(function(q){
-      var o={n:q.c,p:NAME[q.id],h:ES?String(q.h).replace(/(\d)(\d{3})$/,'$1.$2'):q.h.toLocaleString('en')};
+      var o={n:q.c,p:NAME[q.id],h:metres(q.h)};
       return one?T('You: {p}, {h} m.',o):q.c===v.people?T('All of you: {p}, {h} m.',o):T('{n} of you: {p}, {h} m.',o);
     }).join(' ');
     walk.setAttribute('aria-valuetext',tell.textContent);
   }
-  walk.addEventListener('input',function(e){e.stopPropagation();step();});
-  map.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=walk.getBoundingClientRect(),n=Math.max(1,Math.min(+walk.max,Math.ceil((e.clientX-r.left)/r.width*walk.max)));if(+walk.value!==n||!map.classList.contains('on')){walk.value=n;step();}});
+  function w_(){return T('Back to the front page');}
+  walk.addEventListener('input',function(e){e.stopPropagation();busy++;clear();set.still=true;show_(+walk.value);set.still=false;});
+  $('.gz-next').addEventListener('click',function(){turn(cur+1);});
+  $('.gz-prev').addEventListener('click',function(){turn(cur-1);});
+  /* a finger can turn it too */
+  var sx=0,sy=0,sheet=$('.gz-sheet');
+  sheet.addEventListener('touchstart',function(e){sx=e.touches.length===1?e.touches[0].clientX:0;sy=e.touches[0].clientY;},{passive:true});
+  sheet.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(!sx||Math.abs(dx)<64||Math.abs(dy)>Math.abs(dx)*.6)return;if(dx<0&&cur<=state.p.total)turn(cur+1);else if(dx>0&&cur)turn(cur-1);},{passive:true});
   form.addEventListener('input',print);form.addEventListener('submit',function(e){e.preventDefault();});
-  $('.gz-print').addEventListener('click',function(){document.documentElement.classList.add('gz-printing');window.print();});
+  $('.gz-print').addEventListener('click',function(){show_(0);document.documentElement.classList.add('gz-printing');window.print();});
   addEventListener('afterprint',function(){document.documentElement.classList.remove('gz-printing');});
-  print();root.classList.add('gz-on');
+  print();cover=true;root.classList.add('gz-on');
   if('ResizeObserver' in window)new ResizeObserver(function(){root.style.setProperty('--side',$('.gz-side').offsetHeight+'px');names(names.p);}).observe($('.gz-side'));
   window.EnkiamaPaper={newMoon:moonNear,sun:sun};
 })();
