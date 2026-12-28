@@ -47,7 +47,7 @@
     if(window.Enkiama&&window.Enkiama.isBot&&window.Enkiama.isBot(box)) return thanks();
     var name=document.getElementById('scName').value.trim(),to=way.value(),text=words();
     L.review(box,{letter:text,rows:[[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way.say()]],
-      send:function(){return window.Enkiama.insert('companions',{name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,journey:text});},
-      done:function(){say.clear();thanks();window.scrollTo({top:document.querySelector('.sc-wrap').offsetTop-120,behavior:'smooth'});}});
+      send:function(){return window.Enkiama.insert('companions',{name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,room:to.room,journey:text});},
+      done:function(){say.clear();thanks();way.door(document.querySelector('#scThanks p'));window.scrollTo({top:document.querySelector('.sc-wrap').offsetTop-120,behavior:'smooth'});}});
   });
 })();

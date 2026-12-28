@@ -1,4 +1,4 @@
-// The door in supabase/009 and 010, checked on a private database in memory.
+// The door in supabase/009, 010 and 011, checked on a private database in memory.
 // Run: npm i --no-save @electric-sql/pglite && node tests/db/letters.mjs
 import {PGlite} from '@electric-sql/pglite';import fs from 'fs';
 const db=new PGlite();const q=async(s,p)=>(await db.query(s,p)).rows;let bad=0;
@@ -6,9 +6,12 @@ await db.exec(`create role anon;create role authenticated;grant usage on schema 
 create table enquiries(id uuid primary key default gen_random_uuid(),created_at timestamptz not null default now(),name text,contact text,message text not null,composed_journey text,source_page text,status text not null default 'new',notes text);
 create table companions(id uuid primary key default gen_random_uuid(),created_at timestamptz not null default now(),name text,contact text,journey text not null,status text not null default 'pending',notes text);
 create table journey_interest(id uuid primary key default gen_random_uuid(),created_at timestamptz not null default now(),name text,contact text not null,words text,weeks_impossible text,program text not null default 'open',journey_id uuid,status text not null default 'new',notes text);
+create schema auth;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('app.u',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;
+create table told(kind text,author text);create function notify_arrival() returns trigger language plpgsql security definer set search_path='' as $$begin insert into public.told values(tg_table_name,to_jsonb(new)->>'author');return new;end$$;
+create policy "operator reads interest" on journey_interest for select to authenticated using(auth.uid()='11111111-1111-4111-8111-111111111111'::uuid);
 create table letters(id uuid primary key default gen_random_uuid(),created_at timestamptz not null default now(),name text,letter text not null,place text,journey text,lat numeric,lng numeric,consent_to_publish boolean not null default false,published_excerpt text,status text not null default 'private',notes text);
 grant insert on enquiries,companions,journey_interest,letters to anon;insert into companions(contact,journey) values('+34 600','from before the rule');`);
-for(const f of ['009_room_for_an_email','010_no_letter_without_an_email']){const s=fs.readFileSync(new URL('../../supabase/'+f+'.sql',import.meta.url),'utf8');await db.exec(s);await db.exec(s);}
+for(const f of ['009_room_for_an_email','010_no_letter_without_an_email','011_messages']){const s=fs.readFileSync(new URL('../../supabase/'+f+'.sql',import.meta.url),'utf8');await db.exec(s);await db.exec(s);}
 const ok=(n,c)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n)};
 const no=async(n,s,p,re)=>{try{await q(s,p);ok(n,false)}catch(e){ok(n+' ('+e.message.slice(0,60)+')',re.test(e.message))}};
 await db.exec('set role anon');
@@ -17,15 +20,29 @@ for(const m of [null,'','+34 600 111 222','ana','ana@','ana@home','a b@gmail.com
 await no('throwaway address',E,['x@mailinator.com',W,'email',null],/cannot receive/);
 await no('no words',E,['ana@gmail.com','Hi','email',null],/few words/);
 await no('links',E,['ana@gmail.com','http://a.b http://c.d https://e.f buy','email',null],/links/);
-await no('WhatsApp without a number',E,['ana@gmail.com',W,'whatsapp',null],/country code/);await no('number without its country',E,['ana@gmail.com',W,'message','600111222'],/country code/);
-await no('a call is not a way',E,['ana@gmail.com',W,'call','+34600111222'],/WhatsApp or text/);
+await no('WhatsApp without a number',E,['ana@gmail.com',W,'whatsapp',null],/country code/);await no('number without its country',E,['ana@gmail.com',W,'whatsapp','600111222'],/country code/);
+await no('a call is not a way',E,['ana@gmail.com',W,'call','+34600111222'],/on WhatsApp/);
 await no('a stranger cannot set the date','insert into enquiries(contact,message,created_at) values($1,$2,now()-interval \'9 day\')',['ana@gmail.com',W],/permission denied/);
 await no('nor the status','insert into enquiries(contact,message,status) values($1,$2,$3)',['ana@gmail.com',W,'archived'],/permission denied/);
 await no('nor publish a letter','insert into letters(contact,letter,published_excerpt) values($1,$2,$3)',['ana@gmail.com',W,'x'],/permission denied/);
 await q(E,[' Ana.Gil+tz@Gmail.com ',W,'whatsapp','+34 600 111 222']);await q(E,['ana.gil+tz@gmail.com',W,'whatsapp','+34 600 111 222']);
 await q('insert into companions(contact,journey) values($1,$2)',['ana.gil+tz@gmail.com','Slowly, in February.']);await q('insert into journey_interest(contact,words) values($1,$2)',['ana.gil+tz@gmail.com','A question about it']);await q('insert into letters(contact,letter) values($1,$2)',['ana.gil+tz@gmail.com','The morning nobody spoke.']);
 await q(E,['ana.gil+tz@gmail.com',W+' And the sea.','email','+34 600 111 222']);await no('the sixth in a day',E,['ana.gil+tz@gmail.com',W+' Again.','email',null],/Many letters/);
-await db.exec('reset role');const r=await q('select * from enquiries order by created_at');
+const K='0123456789abcdef0123456789abcdef',I='insert into enquiries(contact,name,message,answer_by,room) values($1,$2,$3,$4,$5)',rd=async k=>(await q('select read_room($1) g',[k]))[0].g,wr=async(k,b)=>(await q('select write_room($1,$2) g',[k,b]))[0].g;
+await no('a private page without its key',I,['eva@gmail.com','Eva',W,'message','short'],/needs its key/);
+await q(I,['eva@gmail.com','Eva',W,'message',K]);
+let g=await rd(K);ok('the page opens with its key',g.name==='Eva'&&g.letter===W&&g.messages.length===0&&!('contact' in g));
+ok('a wrong key opens nothing',await rd('f'.repeat(32))===null&&await rd('')===null&&await rd(null)===null&&(await wr('f'.repeat(32),'hello')).why==='link');
+ok('the guest writes',(await wr(K,'One more thing: my mother is 80.')).ok&&(await wr(K,'One more thing: my mother is 80.')).ok&&(await rd(K)).messages.length===1);
+ok('nothing empty, no lists of links',(await wr(K,' ')).why==='words'&&(await wr(K,'www.a www.b www.c')).why==='links');
+await no('the public cannot read messages','select * from messages',[],/permission denied/);await no('nor write as Enkiama',"insert into messages(room,author,body) values($1,'enkiama','x')",[K],/permission denied/);await no('nor ask who owns a key','select * from room_owner($1)',[K],/permission denied/);
+for(let i=0;i<19;i++)await wr(K,'Message '+i);ok('twenty in a day, then rest',(await wr(K,'Again')).why==='many');
+await db.exec("reset role;select set_config('app.u','22222222-2222-4222-8222-222222222222',false);set role authenticated");ok('another signed-in person sees nothing',(await q('select * from messages')).length===0);
+await db.exec("reset role;select set_config('app.u','11111111-1111-4111-8111-111111111111',false);set role authenticated");await q("insert into messages(room,author,body) values($1,'enkiama','Karibu, Eva.')",[K]);
+await db.exec('reset role;set role anon');g=await rd(K);ok('the answer is on the page',g.messages.at(-1).from==='enkiama'&&g.messages.at(-1).body==='Karibu, Eva.');
+await db.exec('reset role');ok('both sides are told',(await q("select count(*)::int n from told where kind='messages' and author='enkiama'"))[0].n===1);ok('and it is marked as read',(await q("select seen_at from messages where author='enkiama'"))[0].seen_at!==null);
+await q("update enquiries set status='archived' where room=$1",[K]);await db.exec('set role anon');ok('an archived letter closes its page',await rd(K)===null);
+await q("reset role").catch(()=>{});await db.exec('reset role');await q("delete from enquiries where room=$1",[K]);const r=await q('select * from enquiries order by created_at');
 ok('saved once, tidy',r.length===2&&r[0].contact==='ana.gil+tz@gmail.com'&&r[0].phone==='+34 600 111 222'&&r[0].answer_by==='whatsapp');ok('no number kept when email is enough',r[1].phone===null&&r[1].answer_by==='email');
 ok('older rows are untouched',(await q('select count(*)::int n from companions'))[0].n===2);
 console.log(bad?bad+' wrong':'all right');process.exit(bad?1:0);

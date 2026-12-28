@@ -61,7 +61,7 @@
     if(!v||v.indexOf('@')>-1||/^(\+|00)/.test(v)||!code||d.length<8)return v;
     return '+'+code+' '+(code===39?v:v.replace(/^0/,''));
   }
-  /* ── how to reach you: an email always, and a number only for those who prefer WhatsApp or a text message. We do not call. ── */
+  /* ── how to reach you: an email always; then WhatsApp, or a private page here for those who prefer it. We do not call. ── */
   var KNOWN=['gmail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','live.com','googlemail.com','protonmail.com'],
     THROWN=/@(mailinator|guerrillamail|10minutemail|temp-mail|tempmail|yopmail|trashmail|sharklasers|getnada|dispostable|example|test)\./i;
   function far(a,b){var i,j,p,c,row=[];for(j=0;j<=b.length;j++)row[j]=j;for(i=1;i<=a.length;i++){p=row[0];row[0]=i;for(j=1;j<=b.length;j++){c=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=c;}}return row[b.length];}
@@ -81,14 +81,15 @@
   function reach(el,after,opt){
     opt=opt||{};
     var mailCheck=mail(el),id=opt.id||'tk',box=document.createElement('div');box.className='rc';
-    box.innerHTML='<fieldset class="tk-how"><legend>'+T('Where would you like our answer?')+'</legend><div>'+[['email',T('Email')],['whatsapp','WhatsApp'],['message',T('Text message')]].map(function(h,i){return '<label><input type="radio" name="'+id+'How" value="'+h[0]+'"'+(i?'':' checked')+'><span>'+h[1]+'</span></label>';}).join('')+'</div></fieldset>'+
-      '<p class="rc-num" hidden><label for="'+id+'Phone"></label><input id="'+id+'Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="26"></p>';
+    box.innerHTML='<fieldset class="tk-how"><legend>'+T('Where would you like our answer?')+'</legend><div>'+[['email',T('Email')],['whatsapp','WhatsApp'],['message',T('Enkiama messages')]].map(function(h,i){return '<label><input type="radio" name="'+id+'How" value="'+h[0]+'"'+(i?'':' checked')+'><span>'+h[1]+'</span></label>';}).join('')+'</div></fieldset>'+
+      '<p class="rc-num" hidden><label for="'+id+'Phone"></label><input id="'+id+'Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="26"></p><p class="rc-why" hidden>'+T('We answer on a private page, here on enkiama.com. You get its link when you send, and an email when there is an answer.')+'</p>';
+    var key='';try{key=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(n){return ('0'+n.toString(16)).slice(-2);}).join('');}catch(e){}
     after.insertAdjacentElement('afterend',box);
     var num=box.querySelector('.rc-num'),tel=num.querySelector('input');
     function by(){return box.querySelector('input:checked').value;}
     function look(){
-      var h=by();num.hidden=h==='email';
-      num.querySelector('label').textContent=h==='whatsapp'?(code?T('WhatsApp number'):T('WhatsApp number, with country code')):(code?T('Mobile number'):T('Mobile number, with country code'));
+      var h=by();num.hidden=h!=='whatsapp';box.querySelector('.rc-why').hidden=h!=='message';
+      num.querySelector('label').textContent=code?T('WhatsApp number'):T('WhatsApp number, with country code');
       tel.placeholder=code?'':'+34 600 000 000';if(!num.hidden&&!tel.value&&code)tel.value='+'+code+' ';
     }
     box.addEventListener('change',look);look();
@@ -96,13 +97,16 @@
       set:function(h,n){var i=box.querySelector('input[value="'+h+'"]');if(i)i.checked=true;if(n)tel.value=n;look();},
       check:function(){
         var bad=mailCheck();if(bad)return bad;
-        if(by()==='email')return null;
+        if(by()!=='whatsapp')return null;
         tel.value=phone(tel.value);
         return /^\+[0-9][0-9 ().-]{6,24}$/.test(tel.value)&&tel.value.replace(/\D/g,'').length>=8?null:{el:tel,text:T('Start with your country code, for example +34, then the full number.')};
       },
-      value:function(){var h=by();return {contact:el.value.trim(),answer_by:h,phone:h==='email'?null:tel.value.trim()};},
-      told:function(){var h=by();return h==='email'?T('We will answer by email, at {to}.',{to:el.value.trim()}):T(h==='whatsapp'?'We will answer on WhatsApp, at {to}.':'We will answer by text message, at {to}.',{to:tel.value.trim()});},
-      say:function(){var h=by();return h==='email'?T('By email, to {to}',{to:el.value.trim()}):T(h==='whatsapp'?'On WhatsApp, {to}':'By text message, {to}',{to:tel.value.trim()});}};
+      value:function(){var h=by();return {contact:el.value.trim(),answer_by:h,phone:h==='whatsapp'?tel.value.trim():null,room:h==='message'?key:null};},
+      told:function(){var h=by();return h==='email'?T('We will answer by email, at {to}.',{to:el.value.trim()}):h==='whatsapp'?T('We will answer on WhatsApp, at {to}.',{to:tel.value.trim()}):T('We will answer on your private page.');},
+      /* the way to the private page, put where the person reads that the letter is sent; a new letter gets a new key */
+      door:function(after){var old=after.parentNode.querySelector('.rc-door');if(old)old.remove();if(by()!=='message')return;var a=document.createElement('a');a.className='rc-door';a.href='messages.html#k='+key;a.textContent=T('Open your page, and keep its link');after.insertAdjacentElement('afterend',a);
+        try{key=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(n){return ('0'+n.toString(16)).slice(-2);}).join('');}catch(e){}},
+      say:function(){var h=by();return h==='email'?T('By email, to {to}',{to:el.value.trim()}):h==='whatsapp'?T('On WhatsApp, {to}',{to:tel.value.trim()}):T('On your private page with Enkiama');}};
   }
   /* what is wrong, said beside the place, with the repair one tap away */
   function tell(box,bad,quiet){
@@ -221,9 +225,9 @@
     var bad=way2.check();if(bad) return tell($('#tkErr'),bad);
     keep();
     if(window.Enkiama&&window.Enkiama.isBot&&window.Enkiama.isBot(form)) return done(name);
-    var to=way2.value(),word={whatsapp:'WhatsApp',email:'email',message:'text message'}[to.answer_by],page=document.title.split(/\s[\u2014|\u00b7]\s/)[0].trim(),table='enquiries';
-    var row={name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,message:msg+'\n\nAnswer by: '+word+(to.phone?', '+to.phone:''),composed_journey:[context&&context.text,'Written from: '+page].filter(Boolean).join('\n\n').slice(0,2000),source_page:'begin'};
-    if(ask){table='journey_interest';row={program:ask.program,journey_id:ask.journey_id,name:row.name,contact:to.contact,phone:to.phone,answer_by:to.answer_by,words:[row.message,context&&context.text].filter(Boolean).join('\n\n').slice(0,3000)};}
+    var to=way2.value(),word={whatsapp:'WhatsApp',email:'email',message:'Enkiama messages'}[to.answer_by],page=document.title.split(/\s[\u2014|\u00b7]\s/)[0].trim(),table='enquiries';
+    var row={name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,room:to.room,message:msg+'\n\nAnswer by: '+word+(to.phone?', '+to.phone:''),composed_journey:[context&&context.text,'Written from: '+page].filter(Boolean).join('\n\n').slice(0,2000),source_page:'begin'};
+    if(ask){table='journey_interest';row={program:ask.program,journey_id:ask.journey_id,name:row.name,contact:to.contact,phone:to.phone,answer_by:to.answer_by,room:to.room,words:[row.message,context&&context.text].filter(Boolean).join('\n\n').slice(0,3000)};}
     $('.tk-now').hidden=true;
     open2=review(form,{letter:msg,rows:[[T('With it'),context&&context.label],[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way2.say()]],
       send:function(){return window.Enkiama.insert(table,row);},
@@ -234,7 +238,7 @@
     form.hidden=true;$('.tk-top').hidden=true;$('.tk-now').hidden=true;$('.tk-done').hidden=false;
     $('.tk-done h2').textContent=T('Asante{n}. Your letter has been sent.',{n:name?', '+name:''});
     $('.tk-done p').textContent=way2.told()+' '+T('Usually within a day. If there is a mistake in the address, write to us again.');
-    $('.tk-done h2').focus();
+    way2.door($('.tk-done p'));$('.tk-done h2').focus();
   }
   /* what this visitor has been reading, kept in this tab only and never sent unless they put it in the letter */
   var PLACE={kilimanjaro:'Kilimanjaro','great-rift':'the Great Rift',serengeti:'the Serengeti',ngorongoro:'Ngorongoro',tarangire:'Tarangire',manyara:'Lake Manyara',ruaha:'Ruaha',nyerere:'Nyerere',mahale:'Mahale',zanzibar:'Zanzibar',stonetown:'Stone Town'};

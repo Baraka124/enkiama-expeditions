@@ -295,6 +295,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 
 /* ── reply-log form (#5) ── */
 .log-row{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap;}
+.thread{margin:1.1rem 0;padding:1rem 0 0;border-top:1px solid rgba(58,52,40,0.25)}.thread-h{margin:0 0 .7rem;font-weight:600}.thread-h a{margin-left:.8rem;font-weight:400;color:inherit}.thread-m{margin:0 0 .9rem;padding-left:1rem;border-left:3px solid #9A7B3E;white-space:pre-line;overflow-wrap:anywhere}.thread-m.enkiama{border-color:#1c3325}.thread-in{min-height:84px;margin-bottom:.6rem}
 .log-in{flex:1;min-width:160px;background:rgba(255,255,255,0.35);border:1px solid rgba(58,52,40,0.2);border-radius:2px;
   padding:.5rem .7rem;font-size:12.5px;color:var(--ink-hand);font-family:'Instrument Sans',sans-serif;}
 .log-in:focus{outline:none;border-color:#9A7B3E;background:rgba(255,255,255,0.5);}
@@ -613,7 +614,19 @@ document.addEventListener('click', e => {
   if(c) showView(c.dataset.goto);
 });
 
-async function loadAll(){ await loadLogs(); await Promise.all([loadEnquiries(), loadLetters(), loadCompanions(), loadJourneys().then(loadInterest), loadBookings()]); renderToday(); }
+/* Enkiama's own messages: the conversation stays under the letter it began with */
+let MSG = [];
+async function loadMessages(){ const { data } = await sb.from('messages').select('*').order('created_at',{ascending:true}); MSG = data||[]; }
+const unread = d => d.room ? MSG.filter(m=>m.room===d.room && m.author==='guest' && !m.seen_at).length : 0;
+function threadOf(d, table){
+  if(!d.room) return '';
+  const L = MSG.filter(m=>m.room===d.room), n = unread(d);
+  return `<div class="thread"><p class="thread-h">Enkiama messages${n?` <span class="pill new">${n} new</span>`:''}</p>
+    ${L.map(m=>`<div class="thread-m ${m.author}"><span class="dateline">${m.author==='guest'?(esc(d.name)||'Guest'):'You'}, ${when(m.created_at)}${m.author==='enkiama'?(m.seen_at?', read':', not read yet'):''}</span><div>${esc(m.body)}</div></div>`).join('')}
+    <textarea class="note-in thread-in" maxlength="4000" placeholder="Your answer. They read it on their page, and get an email that it is there."></textarea>
+    <button class="act go" data-room="${esc(d.room)}" data-roomof="${d.id}" data-roomtable="${table}">Send on Enkiama</button></div>`;
+}
+async function loadAll(){ await loadLogs(); await loadMessages(); await Promise.all([loadEnquiries(), loadLetters(), loadCompanions(), loadJourneys().then(loadInterest), loadBookings()]); renderToday(); }
 
 const OPERATOR = () => (window.__enkOperator || 'operator');
 /* Run a write and only report success if a row really changed.
@@ -627,7 +640,7 @@ async function write(q){
 function replyBtn(contact, subject, d={}){
   const c=(contact||'').trim(), num=(d.phone||'').replace(/\D/g,'');
   /* the way they asked for comes first; the email is always there */
-  const first=!num?'':d.answer_by==='whatsapp'?`<a class="act go" href="https://wa.me/${num}" target="_blank" rel="noopener">Reply on WhatsApp, ${esc(d.phone)}</a>`:d.answer_by==='message'?`<a class="act go" href="sms:+${num}">Reply by text message, ${esc(d.phone)}</a>`:'';
+  const first=num&&d.answer_by==='whatsapp'?`<a class="act go" href="https://wa.me/${num}" target="_blank" rel="noopener">Reply on WhatsApp, ${esc(d.phone)}</a>`:'';
   if(c.includes('@')) return first+`<a class="act go" href="mailto:${esc(c)}?subject=${encodeURIComponent(subject)}">Reply by email</a>`;
   const n=c.replace(/\D/g,'').replace(/^00/,'');
   const intl=/^\s*(\+|00)/.test(c);
@@ -656,6 +669,8 @@ function renderToday(){
   const askJoin  = INT.filter(x=>x.status==='new');
   const bits = [];
   const answers  = REPL.filter(x=>x.status==='new');
+  const written  = [...ENQ,...COM,...INT].reduce((n,x)=>n+unread(x),0);
+  if(written) bits.push(`${written} new ${written===1?'message':'messages'} on Enkiama`);
   const bits0 = answers.length ? [`${answers.length} ${answers.length===1?'answer':'answers'} to a plan`] : [];
   if(askJoin.length) bits.push(`${askJoin.length} ${askJoin.length===1?'person asks':'people ask'} to join a journey`);
   if(newEnq.length)  bits.push(`${newEnq.length} new ${newEnq.length===1?'enquiry':'enquiries'}`);
@@ -765,6 +780,7 @@ function paintEnquiries(){
       ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
       <div class="card-body">${esc(d.message)}</div>
       ${d.composed_journey?`<div class="card-extra">Composed: ${esc(d.composed_journey)}</div>`:''}
+      ${threadOf(d,'enquiries')}
       <div class="card-acts">
         ${replyBtn(d.contact,'A conversation with Enkiama',d)}
         <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
@@ -841,6 +857,7 @@ function paintCompanions(){
       </div>
       ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
       <div class="card-body">${esc(d.journey)}</div>
+      ${threadOf(d,'companions')}
       <div class="card-acts">
         <button class="act" data-com="${d.id}" data-to="reviewing">Reviewing</button>
         <button class="act go" data-com="${d.id}" data-to="matched">Matched</button>
@@ -898,6 +915,7 @@ async function loadInterest(){
       <div class="card-contact">${esc(d.contact)}</div>
       <div class="card-extra">${esc(j?j.name:kind[d.program])}</div>
       <div class="card-body">${esc(d.words)}</div>
+      ${threadOf(d,'journey_interest')}
       <div class="card-acts">
         ${replyBtn(d.contact,'Travelling together with Enkiama',d)}
         ${['called','waiting','joined','declined'].filter(s=>s!==d.status).map(s=>`<button class="act" data-int="${d.id}" data-to="${s}">Mark ${s}</button>`).join('')}
@@ -974,6 +992,16 @@ document.addEventListener('click', async e => {
   if(b.dataset.jdel){
     if(!confirm('Delete this journey permanently?')) return;
     if(!await write(sb.from('open_journeys').delete().eq('id',b.dataset.jdel))) return; audit('journey deleted','open_journeys',b.dataset.jdel); toast('Deleted'); loadJourneys();
+  }
+  if(b.dataset.room){
+    const box = b.closest('.thread').querySelector('.thread-in'), body = box.value.trim();
+    if(body.length<2){ toast('Write your answer first'); box.focus(); return; }
+    b.disabled = true;
+    if(!await write(sb.from('messages').insert({ room:b.dataset.room, author:'enkiama', body }))){ b.disabled = false; return; }
+    await sb.from('messages').update({ seen_at:new Date().toISOString() }).eq('room',b.dataset.room).eq('author','guest');
+    if(b.dataset.roomtable==='enquiries') await sb.from('enquiries').update({ status:'replied' }).eq('id',b.dataset.roomof);
+    audit('answered on Enkiama', b.dataset.roomtable, b.dataset.roomof); toast('Sent. They get an email that it is there.');
+    await loadMessages(); if(b.dataset.roomtable==='enquiries') await loadEnquiries(); else if(b.dataset.roomtable==='companions') await loadCompanions(); else await loadInterest(); renderToday();
   }
   if(b.dataset.logfor){
     const wrap = b.closest('.card');
@@ -1094,7 +1122,7 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
   const original = backupBtn.textContent;
   backupBtn.textContent = 'Gathering everything…';
   try {
-    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','proposals','proposal_replies','contact_log','admin_audit','page_views'];
+    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','proposals','proposal_replies','messages','contact_log','admin_audit','page_views'];
     const failed = [];
     const dump = { exported_at: new Date().toISOString(), by: OPERATOR(), data: {} };
     for (const t of tables) {

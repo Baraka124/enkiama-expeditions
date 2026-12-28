@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
          "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania",
-         "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown", "album", "animals", "society-and-culture", "companions", "experience-view", "compose", "notes", "photographs", "your-journey",
+         "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown", "album", "animals", "messages", "society-and-culture", "companions", "experience-view", "compose", "notes", "photographs", "your-journey",
          "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"]
 # Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
 PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown",
@@ -165,14 +165,14 @@ def place_words(page, text, words, missing):
 
 def sitemap(text):
     text = re.sub(r"  <url><loc>https://enkiama\.com/es/.*?</url>\n", "", text)
-    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p not in ("invite", "trip"))
+    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p not in ("invite", "trip", "messages"))
     return text.replace("</urlset>", rows + "</urlset>")
 
 
 def script_words():
     """Everything the shared scripts say through T('…') must have Spanish in es.js."""
     es, gone = (ROOT / "assets/js/es.js").read_text(encoding="utf-8"), []
-    for f in ("talk", "begin", "house", "home-play", "home-chapters", "together", "invite", "trip", "trip-map", "barua", "home-now", "where", "practical", "paper", "paper-pages", "animals", "album", "companions"):
+    for f in ("talk", "begin", "house", "home-play", "home-chapters", "together", "invite", "trip", "trip-map", "barua", "home-now", "where", "practical", "paper", "paper-pages", "animals", "room", "album", "companions"):
         for s in re.findall(r"\bT\('((?:\\.|[^'\\])*)'", (ROOT / f"assets/js/{f}.js").read_text(encoding="utf-8")):
             if "'" + s + "':" not in es:
                 gone.append(f"{f}.js: {s}")

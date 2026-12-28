@@ -14494,8 +14494,8 @@ Check the letter
 Asante. Your letter has been sent.
 = Asante. Tu carta se ha enviado.
 
-A person answers, by email, WhatsApp or text message, in English, Spanish or Swahili. We do not call you, and there is no mailing list.
-= Contesta una persona, por correo, WhatsApp o mensaje de texto, en español, inglés o suajili. No te llamamos, y no hay listas de correo.
+A person answers, by email, on WhatsApp or on a private page here, in English, Spanish or Swahili. We do not call you, and there is no mailing list.
+= Contesta una persona, por correo, por WhatsApp o en una página privada aquí, en español, inglés o suajili. No te llamamos, y no hay listas de correo.
 
 Your email, so that we can thank you. We never print it.
 = Tu correo, para poder darte las gracias. Nunca lo publicamos.
@@ -14509,8 +14509,8 @@ By email or WhatsApp, until both sides know enough. We ask questions, and so sho
 From the first letter to the last
 = De la primera carta a la última
 
-By email, WhatsApp or text message. We learn who is travelling and what draws you. Still no commitment.
-= Por correo, WhatsApp o mensaje de texto. Sabemos quién viaja y qué os atrae. Todavía sin compromiso.
+By email, on WhatsApp or on a private page here. We learn who is travelling and what draws you. Still no commitment.
+= Por correo, por WhatsApp o en una página privada aquí. Sabemos quién viaja y qué os atrae. Todavía sin compromiso.
 
 If you ever receive a message claiming our details have changed, stop, and write to us at the address you already have before sending anything.
 = Si alguna vez recibes un mensaje que dice que nuestros datos han cambiado, para, y escríbenos a la dirección que ya tienes antes de enviar nada.
@@ -14839,5 +14839,35 @@ From the airport to the last evening, somebody from Enkiama is close.
 It is one of the first things we look at when we choose where you sleep. Most of the lodges and camps we use are closely guarded, and we take it seriously in the others too.
 = Es una de las primeras cosas que miramos al elegir dónde duermes. La mayoría de los alojamientos y campamentos que usamos están muy vigilados, y en los demás también nos lo tomamos en serio.
 
-&mdash; your email address, always, and a mobile number only if you would like our answer by WhatsApp or text message.
-= : tu correo electrónico, siempre, y un móvil solo si quieres nuestra respuesta por WhatsApp o mensaje de texto.
+&mdash; your email address, always, and a WhatsApp number only if you would like our answer there. If you choose our private messages, we keep what you and we write on that page.
+= : tu correo electrónico, siempre, y un número de WhatsApp solo si quieres ahí nuestra respuesta. Si eliges nuestros mensajes privados, guardamos lo que escribimos tú y nosotros en esa página.
+
+Your page with Enkiama
+= Tu página con Enkiama
+
+A private page where you and Enkiama write to each other.
+= Una página privada donde Enkiama y tú os escribís.
+
+Your page with Enkiama.
+= Tu página con Enkiama.
+
+This page is private. Only you and Enkiama have the link, and anyone who has it can read it, so keep it for yourself.
+= Esta página es privada. Solo Enkiama y tú tenéis el enlace, y quien lo tenga puede leerla, así que guárdalo para ti.
+
+Opening your page…
+= Abriendo tu página…
+
+There is no conversation at this link. It may have been cut short when it was copied.
+= No hay ninguna conversación en este enlace. Quizá se cortó al copiarlo.
+
+Write us a letter
+= Escríbenos una carta
+
+We could not open the page just now. Check your connection and try again.
+= No hemos podido abrir la página ahora. Comprueba la conexión e inténtalo otra vez.
+
+We have your letter. Our answer will appear here, usually within a day, and we send you an email when it does.
+= Tenemos tu carta. Nuestra respuesta aparecerá aquí, casi siempre en un día, y te mandaremos un correo cuando esté.
+
+Send
+= Enviar

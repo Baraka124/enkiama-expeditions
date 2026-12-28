@@ -68,10 +68,10 @@
 
     var card=document.getElementById('lfCarriedRoute');
     L.review(formEl,{letter:msg,rows:[[T('With it'),carriedContext&&card?card.textContent.trim():''],[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way.say()]],
-      send:function(){return window.Enkiama.insert('enquiries',{name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,message:msg,composed_journey:carriedContext?String(carriedContext).slice(0,2000):null,source_page:'begin'});},
+      send:function(){return window.Enkiama.insert('enquiries',{name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,room:to.room,message:msg,composed_journey:carriedContext?String(carriedContext).slice(0,2000):null,source_page:'begin'});},
       done:function(){
         say.clear();msgEl.value='';
-        var thanks=document.getElementById('lfThanks');thanks.style.display='block';thanks.querySelector('p').textContent=way.told()+' '+T('Usually within a day. If there is a mistake in the address, write to us again.');
+        var thanks=document.getElementById('lfThanks');thanks.style.display='block';thanks.querySelector('p').textContent=way.told()+' '+T('Usually within a day. If there is a mistake in the address, write to us again.');way.door(thanks.querySelector('p'));
         window.scrollTo({top:document.getElementById('enquire').offsetTop-100,behavior:'smooth'});
       }});
   });

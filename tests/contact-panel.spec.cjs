@@ -55,7 +55,7 @@ for (const [width, height] of [[360, 640], [390, 844], [1366, 768]]) {
 
 test('we do not offer to call', async ({ page }) => {
   await page.goto('/index.html'); await page.click('.eh-talk');
-  await expect(page.locator('.tk-how label')).toHaveText(['Email', 'WhatsApp', 'Text message']); await expect(page.locator('.tk .rc-num')).toBeHidden();
+  await expect(page.locator('.tk-how label')).toHaveText(['Email', 'WhatsApp', 'Enkiama messages']); await expect(page.locator('.tk .rc-num')).toBeHidden();
 });
 
 test('panel opens from the menu, closes with Escape and gives focus back', async ({ page }) => {
