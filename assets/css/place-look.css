@@ -31,5 +31,6 @@
   .lk-frame{width:auto;height:min(58svh,30rem);min-width:100%}}
 @media(prefers-reduced-motion:reduce){.lk-frame::after,.lk-points i{transition:none}}
 @media print{.lk-frame::after{display:none}}
-/* the page clips sideways; `clip` does that without stopping the words from staying in view */
-main:has(.lk),body:has(.lk){overflow:clip!important}
+/* sideways only. Clipping the body both ways stops the whole page from scrolling: the browser hands the body's rule to the window. */
+main:has(.lk){overflow:clip!important}
+body:has(.lk):not(.eh-locked){overflow-x:clip!important;overflow-y:visible!important}
