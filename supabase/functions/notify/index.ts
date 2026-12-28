@@ -36,7 +36,7 @@ async function lately(contact?: string): Promise<number> {
   const since = encodeURIComponent(new Date(Date.now() - 864e5).toISOString());
   let n = 0;
   for (const t of ["enquiries", "companions", "journey_interest"]) {
-    const r = await fetch(`${DB}/rest/v1/${t}?select=id&limit=60&created_at=gte.${since}${contact ? `&contact=eq.${encodeURIComponent(contact)}` : ""}`,
+    const r = await fetch(`${DB}/rest/v1/${t}?select=id&limit=100&created_at=gte.${since}${contact ? `&contact=eq.${encodeURIComponent(contact)}` : ""}`,
       { headers: { apikey: DB_KEY!, Authorization: `Bearer ${DB_KEY}` } });
     if (!r.ok) return Infinity;
     n += (await r.json()).length;
