@@ -1,0 +1,902 @@
+{
+ "about": "The animals, in the order of the page. odds: 1 nearly always, 2 with time, 3 people come back for these. taken: the country of the photograph when it is not Tanzania. Run scripts/build_animals.py after a change.",
+ "animals": [
+  {
+   "id": "buffalo",
+   "en": "Buffalo",
+   "es": "Búfalo",
+   "line": "An old bull does not move for a car. The car waits.",
+   "linea": "Un macho viejo no se aparta por un coche. Espera el coche.",
+   "places": [
+    "serengeti",
+    "ngorongoro",
+    "ruaha",
+    "arusha"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/wild/buffalo.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/buffalo-s.webp",
+    800,
+    533
+   ],
+   "focus": "60% 40%"
+  },
+  {
+   "id": "elephant",
+   "en": "Elephant",
+   "es": "Elefante",
+   "line": "The oldest female decides where everyone goes. She remembers where the water was.",
+   "linea": "La hembra más vieja decide adónde van todos. Recuerda dónde estaba el agua.",
+   "places": [
+    "tarangire",
+    "ruaha",
+    "serengeti",
+    "nyerere"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/album/baobab-elephants.webp",
+    1329,
+    1700
+   ],
+   "small": [
+    "assets/images/album/baobab-elephants-s.webp",
+    547,
+    700
+   ],
+   "focus": "50% 72%"
+  },
+  {
+   "id": "giraffe",
+   "en": "Giraffe",
+   "es": "Jirafa",
+   "line": "It sleeps very little, and it saw you ten minutes ago.",
+   "linea": "Duerme muy poco, y te vio hace diez minutos.",
+   "places": [
+    "arusha",
+    "serengeti",
+    "tarangire"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/living/arusha-giraffe.webp",
+    1800,
+    1013
+   ],
+   "small": [
+    "assets/images/living/arusha-giraffe-1000.webp",
+    1000,
+    563
+   ],
+   "focus": "50% 30%"
+  },
+  {
+   "id": "zebra",
+   "en": "Zebra",
+   "es": "Cebra",
+   "line": "No two have the same stripes. A foal learns its mother’s first.",
+   "linea": "No hay dos con las mismas rayas. Una cría aprende primero las de su madre.",
+   "places": [
+    "serengeti",
+    "tarangire",
+    "ngorongoro"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/album/zebra-line.webp",
+    1593,
+    652
+   ],
+   "small": [
+    "assets/images/album/zebra-line-s.webp",
+    700,
+    287
+   ],
+   "focus": "70% 50%"
+  },
+  {
+   "id": "wildebeest",
+   "en": "Wildebeest",
+   "es": "Ñu",
+   "line": "More than a million of them follow the rain, all year, in a great circle.",
+   "linea": "Más de un millón siguen la lluvia, todo el año, en un gran círculo.",
+   "places": [
+    "serengeti",
+    "ngorongoro"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/album/crater-wildebeest.webp",
+    1700,
+    1217
+   ],
+   "small": [
+    "assets/images/album/crater-wildebeest-s.webp",
+    700,
+    501
+   ],
+   "focus": "50% 65%"
+  },
+  {
+   "id": "lion",
+   "en": "Lion",
+   "es": "León",
+   "line": "Asleep for most of the day. Be there for the rest of it.",
+   "linea": "Duerme casi todo el día. Hay que estar para lo que queda.",
+   "places": [
+    "serengeti",
+    "ngorongoro",
+    "ruaha",
+    "manyara"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/album/two-lions.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/album/two-lions-s.webp",
+    700,
+    467
+   ],
+   "focus": "60% 45%"
+  },
+  {
+   "id": "warthog",
+   "en": "Warthog",
+   "es": "Facóquero",
+   "line": "It kneels to eat, and runs with its tail straight up.",
+   "linea": "Se arrodilla para comer, y corre con la cola tiesa.",
+   "places": [
+    "serengeti",
+    "tarangire",
+    "ngorongoro"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/wild/warthog.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/warthog-s.webp",
+    800,
+    533
+   ],
+   "focus": "62% 70%"
+  },
+  {
+   "id": "impala",
+   "en": "Impala",
+   "es": "Impala",
+   "line": "It can jump over another impala, and often does, for no clear reason.",
+   "linea": "Puede saltar por encima de otro impala, y lo hace, sin motivo claro.",
+   "places": [
+    "serengeti",
+    "tarangire",
+    "nyerere"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/wild/impala.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/impala-s.webp",
+    800,
+    533
+   ],
+   "focus": "50% 50%"
+  },
+  {
+   "id": "baboon",
+   "en": "Baboon",
+   "es": "Babuino",
+   "line": "The small one rides on top. Close the window, and hide the bananas.",
+   "linea": "El pequeño va montado encima. Cierra la ventana y esconde los plátanos.",
+   "places": [
+    "manyara",
+    "tarangire",
+    "arusha"
+   ],
+   "odds": 1,
+   "taken": "Ghana",
+   "large": [
+    "assets/images/wild/baboon.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/baboon-s.webp",
+    800,
+    533
+   ],
+   "focus": "52% 40%"
+  },
+  {
+   "id": "hippo",
+   "en": "Hippopotamus",
+   "es": "Hipopótamo",
+   "line": "All day in the water, all night on the grass. At night, the path is theirs.",
+   "linea": "Todo el día en el agua, toda la noche en la hierba. De noche, el camino es suyo.",
+   "places": [
+    "nyerere",
+    "serengeti",
+    "manyara"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/album/hippo-pool.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/album/hippo-pool-s.webp",
+    700,
+    466
+   ],
+   "focus": "50% 50%"
+  },
+  {
+   "id": "ostrich",
+   "en": "Ostrich",
+   "es": "Avestruz",
+   "line": "She sits on the eggs by day and he does by night. The colours explain why.",
+   "linea": "Ella incuba de día y él de noche. Los colores explican por qué.",
+   "places": [
+    "serengeti",
+    "ngorongoro",
+    "great-rift"
+   ],
+   "odds": 1,
+   "taken": null,
+   "large": [
+    "assets/images/wild/ostrich.webp",
+    1700,
+    1129
+   ],
+   "small": [
+    "assets/images/wild/ostrich-s.webp",
+    800,
+    531
+   ],
+   "focus": "46% 60%"
+  },
+  {
+   "id": "waterbuck",
+   "en": "Waterbuck",
+   "es": "Antílope acuático",
+   "line": "Never far from the water, and never in a hurry.",
+   "linea": "Nunca lejos del agua, y nunca con prisa.",
+   "places": [
+    "tarangire",
+    "nyerere",
+    "serengeti"
+   ],
+   "odds": 1,
+   "taken": "Uganda",
+   "large": [
+    "assets/images/wild/waterbuck.webp",
+    1700,
+    1134
+   ],
+   "small": [
+    "assets/images/wild/waterbuck-s.webp",
+    800,
+    534
+   ],
+   "focus": "50% 45%"
+  },
+  {
+   "id": "roller",
+   "en": "Lilac-breasted roller",
+   "es": "Carraca lila",
+   "line": "You will photograph it on the first day, and again every day after that.",
+   "linea": "La fotografiarás el primer día, y otra vez todos los demás.",
+   "places": [
+    "tarangire",
+    "serengeti",
+    "ruaha"
+   ],
+   "odds": 1,
+   "taken": "Namibia",
+   "large": [
+    "assets/images/wild/roller.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/roller-s.webp",
+    800,
+    533
+   ],
+   "focus": "55% 45%"
+  },
+  {
+   "id": "hyena",
+   "en": "Spotted hyena",
+   "es": "Hiena manchada",
+   "line": "The females are in charge, and they hunt far more than people think.",
+   "linea": "Mandan las hembras, y cazan mucho más de lo que se cree.",
+   "places": [
+    "ngorongoro",
+    "serengeti"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/wild/hyena.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/hyena-s.webp",
+    800,
+    533
+   ],
+   "focus": "55% 45%"
+  },
+  {
+   "id": "leopard",
+   "en": "Leopard",
+   "es": "Leopardo",
+   "line": "It is in the tree you have just driven past. Our travellers saw this one.",
+   "linea": "Está en el árbol que acabas de pasar. Este lo vieron nuestros viajeros.",
+   "places": [
+    "serengeti",
+    "ruaha"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/album/leopard-tree.webp",
+    1200,
+    1600
+   ],
+   "small": [
+    "assets/images/album/leopard-tree-s.webp",
+    525,
+    700
+   ],
+   "focus": "50% 42%"
+  },
+  {
+   "id": "cheetah",
+   "en": "Cheetah",
+   "es": "Guepardo",
+   "line": "It hunts mostly by day, while the lions are asleep. These two are also ours.",
+   "linea": "Caza sobre todo de día, mientras duermen los leones. Estos dos también son nuestros.",
+   "places": [
+    "serengeti"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/album/cheetahs.webp",
+    1600,
+    1200
+   ],
+   "small": [
+    "assets/images/album/cheetahs-s.webp",
+    700,
+    525
+   ],
+   "focus": "50% 55%"
+  },
+  {
+   "id": "crocodile",
+   "en": "Nile crocodile",
+   "es": "Cocodrilo del Nilo",
+   "line": "It can wait longer than you can.",
+   "linea": "Sabe esperar más que tú.",
+   "places": [
+    "nyerere",
+    "serengeti"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/wild/crocodile.webp",
+    1700,
+    1222
+   ],
+   "small": [
+    "assets/images/wild/crocodile-s.webp",
+    800,
+    575
+   ],
+   "focus": "55% 75%"
+  },
+  {
+   "id": "jackal",
+   "en": "Jackal",
+   "es": "Chacal",
+   "line": "Pairs stay together, and last year’s young help with the new ones.",
+   "linea": "Las parejas siguen juntas, y las crías del año pasado ayudan con las nuevas.",
+   "places": [
+    "ngorongoro",
+    "serengeti"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/wild/jackal.webp",
+    1700,
+    1275
+   ],
+   "small": [
+    "assets/images/wild/jackal-s.webp",
+    800,
+    600
+   ],
+   "focus": "45% 45%"
+  },
+  {
+   "id": "topi",
+   "en": "Topi",
+   "es": "Topi",
+   "line": "It stands on a termite mound to see who is coming. This time, you.",
+   "linea": "Se sube a un termitero para ver quién viene. Esta vez, tú.",
+   "places": [
+    "serengeti"
+   ],
+   "odds": 2,
+   "taken": "Uganda",
+   "large": [
+    "assets/images/wild/topi.webp",
+    1700,
+    1386
+   ],
+   "small": [
+    "assets/images/wild/topi-s.webp",
+    800,
+    652
+   ],
+   "focus": "45% 35%"
+  },
+  {
+   "id": "eland",
+   "en": "Eland",
+   "es": "Eland",
+   "line": "The largest antelope of them all, and the first to leave.",
+   "linea": "El antílope más grande de todos, y el primero en marcharse.",
+   "places": [
+    "serengeti",
+    "ngorongoro"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/wild/eland.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/eland-s.webp",
+    800,
+    533
+   ],
+   "focus": "60% 45%"
+  },
+  {
+   "id": "flamingo",
+   "en": "Lesser flamingo",
+   "es": "Flamenco enano",
+   "line": "They turn pink from what they eat. Most of East Africa’s are born at Lake Natron.",
+   "linea": "Son rosas por lo que comen. La mayoría de los de África oriental nacen en el lago Natron.",
+   "places": [
+    "great-rift",
+    "ngorongoro",
+    "manyara"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/album/natron-flamingos.webp",
+    1700,
+    956
+   ],
+   "small": [
+    "assets/images/album/natron-flamingos-s.webp",
+    700,
+    394
+   ],
+   "focus": "50% 55%"
+  },
+  {
+   "id": "crane",
+   "en": "Grey crowned crane",
+   "es": "Grulla coronada",
+   "line": "They dance in pairs, and not only when they are courting.",
+   "linea": "Bailan en pareja, y no solo para enamorarse.",
+   "places": [
+    "ngorongoro",
+    "serengeti"
+   ],
+   "odds": 2,
+   "taken": "Uganda",
+   "large": [
+    "assets/images/wild/crane.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/crane-s.webp",
+    800,
+    533
+   ],
+   "focus": "62% 30%"
+  },
+  {
+   "id": "secretary",
+   "en": "Secretary bird",
+   "es": "Secretario",
+   "line": "A bird of prey that prefers to walk. It kills snakes with its feet.",
+   "linea": "Un ave rapaz que prefiere caminar. Mata serpientes con las patas.",
+   "places": [
+    "serengeti",
+    "ngorongoro",
+    "tarangire"
+   ],
+   "odds": 2,
+   "taken": "Kenya",
+   "large": [
+    "assets/images/wild/secretary.webp",
+    1700,
+    1360
+   ],
+   "small": [
+    "assets/images/wild/secretary-s.webp",
+    800,
+    640
+   ],
+   "focus": "50% 30%"
+  },
+  {
+   "id": "eagle",
+   "en": "African fish eagle",
+   "es": "Pigargo vocinglero",
+   "line": "You hear it first. You have heard it in every film about Africa.",
+   "linea": "Primero se oye. La has oído en todas las películas sobre África.",
+   "places": [
+    "nyerere",
+    "manyara",
+    "mahale"
+   ],
+   "odds": 2,
+   "taken": "Botswana",
+   "large": [
+    "assets/images/wild/eagle.webp",
+    1221,
+    1700
+   ],
+   "small": [
+    "assets/images/wild/eagle-s.webp",
+    800,
+    1114
+   ],
+   "focus": "50% 22%"
+  },
+  {
+   "id": "colobus",
+   "en": "Black-and-white colobus",
+   "es": "Colobo blanco y negro",
+   "line": "Almost no thumbs, and a white cape for the jump.",
+   "linea": "Casi sin pulgares, y una capa blanca para el salto.",
+   "places": [
+    "arusha",
+    "kilimanjaro"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/living/arusha-colobus.webp",
+    1800,
+    1201
+   ],
+   "small": [
+    "assets/images/living/arusha-colobus-1000.webp",
+    1000,
+    667
+   ],
+   "focus": "50% 45%"
+  },
+  {
+   "id": "red-colobus",
+   "en": "Zanzibar red colobus",
+   "es": "Colobo rojo de Zanzíbar",
+   "line": "It lives in Zanzibar, and nowhere else on earth.",
+   "linea": "Vive en Zanzíbar, y en ningún otro lugar del mundo.",
+   "places": [
+    "zanzibar"
+   ],
+   "odds": 2,
+   "taken": null,
+   "large": [
+    "assets/images/wild/red-colobus.webp",
+    1700,
+    1700
+   ],
+   "small": [
+    "assets/images/wild/red-colobus-s.webp",
+    800,
+    800
+   ],
+   "focus": "50% 40%"
+  },
+  {
+   "id": "vulture",
+   "en": "White-backed vulture",
+   "es": "Buitre dorsiblanco",
+   "line": "It finds its lunch by watching the other vultures. There are far fewer of them than there were.",
+   "linea": "Encuentra la comida mirando a los demás buitres. Quedan muchos menos que antes.",
+   "places": [
+    "serengeti",
+    "tarangire"
+   ],
+   "odds": 2,
+   "taken": "South Africa",
+   "large": [
+    "assets/images/wild/vulture.webp",
+    1700,
+    1042
+   ],
+   "small": [
+    "assets/images/wild/vulture-s.webp",
+    800,
+    490
+   ],
+   "focus": "50% 40%"
+  },
+  {
+   "id": "wild-dog",
+   "en": "African wild dog",
+   "es": "Perro salvaje africano",
+   "line": "The pack decides together, and the young eat first. Very few are left, and southern Tanzania is one of the best places to look.",
+   "linea": "La manada decide junta, y los jóvenes comen primero. Quedan muy pocos, y el sur de Tanzania es uno de los mejores sitios para buscarlos.",
+   "places": [
+    "ruaha",
+    "nyerere"
+   ],
+   "odds": 3,
+   "taken": "South Africa",
+   "large": [
+    "assets/images/wild/wild-dog.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/wild-dog-s.webp",
+    800,
+    533
+   ],
+   "focus": "55% 45%"
+  },
+  {
+   "id": "rhino",
+   "en": "Black rhinoceros",
+   "es": "Rinoceronte negro",
+   "line": "Usually a grey dot, very far away. Not always.",
+   "linea": "Casi siempre un punto gris, muy lejos. No siempre.",
+   "places": [
+    "ngorongoro"
+   ],
+   "odds": 3,
+   "taken": null,
+   "large": [
+    "assets/images/album/crater-rhinos.webp",
+    1536,
+    947
+   ],
+   "small": [
+    "assets/images/album/crater-rhinos-s.webp",
+    700,
+    432
+   ],
+   "focus": "82% 75%"
+  },
+  {
+   "id": "serval",
+   "en": "Serval",
+   "es": "Serval",
+   "line": "The longest legs of any cat, for its size. It hunts by listening.",
+   "linea": "Las patas más largas de todos los felinos, para su tamaño. Caza escuchando.",
+   "places": [
+    "serengeti",
+    "ngorongoro"
+   ],
+   "odds": 3,
+   "taken": null,
+   "large": [
+    "assets/images/wild/serval.webp",
+    1133,
+    1700
+   ],
+   "small": [
+    "assets/images/wild/serval-s.webp",
+    800,
+    1200
+   ],
+   "focus": "50% 62%"
+  },
+  {
+   "id": "chimpanzee",
+   "en": "Chimpanzee",
+   "es": "Chimpancé",
+   "line": "You walk to find them, sometimes for hours. Then one of them looks at you.",
+   "linea": "Se camina para encontrarlos, a veces durante horas. Y entonces uno te mira.",
+   "places": [
+    "mahale"
+   ],
+   "odds": 3,
+   "taken": "Uganda",
+   "large": [
+    "assets/images/wild/chimpanzee.webp",
+    1133,
+    1700
+   ],
+   "small": [
+    "assets/images/wild/chimpanzee-s.webp",
+    800,
+    1200
+   ],
+   "focus": "50% 26%"
+  },
+  {
+   "id": "kudu",
+   "en": "Greater kudu",
+   "es": "Gran kudú",
+   "line": "The horns take about six years to make two and a half turns.",
+   "linea": "Los cuernos tardan unos seis años en dar dos vueltas y media.",
+   "places": [
+    "ruaha",
+    "nyerere"
+   ],
+   "odds": 3,
+   "taken": "South Africa",
+   "large": [
+    "assets/images/wild/kudu.webp",
+    1700,
+    1298
+   ],
+   "small": [
+    "assets/images/wild/kudu-s.webp",
+    800,
+    611
+   ],
+   "focus": "42% 30%"
+  },
+  {
+   "id": "fox",
+   "en": "Bat-eared fox",
+   "es": "Zorro orejudo",
+   "line": "It listens for insects under the ground. With those ears, it hears them.",
+   "linea": "Escucha a los insectos bajo tierra. Con esas orejas, los oye.",
+   "places": [
+    "serengeti"
+   ],
+   "odds": 3,
+   "taken": null,
+   "large": [
+    "assets/images/wild/fox.webp",
+    1700,
+    912
+   ],
+   "small": [
+    "assets/images/wild/fox-s.webp",
+    800,
+    429
+   ],
+   "focus": "58% 45%"
+  },
+  {
+   "id": "oryx",
+   "en": "Fringe-eared oryx",
+   "es": "Órix de orejas con flecos",
+   "line": "It can go a very long time without a drink.",
+   "linea": "Puede pasar muchísimo tiempo sin beber.",
+   "places": [
+    "tarangire",
+    "great-rift"
+   ],
+   "odds": 3,
+   "taken": "Kenya",
+   "large": [
+    "assets/images/wild/oryx.webp",
+    1700,
+    1133
+   ],
+   "small": [
+    "assets/images/wild/oryx-s.webp",
+    800,
+    533
+   ],
+   "focus": "50% 48%"
+  },
+  {
+   "id": "gerenuk",
+   "en": "Gerenuk",
+   "es": "Gerenuc",
+   "line": "It eats standing up, higher than anyone else can reach.",
+   "linea": "Come de pie, más arriba de donde llegan los demás.",
+   "places": [
+    "great-rift"
+   ],
+   "odds": 3,
+   "taken": "Kenya",
+   "large": [
+    "assets/images/wild/gerenuk.webp",
+    1700,
+    1129
+   ],
+   "small": [
+    "assets/images/wild/gerenuk-s.webp",
+    800,
+    531
+   ],
+   "focus": "55% 50%"
+  },
+  {
+   "id": "turtle",
+   "en": "Green turtle",
+   "es": "Tortuga verde",
+   "line": "She comes back to lay her eggs near the beach where she was born.",
+   "linea": "Vuelve a poner los huevos cerca de la playa donde nació.",
+   "places": [
+    "zanzibar"
+   ],
+   "odds": 3,
+   "taken": "French Polynesia",
+   "large": [
+    "assets/images/wild/turtle.webp",
+    1700,
+    1134
+   ],
+   "small": [
+    "assets/images/wild/turtle-s.webp",
+    800,
+    533
+   ],
+   "focus": "45% 50%"
+  },
+  {
+   "id": "dolphin",
+   "en": "Dolphin",
+   "es": "Delfín",
+   "line": "Ask for a boat that keeps its distance. We do.",
+   "linea": "Pide una barca que guarde las distancias. Nosotros lo hacemos.",
+   "places": [
+    "zanzibar"
+   ],
+   "odds": 3,
+   "taken": null,
+   "large": [
+    "assets/images/wild/dolphin.webp",
+    1700,
+    1279
+   ],
+   "small": [
+    "assets/images/wild/dolphin-s.webp",
+    800,
+    602
+   ],
+   "focus": "60% 25%"
+  }
+ ]
+}

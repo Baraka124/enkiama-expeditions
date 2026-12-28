@@ -1840,6 +1840,492 @@
       "shows": "Nobody was going to move before four.",
       "origin": "permission",
       "note": "Permission held by Enkiama Expeditions (Baraka, 28 December 2026)."
+    },
+    "assets/images/wild/buffalo.webp": {
+      "shows": "Buffalo, Tanzania",
+      "origin": "licensed",
+      "by": "Ikiwaner",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Serengeti_Bueffel2.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/buffalo-s.webp": {
+      "shows": "Buffalo, Tanzania",
+      "origin": "licensed",
+      "by": "Ikiwaner",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Serengeti_Bueffel2.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/warthog.webp": {
+      "shows": "Warthog, Tanzania",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eastern_warthogs_%28Phacochoerus_africanus_massaicus%29_juveniles_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/warthog-s.webp": {
+      "shows": "Warthog, Tanzania",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eastern_warthogs_%28Phacochoerus_africanus_massaicus%29_juveniles_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/impala.webp": {
+      "shows": "Impala, Tanzania",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_impala_%28Aepyceros_melampus_melampus%29_male_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/impala-s.webp": {
+      "shows": "Impala, Tanzania",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_impala_%28Aepyceros_melampus_melampus%29_male_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/baboon.webp": {
+      "shows": "Baboon, Ghana",
+      "origin": "licensed",
+      "by": "Knowledge and philosophy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Olive_baboon_carrying_a_baby.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/baboon-s.webp": {
+      "shows": "Baboon, Ghana",
+      "origin": "licensed",
+      "by": "Knowledge and philosophy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Olive_baboon_carrying_a_baby.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/ostrich.webp": {
+      "shows": "Ostrich, Tanzania",
+      "origin": "licensed",
+      "by": "Caelio",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ostrich_hen_with_chicks%2C_northern_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/ostrich-s.webp": {
+      "shows": "Ostrich, Tanzania",
+      "origin": "licensed",
+      "by": "Caelio",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ostrich_hen_with_chicks%2C_northern_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/waterbuck.webp": {
+      "shows": "Waterbuck, Uganda",
+      "origin": "licensed",
+      "by": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:069_Waterbuck_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/waterbuck-s.webp": {
+      "shows": "Waterbuck, Uganda",
+      "origin": "licensed",
+      "by": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:069_Waterbuck_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/roller.webp": {
+      "shows": "Lilac-breasted roller, Namibia",
+      "origin": "licensed",
+      "by": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:143_Lilac-breasted_roller_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/roller-s.webp": {
+      "shows": "Lilac-breasted roller, Namibia",
+      "origin": "licensed",
+      "by": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:143_Lilac-breasted_roller_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/hyena.webp": {
+      "shows": "Spotted hyena, Tanzania",
+      "origin": "licensed",
+      "by": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiena_manchada_%28Crocuta_crocuta%29%2C_parque_nacional_Serengueti%2C_Tanzania%2C_2024-05-26%2C_DD_24.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/hyena-s.webp": {
+      "shows": "Spotted hyena, Tanzania",
+      "origin": "licensed",
+      "by": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiena_manchada_%28Crocuta_crocuta%29%2C_parque_nacional_Serengueti%2C_Tanzania%2C_2024-05-26%2C_DD_24.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/crocodile.webp": {
+      "shows": "Nile crocodile, Tanzania",
+      "origin": "licensed",
+      "by": "Erasmus Kamugisha",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nyerere_National_Park_%28166%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/crocodile-s.webp": {
+      "shows": "Nile crocodile, Tanzania",
+      "origin": "licensed",
+      "by": "Erasmus Kamugisha",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nyerere_National_Park_%28166%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/jackal.webp": {
+      "shows": "Jackal, Tanzania",
+      "origin": "licensed",
+      "by": "Nevit Dilmen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Black-backed_Jackal_Canis_mesomelas_in_Tanzania_3514_Nevit.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/jackal-s.webp": {
+      "shows": "Jackal, Tanzania",
+      "origin": "licensed",
+      "by": "Nevit Dilmen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Black-backed_Jackal_Canis_mesomelas_in_Tanzania_3514_Nevit.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/topi.webp": {
+      "shows": "Topi, Uganda",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Topi_%28Damaliscus_lunatus_jimela%29_female.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/topi-s.webp": {
+      "shows": "Topi, Uganda",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Topi_%28Damaliscus_lunatus_jimela%29_female.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/eland.webp": {
+      "shows": "Eland, Tanzania",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:East_African_eland_%28Taurotragus_oryx_pattersonianus%29_male_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/eland-s.webp": {
+      "shows": "Eland, Tanzania",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:East_African_eland_%28Taurotragus_oryx_pattersonianus%29_male_Serengeti.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/crane.webp": {
+      "shows": "Grey crowned crane, Uganda",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Grey_crowned_crane_%28Balearica_regulorum_gibbericeps%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/crane-s.webp": {
+      "shows": "Grey crowned crane, Uganda",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Grey_crowned_crane_%28Balearica_regulorum_gibbericeps%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/secretary.webp": {
+      "shows": "Secretary bird, Kenya",
+      "origin": "licensed",
+      "by": "Sumeet Moghe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Secretary_bird_Mara_for_WC.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/secretary-s.webp": {
+      "shows": "Secretary bird, Kenya",
+      "origin": "licensed",
+      "by": "Sumeet Moghe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Secretary_bird_Mara_for_WC.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/eagle.webp": {
+      "shows": "African fish eagle, Botswana",
+      "origin": "licensed",
+      "by": "Derek Keats",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:African_fish_eagle%2C_Haliaeetus_vocifer%2C_at_Chobe_National_Park%2C_Botswana_%2833516612831%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/eagle-s.webp": {
+      "shows": "African fish eagle, Botswana",
+      "origin": "licensed",
+      "by": "Derek Keats",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:African_fish_eagle%2C_Haliaeetus_vocifer%2C_at_Chobe_National_Park%2C_Botswana_%2833516612831%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/red-colobus.webp": {
+      "shows": "Zanzibar red colobus, Tanzania",
+      "origin": "licensed",
+      "by": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Colobo_rojo_de_Zanz%C3%ADbar_%28Piliocolobus_kirkii%29%2C_parque_nacional_de_la_Bah%C3%ADa_Jozani_Chwaka%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-06-02%2C_DD_21.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/red-colobus-s.webp": {
+      "shows": "Zanzibar red colobus, Tanzania",
+      "origin": "licensed",
+      "by": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Colobo_rojo_de_Zanz%C3%ADbar_%28Piliocolobus_kirkii%29%2C_parque_nacional_de_la_Bah%C3%ADa_Jozani_Chwaka%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-06-02%2C_DD_21.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/vulture.webp": {
+      "shows": "White-backed vulture, South Africa",
+      "origin": "licensed",
+      "by": "Bernard DUPONT",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:White-backed_Vulture_%28Gyps_africanus%29_%2831053364872%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/vulture-s.webp": {
+      "shows": "White-backed vulture, South Africa",
+      "origin": "licensed",
+      "by": "Bernard DUPONT",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:White-backed_Vulture_%28Gyps_africanus%29_%2831053364872%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/wild-dog.webp": {
+      "shows": "African wild dog, South Africa",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:African_wild_dog_%28Lycaon_pictus_pictus%29_play_fighting.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/wild-dog-s.webp": {
+      "shows": "African wild dog, South Africa",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:African_wild_dog_%28Lycaon_pictus_pictus%29_play_fighting.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/serval.webp": {
+      "shows": "Serval, Tanzania",
+      "origin": "licensed",
+      "by": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Serval_%28Leptailurus_serval%29%2C_parque_nacional_Serengueti%2C_Tanzania%2C_2024-05-26%2C_DD_02.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/serval-s.webp": {
+      "shows": "Serval, Tanzania",
+      "origin": "licensed",
+      "by": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Serval_%28Leptailurus_serval%29%2C_parque_nacional_Serengueti%2C_Tanzania%2C_2024-05-26%2C_DD_02.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/chimpanzee.webp": {
+      "shows": "Chimpanzee, Uganda",
+      "origin": "licensed",
+      "by": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/chimpanzee-s.webp": {
+      "shows": "Chimpanzee, Uganda",
+      "origin": "licensed",
+      "by": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/kudu.webp": {
+      "shows": "Greater kudu, South Africa",
+      "origin": "licensed",
+      "by": "L0k1m0nk33 at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_greater_kudu.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/kudu-s.webp": {
+      "shows": "Greater kudu, South Africa",
+      "origin": "licensed",
+      "by": "L0k1m0nk33 at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_greater_kudu.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/fox.webp": {
+      "shows": "Bat-eared fox, Tanzania",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bat-Eared_Fox%2C_Seronera_Valley%2C_Serengeti%2C_Tanzania_%2833947794552%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/fox-s.webp": {
+      "shows": "Bat-eared fox, Tanzania",
+      "origin": "licensed",
+      "by": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bat-Eared_Fox%2C_Seronera_Valley%2C_Serengeti%2C_Tanzania_%2833947794552%29.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/oryx.webp": {
+      "shows": "Fringe-eared oryx, Kenya",
+      "origin": "licensed",
+      "by": "Claude Kolwelter",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oryx_beisa_callotis_162242288.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/oryx-s.webp": {
+      "shows": "Fringe-eared oryx, Kenya",
+      "origin": "licensed",
+      "by": "Claude Kolwelter",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oryx_beisa_callotis_162242288.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/gerenuk.webp": {
+      "shows": "Gerenuk, Kenya",
+      "origin": "licensed",
+      "by": "Fabiola Leyton and Carlos Castillo",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Gerenuks_eating_-_Samburu%2C_Kenya_-_2014.JPG",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/gerenuk-s.webp": {
+      "shows": "Gerenuk, Kenya",
+      "origin": "licensed",
+      "by": "Fabiola Leyton and Carlos Castillo",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Gerenuks_eating_-_Samburu%2C_Kenya_-_2014.JPG",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/turtle.webp": {
+      "shows": "Green turtle, French Polynesia",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/turtle-s.webp": {
+      "shows": "Green turtle, French Polynesia",
+      "origin": "licensed",
+      "by": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/dolphin.webp": {
+      "shows": "Dolphin, Tanzania",
+      "origin": "licensed",
+      "by": "Sbork",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dolphin_leap.JPG",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/dolphin-s.webp": {
+      "shows": "Dolphin, Tanzania",
+      "origin": "licensed",
+      "by": "Sbork",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dolphin_leap.JPG",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/lion-manyara.webp": {
+      "shows": "A young lion in a tree, Lake Manyara",
+      "origin": "licensed",
+      "by": "Jan Fleischmann (Wolves201)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Manyara_lion_JF.jpg",
+      "changes": "resized, colour adjusted"
+    },
+    "assets/images/wild/lion-manyara-s.webp": {
+      "shows": "A young lion in a tree, Lake Manyara",
+      "origin": "licensed",
+      "by": "Jan Fleischmann (Wolves201)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Manyara_lion_JF.jpg",
+      "changes": "resized, colour adjusted"
     }
   }
 }
