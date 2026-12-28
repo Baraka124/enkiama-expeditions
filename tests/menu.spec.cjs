@@ -46,3 +46,22 @@ test('keyboard focus reaches the menu even when it is slow to appear', async ({ 
   await page.locator('#ehTrigger').click();
   await expect(page.locator('#ehClose')).toBeFocused();
 });
+
+test('menu: every name stands beside its own line, and none covers another', async ({ page }) => {
+  for (const [width, height] of [[1120, 700], [1280, 640], [1440, 900], [1920, 1000], [2560, 1300]]) for (const at of ['/why.html', '/es/why.html']) {
+    await page.setViewportSize({ width, height }); await page.goto(at); await page.click('#ehTrigger'); await page.waitForTimeout(500);
+    const bad = await page.evaluate(() => {
+      const L = [...document.querySelectorAll('.mn-places a')].map(a => [a.textContent, a.getBoundingClientRect()]), out = [];
+      L.forEach(([t, r], i) => { if (!r.width || r.right > innerWidth + 1) out.push(t + ' outside'); L.slice(i + 1).forEach(([u, q]) => { if (r.left < q.right && q.left < r.right && r.top + 6 < q.bottom && q.top + 6 < r.bottom) out.push(t + ' on ' + u); }); });
+      if (document.querySelectorAll('.mn-lead g').length !== 12) out.push('lines'); return out;
+    });
+    expect(bad, `${at} ${width}x${height}`).toEqual([]);
+  }
+});
+
+test('menu on a phone: the name in the middle is the place in the picture', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/why.html'); await page.click('#ehTrigger');
+  await expect(page.locator('.mn-places a.on')).toHaveText('Kilimanjaro');
+  await page.evaluate(() => { const r = document.querySelector('.mn-places ul'), a = r.querySelector('[data-place=ruaha]'); r.scrollTo({ left: a.offsetLeft - r.offsetLeft - (r.clientWidth - a.offsetWidth) / 2, behavior: 'instant' }); });
+  await expect(page.locator('.mn-places a.on')).toHaveText('Ruaha'); await expect(page.locator('.mn-pin.on')).toHaveAttribute('data-place', 'ruaha');
+});

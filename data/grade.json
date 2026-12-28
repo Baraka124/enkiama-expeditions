@@ -154,6 +154,16 @@
 "how": "abd450b65f25b7b6",
 "is": "a0f4dc729a309ae6"
 },
+"assets/images/album/crater-rhinos-s.webp": {
+"from": "d8f771f9c79a",
+"how": "abd450b65f25b7b6",
+"is": "7a26d333aecc0769"
+},
+"assets/images/album/crater-rhinos.webp": {
+"from": "d8f771f9c79a",
+"how": "abd450b65f25b7b6",
+"is": "6738dab3665fcf76"
+},
 "assets/images/album/crater-rim-s.webp": {
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
@@ -628,6 +638,11 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "c7c903143305d526"
+},
+"assets/images/album/lions-asleep.webp": {
+"from": "d8f771f9c79a",
+"how": "abd450b65f25b7b6",
+"is": "477f65c9b2a47995"
 },
 "assets/images/album/lions-in-tree-s.webp": {
 "from": "8d0f50e7dcc1",
@@ -1144,6 +1159,11 @@
 "how": "abd450b65f25b7b6",
 "is": "cdbd3380fd16132a"
 },
+"assets/images/places/nyerere-1100.webp": {
+"from": "d8f771f9c79a",
+"how": "abd450b65f25b7b6",
+"is": "ce727d0d31985e64"
+},
 "assets/images/places/ruaha-1100.webp": {
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
@@ -1249,11 +1269,6 @@
 "how": "abd450b65f25b7b6",
 "is": "16da7fe15d67c945"
 },
-"assets/images/w/a-zanzibar-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "150c04c768e5db4d",
-"is": "7503e4046689d0e2"
-},
 "assets/images/w/arusha-1400.webp": {
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
@@ -1304,11 +1319,6 @@
 "how": "abd450b65f25b7b6",
 "is": "ffc0763b0cf78520"
 },
-"assets/images/w/great-rift-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "ab2bab79e68eec12"
-},
 "assets/images/w/hero-dawn-1400.webp": {
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
@@ -1318,11 +1328,6 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "1118eed9c7c49c7a"
-},
-"assets/images/w/hero-serengeti-1100-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "7be0856bd6afddc5"
 },
 "assets/images/w/kilimanjaro-1400.webp": {
 "from": "8d0f50e7dcc1",
@@ -1348,11 +1353,6 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "60dc38187df3a0d2"
-},
-"assets/images/w/mahale-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "92d77c5156bd5281"
 },
 "assets/images/w/manyara-700.webp": {
 "from": "8d0f50e7dcc1",
@@ -1389,11 +1389,6 @@
 "how": "abd450b65f25b7b6",
 "is": "8e64d5e60e0f6d08"
 },
-"assets/images/w/ruaha-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "1f8d8bcdd02163ef"
-},
 "assets/images/w/serengeti-1400.webp": {
 "from": "8d0f50e7dcc1",
 "how": "150c04c768e5db4d",
@@ -1408,11 +1403,6 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "ebcbb37161c9e67b"
-},
-"assets/images/w/stonetown-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "0949268c4a6464e3"
 },
 "assets/images/w/tarangire-1400.webp": {
 "from": "8d0f50e7dcc1",
