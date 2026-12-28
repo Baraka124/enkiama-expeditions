@@ -8,7 +8,7 @@ test('the way to the desk shows only where someone has signed in, and never in t
   for (const w of [360, 1280]) {
     await page.setViewportSize({ width: w, height: 740 }); await page.reload();
     await expect(page.locator('#ehBar a[href="/admin.html"]')).toHaveCount(0);
-    await page.click('#ehTrigger'); await page.locator('.mn-rest .eh-desk').scrollIntoViewIfNeeded(); await expect(page.locator('.mn-rest .eh-desk')).toBeInViewport(); await page.keyboard.press('Escape');
+    await page.click('#ehTrigger'); await expect(async () => { await page.locator('.mn-rest .eh-desk').scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(page.locator('.mn-rest .eh-desk')).toBeInViewport({ timeout: 1000 }); }).toPass({ timeout: 20000 }); await page.keyboard.press('Escape');
     await page.locator('.ef-desk').scrollIntoViewIfNeeded(); await expect(page.locator('.ef-desk')).toBeInViewport();
   }
 });

@@ -142,3 +142,13 @@ test('every camp has what grows at its height, room to look, and a shadow for ea
   expect(out.im).toEqual([2048, 1024]); expect(out.o[2895].trees).toBeGreaterThan(150); expect(out.o[4672].trees + out.o[4672].groundsels).toBe(0); expect(out.o[3976].groundsels).toBeGreaterThan(60); expect(out.o[4672].rocks).toBeGreaterThan(500); expect(out.o[5895].tents).toBe(0);
   for (const m of [2895, 3505, 3976, 4672]) { expect(out.o[m].tents).toBe(6); expect(out.o[m].mess).toBe(1); } for (const k in out.o) { expect(out.o[k].orphans, k).toBe(0); expect(out.o[k].bad, k).toBe(0); expect(out.o[k].wall, k).toBe(0); }
 });
+
+test('the founder at the gate: his film is asked for only when somebody presses, and he can be written to', async ({ page }) => {
+  const asked = []; page.on('request', r => { if (/mweka-gate\.mp4/.test(r.url())) asked.push(r.url()); });
+  await page.goto('/kilimanjaro.html');
+  const gate = page.locator('.ki-gate'); await gate.scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+  expect(asked.length).toBe(0);
+  await gate.locator('figure button').click(); await expect.poll(() => asked.length).toBeGreaterThan(0);
+  await expect(gate.locator('figure button')).toBeHidden(); expect(await gate.locator('video').evaluate(v => v.controls && !v.muted)).toBe(true);
+  await expect(gate.locator('.hs-btn')).toBeVisible();
+});
