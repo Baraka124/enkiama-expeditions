@@ -15,7 +15,7 @@ test('every place is drawn once, explained in four parts, and says who is with y
   const DRAWN = ['ngorongoro', 'tarangire', 'zanzibar', 'stonetown', 'ruaha', 'nyerere', 'mahale', 'arusha', 'great-rift'];
   for (const p of DRAWN) {
     await page.setViewportSize({ width: 1366, height: 800 }); await page.goto(`/${p}.html`);
-    await expect(page.locator('.cp-cut svg[role=img]'), p).toHaveCount(1); await expect(page.locator('.cp-four li'), p).toHaveCount(4); await expect(page.locator('#with-you li'), p).toHaveCount(4);
+    await expect(page.locator('.cp-cut svg[role=img]'), p).toHaveCount(1); await expect(page.locator('.cp-four li'), p).toHaveCount(4); await expect(page.locator('#with-you'), p).toContainText('From the first day to the last.');
     expect(await page.locator('#stay .cp-lines li').count(), p).toBeGreaterThan(2);
     // no quiz, no tabs, no boxes: what there is to know is written
     expect(await page.locator('main [data-k], main [id$="Result"], main .pr').count(), p).toBe(0);
