@@ -260,7 +260,7 @@ for (const viewport of viewports) {
           expect(beginState.contactName, 'Contact field should be serializable').toBe('contact');
           expect(beginState.messageName, 'Message field should be serializable').toBe('message');
           expect(beginState.sendType, 'Begin action should submit the form semantically').toBe('submit');
-          expect(beginState.sendText, 'Public send action should remain Enkiama-branded').toContain('Send the letter');
+          expect(beginState.sendText, 'The first button checks, it does not send').toContain('Check the letter');
           expect(beginState.bodyText, 'Public conversion UI must not expose a personal-name fallback').not.toContain('Send to Baraka');
           expect(beginState.hasRedundantStatement, 'Begin should not repeat the same post-form conversation statement').toBe(false);
 
