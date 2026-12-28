@@ -49,7 +49,7 @@ test('companions: a contact is required, and failure is honest', async ({ page }
   await stub(page, 'companions', 500);
   await page.goto('/companions.html');
   await page.fill('#scJourney', 'Serengeti and Zanzibar, slowly, in February.');
-  await expect(page.locator('#scSend')).toBeDisabled();
+  await page.click('#scSend'); await expect(page.locator('#scContactMsg')).toContainText('email or number');
   await page.fill('#scContact', 'traveller@example.com');
   await expect(page.locator('#scSend')).toBeEnabled();
   await page.click('#scSend');

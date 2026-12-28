@@ -17,8 +17,8 @@ html.tk-open{overflow:hidden}
 .tk button{font-family:'Instrument Sans',sans-serif;cursor:pointer}
 .tk-x{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:#0f1712;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
 .tk-form{display:flex;flex-direction:column;flex:1;margin:clamp(1.2rem,4.4vh,3rem) 0 0;padding:0}
-.tk-dear{font:400 clamp(38px,8.6vw,56px)/1.05 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.03em;color:#0f1712}
-.tk textarea{display:block;width:100%;flex:1 1 7.2rem;min-height:7.2rem;margin:.9rem 0 0;padding:0 0 .8rem;border:0;border-bottom:1px solid rgba(28,51,37,.35);border-radius:0;background:none;color:#0f1712;font:400 clamp(20px,2.4vh,24px)/1.45 'Fraunces',serif;resize:none;outline:0}
+.tk .tk-dear{margin:0;font:400 clamp(38px,8.6vw,56px)/1.05 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.03em;color:#0f1712}
+.tk textarea{display:block;width:100%;flex:0 0 auto;min-height:5.6rem;margin:.9rem 0 0;padding:0 0 .8rem;border:0;border-bottom:1px solid rgba(28,51,37,.35);border-radius:0;background:none;color:#0f1712;font:400 clamp(20px,2.4vh,24px)/1.45 'Fraunces',serif;resize:none;outline:0}
 .tk ::placeholder{color:#5d685f;opacity:1}
 .tk-with{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem 1rem;margin:.9rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#3f5233}
 .tk-with button{min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
@@ -47,7 +47,13 @@ html.tk-open{overflow:hidden}
 .tk-done{display:flex;flex-direction:column;justify-content:center;flex:1}
 .tk .tk-done h2{font-size:clamp(40px,9vw,62px);line-height:1.04;font-variation-settings:'opsz' 144;letter-spacing:-.03em;text-wrap:balance}
 .tk-done p{margin:1.4rem 0 .8rem;font:400 19px/1.55 'Instrument Sans',sans-serif;overflow-wrap:anywhere}
-@media(max-width:480px){.tk-two{grid-template-columns:1fr}}
+/* on a phone: the whole letter on one screen, and each answer on one line */
+@media(max-width:480px){
+  .tk-sheet{padding:.7rem 1.35rem 1.3rem}.tk-form{margin-top:.7rem}.tk .tk-dear{font-size:36px}.tk-who{margin-top:.15rem}.tk .st-say{margin-top:.6rem!important}
+  .tk textarea{min-height:4.1rem;margin-top:.6rem;padding-bottom:.5rem;font-size:18px;line-height:1.4}.tk fieldset{margin-top:.95rem}.tk-how div{margin-top:.35rem}
+  .tk-two{grid-template-columns:minmax(0,1fr);gap:0;margin-top:.5rem}.tk-two p{flex-direction:row;align-items:center;justify-content:flex-start;gap:.9rem;border-bottom:1px solid rgba(28,51,37,.35)}.tk-two p:focus-within{border-bottom-color:#1c3325;box-shadow:0 1px 0 #1c3325}.tk-two label{flex:none;max-width:9.6rem}
+  .tk .tk-two input{flex:1;min-width:0;width:auto;min-height:50px;border:0!important;box-shadow:none!important}.tk .tk-two p:has([aria-invalid]){border-bottom-color:#9b2c1a;box-shadow:0 1px 0 #9b2c1a}
+  .tk .tk-send{min-height:62px!important;margin-top:1rem}.tk-small{margin-top:.55rem}.tk-now{margin-top:.7rem;padding-top:.7rem}}
 @media(prefers-reduced-motion:reduce){.tk[open],.tk::backdrop,.tk.out{animation:none}}
 @media print{.eh-talk,.tk{display:none}}
 
@@ -104,8 +110,12 @@ html.tk-open{overflow:hidden}
 .eh-lang:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
 @media(max-width:760px){.eh-bar.has-talk .eh-lang{display:none}.eh-bar.has-talk .eh-lang+.eh-talk{margin-left:auto!important}}
 @media print{.eh-lang{display:none}}
-.tk .st-line{margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:0 1.2rem}.tk .st-line button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:italic 400 17px/1.25 'Fraunces',serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}
-.tk .st-line[hidden]{display:none}
+/* the sentence: three words to choose, the rest is written */
+.st-say{margin:.9rem 0 0!important;max-width:none!important;font:400 clamp(21px,1.6vw,25px)/1.62 'Fraunces',serif!important;letter-spacing:-.008em;color:#0f1712;text-wrap:pretty}.st-say[hidden],.st-say [hidden]{display:none}
+.st-pick{position:relative;display:inline-block;line-height:1.3;border-bottom:1.5px solid #0f1712}.st-pick.is-open{color:#8d3f1c;border-color:#8d3f1c}
+.st-pick select{position:absolute;inset:-.45em 0;width:100%;height:calc(100% + .9em);margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}.st-pick option{color:#0f1712;background:#fffdf8}
+.st-pick:focus-within{outline:2px solid #0f1712;outline-offset:3px}
+@media(hover:hover){.st-pick:hover{background:rgba(28,51,37,.08)}}
 
 /* on a phone the two lines are the menu: the word is still read aloud, and the logo keeps its air */
 @media(max-width:480px){#ehTrigger{position:relative;min-width:44px;min-height:44px;justify-content:flex-end}#ehTrigger>span:first-child{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#ehTrigger .eh-mark{width:28px}.eh-bar.has-talk .eh-talk{margin-right:.55rem!important}}

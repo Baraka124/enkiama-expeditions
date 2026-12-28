@@ -35,6 +35,8 @@
   var send = document.getElementById('scSend');
   (function hp(){ if(window.Enkiama&&window.Enkiama.honeypot){window.Enkiama.honeypot(document.querySelector('.sc-form'));} else setTimeout(hp,250); })();
   var journey = document.getElementById('scJourney');
+  var say=window.EnkiamaLetter?window.EnkiamaLetter.sentence(journey,{before:journey.parentNode}):{say:function(){return '';},clear:function(){}};
+  function words(){return [say.say(),journey.value.trim()].filter(Boolean).join('\n');}
   function reachable(v){
     v=(v||'').trim();
     if(!v) return false;             /* we promise a reply, so we need a way to send one */
@@ -45,7 +47,7 @@
   var contactMsg=document.getElementById('scContactMsg');
   var journeyMsg=document.getElementById('scJourneyMsg');
   function upd(){
-    var jlen=journey.value.trim().length;
+    var jlen=words().length;
     var cval=contactEl && contactEl.value.trim();
     var cOk=reachable(cval);
     // gentle contact feedback only once they've typed something incomplete
@@ -54,7 +56,7 @@
     else { contactMsg.textContent=''; contactMsg.className='sc-msg'; }
     if(jlen>0 && jlen<15){ journeyMsg.textContent=T('A sentence or two more, so we can picture it.'); journeyMsg.className='sc-msg show'; }
     else { journeyMsg.textContent=''; journeyMsg.className='sc-msg'; }
-    send.disabled = jlen < 15 || !cOk;
+    return jlen >= 15 && cOk;
   }
   journey.addEventListener('input', upd);
   if(contactEl) contactEl.addEventListener('input', upd);
@@ -65,10 +67,16 @@
       document.getElementById('scWriting').style.display='none';
       document.getElementById('scThanks').classList.add('show'); return;
     }
+    if(window.EnkiamaLetter)contactEl.value=window.EnkiamaLetter.phone(contactEl.value);
+    if(!upd()){
+      var few=words().length<15,box=few?journeyMsg:contactMsg;
+      if(few)box.textContent=T('Choose a word or two, or write a line, so we know how to answer.');else if(!contactEl.value.trim())box.textContent=T('We will need an email or number to reply to you.');
+      box.className='sc-msg show';(few?journey:contactEl).focus();return;
+    }
     var payload = {
       name: document.getElementById('scName').value.trim(),
       contact: document.getElementById('scContact').value.trim(),
-      journey: journey.value.trim()
+      journey: words()
     };
     send.disabled=true; send.textContent=T('Sending\u2026');
     document.getElementById('scFail').hidden=true;

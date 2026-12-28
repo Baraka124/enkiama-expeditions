@@ -8,6 +8,10 @@
   var emailEl=document.getElementById('lfEmail');
   var msgEl=document.getElementById('lfMsg');
 
+  var q=new URLSearchParams(window.location.search),carry=q.get('composed')||q.get('draft')==='1'||q.get('kilimanjaro');
+  /* the three words to choose, above the ruled lines; a journey already drawn has said what it wants */
+  var say=window.EnkiamaLetter?window.EnkiamaLetter.sentence(msgEl,{want:!carry,before:msgEl.parentNode}):{say:function(){return '';},clear:function(){}};
+  function words(){return [say.say(),(msgEl.value||'').trim()].filter(Boolean).join('\n');}
   // ── gentle validation: we need a way to reach them, and something to read ──
   /* A contact must be plausibly reachable: an email that looks like one,
      or a phone number long enough to dial. We are forgiving, not fussy. */
@@ -23,16 +27,15 @@
   }
   function ready(){
     var hasContact=contactLooksReachable(emailEl.value);
-    var hasWords=(msgEl.value||'').trim().length>10;
+    var hasWords=words().length>10;
     return hasContact && hasWords;
   }
   function updateState(){
     var ok=ready();
-    b.disabled=!ok;
     var r=document.getElementById('lfReady');
     var rt=document.getElementById('lfReadyTxt');
     if(r){
-      var hasWords=(msgEl.value||'').trim().length>10;
+      var hasWords=words().length>10;
       var hasContact=contactLooksReachable(emailEl.value);
       var typed=(emailEl.value||'').trim().length>0;
       if(ok){ rt.textContent=T('Ready when you are.'); r.classList.add('on'); }
@@ -46,7 +49,7 @@
     }
   }
   /* the letter grows with the words */
-  function grow(){ msgEl.style.height='auto'; msgEl.style.height=Math.max(150,msgEl.scrollHeight)+'px'; }
+  function grow(){ msgEl.style.height='auto'; msgEl.style.height=msgEl.scrollHeight+'px'; }
   msgEl.addEventListener('input',grow);
   /* an invisible field only a bot will fill */
   function attachHP(){
@@ -62,21 +65,27 @@
 
   formEl.addEventListener('submit',function(event){
     event.preventDefault();
-    if(!ready()) return;
+    if(window.EnkiamaLetter) emailEl.value=window.EnkiamaLetter.phone(emailEl.value);
+    if(!ready()){
+      /* the button always answers: it says what is missing and goes there */
+      var few=words().length<=10,at=few?msgEl:emailEl,rt=document.getElementById('lfReadyTxt');
+      rt.textContent=few?T('Choose a word or two, or write a line, so we know how to answer.'):emailEl.value.trim()?T('That address does not look quite right. Would you check it?'):T('We will need a way to reach you.');
+      document.getElementById('lfReady').classList.add('on');at.focus();return;
+    }
     if(window.Enkiama && window.Enkiama.isBot && window.Enkiama.isBot(formEl)){
       var t=document.getElementById('lfThanks'); if(t) t.style.display='block';
       return; /* silently discard */
     }
     var name=(nameEl.value||'').trim();
     var email=(emailEl.value||'').trim();
-    var msg=(msgEl.value||'').trim();
+    var msg=words();
     var subject='A new conversation'+(name?' with '+name:'');
     var body=(name?name:'Someone')+' would like to begin a conversation.\n\n'
       +'Reach them at: '+(email||'(not given)')+'\n\n'
       +'What they wrote:\n'+(msg||'(they left this open)');
     // ── BACKEND HOOK ──
     // When Supabase is connected: POST {name,email,msg} to an `enquiries` table
-    // and notify Baraka, instead of (or alongside) this mailto.
+    // and notify the desk, instead of (or alongside) this mailto.
     // ── save the enquiry properly, so nothing is ever lost ──
     b.disabled=true; b.textContent=T('Sending\u2026');
     var failBox=document.getElementById('lfFail'); if(failBox) failBox.hidden=true;
@@ -118,7 +127,7 @@
       if(!res.ok) throw new Error('save failed');
       var thanks=document.getElementById('lfThanks');
       var form=formEl;
-      if(form) form.style.display='none';
+      if(form) form.style.display='none'; say.clear();
       if(thanks){ thanks.style.display='block'; }
       window.scrollTo({top:document.getElementById('enquire').offsetTop-100,behavior:'smooth'});
     }).catch(function(){

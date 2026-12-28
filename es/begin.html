@@ -143,8 +143,8 @@
 <aside class="lf-carried" id="lfCarried" hidden aria-live="polite"><p class="lf-carried-head"><span id="lfCarriedHeadLabel">El viaje que dibujaste</span> <a id="lfCarriedReturn" href="compose.html">Verlo otra vez</a></p><strong id="lfCarriedTitle">Ya tenemos tu primera ruta.</strong><p id="lfCarriedRoute"></p><p class="lf-carried-meta" id="lfCarriedMeta"></p><p class="lf-carried-note" id="lfCarriedNote">No hace falta que repitas nada de esto abajo.</p></aside>
 <form class="hs-form" id="lfForm" novalidate>
 <p class="lt-dear">Querida Enkiama:</p>
-<div><label id="lfMsgLabel" for="lfMsg">Quién viene, más o menos cuándo y qué os gustaría ver</label><textarea id="lfMsg" name="message" rows="6" maxlength="5000" aria-describedby="lfReady"></textarea></div>
-<div class="hs-pair"><div><label for="lfName">Tu nombre</label><input id="lfName" name="name" type="text" maxlength="120" autocomplete="name"></div><div><label for="lfEmail">Correo o WhatsApp</label><input id="lfEmail" name="contact" type="text" maxlength="200" autocomplete="email" aria-describedby="lfReady"></div></div>
+<div><label id="lfMsgLabel" for="lfMsg">Algo más que debamos saber</label><textarea id="lfMsg" name="message" rows="3" maxlength="5000" aria-describedby="lfReady"></textarea></div>
+<div class="hs-pair"><div><label for="lfName">Tu nombre</label><input id="lfName" name="name" type="text" maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next"></div><div><label for="lfEmail">Correo o WhatsApp</label><input id="lfEmail" name="contact" type="text" maxlength="200" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="lfReady"></div></div>
 <p id="lfReady" aria-live="polite"><span id="lfReadyTxt">Necesitamos unas palabras y una manera de contestarte.</span></p>
 <button id="lfSend" type="submit">Enviar la carta</button>
 <p id="lfFail" role="alert" hidden>Tu mensaje no nos ha llegado, y sigue aquí. Inténtalo otra vez o <a id="lfFailLink" href="begin.html" data-wa>envíalo por WhatsApp</a>.</p>

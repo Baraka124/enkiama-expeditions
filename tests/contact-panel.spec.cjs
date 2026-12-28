@@ -16,6 +16,8 @@ test('no page shows, links or publishes the phone number', () => {
     expect(/659[\s.-]?447[\s.-]?627/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f).toBe(false);
 });
 
+test.use({ timezoneId: 'UTC' });
+
 for (const [width, height] of [[360, 640], [390, 844], [1366, 768]]) {
   test(`letter: checks, failure and arrival are honest at ${width}px`, async ({ page }) => {
     const status = { now: 500 }, sent = await api(page, status);
@@ -24,7 +26,7 @@ for (const [width, height] of [[360, 640], [390, 844], [1366, 768]]) {
     await page.click('.eh-talk');
     await expect(page.locator('.tk')).toBeVisible();
     await page.click('.tk-form .tk-send');
-    await expect(page.locator('#tkErr')).toContainText('Write a line or two');
+    await expect(page.locator('#tkErr')).toContainText('Choose a word or two');
     await page.fill('#tkMsg', 'Four friends, February.');
     await page.fill('#tkTo', '600111222');
     await page.click('.tk-form .tk-send');

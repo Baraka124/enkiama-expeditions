@@ -36,7 +36,7 @@ test('the letter answers in Spanish and nothing is lost when sending fails', asy
   await page.goto('/es/why.html');
   await page.evaluate(() => EnkiamaTalk.open());
   await page.click('.tk-form .tk-send');
-  await expect(page.locator('#tkErr')).toContainText('Escribe antes una línea');
+  await expect(page.locator('#tkErr')).toContainText('Elige una palabra o dos');
   await page.fill('#tkMsg', 'Somos cuatro, en julio.'); await page.fill('#tkTo', '+34 600 000 000');
   await page.click('.tk-form .tk-send');
   await expect(page.locator('#tkErr')).toContainText('no nos ha llegado');

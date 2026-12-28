@@ -7,7 +7,7 @@ test('the letter can start itself from what was read, in this tab only', async (
   await page.click('.eh-talk');
   await expect(page.locator('#tkTitle')).toHaveText('Write to Enkiama Expeditions');
   await page.click('.tk-help button');
-  await expect(page.locator('#tkMsg')).toHaveValue('We have been reading about Ruaha and Tarangire, and thinking of September. We are ');
+  await expect(page.locator('#tkMsg')).toHaveValue('We have been reading about Ruaha and Tarangire, and thinking of September. ');
   expect(await page.evaluate(() => Object.keys(localStorage).filter(k => /trail/.test(k)))).toEqual([]);
 });
 
@@ -16,7 +16,7 @@ test('an answer from a planner can be sent as it stands', async ({ page }) => {
   await page.waitForTimeout(300);
   await page.evaluate(() => document.querySelectorAll('.tg-q').forEach(g => g.querySelectorAll('button')[1].click()));
   await page.click('.ans-send');
-  await expect(page.locator('#tkMsg')).toHaveValue(/About Tarangire\. We chose: .+ Your page answered: “.+” We are/);
+  await expect(page.locator('#tkMsg')).toHaveValue(/About Tarangire\. We chose: .+ Your page answered: “.+”/);
 });
 
 test('every place ends with a way to write, and nothing touches the edge of the screen', async ({ page }) => {

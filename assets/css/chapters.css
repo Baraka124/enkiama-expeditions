@@ -9,7 +9,7 @@
 .cp-cut{margin:clamp(2.4rem,5vw,5rem) calc(-1*clamp(1.35rem,4vw,4rem)) 0}
 .cp-cut svg{display:block;width:100%;height:auto;overflow:hidden}
 .cp-cut :is(path,line,circle,ellipse){fill:none;stroke:#0f1712;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.cp-cut .earth{fill:#e2d3b1;stroke:none}.cp-cut .leaf{fill:#33513c;stroke:none}.cp-cut .leaf.b{fill:#48684a}.cp-cut .bird{fill:#cf8f80;stroke:none}.cp-cut .neck{stroke:#cf8f80;stroke-width:2.6}.cp-cut .thorn{fill:#6d7a45;stroke:none}.cp-cut .lake{fill:#9fbab2;stroke:none}.cp-cut .car *{fill:#a4522a;stroke:none}
+.cp-cut .earth{fill:#e2d3b1;stroke:none}.cp-cut .leaf{fill:#33513c;stroke:none}.cp-cut .leaf.b{fill:#48684a}.cp-cut .bird{fill:#cf8f80;stroke:none}.cp-cut .neck{stroke:#cf8f80;stroke-width:2.6}.cp-cut .thorn{fill:#6d7a45;stroke:none}.cp-cut .lake{fill:#9fbab2;stroke:none}.cp-cut .mist{stroke:#8d9a91;stroke-width:2.4}.cp-cut .herd{fill:#4a3c2a;stroke:none}.cp-cut circle.walk{fill:#a4522a;stroke:none}.cp-cut path.walk{stroke:#a4522a}.cp-cut .car *{fill:#a4522a;stroke:none}
 .cp-four{list-style:none;margin:-1px calc(-1*clamp(1.35rem,4vw,4rem)) calc(-1*clamp(4.5rem,8.5vw,9rem));padding:clamp(1.2rem,2vw,2rem) clamp(1.35rem,4vw,4rem) clamp(3.4rem,6vw,6rem);background:#e2d3b1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.6vw,3rem)}
 /* a line for each season, or each length of stay */
 .cp-lines{list-style:none;margin:clamp(2.4rem,4.5vw,4.5rem) 0 0;padding:0}
