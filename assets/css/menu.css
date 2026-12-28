@@ -1,51 +1,64 @@
 /* Shared menu. In the first-declared layer so it outranks each page's older menu rules. */
 @layer enk-premium{
-#ehOverlay.mn{display:flex!important;flex-direction:column!important;background:#faf8f2!important;color:#0f1712!important;overflow-y:auto!important;overscroll-behavior:contain;padding:clamp(4.6rem,9vh,6.5rem) clamp(1.5rem,5vw,6rem) clamp(1.4rem,3.4vh,2.4rem)!important;transition:opacity .35s ease,visibility .35s!important}
+#ehOverlay.mn{display:flex!important;flex-direction:column!important;background:#faf8f2!important;color:#0f1712!important;overflow-y:auto!important;overscroll-behavior:contain;padding:clamp(3.4rem,6vh,4.6rem) clamp(1.35rem,4vw,4rem) 1.4rem!important;transition:opacity .35s ease,visibility .35s!important}
 #ehOverlay.mn *{box-sizing:border-box}
 #ehOverlay.mn a{color:#0f1712!important;text-decoration:none!important}
 #ehOverlay.mn a:focus-visible,#ehOverlay.mn .eh-close:focus-visible{outline:2px solid #556b44!important;outline-offset:5px!important}
-#ehOverlay.mn .eh-close{position:absolute!important;top:clamp(1rem,3vh,2rem)!important;right:clamp(1.2rem,5vw,6rem)!important;opacity:1!important;color:#0f1712!important;min-height:44px!important;z-index:2}
+#ehOverlay.mn .eh-close{position:absolute!important;top:clamp(1rem,3vh,2rem)!important;right:clamp(1.2rem,4vw,4rem)!important;opacity:1!important;color:#0f1712!important;min-height:44px!important;z-index:2}
 #ehOverlay.mn .eh-close span:first-child{font:500 15px/1 'Instrument Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;font-variant-caps:normal!important;color:#0f1712!important}
 #ehOverlay.mn .eh-close .x::before,#ehOverlay.mn .eh-close .x::after{background:#0f1712!important}
 
-.mn-main{flex:1 0 auto!important;display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,.62fr) minmax(0,1.7fr)!important;gap:clamp(1.5rem,3.5vw,4.5rem)!important;align-items:center!important}
-.mn-first a:not(.mn-begin,.mn-wa){display:block!important;padding:.12em 0!important;font:400 clamp(32px,min(3.5vw,6.6vh),62px)/1.12 'Fraunces',serif!important;letter-spacing:-.02em!important}
+.mn-first a:not(.mn-begin,.mn-wa){display:block!important;padding:.12em 0!important;font:400 clamp(30px,min(3.05vw,6.3vh),58px)/1.12 'Fraunces',serif!important;white-space:nowrap;letter-spacing:-.02em!important}
 .mn-first a:not(.mn-begin,.mn-wa):hover{color:#556b44!important}
 #ehOverlay .mn-first a[aria-current],#ehOverlay .mn-places a[aria-current],#ehOverlay .mn-rest a[aria-current]{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:.22em!important}
 .mn-act{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:.9rem 1.6rem!important;margin:clamp(1.2rem,3.4vh,2.4rem) 0 0!important}
 #ehOverlay.mn a.mn-begin{background:#1c3325!important;color:#faf8f2!important;padding:.95rem 1.5rem!important;font:500 16px/1.2 'Instrument Sans',sans-serif!important}
 #ehOverlay.mn a.mn-begin:hover{background:#556b44!important}
 #ehOverlay .mn-wa{font:400 15px/1.4 'Instrument Sans',sans-serif!important;border-bottom:1px solid rgba(15,23,18,.35)!important;padding:.2rem 0!important}
-.mn-places h2{margin:clamp(.8rem,2vh,1.4rem) 0 .3rem!important;font:400 14px/1.4 'Instrument Sans',sans-serif!important;letter-spacing:0!important;color:rgba(15,23,18,.62)!important}
-.mn-places h2:first-child{margin-top:0!important}
-.mn-places ul{list-style:none!important;margin:0!important;padding:0!important}
-.mn-places li a{display:inline-block!important;padding:.2rem 0!important;font:500 clamp(16px,min(1.2vw,2.3vh),19px)/1.4 'Instrument Sans',sans-serif!important}
-.mn-places li a:hover{color:#556b44!important}
-.mn-map svg{display:block!important;width:100%!important;max-height:calc(100svh - 16rem)!important;overflow:visible!important}
+.mn-main{flex:1 0 auto!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:clamp(1.5rem,4vw,5rem)!important;align-items:center!important}
+/* the country is the menu: its names stand around it, each with a line to its place */
+.mn-map{position:relative!important;display:flex!important;justify-content:center!important}
+.mn-map svg{flex:none;display:block!important;width:min(calc((100% - 7.6rem)/.97),calc((100svh - 12rem)*1.033))!important;height:auto!important;aspect-ratio:1000/968;margin-right:6.6rem!important;overflow:visible!important}
 .mn-edge{fill:none;stroke:rgba(15,23,18,.35);stroke-width:1.5;stroke-linejoin:round}
-.mn-img{opacity:0;transition:opacity .6s ease}
-.mn-img.on{opacity:1}
-.mn-pin{cursor:pointer}
-.mn-pin .hit{fill:transparent}
-.mn-pin .dot{fill:#faf8f2;stroke:#0f1712;stroke-width:1.5;transition:r .25s,fill .25s}
-.mn-pin:hover .dot,.mn-pin.on .dot{r:12px;fill:#be9e68}
-.mn-cap{display:flex!important;align-items:baseline!important;gap:1rem!important;margin:1rem 0 0!important;min-height:2.6em!important}
-.mn-cap b{flex:none!important;font:400 26px/1.1 'Fraunces',serif!important;color:#0f1712!important}
-.mn-cap span{font:400 15px/1.5 'Instrument Sans',sans-serif!important;color:rgba(15,23,18,.74)!important}
-.mn-rest{display:flex!important;flex-wrap:wrap!important;gap:.35rem clamp(1.1rem,2.2vw,2.4rem)!important;margin-top:clamp(1rem,2.6vh,2rem)!important;padding-top:1rem!important;border-top:1px solid rgba(15,23,18,.16)!important}
-.mn-rest a{font:400 15px/1.5 'Instrument Sans',sans-serif!important;padding:.25rem 0!important}
-.mn-rest a:hover{color:#556b44!important}
-@media(max-width:900px){
-  .mn-main{grid-template-columns:1fr!important;gap:2rem!important;align-items:start!important;flex:0 0 auto!important}
-  .mn-first a:not(.mn-begin,.mn-wa){font-size:clamp(34px,10vw,48px)!important}
-  .mn-map{order:2;pointer-events:none}
-  .mn-map svg{max-height:none!important;width:min(100%,30rem)!important}
-  .mn-cap{display:none!important}
-  .mn-places{order:3;columns:2;column-gap:1.5rem}
-  .mn-places ul,.mn-places h2{break-inside:avoid}
-  .mn-places h2{break-after:avoid}
-  .mn-places li a,.mn-rest a{padding:.55rem 0!important;font-size:17px!important}
-  .mn-rest{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:1.5rem!important}
+.mn-img{opacity:0;transition:opacity .7s ease}.mn-img.on{opacity:1}
+.mn-lead path{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}.mn-lead .u{stroke:rgba(250,248,242,.8);stroke-width:3.2}.mn-lead .o{stroke:#0f1712;stroke-width:1.1;transition:stroke .25s,stroke-width .25s}
+.mn-lead g.on .o{stroke:#a4522a;stroke-width:2.2}
+.mn-pin{cursor:pointer}.mn-pin .hit{fill:transparent}.mn-pin .dot{fill:#faf8f2;stroke:#0f1712;stroke-width:1.5;transition:r .25s,fill .25s}.mn-pin.on .dot{r:12px;fill:#a4522a;stroke:#faf8f2;stroke-width:2.5}
+.mn-map svg{cursor:pointer}
+.mn-places ul{list-style:none!important;margin:0!important;padding:0!important}
+@media(min-width:1101px){
+  .mn-places li{position:absolute;left:0;top:0}
+  .mn-places li a{display:block!important;padding:.32rem .3rem!important;margin:-.32rem -.3rem;font:500 clamp(17px,1.12vw,22px)/1.2 'Instrument Sans',sans-serif!important;white-space:nowrap;transform-origin:0 50%;transition:color .2s}
+  #ehOverlay.mn .mn-places li a.on{color:#8d3f1c!important}
 }
+.mn-cap{position:absolute!important;left:0;bottom:0;display:block!important;width:min(16rem,31%)!important;margin:0!important}
+.mn-cap b{display:block!important;font:400 clamp(26px,2.3vw,40px)/1.05 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.025em;color:#0f1712!important}
+.mn-cap span{display:block!important;margin-top:.4rem;min-height:4.2em;font:400 16px/1.4 'Instrument Sans',sans-serif!important;color:rgba(15,23,18,.78)!important}
+.mn-rest{display:grid!important;grid-template-columns:repeat(3,auto) 1fr!important;gap:.4rem clamp(1.4rem,2vw,4rem)!important;margin-top:clamp(.8rem,2vh,1.4rem)!important;padding-top:.7rem!important;border-top:1px solid rgba(15,23,18,.2)!important}
+.mn-rest p{display:flex!important;flex-wrap:wrap!important;align-content:flex-start;gap:0 1.1rem!important;margin:0!important}.mn-rest p>span{flex:0 0 100%;font:400 15px/1.5 'Instrument Sans',sans-serif!important;color:rgba(15,23,18,.66)!important}
+.mn-rest .mn-end{justify-content:flex-end;align-items:flex-end}
+.mn-rest a{font:400 16px/1.4 'Instrument Sans',sans-serif!important;padding:.2rem 0!important}
+@media(hover:hover){.mn-rest a:hover{text-decoration:underline!important;text-underline-offset:.3em!important}}
+@media(min-width:1101px) and (max-width:1240px){.mn-rest p{flex-direction:column}.mn-rest p>span{flex:none}}
+@media(max-width:1100px){
+  /* on a phone you go through the country with a finger */
+  .mn-main{display:block!important;flex:0 0 auto!important}
+  .mn-first a:not(.mn-begin,.mn-wa){font-size:clamp(32px,9.4vw,52px)!important;padding:.09em 0!important}
+  .mn-act{flex-wrap:nowrap!important;gap:1rem!important}#ehOverlay.mn a.mn-begin{padding-inline:1.05rem!important;gap:.7rem!important;white-space:nowrap;font-size:clamp(17px,4.6vw,20px)!important}.mn-act .mn-wa{white-space:nowrap}
+  .mn-act a.mn-begin svg{flex:0 1 auto;min-width:0}
+  .mn-map{display:block!important;margin:1.9rem calc(-1*clamp(1.35rem,4vw,4rem)) 0!important}
+  .mn-map svg{width:min(100% - 1.4rem,72svh)!important;margin:0 auto!important;touch-action:pan-y}
+  .mn-pin .dot{r:9px}.mn-pin.on .dot{r:19px;stroke-width:5}.mn-lead{display:none}
+  .mn-places{margin-top:.6rem}
+  .mn-places ul{display:flex!important;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 42vw!important;overscroll-behavior-x:contain}.mn-places ul::-webkit-scrollbar{display:none}
+  .mn-places li{flex:none;scroll-snap-align:center}
+  .mn-places li a{display:block!important;padding:.5rem 0!important;font:400 clamp(33px,9.4vw,52px)/1.15 'Fraunces',serif!important;letter-spacing:-.025em;white-space:nowrap;opacity:.62;transition:opacity .25s}
+  #ehOverlay.mn .mn-places li a.on{opacity:1;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:.2em!important}
+  .mn-cap{position:static!important;width:auto!important;padding:.1rem 1.35rem 0;text-align:center}.mn-cap b{display:none!important}.mn-cap span{min-height:2.9em;margin:.2rem auto 0;max-width:22em;font-size:17px!important}
+  .mn-rest{grid-template-columns:minmax(0,1fr)!important;gap:1.1rem!important;margin-top:1.4rem!important;padding-top:1.1rem!important}
+  .mn-rest a{padding:.62rem 0!important;font-size:17px!important}.mn-rest .mn-end{justify-content:flex-start}
+}
+}
+@media(max-width:400px){#ehOverlay.mn .mn-act a.mn-begin :is(svg,.e-way,i){display:none!important}}
 @media(prefers-reduced-motion:reduce){#ehOverlay.mn,.mn-img,.mn-pin .dot{transition:none!important}}
 }

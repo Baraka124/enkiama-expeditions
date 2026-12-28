@@ -1825,6 +1825,21 @@
       "shows": "Baraka, the founder, at Mweka Gate",
       "origin": "enkiama",
       "note": "Frame from his own film."
+    },
+    "assets/images/album/crater-rhinos.webp": {
+      "shows": "Two black rhinos on the floor of the crater. Usually they are much further away.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 28 December 2026)."
+    },
+    "assets/images/album/crater-rhinos-s.webp": {
+      "shows": "Two black rhinos on the floor of the crater. Usually they are much further away.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 28 December 2026)."
+    },
+    "assets/images/album/lions-asleep.webp": {
+      "shows": "Nobody was going to move before four.",
+      "origin": "permission",
+      "note": "Permission held by Enkiama Expeditions (Baraka, 28 December 2026)."
     }
   }
 }

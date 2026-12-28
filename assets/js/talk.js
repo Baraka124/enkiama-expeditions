@@ -204,7 +204,7 @@
   /* the desk: in the menu and the footer, never in the header, and only on a device where Baraka has signed in. The sign-in itself guards the page, not this link */
   if(window.EnkiamaDesk)[['.mn-rest','eh-desk'],['.ef-end>span:last-child','ef-desk']].forEach(function(at){
     var row=document.querySelector(at[0]),dk;if(!row)return;
-    dk=document.createElement('a');dk.className=at[1];dk.href='/admin.html';dk.textContent=T('Your desk');row.insertBefore(dk,row.querySelector('.lang'));
+    dk=document.createElement('a');dk.className=at[1];dk.href='/admin.html';dk.textContent=T('Your desk');var lg=row.querySelector('.lang');lg.parentNode.insertBefore(dk,lg);
   });
   window.EnkiamaTalk={open:open,whatsapp:wa};
 })();

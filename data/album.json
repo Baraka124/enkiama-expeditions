@@ -1766,6 +1766,34 @@
    "page": "tanzania",
    "say": "The same two, a moment apart. Look for the second head.",
    "light": 118
+  },
+  {
+   "id": "crater-rhinos",
+   "w": 1536,
+   "h": 947,
+   "t": [
+    700,
+    432
+   ],
+   "s": "assets/images/album/crater-rhinos-s.webp",
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "Two black rhinos on the floor of the crater. Usually they are much further away.",
+   "light": 104
+  },
+  {
+   "id": "lions-asleep",
+   "w": 678,
+   "h": 452,
+   "t": [
+    678,
+    452
+   ],
+   "s": "assets/images/album/lions-asleep.webp",
+   "g": "seren",
+   "page": "manyara",
+   "say": "Nobody was going to move before four.",
+   "light": 134
   }
  ]
 }
