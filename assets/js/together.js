@@ -4,7 +4,7 @@
   var T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;};
   var root=document.querySelector('.tb');if(!root)return;
   var range=root.querySelector('input'),say=root.querySelector('.tb-say'),box=root.querySelector('.tb-facts'),pic=root.querySelector('.tb-pic');
-  var SAY=[T('Only you, and Baraka. You choose everything. You also have to do half of the talking.'),
+  var SAY=[T('Only you, and us. You choose everything. You also have to do half of the talking.'),
     T('Two people, one car, one opinion. Sometimes two opinions.'),
     T('Three is easy. Somebody always sides with somebody.'),
     T('Four fit at any table and in any car, and there is still room for the bags.'),

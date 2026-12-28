@@ -28,7 +28,7 @@
     box.innerHTML='<div class="tk-sheet">'+
       '<header class="tk-top"><h2 id="tkTitle" tabindex="-1">'+T('Write to Enkiama Expeditions')+'</h2><button type="button" class="tk-x">'+T('Close')+'</button></header>'+
       '<form class="tk-form" novalidate>'+
-        '<label class="tk-dear" for="tkMsg">'+T('Dear Enkiama,')+'</label><p class="tk-who">'+T('Baraka, who founded Enkiama, reads every letter himself.')+'</p>'+
+        '<label class="tk-dear" for="tkMsg">'+T('Dear Enkiama,')+'</label><p class="tk-who">'+T('We read every letter ourselves, and answer.')+'</p>'+
         '<textarea id="tkMsg" rows="4" maxlength="4000" placeholder="'+T('Who is coming, roughly when, and what you hope to see.')+'"></textarea>'+
         '<p class="tk-help" hidden><button type="button">'+T('Start it for me, from what I have been reading')+'</button></p>'+
         '<p class="tk-with" hidden><span></span><button type="button">'+T('Leave it out')+'</button></p>'+

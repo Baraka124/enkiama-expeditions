@@ -183,7 +183,7 @@
       head:one?(v.name?v.name+' leaves for Tanzania.':'One leaves for Tanzania.'):W+' leave for Tanzania.',
       deck:up?(rest?Cap(word(up))+' will climb Kilimanjaro. The other'+(rest>1?'s have':' has')+' other plans.':(one?'Kilimanjaro first':up===2?'Both climb Kilimanjaro first':'All of them climb Kilimanjaro first')+', and the animals after it.'):sea?'Animals first, then the sea.':'Animals, and the people who can read them.',
       cols:L,
-      fix:'This is a first edition. Baraka will correct it, and he usually improves it.',
+      fix:'This is a first edition. We correct it together, and it usually improves.',
       map:W+(one?' traveller':' travellers')+(up?', '+word(up)+' climbing Kilimanjaro first':'')+(p.late?', some arriving later':'')+(p.early?', one leaving early':'')+(sea?', ending by the sea':''),
       msg:(one?'One person':W+' people')+', '+nights(v.nights)+' from '+full(c.start)+', landing in the '+(v.arr==='am'?'morning':'evening')+'. '+(up?(up===v.people?(one?'I climb':'We all climb'):Cap(word(up))+' of us climb'+(up===1?'s':''))+' Kilimanjaro. ':'')+'The route: '+c.route+'.'+(p.late?' Some of us arrive later.':'')+(p.early?' One of us has to leave early.':'')+(v.cake?' There is a birthday on the way.':'')+' ',
       said:'Your page has been set again. '

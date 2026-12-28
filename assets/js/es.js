@@ -328,7 +328,7 @@
     'My family does not all walk at the same speed\u2026':'En mi familia no todos andamos al mismo ritmo\u2026',
     'Your letter did not reach us, and it is still here. Please try again.':'Tu carta no nos ha llegado, y sigue aquí. Inténtalo otra vez.',
     /* travelling together */
-    'Only you, and Baraka. You choose everything. You also have to do half of the talking.':'Solo tú, y Baraka. Lo eliges todo. También te toca la mitad de la conversación.',
+    'Only you, and us. You choose everything. You also have to do half of the talking.':'Solo tú, y nosotros. Lo eliges todo. También te toca la mitad de la conversación.',
     'Two people, one car, one opinion. Sometimes two opinions.':'Dos personas, un coche, una opinión. A veces, dos opiniones.',
     'Three is easy. Somebody always sides with somebody.':'Tres es fácil. Siempre hay alguien que da la razón a alguien.',
     'Four fit at any table and in any car, and there is still room for the bags.':'Cuatro caben en cualquier mesa y en cualquier coche, y aún queda sitio para las bolsas.',
@@ -370,7 +370,7 @@
     'Copy this link':'Copia este enlace',
     /* the letter */
     'Write to Enkiama Expeditions':'Escribe a Enkiama Expeditions','Close':'Cerrar','Dear Enkiama,':'Querida Enkiama:',
-    'Baraka, who founded Enkiama, reads every letter himself.':'Baraka, que fundó Enkiama, lee cada carta en persona.',
+    'We read every letter ourselves, and answer.':'Leemos cada carta, y contestamos.',
     'Who is coming, roughly when, and what you hope to see.':'Quién viene, más o menos cuándo y qué os gustaría ver.',
     'Start it for me, from what I have been reading':'Empiézala tú, con lo que he estado leyendo',
     'Leave it out':'No incluirlo','How should we answer you?':'¿Cómo te contestamos?','Email':'Correo','Phone call':'Llamada',
@@ -531,7 +531,7 @@
         head:one?(v.name?v.name+' sale hacia Tanzania.':'Alguien sale hacia Tanzania.'):Cap(N[v.people])+' salen hacia Tanzania.',
         deck:up?(rest?(up===1?'Una persona subirá':Cap(N[up])+' subirán')+' el Kilimanjaro. '+(rest>1?'Los demás tienen otros planes.':'La otra tiene otros planes.'):(one?'Primero el Kilimanjaro':up===2?'Ambos suben primero el Kilimanjaro':'Todos suben primero el Kilimanjaro')+', y después los animales.'):sea?'Primero los animales, después el mar.':'Animales, y gente que los sabe leer.',
         cols:L,
-        fix:'Esta es una primera edición. Baraka la corregirá, y suele mejorarla.',
+        fix:'Esta es una primera edición. La corregimos juntos, y suele mejorar.',
         map:Cap(W)+(up?', '+(up===1?'una':N[up])+' por el Kilimanjaro primero':'')+(p.late?', parte del grupo llega después':'')+(p.early?', alguien se va antes':'')+(sea?', y el mar al final':''),
         msg:Cap(W)+', '+nights(v.nights)+' desde el '+full(c.start)+', con llegada por la '+(v.arr==='am'?'mañana':'noche')+'. '+(up?(up===v.people?(one?'Subo':'Subimos todos'):up===1?'Una persona sube':Cap(N[up])+' suben')+' el Kilimanjaro. ':'')+'La ruta: '+c.route+'.'+(p.late?' Algunos llegamos después.':'')+(p.early?' Alguien tiene que irse antes.':'')+(v.cake?' Hay un cumpleaños por el camino.':'')+' ',
         said:'Tu portada se ha compuesto de nuevo. '
