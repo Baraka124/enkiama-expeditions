@@ -59,6 +59,6 @@
   .mn-rest a{padding:.62rem 0!important;font-size:17px!important}.mn-rest .mn-end{justify-content:flex-start}
 }
 }
-@media(max-width:400px){#ehOverlay.mn .mn-act a.mn-begin :is(svg,.e-way,i){display:none!important}}
+@media(max-width:400px){#ehOverlay.mn .mn-act a.mn-begin .go-ic{display:none!important}}
 @media(prefers-reduced-motion:reduce){#ehOverlay.mn,.mn-img,.mn-pin .dot{transition:none!important}}
 }

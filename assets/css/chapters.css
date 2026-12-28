@@ -1,0 +1,21 @@
+/* The lower half of a place page: written, in order, in one voice. No boxes, no tabs. */
+.cp{padding:clamp(4.5rem,8.5vw,9rem) clamp(1.35rem,4vw,4rem);background:#f4eddf;color:#0f1712}
+.cp-dark{background:#12211a;color:#fbf3e2}.cp-sand{background:#e6cf9f}
+@layer enk-premium{.cp h2{margin:0!important;max-width:11em!important;font:400 clamp(40px,5.4vw,94px)/.98 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;color:inherit!important;text-wrap:balance}.cp-four h3{margin:0 0 .6rem!important}.cp h3{font:400 clamp(25px,2vw,34px)/1.1 'Fraunces',serif!important;letter-spacing:-.02em!important;color:inherit!important}.cp p{margin:0!important;font:400 clamp(17px,1.2vw,20px)/1.5 'Instrument Sans',sans-serif!important;color:inherit!important;text-wrap:pretty}}
+.cp-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem clamp(2rem,6vw,7rem);align-items:end}
+.cp-head>p{max-width:27em}
+.cp a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+/* the ground, cut open: every place stands under its piece of the drawing */
+.cp-cut{margin:clamp(2.4rem,5vw,5rem) calc(-1*clamp(1.35rem,4vw,4rem)) 0}
+.cp-cut svg{display:block;width:100%;height:auto;overflow:hidden}
+.cp-cut :is(path,line,circle,ellipse){fill:none;stroke:#0f1712;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.cp-cut .earth{fill:#e2d3b1;stroke:none}.cp-cut .leaf{fill:#33513c;stroke:none}.cp-cut .leaf.b{fill:#48684a}.cp-cut .bird{fill:#cf8f80;stroke:none}.cp-cut .neck{stroke:#cf8f80;stroke-width:2.6}.cp-cut .thorn{fill:#6d7a45;stroke:none}.cp-cut .lake{fill:#9fbab2;stroke:none}.cp-cut .car *{fill:#a4522a;stroke:none}
+.cp-four{list-style:none;margin:-1px calc(-1*clamp(1.35rem,4vw,4rem)) calc(-1*clamp(4.5rem,8.5vw,9rem));padding:clamp(1.2rem,2vw,2rem) clamp(1.35rem,4vw,4rem) clamp(3.4rem,6vw,6rem);background:#e2d3b1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.6vw,3rem)}
+/* a line for each season, or each length of stay */
+.cp-lines{list-style:none;margin:clamp(2.4rem,4.5vw,4.5rem) 0 0;padding:0}
+.cp-lines li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.4rem clamp(2rem,6vw,7rem);align-items:baseline;padding:1.25rem 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.cp-lines p{max-width:31em}
+.cp-after{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.4rem clamp(2rem,6vw,7rem);margin-top:clamp(1.8rem,3vw,3rem);padding-top:1.6rem;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+@layer enk-premium{.cp-after .cp-say{max-width:21em;font:400 clamp(22px,2vw,32px)/1.25 'Fraunces',serif!important}}
+@supports(animation-timeline:view()) and (offset-path:path('M0 0H1')){@media(prefers-reduced-motion:no-preference){.cp-cut .car{animation:cp-drive linear both;animation-timeline:view();animation-range:entry 60% exit 10%}@keyframes cp-drive{from{offset-distance:0%}to{offset-distance:100%}}}}
+@media(max-width:860px){.cp-head,.cp-lines li,.cp-after{grid-template-columns:minmax(0,1fr)}.cp-cut{overflow:hidden}.cp-cut svg{width:122%;max-width:none;margin-left:-22%}.cp-four{grid-template-columns:minmax(0,1fr);gap:2rem}.cp-lines li{padding:1.1rem 0}}
