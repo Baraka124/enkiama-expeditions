@@ -51,8 +51,8 @@ async function thank(contact: string, words: string): Promise<string> {
   const es = (words.match(/\b(el|la|los|las|que|para|con|una|somos|queremos|hola|viaje|en|y)\b/gi) ?? []).length >
     (words.match(/\b(the|we|and|to|with|for|our|are|is|would|hello|trip|in|of)\b/gi) ?? []).length;
   const t = es
-    ? { s: "Tu carta ha llegado", p: ["Karibu.", "Tu carta ha llegado. Baraka, que fundó Enkiama, las lee todas él mismo, y te contestará en persona.", "No tienes que hacer nada más. Si has olvidado algo, responde a este correo.", "Si no nos has escrito tú, no hagas caso de este mensaje."] }
-    : { s: "Your letter has arrived", p: ["Karibu.", "Your letter has arrived. Baraka, who founded Enkiama, reads every one himself, and he will answer you in person.", "There is nothing else to do. If you forgot something, reply to this email.", "If you did not write to us, you can ignore this message."] };
+    ? { s: "Tu carta ha llegado", p: ["Karibu.", "Tu carta ha llegado. Las leemos todas, y te contestará una persona, casi siempre en un día.", "No tienes que hacer nada más. Si has olvidado algo, responde a este correo.", "Si no nos has escrito tú, no hagas caso de este mensaje."] }
+    : { s: "Your letter has arrived", p: ["Karibu.", "Your letter has arrived. We read every one, and a person will answer you, usually within a day.", "There is nothing else to do. If you forgot something, reply to this email.", "If you did not write to us, you can ignore this message."] };
   const res = await send({
     from: TRAVELLERS, to: [contact], reply_to: TO, subject: t.s, text: t.p.join("\n\n") + "\n\nEnkiama Expeditions\nhttps://enkiama.com",
     html: `<!doctype html><html lang="${es ? "es" : "en"}"><body style="margin:0;background:#f4eddf"><div style="max-width:560px;margin:0 auto;padding:44px 24px;font:18px/1.6 Georgia,serif;color:#0f1712">${t.p.map((x) => `<p style="margin:0 0 18px">${x}</p>`).join("")}<p style="margin:30px 0 0">Enkiama Expeditions<br><a href="https://enkiama.com" style="color:#1c3325">enkiama.com</a></p></div></body></html>`,
@@ -77,7 +77,7 @@ Deno.serve(async (req: Request) => {
   const words = row.message ?? row.words ?? row.journey ?? row.letter ?? "";
   const p = (html: string) => `<p style="margin:0 0 16px;white-space:pre-wrap">${html}</p>`;
   const parts = [
-    contact && p(`<strong>${esc(contact)}</strong>`),
+    contact && p(`<strong>${esc(contact)}</strong>${row.phone ? `<br>${esc(row.phone)}` : ""}${row.answer_by ? `<br>Answer by: ${esc(({ email: "email", whatsapp: "WhatsApp", message: "text message" } as Record<string, string>)[String(row.answer_by)] ?? "email")}` : ""}`),
     words && p(esc(words)),
     row.composed_journey && p(esc(row.composed_journey)),
     kind === "letter" && p(`May we publish it: ${row.consent_to_publish ? "yes" : "no"}`),

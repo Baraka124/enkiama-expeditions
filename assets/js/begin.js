@@ -12,42 +12,8 @@
   /* the three words to choose, above the ruled lines; a journey already drawn has said what it wants */
   var say=window.EnkiamaLetter?window.EnkiamaLetter.sentence(msgEl,{want:!carry,before:msgEl.parentNode}):{say:function(){return '';},clear:function(){}};
   function words(){return [say.say(),(msgEl.value||'').trim()].filter(Boolean).join('\n');}
-  // ── gentle validation: we need a way to reach them, and something to read ──
-  /* A contact must be plausibly reachable: an email that looks like one,
-     or a phone number long enough to dial. We are forgiving, not fussy. */
-  function contactLooksReachable(v){
-    v=(v||'').trim();
-    if(v.length<4) return false;
-    if(v.indexOf('@')>-1){
-      /* no spaces, one @, a dot in the domain, sane ending */
-      return /^[^\s@]+@[^\s@.]+\.[a-z]{2,}$/i.test(v);
-    }
-    /* otherwise treat it as a phone/WhatsApp: at least 8 digits */
-    return (v.replace(/\D/g,'').length >= 8);
-  }
-  function ready(){
-    var hasContact=contactLooksReachable(emailEl.value);
-    var hasWords=words().length>10;
-    return hasContact && hasWords;
-  }
-  function updateState(){
-    var ok=ready();
-    var r=document.getElementById('lfReady');
-    var rt=document.getElementById('lfReadyTxt');
-    if(r){
-      var hasWords=words().length>10;
-      var hasContact=contactLooksReachable(emailEl.value);
-      var typed=(emailEl.value||'').trim().length>0;
-      if(ok){ rt.textContent=T('Ready when you are.'); r.classList.add('on'); }
-      else if(hasWords && typed && !hasContact){
-        rt.textContent=T('That address does not look quite right. Would you check it?');
-        r.classList.add('on');
-      }
-      else if(hasWords && !typed){ rt.textContent=T('We will need a way to reach you.'); r.classList.add('on'); }
-      else if(!hasWords && hasContact){ rt.textContent=T('Tell us a little more.'); r.classList.add('on'); }
-      else { r.classList.remove('on'); }
-    }
-  }
+  var L=window.EnkiamaLetter,rt=document.getElementById('lfReadyTxt'),pair=formEl.querySelector('.hs-pair');
+  var way=L.reach(emailEl,pair,{id:'lf'});formEl.insertBefore(L.step(1,T('You are writing. Nothing is sent yet.')),formEl.firstChild);
   /* the letter grows with the words */
   function grow(){ msgEl.style.height='auto'; msgEl.style.height=msgEl.scrollHeight+'px'; }
   msgEl.addEventListener('input',grow);
@@ -58,37 +24,20 @@
     } else { setTimeout(attachHP, 250); }
   }
   attachHP();
-  [nameEl,emailEl,msgEl].forEach(function(el){
-    if(el) el.addEventListener('input',updateState);
-  });
-  updateState();
 
   formEl.addEventListener('submit',function(event){
     event.preventDefault();
-    if(window.EnkiamaLetter) emailEl.value=window.EnkiamaLetter.phone(emailEl.value);
-    if(!ready()){
-      /* the button always answers: it says what is missing and goes there */
-      var few=words().length<=10,at=few?msgEl:emailEl,rt=document.getElementById('lfReadyTxt');
-      rt.textContent=few?T('Choose a word or two, or write a line, so we know how to answer.'):emailEl.value.trim()?T('That address does not look quite right. Would you check it?'):T('We will need a way to reach you.');
-      document.getElementById('lfReady').classList.add('on');at.focus();return;
-    }
+    /* the button always answers: it says what is missing and goes there */
+    var bad=words().length<10?{el:msgEl,text:T('Choose a word or two, or write a line, so we know how to answer.')}:way.check();
+    if(bad){document.getElementById('lfReady').classList.add('on');L.tell(rt,bad);return;}
+    rt.textContent='';
     if(window.Enkiama && window.Enkiama.isBot && window.Enkiama.isBot(formEl)){
       var t=document.getElementById('lfThanks'); if(t) t.style.display='block';
       return; /* silently discard */
     }
     var name=(nameEl.value||'').trim();
-    var email=(emailEl.value||'').trim();
+    var to=way.value();
     var msg=words();
-    var subject='A new conversation'+(name?' with '+name:'');
-    var body=(name?name:'Someone')+' would like to begin a conversation.\n\n'
-      +'Reach them at: '+(email||'(not given)')+'\n\n'
-      +'What they wrote:\n'+(msg||'(they left this open)');
-    // ── BACKEND HOOK ──
-    // When Supabase is connected: POST {name,email,msg} to an `enquiries` table
-    // and notify the desk, instead of (or alongside) this mailto.
-    // ── save the enquiry properly, so nothing is ever lost ──
-    b.disabled=true; b.textContent=T('Sending\u2026');
-    var failBox=document.getElementById('lfFail'); if(failBox) failBox.hidden=true;
     var params=new URLSearchParams(window.location.search);
     var composed=params.get('composed')||'';
     var draftMode=params.get('draft')==='1';
@@ -117,29 +66,14 @@
       }catch(e){}
     }
 
-    window.Enkiama.insert('enquiries', {
-      name: name || null,
-      contact: email || null,
-      message: msg,
-      composed_journey: carriedContext || null,
-      source_page: 'begin'
-    }).then(function(res){
-      if(!res.ok) throw new Error('save failed');
-      var thanks=document.getElementById('lfThanks');
-      var form=formEl;
-      if(form) form.style.display='none'; say.clear();
-      if(thanks){ thanks.style.display='block'; }
-      window.scrollTo({top:document.getElementById('enquire').offsetTop-100,behavior:'smooth'});
-    }).catch(function(){
-      /* Nothing was saved: say so, keep their words on the page,
-         and offer the same note ready to send on WhatsApp. */
-      b.disabled=false; b.textContent=T('Try again');
-      var fail=document.getElementById('lfFail');
-      if(fail){
-        document.getElementById('lfFailLink').setAttribute('data-wa-text',subject+'\n\n'+body);
-        fail.hidden=false;
-      }
-    });
+    var card=document.getElementById('lfCarriedRoute');
+    L.review(formEl,{letter:msg,rows:[[T('With it'),carriedContext&&card?card.textContent.trim():''],[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way.say()]],
+      send:function(){return window.Enkiama.insert('enquiries',{name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,message:msg,composed_journey:carriedContext?String(carriedContext).slice(0,2000):null,source_page:'begin'});},
+      done:function(){
+        say.clear();msgEl.value='';
+        var thanks=document.getElementById('lfThanks');thanks.style.display='block';thanks.querySelector('p').textContent=way.told()+' '+T('Usually within a day. If there is a mistake in the address, write to us again.');
+        window.scrollTo({top:document.getElementById('enquire').offsetTop-100,behavior:'smooth'});
+      }});
   });
 })();
 

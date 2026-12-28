@@ -22,8 +22,8 @@ html.tk-open{overflow:hidden}
 .tk ::placeholder{color:#5d685f;opacity:1}
 .tk-with{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem 1rem;margin:.9rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#3f5233}
 .tk-with button{min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-.tk fieldset{margin:1.4rem 0 0;padding:0;border:0;min-width:0}
-.tk legend,.tk-two label{padding:0;font:400 15px/1.4 'Instrument Sans',sans-serif;color:#3a463d;letter-spacing:0;text-transform:none}
+:is(.tk,.rc) fieldset{margin:1.4rem 0 0;padding:0;border:0;min-width:0}
+:is(.tk,.rc) legend,.tk-two label,.tk .rc-num label{padding:0;font:400 15px/1.4 'Instrument Sans',sans-serif;color:#3a463d;letter-spacing:0;text-transform:none}
 .tk-how div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:.5rem;border:1px solid rgba(28,51,37,.4)}
 .tk-how label{position:relative;display:block;margin:0;cursor:pointer}
 .tk-how label+label{border-left:1px solid rgba(28,51,37,.4)}
@@ -33,8 +33,8 @@ html.tk-open{overflow:hidden}
 .tk-how input:focus-visible+span{outline:2px solid #1c3325;outline-offset:3px}
 .tk-two{display:grid;grid-template-columns:1.35fr 1fr;gap:1.1rem 1.6rem;margin-top:1.3rem}
 .tk-two p{margin:0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
-.tk-two input{width:100%;min-height:46px;margin:0;padding:.3rem 0;border:0;border-bottom:1px solid rgba(28,51,37,.35);border-radius:0;background:none;color:#0f1712;font:400 18px/1.3 'Instrument Sans',sans-serif;outline:0}
-.tk :is(textarea,.tk-two input):focus{border-bottom-color:#1c3325;box-shadow:0 1px 0 #1c3325}
+:is(.tk-two,.tk .rc-num) input{width:100%;min-height:46px;margin:0;padding:.3rem 0;border:0;border-bottom:1px solid rgba(28,51,37,.35);border-radius:0;background:none;color:#0f1712;font:400 18px/1.3 'Instrument Sans',sans-serif;outline:0}
+.tk :is(textarea,.tk-two input,.rc-num input):focus{border-bottom-color:#1c3325;box-shadow:0 1px 0 #1c3325}
 .tk [aria-invalid]{border-bottom-color:#9b2c1a!important;box-shadow:0 1px 0 #9b2c1a!important}
 .tk-err{margin:.9rem 0 0;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#8f2716}
 .tk-err:empty{display:none}
@@ -52,7 +52,7 @@ html.tk-open{overflow:hidden}
   .tk-sheet{padding:.7rem 1.35rem 1.3rem}.tk-form{margin-top:.7rem}.tk .tk-dear{font-size:36px}.tk-who{margin-top:.15rem}.tk .st-say{margin-top:.6rem!important}
   .tk textarea{min-height:4.1rem;margin-top:.6rem;padding-bottom:.5rem;font-size:18px;line-height:1.4}.tk fieldset{margin-top:.95rem}.tk-how div{margin-top:.35rem}
   .tk-two{grid-template-columns:minmax(0,1fr);gap:0;margin-top:.5rem}.tk-two p{flex-direction:row;align-items:center;justify-content:flex-start;gap:.9rem;border-bottom:1px solid rgba(28,51,37,.35)}.tk-two p:focus-within{border-bottom-color:#1c3325;box-shadow:0 1px 0 #1c3325}.tk-two label{flex:none;max-width:9.6rem}
-  .tk .tk-two input{flex:1;min-width:0;width:auto;min-height:50px;border:0!important;box-shadow:none!important}.tk .tk-two p:has([aria-invalid]){border-bottom-color:#9b2c1a;box-shadow:0 1px 0 #9b2c1a}
+  .tk .rc-num{display:flex;align-items:center;gap:.9rem;margin:.3rem 0 0!important;border-bottom:1px solid rgba(28,51,37,.35)}.tk .rc fieldset{margin-top:.9rem}.rc-step{margin-bottom:.6rem!important;padding-bottom:.5rem;font-size:15px!important}.tk .rc-num label{flex:none;max-width:9.6rem}.tk :is(.tk-two,.rc-num) input{flex:1;min-width:0;width:auto;min-height:50px;border:0!important;box-shadow:none!important}.tk .tk-two p:has([aria-invalid]){border-bottom-color:#9b2c1a;box-shadow:0 1px 0 #9b2c1a}
   .tk .tk-send{min-height:62px!important;margin-top:1rem}.tk-small{margin-top:.55rem}.tk-now{margin-top:.7rem;padding-top:.7rem}}
 @media(prefers-reduced-motion:reduce){.tk[open],.tk::backdrop,.tk.out{animation:none}}
 @media print{.eh-talk,.tk{display:none}}
@@ -110,6 +110,15 @@ html.tk-open{overflow:hidden}
 .eh-lang:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
 @media(max-width:760px){.eh-bar.has-talk .eh-lang{display:none}.eh-bar.has-talk .eh-lang+.eh-talk{margin-left:auto!important}}
 @media print{.eh-lang{display:none}}
+/* two steps, and which one you are in is always written: writing, then sending */
+.rc-step{margin:0 0 1rem!important;padding-bottom:.7rem;border-bottom:1px solid rgba(28,51,37,.25);font:400 16px/1.45 'Instrument Sans',sans-serif!important;color:#3a463d}.rc-step b{font-weight:600;color:#0f1712}
+.rc{font:400 16px/1.45 'Instrument Sans',sans-serif}.rc .tk-how label{margin:0}.rc fieldset{margin-top:0}.tk .rc fieldset{margin-top:1.3rem}.rc-num{margin:1.1rem 0 0!important}.rc-num[hidden]{display:none!important}
+.rc-fix{min-height:44px;padding:0;border:0!important;background:none!important;color:inherit!important;font:600 16px/1.3 'Instrument Sans',sans-serif!important;text-decoration:underline;text-underline-offset:.3em;cursor:pointer;width:auto!important}
+.rc-read{color:#0f1712;scroll-margin-top:96px}.hs .rc-read{background:#fbf6ea;padding:clamp(1.5rem,3.4vw,3.4rem);box-shadow:0 44px 80px -44px rgba(20,14,4,.7)}.tk .rc-read{margin-top:1rem}
+@layer enk-premium{.rc-read h3{margin:0!important;font:400 clamp(34px,3.4vw,50px)/1.04 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.03em!important;color:#0f1712!important;outline:0}}
+.rc-read blockquote{margin:1.2rem 0 0;padding:0;border:0;font:400 clamp(20px,1.5vw,24px)/1.5 'Fraunces',serif;white-space:pre-line;overflow-wrap:anywhere;max-height:44svh;overflow-y:auto}
+.rc-read dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.55rem 1.4rem;margin:1.4rem 0 0;padding:1rem 0 0;border-top:1px solid rgba(28,51,37,.25);font:400 16px/1.45 'Instrument Sans',sans-serif}.rc-read dt{color:#3a463d}.rc-read dd{margin:0;overflow-wrap:anywhere}
+.rc-read .tk-err{margin:1rem 0 0}.rc-back{display:block;min-height:48px;margin:.5rem 0 0;padding:0;border:0;background:none;color:#0f1712;font:400 17px/1.3 'Instrument Sans',sans-serif;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;cursor:pointer}.rc-read button:disabled{opacity:.7;cursor:default}.rc-read .tk-send{border:0;cursor:pointer;margin-top:1.4rem}
 /* the sentence: three words to choose, the rest is written */
 .st-say{margin:.9rem 0 0!important;max-width:none!important;font:400 clamp(21px,1.6vw,25px)/1.62 'Fraunces',serif!important;letter-spacing:-.008em;color:#0f1712;text-wrap:pretty}.st-say[hidden],.st-say [hidden]{display:none}
 .st-pick{position:relative;display:inline-block;line-height:1.3;border-bottom:1.5px solid #0f1712}.st-pick.is-open{color:#8d3f1c;border-color:#8d3f1c}

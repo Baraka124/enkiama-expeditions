@@ -23,37 +23,35 @@ async function stub(page, table, status) {
 test('begin: a saved enquiry is confirmed', async ({ page }) => {
   const sent = await stub(page, 'enquiries', 201);
   await page.goto('/begin.html');
-  await page.fill('#lfEmail', '+34 600 000 000');
+  await page.fill('#lfEmail', 'traveller@gmail.com');
   await page.fill('#lfMsg', 'Two of us, September, first time in Tanzania.');
-  await page.click('#lfSend');
+  await page.click('#lfSend'); await page.click('.rc-go');
   await expect(page.locator('#lfThanks')).toBeVisible();
-  await expect(page.locator('#lfFail')).toBeHidden();
   expect(sent).toHaveLength(1);
-  expect(sent[0].contact).toBe('+34 600 000 000');
+  expect(sent[0].contact).toBe('traveller@gmail.com');
 });
 
 test('begin: a failed save is never shown as received, and keeps the words', async ({ page }) => {
   await stub(page, 'enquiries', 500);
   await page.goto('/begin.html');
-  await page.fill('#lfEmail', 'traveller@example.com');
+  await page.fill('#lfEmail', 'traveller@gmail.com');
   await page.fill('#lfMsg', 'Two of us, September, first time in Tanzania.');
-  await page.click('#lfSend');
-  await expect(page.locator('#lfFail')).toBeVisible();
+  await page.click('#lfSend'); await page.click('.rc-go');
+  await expect(page.locator('.rc-read')).toContainText('did not reach us');
   await expect(page.locator('#lfThanks')).toBeHidden();
   await expect(page.locator('#lfMsg')).toHaveValue(/September/);
-  await expect(page.locator('#lfSend')).toBeEnabled();
-  await expect(page.locator('#lfFailLink')).toHaveAttribute('data-wa-text', /September/);
+  await expect(page.locator('.rc-go')).toBeEnabled();
+  await expect(page.locator('.rc-read [data-wa]')).toHaveAttribute('data-wa-text', /September/);
 });
 
 test('companions: a contact is required, and failure is honest', async ({ page }) => {
   await stub(page, 'companions', 500);
   await page.goto('/companions.html');
   await page.fill('#scJourney', 'Serengeti and Zanzibar, slowly, in February.');
-  await page.click('#scSend'); await expect(page.locator('#scContactMsg')).toContainText('email or number');
-  await page.fill('#scContact', 'traveller@example.com');
-  await expect(page.locator('#scSend')).toBeEnabled();
-  await page.click('#scSend');
-  await expect(page.locator('#scFail')).toBeVisible();
+  await page.click('#scSend'); await expect(page.locator('#scContactMsg')).toContainText('We need your email address');
+  await page.fill('#scContact', 'traveller@gmail.com');
+  await page.click('#scSend'); await page.click('.rc-go');
+  await expect(page.locator('.rc-read')).toContainText('did not reach us');
   await expect(page.locator('#scThanks')).toBeHidden();
   await expect(page.locator('#scJourney')).toHaveValue(/Zanzibar/);
 });

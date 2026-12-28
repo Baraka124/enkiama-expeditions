@@ -22,12 +22,12 @@ test('an open journey says who is going, has its own link, and a letter about it
   await expect(j).toContainText('<b>Slowly</b>');
   await expect(j).toBeInViewport();
   await j.getByText('Ask about this journey').click();
-  await page.fill('#tkTo', '+34600000000');
-  await page.click('.tk-form .tk-send');
+  await page.fill('#tkMail', 'ana@gmail.com');
+  await page.click('.tk-form .tk-send'); await page.click('.rc-go');
   await expect(page.locator('.tk-done')).toBeVisible();
   const [table, row] = sent.find(s => !s[0].startsWith('page_views'));
   expect(table).toBe('journey_interest');
-  expect(row).toMatchObject({ journey_id: ID, program: 'group', contact: '+34600000000' });
+  expect(row).toMatchObject({ journey_id: ID, program: 'group', contact: 'ana@gmail.com' });
   expect(row.words).toContain('A slow north');
 });
 
@@ -41,8 +41,8 @@ test('group pages ask to join; the general letter stays an enquiry', async ({ pa
   await page.locator('main [data-talk-program]').click();
   await page.keyboard.press('Escape');
   await page.locator('.eh-talk').click();
-  await page.fill('#tkMsg', 'A question'); await page.fill('#tkTo', '+34600000000');
-  await page.click('.tk-form .tk-send');
+  await page.fill('#tkMsg', 'A question'); await page.fill('#tkMail', 'ana@gmail.com');
+  await page.click('.tk-form .tk-send'); await page.click('.rc-go');
   await expect(page.locator('.tk-done')).toBeVisible();
   expect(sent.filter(s => !s[0].startsWith('page_views')).map(s => s[0])).toEqual(['enquiries']);
 });

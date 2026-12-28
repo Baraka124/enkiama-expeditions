@@ -37,9 +37,9 @@ test('the letter answers in Spanish and nothing is lost when sending fails', asy
   await page.evaluate(() => EnkiamaTalk.open());
   await page.click('.tk-form .tk-send');
   await expect(page.locator('#tkErr')).toContainText('Elige una palabra o dos');
-  await page.fill('#tkMsg', 'Somos cuatro, en julio.'); await page.fill('#tkTo', '+34 600 000 000');
-  await page.click('.tk-form .tk-send');
-  await expect(page.locator('#tkErr')).toContainText('no nos ha llegado');
+  await page.fill('#tkMsg', 'Somos cuatro, en julio.'); await page.fill('#tkMail', 'ana@gmail.com');
+  await page.click('.tk-form .tk-send'); await page.click('.rc-go');
+  await expect(page.locator('.rc-read')).toContainText('no nos ha llegado');
   await expect(page.locator('#tkMsg')).toHaveValue('Somos cuatro, en julio.');
 });
 

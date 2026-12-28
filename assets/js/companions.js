@@ -37,67 +37,17 @@
   var journey = document.getElementById('scJourney');
   var say=window.EnkiamaLetter?window.EnkiamaLetter.sentence(journey,{before:journey.parentNode}):{say:function(){return '';},clear:function(){}};
   function words(){return [say.say(),journey.value.trim()].filter(Boolean).join('\n');}
-  function reachable(v){
-    v=(v||'').trim();
-    if(!v) return false;             /* we promise a reply, so we need a way to send one */
-    if(v.indexOf('@')>-1) return /^[^\s@]+@[^\s@.]+\.[a-z]{2,}$/i.test(v);
-    return v.replace(/\D/g,'').length >= 8;
-  }
-  var contactEl=document.getElementById('scContact');
-  var contactMsg=document.getElementById('scContactMsg');
-  var journeyMsg=document.getElementById('scJourneyMsg');
-  function upd(){
-    var jlen=words().length;
-    var cval=contactEl && contactEl.value.trim();
-    var cOk=reachable(cval);
-    // gentle contact feedback only once they've typed something incomplete
-    if(cval && !cOk){ contactMsg.textContent=T('That does not look quite complete. An email, or a number with its country code.'); contactMsg.className='sc-msg show'; }
-    else if(!cval && jlen>=15){ contactMsg.textContent=T('We will need an email or number to reply to you.'); contactMsg.className='sc-msg show'; }
-    else { contactMsg.textContent=''; contactMsg.className='sc-msg'; }
-    if(jlen>0 && jlen<15){ journeyMsg.textContent=T('A sentence or two more, so we can picture it.'); journeyMsg.className='sc-msg show'; }
-    else { journeyMsg.textContent=''; journeyMsg.className='sc-msg'; }
-    return jlen >= 15 && cOk;
-  }
-  journey.addEventListener('input', upd);
-  if(contactEl) contactEl.addEventListener('input', upd);
-  upd();
-
-  send.addEventListener('click', function(){
-    if(window.Enkiama&&window.Enkiama.isBot&&window.Enkiama.isBot(document.querySelector('.sc-form'))){
-      document.getElementById('scWriting').style.display='none';
-      document.getElementById('scThanks').classList.add('show'); return;
-    }
-    if(window.EnkiamaLetter)contactEl.value=window.EnkiamaLetter.phone(contactEl.value);
-    if(!upd()){
-      var few=words().length<15,box=few?journeyMsg:contactMsg;
-      if(few)box.textContent=T('Choose a word or two, or write a line, so we know how to answer.');else if(!contactEl.value.trim())box.textContent=T('We will need an email or number to reply to you.');
-      box.className='sc-msg show';(few?journey:contactEl).focus();return;
-    }
-    var payload = {
-      name: document.getElementById('scName').value.trim(),
-      contact: document.getElementById('scContact').value.trim(),
-      journey: words()
-    };
-    send.disabled=true; send.textContent=T('Sending\u2026');
-    document.getElementById('scFail').hidden=true;
-    window.Enkiama.insert('companions', {
-      name: payload.name || null,
-      contact: payload.contact || null,
-      journey: payload.journey
-    }).then(function(res){
-      if(!res.ok) throw new Error('save failed');
-      document.getElementById('scWriting').style.display='none';
-      document.getElementById('scThanks').classList.add('show');
-      window.scrollTo({top: document.querySelector('.sc-wrap').offsetTop - 120, behavior:'smooth'});
-    }).catch(function(){
-      send.disabled=false; send.textContent=T('Send the letter');
-      var subject='Journeys seeking companions'+(payload.name?' \u2014 '+payload.name:'');
-      var body=(payload.name||'Someone')+' is planning a journey and would like company.\n\n'
-        +'Reach them at: '+(payload.contact||'(not given)')+'\n\n'
-        +'The journey they imagine:\n'+(payload.journey||'(left open)');
-      var fail=document.getElementById('scFail');
-      document.getElementById('scFailLink').setAttribute('data-wa-text',subject+'\n\n'+body);
-      fail.hidden=false;
-    });
+  var L=window.EnkiamaLetter,box=document.querySelector('.sc-form'),mailEl=document.getElementById('scContact'),jm=document.getElementById('scJourneyMsg'),cm=document.getElementById('scContactMsg');
+  var way=L.reach(mailEl,box.querySelector('.hs-pair'),{id:'sc'});box.insertBefore(L.step(1,T('You are writing. Nothing is sent yet.')),box.firstChild);
+  function thanks(){document.getElementById('scWriting').style.display='none';document.getElementById('scThanks').classList.add('show');}
+  send.addEventListener('click',function(){
+    jm.textContent=cm.textContent='';
+    if(words().length<15) return L.tell(jm,{el:journey,text:T('Choose a word or two, or write a line, so we know how to answer.')});
+    var bad=way.check();if(bad){cm.className='sc-msg show';return L.tell(cm,bad);}
+    if(window.Enkiama&&window.Enkiama.isBot&&window.Enkiama.isBot(box)) return thanks();
+    var name=document.getElementById('scName').value.trim(),to=way.value(),text=words();
+    L.review(box,{letter:text,rows:[[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way.say()]],
+      send:function(){return window.Enkiama.insert('companions',{name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,journey:text});},
+      done:function(){say.clear();thanks();window.scrollTo({top:document.querySelector('.sc-wrap').offsetTop-120,behavior:'smooth'});}});
   });
 })();

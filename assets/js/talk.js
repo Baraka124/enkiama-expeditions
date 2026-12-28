@@ -61,15 +61,80 @@
     if(!v||v.indexOf('@')>-1||/^(\+|00)/.test(v)||!code||d.length<8)return v;
     return '+'+code+' '+(code===39?v:v.replace(/^0/,''));
   }
-  window.EnkiamaLetter={sentence:sentence,phone:phone};
-  var KEY='enkiama.talk',box,form,last,say,context=null,ask=null,kept={};
+  /* ── how to reach you: an email always, and a number only for those who prefer WhatsApp or a text message. We do not call. ── */
+  var KNOWN=['gmail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.com','yahoo.es','icloud.com','live.com','googlemail.com','protonmail.com'],
+    THROWN=/@(mailinator|guerrillamail|10minutemail|temp-mail|tempmail|yopmail|trashmail|sharklasers|getnada|dispostable|example|test)\./i;
+  function far(a,b){var i,j,p,c,row=[];for(j=0;j<=b.length;j++)row[j]=j;for(i=1;i<=a.length;i++){p=row[0];row[0]=i;for(j=1;j<=b.length;j++){c=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=c;}}return row[b.length];}
+  function meant(v){var at=v.lastIndexOf('@'),d=v.slice(at+1).toLowerCase(),b=null;if(KNOWN.indexOf(d)>-1||/^(mail|ymail|gmx|me|mac)\.com$/.test(d))return '';KNOWN.forEach(function(k){if(!b&&far(d,k)<=2&&d[0]===k[0])b=k;});return b?v.slice(0,at+1)+b:'';}
+  function mailOk(v){return /^[a-z0-9._%+'-]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/i.test(v)&&v.indexOf('..')<0&&v.length<=200&&!THROWN.test(v);}
+  /* asked once: a domain that looks like a slip of the finger */
+  function mail(el){
+    var sure='';el.type='email';el.required=true;el.inputMode='email';el.autocomplete='email';el.autocapitalize='off';el.spellcheck=false;el.placeholder=T('you@example.com');
+    return function(){
+      var v=el.value=el.value.trim(),m;
+      if(!v)return {el:el,text:T('We need your email address. Without it we cannot answer you.')};
+      if(!mailOk(v))return {el:el,text:T('Check the email address. It should look like you@example.com.')};
+      if((m=meant(v))&&sure!==v){sure=v;return {el:el,text:T('Is this right? Perhaps you meant {m}.',{m:m}),fix:m,fixText:T('Yes, use that one')};}
+      return null;
+    };
+  }
+  function reach(el,after,opt){
+    opt=opt||{};
+    var mailCheck=mail(el),id=opt.id||'tk',box=document.createElement('div');box.className='rc';
+    box.innerHTML='<fieldset class="tk-how"><legend>'+T('Where would you like our answer?')+'</legend><div>'+[['email',T('Email')],['whatsapp','WhatsApp'],['message',T('Text message')]].map(function(h,i){return '<label><input type="radio" name="'+id+'How" value="'+h[0]+'"'+(i?'':' checked')+'><span>'+h[1]+'</span></label>';}).join('')+'</div></fieldset>'+
+      '<p class="rc-num" hidden><label for="'+id+'Phone"></label><input id="'+id+'Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="26"></p>';
+    after.insertAdjacentElement('afterend',box);
+    var num=box.querySelector('.rc-num'),tel=num.querySelector('input');
+    function by(){return box.querySelector('input:checked').value;}
+    function look(){
+      var h=by();num.hidden=h==='email';
+      num.querySelector('label').textContent=h==='whatsapp'?(code?T('WhatsApp number'):T('WhatsApp number, with country code')):(code?T('Mobile number'):T('Mobile number, with country code'));
+      tel.placeholder=code?'':'+34 600 000 000';if(!num.hidden&&!tel.value&&code)tel.value='+'+code+' ';
+    }
+    box.addEventListener('change',look);look();
+    return {el:box,by:by,look:look,tel:tel,
+      set:function(h,n){var i=box.querySelector('input[value="'+h+'"]');if(i)i.checked=true;if(n)tel.value=n;look();},
+      check:function(){
+        var bad=mailCheck();if(bad)return bad;
+        if(by()==='email')return null;
+        tel.value=phone(tel.value);
+        return /^\+[0-9][0-9 ().-]{6,24}$/.test(tel.value)&&tel.value.replace(/\D/g,'').length>=8?null:{el:tel,text:T('Start with your country code, for example +34, then the full number.')};
+      },
+      value:function(){var h=by();return {contact:el.value.trim(),answer_by:h,phone:h==='email'?null:tel.value.trim()};},
+      told:function(){var h=by();return h==='email'?T('We will answer by email, at {to}.',{to:el.value.trim()}):T(h==='whatsapp'?'We will answer on WhatsApp, at {to}.':'We will answer by text message, at {to}.',{to:tel.value.trim()});},
+      say:function(){var h=by();return h==='email'?T('By email, to {to}',{to:el.value.trim()}):T(h==='whatsapp'?'On WhatsApp, {to}':'By text message, {to}',{to:tel.value.trim()});}};
+  }
+  /* what is wrong, said beside the place, with the repair one tap away */
+  function tell(box,bad,quiet){
+    box.textContent=bad?bad.text:'';if(!bad)return;
+    bad.el.setAttribute('aria-invalid','true');bad.el.addEventListener('input',function f(){bad.el.removeAttribute('aria-invalid');box.textContent='';bad.el.removeEventListener('input',f);});
+    if(bad.fix){var b=document.createElement('button');b.type='button';b.className='rc-fix';b.textContent=bad.fixText;b.addEventListener('click',function(){bad.el.value=bad.fix;bad.el.removeAttribute('aria-invalid');box.textContent='';});box.append(' ',b);}
+    if(!quiet)bad.el.focus();
+  }
+  function step(n,text){var p=document.createElement('p');p.className='rc-step';p.innerHTML='<b></b> <span></span>';p.firstChild.textContent=T('Step {n} of 2.',{n:n});p.lastChild.textContent=text;return p;}
+  /* the second step: the letter as we will receive it. Only the button here sends anything. */
+  function review(form,o){
+    var v=document.createElement('div'),h=document.createElement('h3'),q=document.createElement('blockquote'),d=document.createElement('dl'),err=document.createElement('p'),go=document.createElement('button'),back=document.createElement('button');
+    v.className='rc-read';h.tabIndex=-1;h.textContent=T('Read it once more.');err.className='tk-err';err.setAttribute('role','alert');q.textContent=o.letter;
+    o.rows.forEach(function(x){if(!x[1])return;var a=document.createElement('dt'),b=document.createElement('dd');a.textContent=x[0];b.textContent=x[1];d.append(a,b);});
+    go.type=back.type='button';go.className='tk-send rc-go';go.textContent=T('Send it to Enkiama');back.className='rc-back';back.textContent=T('Change something');
+    v.append(step(2,T('Nothing has been sent yet.')),h,q,d,err,go,back);form.hidden=true;form.insertAdjacentElement('afterend',v);dress(go,'write');
+    function close(){v.remove();form.hidden=false;}
+    back.addEventListener('click',function(){close();if(o.back)o.back();});
+    go.addEventListener('click',function(){
+      go.disabled=back.disabled=true;go.firstChild.textContent=T('Sending\u2026');err.textContent='';
+      Promise.resolve().then(o.send).then(function(r){if(!r||!r.ok)throw new Error('not saved');close();form.hidden=true;o.done();}).catch(function(){
+        go.disabled=back.disabled=false;go.firstChild.textContent=T('Try again');err.textContent=T('Your letter did not reach us, and it is still here. Try again, or ');
+        var a=document.createElement('a');a.href='begin.html';a.setAttribute('data-wa','');a.setAttribute('data-wa-text',o.letter+'\n\n'+o.rows.map(function(x){return x[1]?x[0]+': '+x[1]:'';}).filter(Boolean).join('\n'));a.textContent=T('send it on WhatsApp');err.append(a,'.');
+      });
+    });
+    h.focus({preventScroll:true});var top=v.getBoundingClientRect().top;if(top<90||top>innerHeight*.6)v.scrollIntoView({block:'start'});
+    return {close:close};
+  }
+  window.EnkiamaLetter={sentence:sentence,phone:phone,mail:mail,reach:reach,tell:tell,step:step,review:review};
+  var KEY='enkiama.talk',box,form,last,say,way2,open2,context=null,ask=null,kept={};
   try{kept=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{};}catch(e){}
   function $(q){return box.querySelector(q);}
-  var ASK={
-    get whatsapp(){return [code?T('WhatsApp number'):T('WhatsApp number, with country code'),'tel','tel',code?'':'+34 600 000 000'];},
-    get email(){return [T('Email address'),'email','email',T('you@example.com')];},
-    get call(){return [code?T('Phone number'):T('Phone number, with country code'),'tel','tel',code?'':'+34 600 000 000'];}
-  };
   function build(){
     box=document.createElement('dialog');
     box.className='tk';box.setAttribute('aria-labelledby','tkTitle');
@@ -80,28 +145,22 @@
         '<textarea id="tkMsg" rows="2" maxlength="4000" aria-label="'+T('Your letter')+'"></textarea>'+
         '<p class="tk-help" hidden><button type="button">'+T('Start it for me, from what I have been reading')+'</button></p>'+
         '<p class="tk-with" hidden><span></span><button type="button">'+T('Leave it out')+'</button></p>'+
-        '<fieldset class="tk-how"><legend>'+T('How should we answer you?')+'</legend><div>'+
-          '<label><input type="radio" name="tkHow" value="whatsapp" checked><span>WhatsApp</span></label>'+
-          '<label><input type="radio" name="tkHow" value="email"><span>'+T('Email')+'</span></label>'+
-          '<label><input type="radio" name="tkHow" value="call"><span>'+T('Phone call')+'</span></label></div></fieldset>'+
-        '<div class="tk-two"><p><label for="tkTo"></label><input id="tkTo" maxlength="200" enterkeyhint="next" aria-describedby="tkErr"></p>'+
-        '<p><label for="tkName">'+T('Your name')+'</label><input id="tkName" type="text" maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="send"></p></div>'+
+        '<div class="tk-two"><p><label for="tkMail">'+T('Your email')+'</label><input id="tkMail" maxlength="200" enterkeyhint="next" aria-describedby="tkErr"></p>'+
+        '<p><label for="tkName">'+T('Your name')+'</label><input id="tkName" type="text" maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="done"></p></div>'+
         '<p class="tk-err" id="tkErr" role="alert"></p>'+
-        '<button type="submit" class="tk-send">'+T('Send the letter')+'</button>'+
+        '<button type="submit" class="tk-send">'+T('Check the letter')+'</button>'+
         '<p class="tk-small">'+T('We use this only to answer you.')+' <a href="privacy.html">'+T('Privacy')+'</a></p>'+
       '</form>'+
       '<div class="tk-done" hidden><h2 tabindex="-1"></h2><p></p><button type="button" class="tk-send">'+T('Back to the page')+'</button></div>'+
       '<p class="tk-now">'+T('Already travelling with us?')+' <a href="begin.html" data-wa data-wa-text="'+T('Hello, I am travelling with Enkiama now and I need you.')+'">'+T('Open WhatsApp')+'</a></p>'+
     '</div>';
-    document.body.appendChild(box);form=$('.tk-form');dress($('.tk-form .tk-send'),'write');
+    document.body.appendChild(box);form=$('.tk-form');dress($('.tk-form .tk-send'),'go');form.insertBefore(step(1,T('You are writing. Nothing is sent yet.')),form.firstChild);
     $('.tk-help button').addEventListener('click',function(){var t=$('#tkMsg');t.value=bare(trail()).text+' ';$('.tk-help').hidden=true;if(way.m)say.guess('m',way.m);grow();keep();t.focus();t.setSelectionRange(t.value.length,t.value.length);});
-    $('#tkMsg').value=kept.msg||'';$('#tkTo').value=kept.to||'';$('#tkName').value=kept.name||'';
-    if(kept.how) form.elements.tkHow.value=kept.how;
-    say=sentence($('#tkMsg'));how();
+    $('#tkMsg').value=kept.msg||'';$('#tkMail').value=kept.mail||'';$('#tkName').value=kept.name||'';
+    say=sentence($('#tkMsg'));way2=reach($('#tkMail'),$('.tk-two'),{id:'tk'});way2.set(kept.how||'email',kept.phone);
     form.addEventListener('input',function(e){
-      if(e.target.name==='tkHow'){$('#tkTo').value='';how();}
       if(e.target.id==='tkMsg') grow();
-      $('#tkErr').textContent='';$('#tkTo').removeAttribute('aria-invalid');$('#tkMsg').removeAttribute('aria-invalid');keep();
+      $('#tkErr').textContent='';$('#tkMsg').removeAttribute('aria-invalid');keep();
     });
     form.addEventListener('submit',send);
     $('.tk-x').addEventListener('click',shut);
@@ -110,13 +169,7 @@
     box.addEventListener('click',function(e){if(e.target===box) shut();});
     box.addEventListener('close',function(){document.documentElement.classList.remove('tk-open');if(last&&last.isConnected) last.focus();});
   }
-  function keep(){try{sessionStorage.setItem(KEY,JSON.stringify({msg:$('#tkMsg').value,to:$('#tkTo').value,name:$('#tkName').value,how:form.elements.tkHow.value,open:kept.open}));}catch(e){}}
-  function how(){
-    var a=ASK[form.elements.tkHow.value],i=$('#tkTo');
-    $('label[for=tkTo]').textContent=a[0];i.type=a[1];i.autocomplete=a[2];i.placeholder=a[3];
-    i.inputMode=a[1];i.autocapitalize='off';
-    if(!i.value&&a[1]==='tel'&&code) i.value='+'+code+' ';
-  }
+  function keep(){try{sessionStorage.setItem(KEY,JSON.stringify({msg:$('#tkMsg').value,mail:$('#tkMail').value,name:$('#tkName').value,how:way2.by(),phone:way2.tel.value,open:kept.open}));}catch(e){}}
   function grow(){var t=$('#tkMsg');t.style.minHeight='0';t.style.height='auto';t.style.height=t.scrollHeight+'px';t.style.minHeight='';}
   /* a topic that stops halfway is finished by the sentence: "… We are", "… in", "We are thinking of" */
   function bare(t){
@@ -143,6 +196,7 @@
     $('#tkMsg').maxLength=ask?2000:4000;
     var menu=document.getElementById('ehOverlay');
     if(menu&&menu.classList.contains('open')){var c=document.getElementById('ehClose');if(c) c.click();last=document.getElementById('ehTrigger');}
+    if(open2){open2.close();open2=null;}
     form.hidden=false;$('.tk-top').hidden=false;$('.tk-now').hidden=false;$('.tk-done').hidden=true;$('#tkErr').textContent='';
     var now=$('#tkMsg').value.trim(),own=trail(),b=bare(topic);
     if(!now) $('#tkMsg').value=b.text?b.text+' ':'';
@@ -160,34 +214,26 @@
     var f=matchMedia('(pointer:coarse)').matches?$('#tkTitle'):$('#tkMsg');f.focus();
     if(f.setSelectionRange) f.setSelectionRange(f.value.length,f.value.length);
   }
-  function wrong(el,text){$('#tkErr').textContent=text;el.setAttribute('aria-invalid','true');el.focus();}
   function send(e){
     e.preventDefault();
-    var msg=[say.say(),$('#tkMsg').value.trim()].filter(Boolean).join('\n'),to=$('#tkTo').value.trim(),name=$('#tkName').value.trim(),by=form.elements.tkHow.value,b=$('.tk-form .tk-send');
-    if(!msg) return wrong($('#tkMsg'),T('Choose a word or two, or write a line, so we know how to answer.'));
-    if(by==='email'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) return wrong($('#tkTo'),T('Check the email address. It should look like you@example.com.'));}
-    else if($('#tkTo').value=to=phone(to),!/^(\+|00)/.test(to)||to.replace(/\D/g,'').length<8) return wrong($('#tkTo'),T('Start with your country code, for example +34, then the full number.'));
-    if(window.Enkiama&&window.Enkiama.isBot&&window.Enkiama.isBot(form)) return done(name,by,to);
-    var word={whatsapp:'WhatsApp',email:'email',call:'phone call'}[by],page=document.title.split(/\s[\u2014|\u00b7]\s/)[0].trim();
-    var row={name:name||null,contact:to,message:msg+'\n\nAnswer by: '+word,composed_journey:[context&&context.text,'Written from: '+page].filter(Boolean).join('\n\n'),source_page:'begin'};
-    var table='enquiries';
-    if(ask){table='journey_interest';row={program:ask.program,journey_id:ask.journey_id,name:row.name,contact:to,words:[row.message,context&&context.text].filter(Boolean).join('\n\n').slice(0,3000)};}
-    b.disabled=true;b.textContent=T('Sending\u2026');$('#tkErr').textContent='';
-    Promise.resolve().then(function(){return window.Enkiama.insert(table,row);}).then(function(r){
-      if(!r.ok) throw new Error('not saved');
-      $('#tkMsg').value='';say.clear();keep();done(name,by,to);
-    }).catch(function(){
-      /* nothing was saved: say so, keep the words, offer the other road */
-      var err=$('#tkErr'),a=document.createElement('a');
-      err.textContent=T('Your letter did not reach us, and it is still here. Try again, or ');
-      a.href='begin.html';a.setAttribute('data-wa','');a.setAttribute('data-wa-text',T('Hello Enkiama.')+'\n\n'+msg+(context?'\n\n'+context.text:'')+(name?'\n\n'+name:''));a.textContent=T('send it on WhatsApp');
-      err.appendChild(a);err.appendChild(document.createTextNode('.'));
-    }).then(function(){b.disabled=false;b.textContent=T('Send the letter');dress(b,'write');});
+    var msg=[say.say(),$('#tkMsg').value.trim()].filter(Boolean).join('\n'),name=$('#tkName').value.trim();
+    if(msg.length<10) return tell($('#tkErr'),{el:$('#tkMsg'),text:T('Choose a word or two, or write a line, so we know how to answer.')});
+    var bad=way2.check();if(bad) return tell($('#tkErr'),bad);
+    keep();
+    if(window.Enkiama&&window.Enkiama.isBot&&window.Enkiama.isBot(form)) return done(name);
+    var to=way2.value(),word={whatsapp:'WhatsApp',email:'email',message:'text message'}[to.answer_by],page=document.title.split(/\s[\u2014|\u00b7]\s/)[0].trim(),table='enquiries';
+    var row={name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,message:msg+'\n\nAnswer by: '+word+(to.phone?', '+to.phone:''),composed_journey:[context&&context.text,'Written from: '+page].filter(Boolean).join('\n\n').slice(0,2000),source_page:'begin'};
+    if(ask){table='journey_interest';row={program:ask.program,journey_id:ask.journey_id,name:row.name,contact:to.contact,phone:to.phone,answer_by:to.answer_by,words:[row.message,context&&context.text].filter(Boolean).join('\n\n').slice(0,3000)};}
+    $('.tk-now').hidden=true;
+    open2=review(form,{letter:msg,rows:[[T('With it'),context&&context.label],[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way2.say()]],
+      send:function(){return window.Enkiama.insert(table,row);},
+      back:function(){open2=null;$('.tk-now').hidden=false;},
+      done:function(){open2=null;$('#tkMsg').value='';say.clear();keep();done(name);}});
   }
-  function done(name,by,to){
+  function done(name){
     form.hidden=true;$('.tk-top').hidden=true;$('.tk-now').hidden=true;$('.tk-done').hidden=false;
-    $('.tk-done h2').textContent=T('Asante{n}. Your letter has arrived.',{n:name?', '+name:''});
-    $('.tk-done p').textContent=T({whatsapp:'We will answer on WhatsApp, at {to}.',email:'We will answer by email, at {to}.',call:'We will call you on {to}.'}[by],{to:to});
+    $('.tk-done h2').textContent=T('Asante{n}. Your letter has been sent.',{n:name?', '+name:''});
+    $('.tk-done p').textContent=way2.told()+' '+T('Usually within a day. If there is a mistake in the address, write to us again.');
     $('.tk-done h2').focus();
   }
   /* what this visitor has been reading, kept in this tab only and never sent unless they put it in the letter */
@@ -215,7 +261,7 @@
   }
   function each(q,f){[].forEach.call(document.querySelectorAll(q),f);}
   each('.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.end-go,.tj-button[data-talk]',function(b){dress(b,b.hasAttribute('data-talk')?'write':'go');});
-  each('#lfSend,#scSend,#bSend',function(b){dress(b,'write');});
+  each('#lfSend,#scSend,#bSend',function(b){dress(b,'go');});
   each('.hk-go,.yr-draw,.mn-begin',function(b){dress(b,'go');});
   /* when a planner has answered, the answer can be sent as it stands */
   each('[id$="Result"]',function(box){

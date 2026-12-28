@@ -94,9 +94,9 @@ test('27F serializes Kilimanjaro direction through the existing enquiry schema',
   await page.locator('#kmResult .km-result__continue').click();
   await page.waitForURL(/begin\.html\?kilimanjaro=direction/);
 
-  await page.locator('#lfEmail').fill('traveller@example.com');
+  await page.locator('#lfEmail').fill('traveller@gmail.com');
   await page.locator('#lfMsg').fill('We are considering late August and would like to understand the preparation sequence.');
-  await page.locator('#lfSend').click();
+  await page.locator('#lfSend').click(); await page.click('.rc-go');
 
   await expect.poll(() => saved).not.toBeNull();
   expect(saved.source_page).toBe('begin');

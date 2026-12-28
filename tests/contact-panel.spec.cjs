@@ -25,38 +25,37 @@ for (const [width, height] of [[360, 640], [390, 844], [1366, 768]]) {
     await page.goto('/ruaha.html');
     await page.click('.eh-talk');
     await expect(page.locator('.tk')).toBeVisible();
-    await page.click('.tk-form .tk-send');
-    await expect(page.locator('#tkErr')).toContainText('Choose a word or two');
+    const next = () => page.click('.tk-form .tk-send'), err = page.locator('#tkErr');
+    await expect(page.locator('.tk .rc-step')).toContainText('Nothing is sent yet');
+    await next(); await expect(err).toContainText('Choose a word or two');
     await page.fill('#tkMsg', 'Four friends, February.');
-    await page.fill('#tkTo', '600111222');
-    await page.click('.tk-form .tk-send');
-    await expect(page.locator('#tkErr')).toContainText('country code');
-    await page.fill('#tkTo', '+34 600 111 222');
-    await page.fill('#tkName', 'Ana');
-    await page.click('.tk-form .tk-send');
-    await expect(page.locator('#tkErr')).toContainText('did not reach us');
-    await expect(page.locator('#tkMsg')).toHaveValue('Four friends, February.');
+    await next(); await expect(err).toContainText('We need your email address');
+    await page.fill('#tkMail', 'ana@'); await next(); await expect(err).toContainText('Check the email address');
+    await page.fill('#tkMail', 'x@mailinator.com'); await next(); await expect(err).toContainText('Check the email address');
+    await page.fill('#tkMail', 'ana@gmial.com'); await next(); await expect(err).toContainText('ana@gmail.com'); await page.click('.rc-fix'); await expect(page.locator('#tkMail')).toHaveValue('ana@gmail.com');
+    await page.locator('.tk input[value=whatsapp]').check({ force: true });
+    await page.fill('#tkPhone', '600111222'); await next(); await expect(err).toContainText('country code');
+    await page.fill('#tkPhone', '+34 600 111 222'); await page.fill('#tkName', 'Ana'); await next();
+    const read = page.locator('.tk .rc-read');
+    await expect(read).toContainText('Step 2 of 2'); await expect(read).toContainText('Nothing has been sent yet'); await expect(read).toContainText('Four friends, February.'); await expect(read).toContainText('Ana, ana@gmail.com');
+    expect(sent).toHaveLength(0);
+    await page.click('.rc-back'); await expect(page.locator('#tkMsg')).toHaveValue('Four friends, February.'); await next();
+    await page.click('.rc-go'); await expect(read).toContainText('did not reach us'); await expect(read).toContainText('Four friends, February.');
     await expect(page.locator('.tk-done')).toBeHidden();
     status.now = 201;
-    await page.click('.tk-form .tk-send');
-    await expect(page.locator('.tk-done h2')).toHaveText('Asante, Ana. Your letter has arrived.');
+    await page.click('.rc-go');
+    await expect(page.locator('.tk-done h2')).toHaveText('Asante, Ana. Your letter has been sent.');
     const row = sent[sent.length - 1];
-    expect(row.contact).toBe('+34 600 111 222');
+    expect(row).toMatchObject({ contact: 'ana@gmail.com', phone: '+34 600 111 222', answer_by: 'whatsapp' });
     expect(row.message).toContain('Answer by: WhatsApp');
     expect(row.composed_journey).toMatch(/Written from: .*Ruaha/);
     expect(await page.evaluate(() => { const d = document.querySelector('.tk'); return d.scrollWidth - d.clientWidth; })).toBeLessThanOrEqual(0);
   });
 }
 
-test('email answers need an email address', async ({ page }) => {
-  await page.goto('/index.html');
-  await page.click('.eh-talk');
-  await page.fill('#tkMsg', 'Hello');
-  await page.locator('.tk-how label').nth(1).click();
-  await expect(page.locator('label[for=tkTo]')).toHaveText('Email address');
-  await page.fill('#tkTo', 'ana@');
-  await page.click('.tk-form .tk-send');
-  await expect(page.locator('#tkErr')).toContainText('email address');
+test('we do not offer to call', async ({ page }) => {
+  await page.goto('/index.html'); await page.click('.eh-talk');
+  await expect(page.locator('.tk-how label')).toHaveText(['Email', 'WhatsApp', 'Text message']); await expect(page.locator('.tk .rc-num')).toBeHidden();
 });
 
 test('panel opens from the menu, closes with Escape and gives focus back', async ({ page }) => {

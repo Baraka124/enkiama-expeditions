@@ -9,25 +9,26 @@ async function api(page) {
 test.describe('from a phone in Spain', () => {
   test.use({ timezoneId: 'Europe/Madrid', viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test('three taps and a number are a letter, on one screen', async ({ page }) => {
+  test('three taps and an address are a letter, on one screen', async ({ page }) => {
     const sent = await api(page); await page.goto('/index.html'); await page.click('.eh-talk');
     expect(await page.evaluate(() => { const d = document.querySelector('.tk'); return document.querySelector('.tk-form .tk-send').getBoundingClientRect().bottom - innerHeight; })).toBeLessThanOrEqual(0);
     const s = page.locator('.tk .st-pick select');
     await s.nth(0).selectOption('2'); await s.nth(1).selectOption('September'); await s.nth(2).selectOption('as');
-    await expect(page.locator('#tkTo')).toHaveValue('+34 ');
-    await page.fill('#tkTo', '600 111 222'); await page.click('.tk-form .tk-send');
-    await expect(page.locator('.tk-done p').first()).toContainText('+34 600 111 222');
-    expect(sent[0].message).toBe('We are two people, thinking of September. Most of all, we want the animals and the sea.\n\nAnswer by: WhatsApp');
-    expect(sent[0].contact).toBe('+34 600 111 222');
+    await page.fill('#tkMail', 'ana@gmail.com'); await page.locator('.tk input[value=whatsapp]').check({ force: true });
+    await expect(page.locator('#tkPhone')).toHaveValue('+34 ');
+    await page.fill('#tkPhone', '600 111 222'); await page.click('.tk-form .tk-send'); await page.click('.rc-go');
+    await expect(page.locator('.tk-done p').first()).toContainText('on WhatsApp, at +34 600 111 222');
+    expect(sent[0].message).toBe('We are two people, thinking of September. Most of all, we want the animals and the sea.\n\nAnswer by: WhatsApp, +34 600 111 222');
+    expect(sent[0]).toMatchObject({ contact: 'ana@gmail.com', phone: '+34 600 111 222' });
   });
 
   test('a choice made in one letter is there in the next, and gone once it is sent', async ({ page }) => {
     const sent = await api(page); await page.goto('/index.html'); await page.click('.eh-talk');
     await page.locator('.tk .st-pick select').first().selectOption('5'); await page.goto('/begin.html');
     await expect(page.locator('#lfForm .st-pick').first()).toContainText('five people');
-    await page.click('#lfSend'); await expect(page.locator('#lfReady')).toContainText('a way to reach you');
-    await page.fill('#lfEmail', '600111222'); await page.click('#lfSend'); await expect(page.locator('#lfThanks')).toBeVisible();
-    expect(sent[0]).toMatchObject({ message: 'We are five people.', contact: '+34 600111222' });
+    await page.click('#lfSend'); await expect(page.locator('#lfReady')).toContainText('We need your email address');
+    await page.fill('#lfEmail', 'ana@gmail.com'); await page.click('#lfSend'); await page.click('.rc-go'); await expect(page.locator('#lfThanks')).toBeVisible();
+    expect(sent[0]).toMatchObject({ message: 'We are five people.', contact: 'ana@gmail.com', answer_by: 'email', phone: null });
     await page.reload(); await expect(page.locator('#lfForm .st-pick').first()).toContainText('how many?');
   });
 
@@ -44,6 +45,6 @@ test('a question is only a question, and a month already named is not asked agai
 test('in Spanish the sentence is Spanish', async ({ page }) => {
   const sent = await api(page); await page.goto('/es/zanzibar.html'); await page.click('.eh-talk');
   const s = page.locator('.tk .st-pick select'); await s.nth(0).selectOption('f'); await s.nth(1).selectOption('August'); await s.nth(2).selectOption('k');
-  await page.fill('#tkTo', '+34 600 000 000'); await page.click('.tk-form .tk-send'); await expect(page.locator('.tk-done')).toBeVisible();
+  await page.fill('#tkMail', 'ana@gmail.com'); await page.click('.tk-form .tk-send'); await expect(page.locator('.rc-read')).toContainText('Todavía no se ha enviado nada'); await page.click('.rc-go'); await expect(page.locator('.tk-done')).toBeVisible();
   expect(sent[0].message).toContain('Somos una familia con niños, pensando en agosto. Sobre todo, queremos el Kilimanjaro.');
 });

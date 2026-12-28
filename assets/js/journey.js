@@ -151,7 +151,7 @@
   }
   function said(b,p){
     $('jySaid').textContent=p.answered_name+L(' said yes on ',' dijo que sí el ')+day(p.answered_at.slice(0,10))+'.';
-    $('jySaidNext').textContent=b.status==='accepted'?L('Next, Baraka writes to you about the deposit. If you ever receive bank details you did not expect, stop and call us.','Ahora Baraka os escribe para la señal. Si alguna vez recibís datos bancarios que no esperabais, parad y llamadnos.'):L('Your journey is confirmed.','Vuestro viaje está confirmado.');
+    $('jySaidNext').textContent=b.status==='accepted'?L('Next, Baraka writes to you about the deposit. If you ever receive bank details you did not expect, stop and write to us at the address you already use.','Ahora Baraka os escribe para la señal. Si alguna vez recibís datos bancarios que no esperabais, parad y escribidnos a la dirección que ya usáis.'):L('Your journey is confirmed.','Vuestro viaje está confirmado.');
     $('jyYesSaid').hidden=false;$('jyDays').textContent=count(b);
   }
   function path(b,p){

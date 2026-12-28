@@ -624,9 +624,11 @@ async function write(q){
   return true;
 }
 /* Reply where the traveller asked to be reached: email or WhatsApp */
-function replyBtn(contact, subject){
-  const c=(contact||'').trim();
-  if(c.includes('@')) return `<a class="act go" href="mailto:${esc(c)}?subject=${encodeURIComponent(subject)}">Reply by email</a>`;
+function replyBtn(contact, subject, d={}){
+  const c=(contact||'').trim(), num=(d.phone||'').replace(/\D/g,'');
+  /* the way they asked for comes first; the email is always there */
+  const first=!num?'':d.answer_by==='whatsapp'?`<a class="act go" href="https://wa.me/${num}" target="_blank" rel="noopener">Reply on WhatsApp, ${esc(d.phone)}</a>`:d.answer_by==='message'?`<a class="act go" href="sms:+${num}">Reply by text message, ${esc(d.phone)}</a>`:'';
+  if(c.includes('@')) return first+`<a class="act go" href="mailto:${esc(c)}?subject=${encodeURIComponent(subject)}">Reply by email</a>`;
   const n=c.replace(/\D/g,'').replace(/^00/,'');
   const intl=/^\s*(\+|00)/.test(c);
   if(n.length<8) return '';
@@ -687,7 +689,7 @@ function renderToday(){
         ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
         <div class="card-body">${esc(d.message)}</div>
         <div class="card-acts">
-          ${replyBtn(d.contact,'A conversation with Enkiama')}
+          ${replyBtn(d.contact,'A conversation with Enkiama',d)}
         <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
           <button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>
         </div>
@@ -764,7 +766,7 @@ function paintEnquiries(){
       <div class="card-body">${esc(d.message)}</div>
       ${d.composed_journey?`<div class="card-extra">Composed: ${esc(d.composed_journey)}</div>`:''}
       <div class="card-acts">
-        ${replyBtn(d.contact,'A conversation with Enkiama')}
+        ${replyBtn(d.contact,'A conversation with Enkiama',d)}
         <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
         ${d.status!=='replied'?`<button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>`:''}
         ${d.status==='new'?`<button class="act" data-enq="${d.id}" data-to="read">Mark read</button>`:''}
@@ -843,7 +845,7 @@ function paintCompanions(){
         <button class="act" data-com="${d.id}" data-to="reviewing">Reviewing</button>
         <button class="act go" data-com="${d.id}" data-to="matched">Matched</button>
         <button class="act" data-com="${d.id}" data-to="closed">Close</button>
-        ${replyBtn(d.contact,'Travelling with Enkiama')}
+        ${replyBtn(d.contact,'Travelling with Enkiama',d)}
       </div>
       <div class="note-wrap">
         <span class="note-lbl">Private note<span class="saved" id="s-${d.id}">saved</span></span>
@@ -897,7 +899,7 @@ async function loadInterest(){
       <div class="card-extra">${esc(j?j.name:kind[d.program])}</div>
       <div class="card-body">${esc(d.words)}</div>
       <div class="card-acts">
-        ${replyBtn(d.contact,'Travelling together with Enkiama')}
+        ${replyBtn(d.contact,'Travelling together with Enkiama',d)}
         ${['called','waiting','joined','declined'].filter(s=>s!==d.status).map(s=>`<button class="act" data-int="${d.id}" data-to="${s}">Mark ${s}</button>`).join('')}
         <button class="act no" data-intdel="${d.id}">Delete</button>
       </div>

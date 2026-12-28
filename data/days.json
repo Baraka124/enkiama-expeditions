@@ -8,10 +8,10 @@
       "how": "Sunrise, sunset and the moon are calculated for that date at Ndutu. Most calves arrive in a few weeks around February, when the rain has been normal. The day itself is an example. Yours will be different, and probably better.",
       "ask": "We would like a day like this on the southern plains. We are",
       "moments": [
-        {"at": "05:40", "h": "Coffee, standing up.", "p": "The engine is warm. You are not, yet. This is what the jacket was for."},
+        {"at": "05:40", "h": "Coffee, standing up.", "p": "It is cold before sunrise on the plain. Bring the jacket."},
         {"at": "rise", "h": "The sun has nowhere to hide.", "p": "The plain is so flat that the day simply arrives. Nobody says much. Somebody forgets to take the photograph."},
-        {"at": "08:10", "h": "A calf finds its legs.", "p": "It has a few minutes to learn. Everybody here knows that, including the hyenas."},
-        {"at": "10:20", "h": "Breakfast on the bonnet.", "p": "In an open place, with a view in every direction. It looks romantic. It is mostly so that we can see who is coming."},
+        {"at": "08:10", "h": "A calf finds its legs.", "p": "It has a few minutes to learn. The hyenas know it too."},
+        {"at": "10:20", "h": "Breakfast on the bonnet.", "p": "In an open place, with a view in every direction. We stop in the open on purpose: we can see everything around us."},
         {"at": "13:15", "h": "Nothing moves, and that includes you.", "p": "The far side of the plain is trembling in the heat. We leave these hours empty on purpose."},
         {"at": "16:50", "h": "Look where they are looking.", "p": "Cheetahs hunt by day, and they like this grass. When a thousand heads turn the same way, so do we."},
         {"at": "set", "h": "The light goes. The noise does not.", "p": "They grunt, all of them, all the time. You will hear it from your bed and miss it at home."},
@@ -25,11 +25,11 @@
       "how": "Sunrise and sunset are calculated for that date. The gates open at 06:00 and everybody must be out by 18:00, by the <a href=\"https://www.ngorongorocrater.org/regulations.html\" rel=\"noopener\">rules of the conservation area</a>. Rules change, so we check them again before you go.",
       "ask": "We would like a day like this at Ngorongoro. We are",
       "moments": [
-        {"at": "05:30", "h": "Breakfast in a box.", "p": "You will eat it later, at the bottom, and it will be the best boiled egg of your life."},
-        {"at": "06:00", "h": "The barrier goes up.", "p": "Third in the line is better than thirtieth. That is the whole reason for the hour, and we are sorry about it."},
+        {"at": "05:30", "h": "Breakfast in a box.", "p": "You will eat it later, on the crater floor."},
+        {"at": "06:00", "h": "The barrier goes up.", "p": "Being third in the line and not thirtieth is the reason for the hour."},
         {"at": "rise", "h": "The rim gets the sun first.", "p": "Below it the floor is still grey and cold. The light comes down the wall slowly, and you drive down with it."},
         {"at": "09:10", "h": "Everything, in one look.", "p": "Zebra, buffalo, elephants. Sometimes a rhinoceros, very far away. Good binoculars are worth more than a closer car."},
-        {"at": "12:10", "h": "Up again, while the others have lunch.", "p": "You have had the best hours. The floor can manage without you."},
+        {"at": "12:10", "h": "Up again, while the others have lunch.", "p": "You have had the best hours."},
         {"at": "16:00", "h": "Now walk, above it.", "p": "With a ranger, along the highlands. From up here the crater looks empty. You know better."},
         {"at": "set", "h": "It belongs to them again.", "p": "Everybody had to be out by six. You watch from the edge, with a blanket."}
       ]
@@ -41,27 +41,27 @@
       "how": "Sunrise, sunset and the moon are calculated for that date. The elephants are the outline of a real herd, from a film taken out of the car window on a phone. The day itself is an example.",
       "ask": "We would like a day like this at Tarangire. We are",
       "moments": [
-        {"at": "05:45", "h": "Something walked past in the night.", "p": "Your guide shows you the footprints next to the path. He is very calm about it. You decide to be calm too."},
-        {"at": "rise", "h": "The big trees get it first.", "p": "Then the grass, then the river, then you."},
+        {"at": "05:45", "h": "Something walked past in the night.", "p": "Your guide shows you the footprints next to the path, and tells you who made them."},
+        {"at": "rise", "h": "The big trees get it first.", "p": "Then the grass, and then the river."},
         {"at": "08:50", "h": "The river fills up.", "p": "With elephants. There is very little water in it."},
         {"at": "12:20", "h": "They dig.", "p": "The sand is dry on top and wet below. They make a hole with their feet and wait for it to fill. When they leave, everybody else drinks from it."},
         {"at": "16:30", "h": "The other cars go home.", "p": "They are heading for the gate. You are sleeping here, so you are not."},
-        {"at": "set", "h": "They cross in front of the sun.", "p": "If they feel like it. Nobody has ever managed to ask them."},
-        {"at": "20:30", "h": "No moon. Stay near the lamp.", "p": "And somebody walks you to your tent. See the first item of the day."}
+        {"at": "set", "h": "They cross in front of the sun.", "p": "Often, but not every evening."},
+        {"at": "20:30", "h": "No moon. Stay near the lamp.", "p": "Somebody from the camp walks you to your tent."}
       ]
     },
     "kilimanjaro-park": {
       "date": "2027-08-20", "lat": -3.33, "lon": 37.34, "faces": "north", "scene": "mountain", "after": "sm-after",
       "title": "One day below the mountain.",
       "intro": "20 August, for those of you who are not climbing. Your knees will not come into it. Take the sun and move it.",
-      "how": "Sunrise and sunset are calculated for that date in Moshi. The mountain is often clear early and late, and in cloud between. It has not promised anything, and neither do we.",
+      "how": "Sunrise and sunset are calculated for that date in Moshi. The mountain is often clear early and late, and in cloud between. We cannot promise it.",
       "ask": "We would like a day like this below Kilimanjaro, without climbing. We are",
       "moments": [
         {"at": "06:05", "h": "Come outside. It is out.", "p": "Kilimanjaro likes to show itself early, before the cloud. So we knock on your door. You will forgive us."},
         {"at": "rise", "h": "The ice goes pink.", "p": "It lasts a few minutes. Coffee can wait, and in any case you are about to find out how long coffee takes."},
-        {"at": "09:30", "h": "One cup, from the tree.", "p": "With a Chagga family in Kibosho. Pick it, pound it, roast it, drink it. It takes most of the morning, and you will never call it instant again."},
-        {"at": "12:45", "h": "Lunch is bananas.", "p": "Cooked, with meat, by somebody’s grandmother. Say yes to more. There will be more."},
-        {"at": "14:50", "h": "A waterfall that ends conversations.", "p": "Materuni, in the forest above the farms. You can swim. You will come out quickly."},
+        {"at": "09:30", "h": "One cup, from the tree.", "p": "With a Chagga family in Kibosho. Pick it, pound it, roast it, drink it. It takes most of the morning."},
+        {"at": "12:45", "h": "Lunch is bananas.", "p": "Cooked, with meat, by somebody’s grandmother. There is always more than you expect."},
+        {"at": "14:50", "h": "The waterfall at Materuni.", "p": "In the forest above the farms. You can swim. You will come out quickly."},
         {"at": "17:20", "h": "Back in Moshi.", "p": "Sit down, order something cold and watch the cloud."},
         {"at": "set", "h": "The curtain opens again.", "p": "Often, about now. Somebody up there is putting on all the clothes they own."}
       ]
