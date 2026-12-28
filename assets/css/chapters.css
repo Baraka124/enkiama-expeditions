@@ -29,3 +29,5 @@
 @media(max-width:860px){.cp-head,.cp-lines li,.cp-after{grid-template-columns:minmax(0,1fr)}.cp-cut{overflow-x:auto;scrollbar-width:none}.cp-cut::-webkit-scrollbar{display:none}.cp-cut svg{width:210%;max-width:none}.cp-four{grid-template-columns:minmax(0,1fr);gap:2rem}.cp-lines li{padding:1.1rem 0}}
 /* on a phone the drawing is twice the screen, and it goes by as you read down; without that, a finger moves it */
 @media(max-width:860px){@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.cp-cut{overflow:clip}.cp-cut svg{animation:cp-pass linear both;animation-timeline:view();animation-range:cover 32% cover 78%}@keyframes cp-pass{to{transform:translateX(-52.38%)}}}}}
+/* the page scrolls, not its body: the drawing has to know which one moves */
+body{overflow-x:clip!important}
