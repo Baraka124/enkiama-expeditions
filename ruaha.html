@@ -11,8 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/voice.css">
-<style>@layer enk-premium;</style>
-<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer enk-premium;</style><link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/menu.css">
 <meta property="og:type" content="website">
@@ -92,8 +91,8 @@
   ]
 }
 </script>
-<style>
-/* ── footer layout hoisted into <head> to prevent a flash of unstyled footer ── */
+<style>/* ── footer layout hoisted into <head> to prevent a flash of unstyled footer ── */
+
 footer .f-brand{margin-bottom:clamp(2.5rem,5vw,3.5rem);}
 footer .f-logo-img{height:34px;width:auto;display:block;opacity:.95;}
 footer .f-tagline{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0;margin-top:8px;}
@@ -178,162 +177,13 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
 .reveal.in{opacity:1;transform:translateY(0);}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
-</style>
-<style id="ruaha-system-v1">
-.rh-page{background:var(--ink);color:var(--bone);overflow:hidden}
-.rh-hero{position:relative;min-height:94vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;overflow:hidden;background:#101713}
-.rh-hero__img{position:absolute;inset:0;background:url('assets/images/w/ruaha-1400.webp') center 52%/cover no-repeat;filter:saturate(.95) contrast(1.02)}
-.rh-hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,9,.94) 0%,rgba(8,12,9,.6) 44%,rgba(8,12,9,.12) 73%,rgba(8,12,9,.35)),linear-gradient(180deg,rgba(8,12,9,.03),rgba(8,12,9,.74))}
-.rh-hero__copy{position:relative;z-index:2;padding:clamp(8rem,14vh,11rem) clamp(1.5rem,5vw,5rem) clamp(4.5rem,8vh,6.5rem);max-width:940px}
-.rh-eye,.rh-kicker,.rh-system__type,.rh-season__label,.rh-fit__label{font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth)}
-.rh-hero h1{font-family:'Fraunces',serif;font-size:clamp(58px,7.6vw,110px);font-weight:300;line-height:.9;letter-spacing:-.045em;max-width:8.7ch;margin:.9rem 0 1.6rem}
-.rh-hero h1 em{font-style:italic;color:#8ea17e}.rh-hero__lede{font-size:clamp(16px,1.45vw,20px);line-height:1.8;max-width:58ch;color:rgba(237,230,214,.82)}
-.rh-hero__aside{position:relative;z-index:2;padding:0 clamp(1.5rem,4vw,4rem) clamp(4.5rem,8vh,6.5rem);justify-self:end;width:min(100%,470px)}
-.rh-hero__aside>div{border-top:1px solid rgba(237,230,214,.22);padding-top:1rem;display:grid;grid-template-columns:92px 1fr;gap:1.3rem}
-.rh-hero__aside strong{font-family:'Fraunces',serif;font-size:20px;font-weight:300;line-height:1.28}.rh-hero__aside p{font-size:15px;line-height:1.75;color:rgba(237,230,214,.62);margin-top:.55rem}
-.rh-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bone2);color:var(--ink)}
-.rh-strip__item{padding:1.8rem clamp(1.2rem,3vw,2.5rem);border-right:1px solid rgba(15,23,18,.1)}.rh-strip__item:last-child{border-right:0}.rh-strip__item span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.rh-strip__item strong{display:block;font-family:'Fraunces',serif;font-size:21px;font-weight:300;margin-top:.45rem}
-.rh-thesis{display:grid;grid-template-columns:.66fr 1.34fr;background:var(--ink2)}.rh-thesis__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid var(--rule)}.rh-thesis__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.4rem}.rh-thesis__copy p{font-size:15px;line-height:1.85;color:rgba(237,230,214,.64)}
-.rh-thesis__grid{display:grid;grid-template-columns:1fr 1fr}.rh-thesis__item{padding:clamp(2.3rem,4vw,4rem);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}.rh-thesis__item:nth-child(2n){border-right:0}.rh-thesis__item:nth-last-child(-n+2){border-bottom:0}.rh-thesis__item strong{display:block;font-family:'Fraunces',serif;font-size:25px;font-weight:300;line-height:1.1;margin:.8rem 0}.rh-thesis__item p{font-size:15px;line-height:1.72;color:rgba(237,230,214,.62)}
-.rh-systems{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--bone2);color:var(--ink)}.rh-systems__head{display:grid;grid-template-columns:.58fr 1.42fr;gap:3rem;align-items:end;margin-bottom:2.6rem}.rh-systems__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5.2vw,72px);font-weight:300;line-height:.97;max-width:10ch}.rh-systems__head p{font-size:15px;line-height:1.8;color:rgba(15,23,18,.66);max-width:54ch}
-.rh-system-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}.rh-system-nav{background:#dcd3c0;padding:1rem}.rh-system{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(15,23,18,.12);padding:1.25rem 1rem;cursor:pointer;color:var(--ink)}.rh-system:last-child{border-bottom:0}.rh-system.active{background:rgba(85,107,68,.1)}
-.rh-system__top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.rh-system__name{font-family:'Fraunces',serif;font-size:24px;font-weight:300}.rh-system__window{font-size:14px;letter-spacing:0;text-transform:none;color:rgba(15,23,18,.56)}.rh-system__meta{font-size:14px;line-height:1.55;color:rgba(15,23,18,.56);margin-top:.5rem}
-.rh-system-panel{background:var(--bone2);padding:clamp(2.5rem,4vw,4rem);min-height:640px;display:flex;flex-direction:column}.rh-system-panel h3{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.96;margin:.7rem 0 1.3rem}.rh-system-panel__summary{font-size:14px;line-height:1.9;color:rgba(15,23,18,.7);max-width:60ch}
-.rh-system-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(15,23,18,.12);margin:2.2rem 0}.rh-system-stat{background:var(--bone2);padding:1.1rem}.rh-system-stat span{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.rh-system-stat strong{display:block;font-size:15px;line-height:1.45;margin-top:.35rem}
-.rh-system-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.rh-system-grid h4{font-family:'Fraunces',serif;font-size:20px;font-weight:300;margin-bottom:.55rem}.rh-system-grid p{font-size:15px;line-height:1.72;color:rgba(15,23,18,.63)}
-.rh-seasons{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--ink)}.rh-seasons__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.5rem}.rh-seasons__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.rh-seasons__head p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.62);max-width:54ch}
-.rh-season-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}.rh-season-tabs button{background:transparent;border:1px solid var(--rule);color:var(--bone);padding:.7rem .9rem;font:inherit;font-size:14px;cursor:pointer}.rh-season-tabs button.active{background:var(--bone);color:var(--ink)}
-.rh-season-panel{display:grid;grid-template-columns:.8fr 1.2fr;border:1px solid var(--rule)}.rh-season-panel__left,.rh-season-panel__right{padding:clamp(2.5rem,4vw,4rem)}.rh-season-panel__left{border-right:1px solid var(--rule)}.rh-season-panel h3{font-family:'Fraunces',serif;font-size:clamp(38px,4.5vw,60px);font-weight:300;line-height:.98;margin:.7rem 0}.rh-season-panel p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.66)}
-.rh-depth{display:grid;grid-template-columns:.66fr 1.34fr;background:var(--bone2);color:var(--ink)}.rh-depth__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid rgba(15,23,18,.12)}.rh-depth__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.3rem}.rh-depth__copy p{font-size:15px;line-height:1.85;color:rgba(15,23,18,.65)}
-.rh-depth__body{padding:clamp(3rem,5vw,5rem)}.rh-stay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}.rh-stay-card{background:var(--bone2);padding:1.5rem}.rh-stay-card span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.rh-stay-card strong{display:block;font-family:'Fraunces',serif;font-size:23px;font-weight:300;margin:.7rem 0}.rh-stay-card p{font-size:14px;line-height:1.7;color:rgba(15,23,18,.62)}
-.rh-access{margin-top:2.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(15,23,18,.12)}.rh-access article{background:var(--bone2);padding:1.5rem}.rh-access strong{font-family:'Fraunces',serif;font-size:21px;font-weight:300}.rh-access p{font-size:14px;line-height:1.7;color:rgba(15,23,18,.62);margin-top:.6rem}
-.rh-fit{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--ink2)}.rh-fit__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.4rem}.rh-fit__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.rh-fit__head p{font-size:15px;line-height:1.8;color:rgba(237,230,214,.62);max-width:53ch}
-.rh-fit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}.rh-fit-card{padding:1.8rem;background:var(--ink2);min-height:310px;display:flex;flex-direction:column}.rh-fit-card strong{font-family:'Fraunces',serif;font-size:24px;font-weight:300;line-height:1.08;margin:.8rem 0}.rh-fit-card p{font-size:14px;line-height:1.7;color:rgba(237,230,214,.62)}.rh-fit-card small{margin-top:auto;padding-top:1.5rem;color:var(--earth);font-size:14px;letter-spacing:0;text-transform:none}
-.rh-routes{padding:clamp(5rem,8vw,8rem) clamp(1.5rem,5vw,5rem);background:var(--bone2);color:var(--ink)}.rh-routes__head{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;align-items:end;margin-bottom:2.4rem}.rh-routes__head h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98}.rh-routes__head p{font-size:15px;line-height:1.8;color:rgba(15,23,18,.65);max-width:53ch}
-.rh-route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(15,23,18,.12);border:1px solid rgba(15,23,18,.12)}.rh-route{padding:2rem;background:var(--bone2);min-height:350px;display:flex;flex-direction:column}.rh-route h3{font-family:'Fraunces',serif;font-size:28px;font-weight:300;line-height:1.08;margin:.8rem 0}.rh-route p{font-size:15px;line-height:1.72;color:rgba(15,23,18,.62)}.rh-route ol{margin:1.2rem 0 0 1rem;font-size:14px;line-height:1.8;color:rgba(15,23,18,.66)}.rh-route small{margin-top:auto;padding-top:1.5rem;font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}
-.rh-compose{display:grid;grid-template-columns:.7fr 1.3fr;background:var(--ink)}.rh-compose__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid var(--rule)}.rh-compose__copy h2{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,70px);font-weight:300;line-height:.98;max-width:9ch;margin:.8rem 0 1.3rem}.rh-compose__copy p{font-size:15px;line-height:1.82;color:rgba(237,230,214,.64)}
-.rh-compose__panel{padding:clamp(3rem,5vw,5rem)}.rh-q{margin-bottom:2rem}.rh-q label{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth);margin-bottom:.7rem}.rh-opts{display:flex;gap:.55rem;flex-wrap:wrap}.rh-opts button{background:transparent;border:1px solid var(--rule);color:var(--bone);padding:.7rem .85rem;font:inherit;font-size:14px;cursor:pointer}.rh-opts button.active{background:var(--bone);color:var(--ink)}
-.rh-result{border-top:1px solid var(--rule);padding-top:1.5rem}.rh-result h3{font-family:'Fraunces',serif;font-size:30px;font-weight:300;margin:.6rem 0}.rh-result p{font-size:15px;line-height:1.72;color:rgba(237,230,214,.62)}.rh-result a{display:inline-block;margin-top:1rem;color:var(--earth);font-size:14px;letter-spacing:0;text-transform:none}
-.rh-explore{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bone2);color:var(--ink)}.rh-explore a{padding:2.5rem;text-decoration:none;color:var(--ink);border-right:1px solid rgba(15,23,18,.12)}.rh-explore a:last-child{border-right:0}.rh-explore span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.rh-explore strong{display:block;font-family:'Fraunces',serif;font-size:25px;font-weight:300;margin-top:.7rem}
-@media(max-width:1100px){.rh-hero,.rh-thesis,.rh-system-layout,.rh-season-panel,.rh-depth,.rh-compose{grid-template-columns:1fr}.rh-hero__aside{justify-self:start}.rh-thesis__copy,.rh-depth__copy,.rh-compose__copy{border-right:0;border-bottom:1px solid var(--rule)}.rh-systems__head,.rh-seasons__head,.rh-fit__head,.rh-routes__head{grid-template-columns:1fr;gap:1.2rem}.rh-season-panel__left{border-right:0;border-bottom:1px solid var(--rule)}.rh-stay-grid{grid-template-columns:1fr 1fr}.rh-fit-grid{grid-template-columns:1fr 1fr}.rh-route-grid{grid-template-columns:1fr}.rh-explore{grid-template-columns:1fr 1fr}.rh-explore a:nth-child(2){border-right:0}}
-@media(max-width:680px){.rh-hero{min-height:90vh}.rh-strip{grid-template-columns:1fr 1fr}.rh-strip__item:nth-child(2n){border-right:0}.rh-thesis__grid,.rh-system-stats,.rh-system-grid,.rh-stay-grid,.rh-access,.rh-fit-grid{grid-template-columns:1fr}.rh-thesis__item{border-right:0}.rh-explore{grid-template-columns:1fr}.rh-explore a{border-right:0;border-bottom:1px solid rgba(15,23,18,.12)}}
-</style>
-<style id="phase1-ruaha-editorial">
+</style><style id="ruaha-system-v1">
+.rh-page{background:var(--ink);color:var(--bone);overflow:clip}
+</style><style id="phase1-ruaha-editorial">/* Phase 1 · editorial de-cardification for RH */
 
-/* Phase 1 · editorial de-cardification for RH */
+
 .rh-page{background:#0d1511}
-.rh-hero{min-height:90svh!important;position:relative!important;overflow:hidden!important}
-.rh-hero__copy{position:relative!important;z-index:3!important}
-.rh-hero__copy h1{font-size:clamp(56px,6.8vw,104px)!important;line-height:.93!important;letter-spacing:-.04em!important;max-width:9ch!important}
-.rh-hero__lede{max-width:48ch!important;line-height:1.8!important}
-.rh-hero__media,.rh-hero__img{min-height:90svh!important}
-.rh-hero__frame,.rh-hero__media figure{height:100%!important}
-.rh-hero__frame img,.rh-hero__media img{width:100%!important;height:100%!important;object-fit:cover!important}
-.rh-strip{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;padding:0 clamp(1.5rem,5vw,5rem)!important;border:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important;background:#101813!important}
-.rh-strip__item{padding:2rem 1.8rem 2.2rem!important;border:0!important;border-right:1px solid rgba(190,158,104,.11)!important}
-.rh-strip__item:last-child{border-right:0!important}
 
-.rh-thesis{padding:clamp(6rem,9vw,9rem) clamp(1.5rem,5vw,5rem)!important}
-.rh-thesis__copy{max-width:820px!important;margin-bottom:3rem!important}
-.rh-thesis__copy h2{font-size:clamp(44px,5vw,72px)!important;line-height:.98!important;max-width:10ch!important}
-.rh-thesis__grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;border-top:1px solid rgba(190,158,104,.14)!important;border-bottom:1px solid rgba(190,158,104,.14)!important}
-.rh-thesis__item{padding:2.4rem 2rem 3rem!important;border:0!important;background:transparent!important}
-.rh-thesis__item+.rh-thesis__item{border-left:1px solid rgba(190,158,104,.11)!important}
-.rh-thesis__item strong{font-family:'Fraunces',serif!important;font-weight:400!important;font-size:clamp(24px,2.4vw,34px)!important;line-height:1.08!important}
-
-.rh-systems,.rh-seasons,.rh-depth,.rh-health,.rh-fit,.rh-routes,.rh-compose{
-  padding:clamp(6rem,9vw,9rem) clamp(1.5rem,5vw,5rem)!important
-}
-.rh-systems__head,.rh-seasons__head,.rh-health__head,.rh-fit__head,.rh-routes__head{
-  display:grid!important;grid-template-columns:minmax(260px,.62fr) minmax(0,1.38fr)!important;
-  gap:clamp(3rem,8vw,8rem)!important;align-items:end!important;margin-bottom:3rem!important
-}
-.rh-systems__head h2,.rh-seasons__head h2,.rh-health__head h2,.rh-fit__head h2,.rh-routes__head h2,
-.rh-depth__copy h2,.rh-compose__copy h2{font-size:clamp(42px,5vw,70px)!important;line-height:.98!important;max-width:10ch!important}
-
-.rh-system-layout,.rh-zone-layout{display:grid!important;grid-template-columns:minmax(220px,.46fr) minmax(0,1.54fr)!important;gap:0!important;border-top:1px solid rgba(190,158,104,.14)!important;border-bottom:1px solid rgba(190,158,104,.14)!important}
-.rh-system-nav,.rh-zone-nav{border-right:1px solid rgba(190,158,104,.12)!important}
-.rh-system,.rh-zone{border:0!important;border-bottom:1px solid rgba(190,158,104,.10)!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;padding:1.4rem 1.2rem!important;text-align:left!important}
-.rh-system.active,.rh-zone.active{background:rgba(190,158,104,.06)!important}
-.rh-system-panel,.rh-zone-panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:clamp(2.5rem,5vw,5rem)!important}
-.rh-system-stats,.rh-zone-stats,.rh-system-grid,.rh-zone-grid{gap:0!important;border-top:1px solid rgba(190,158,104,.12)!important}
-.rh-system-stat,.rh-zone-stat,.rh-system-grid>div,.rh-zone-grid>div{padding:1.4rem 1.2rem!important;border:0!important;border-right:1px solid rgba(190,158,104,.10)!important;background:transparent!important}
-.rh-system-stat:last-child,.rh-zone-stat:last-child{border-right:0!important}
-
-.rh-season-tabs{display:flex!important;gap:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
-.rh-season-tabs button{border:0!important;border-radius:0!important;background:transparent!important;border-bottom:2px solid transparent!important;padding:1rem 1.4rem!important}
-.rh-season-tabs button.active{border-bottom-color:#be9e68!important}
-.rh-season-panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-bottom:1px solid rgba(190,158,104,.12)!important;padding:2.4rem 0!important}
-
-.rh-depth{display:grid!important;grid-template-columns:minmax(260px,.62fr) minmax(0,1.38fr)!important;gap:clamp(3rem,8vw,8rem)!important;align-items:start!important}
-.rh-depth__copy{position:sticky;top:7rem}
-.rh-depth__body{min-width:0}
-.rh-stay-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;border-top:1px solid rgba(190,158,104,.12)!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
-.rh-stay-card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:2rem 1.4rem!important}
-.rh-stay-card+.rh-stay-card{border-left:1px solid rgba(190,158,104,.10)!important}
-.rh-access,.rh-activities{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
-.rh-access article,.rh-activities article{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:2rem 1.4rem!important}
-.rh-access article+article,.rh-activities article+article{border-left:1px solid rgba(190,158,104,.10)!important}
-
-.rh-health-grid,.rh-fit-grid,.rh-route-grid{display:block!important}
-.rh-health-card,.rh-fit-card,.rh-route{
-  display:grid!important;grid-template-columns:160px minmax(0,.75fr) minmax(280px,1.25fr)!important;
-  gap:clamp(1.5rem,3vw,3rem)!important;align-items:start!important;
-  padding:2rem 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-top:1px solid rgba(190,158,104,.12)!important
-}
-.rh-health-card:last-child,.rh-fit-card:last-child,.rh-route:last-child{border-bottom:1px solid rgba(190,158,104,.12)!important}
-.rh-health-card strong,.rh-fit-card strong,.rh-route h3{font-family:'Fraunces',serif!important;font-weight:400!important;font-size:clamp(26px,2.8vw,38px)!important;line-height:1.05!important}
-.rh-fit-card small,.rh-route small{grid-column:2 / 4!important;color:rgba(237,230,214,.48)!important}
-.rh-route ol{grid-column:2 / 4!important;display:flex!important;gap:.55rem 1.2rem!important;flex-wrap:wrap!important;list-style:none!important;padding:0!important;margin:.5rem 0!important}
-.rh-route li{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:rgba(237,230,214,.52)!important}
-
-.rh-compose{display:grid!important;grid-template-columns:minmax(280px,.62fr) minmax(0,1.38fr)!important;gap:clamp(3rem,8vw,8rem)!important;background:#0b120e!important}
-.rh-compose__copy{position:sticky;top:7rem}
-.rh-compose__panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
-.rh-q{padding:1.5rem 0!important;border:0!important;border-top:1px solid rgba(190,158,104,.13)!important}
-.rh-opts{gap:.5rem 1.1rem!important}
-.rh-q button{border:0!important;border-bottom:1px solid rgba(237,230,214,.24)!important;border-radius:0!important;background:transparent!important;padding:.4rem 0!important;color:rgba(237,230,214,.72)!important}
-.rh-q button.active,.rh-q button:hover{color:#ede6d6!important;border-bottom-color:#be9e68!important}
-.rh-result{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-top:1px solid rgba(190,158,104,.16)!important;padding:2rem 0 0!important}
-
-.rh-explore{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important}
-.rh-explore a{border:0!important;border-right:1px solid rgba(190,158,104,.11)!important;padding:2.4rem!important}
-.rh-explore a:last-child{border-right:0!important}
-
-@media(max-width:900px){
-  .rh-strip{grid-template-columns:1fr 1fr!important}
-  .rh-strip__item:nth-child(2){border-right:0!important}
-  .rh-thesis__grid{grid-template-columns:1fr 1fr!important}
-  .rh-thesis__item:nth-child(odd){border-left:0!important}
-  .rh-systems__head,.rh-seasons__head,.rh-health__head,.rh-fit__head,.rh-routes__head,.rh-depth,.rh-compose{grid-template-columns:1fr!important}
-  .rh-depth__copy,.rh-compose__copy{position:static}
-  .rh-system-layout,.rh-zone-layout{grid-template-columns:1fr!important}
-  .rh-system-nav,.rh-zone-nav{border-right:0!important;border-bottom:1px solid rgba(190,158,104,.12)!important}
-  .rh-stay-grid{grid-template-columns:1fr 1fr!important}
-  .rh-health-card,.rh-fit-card,.rh-route{grid-template-columns:1fr!important;gap:.8rem!important}
-  .rh-fit-card small,.rh-route small,.rh-route ol{grid-column:1!important}
-  .rh-explore{grid-template-columns:1fr 1fr!important}
-}
-@media(max-width:560px){
-  .rh-strip,.rh-thesis__grid,.rh-stay-grid,.rh-access,.rh-activities,.rh-explore{grid-template-columns:1fr!important}
-  .rh-strip__item,.rh-thesis__item,.rh-stay-card,.rh-access article,.rh-activities article,.rh-explore a{border-left:0!important;border-right:0!important;border-bottom:1px solid rgba(190,158,104,.11)!important}
-}
-
-</style>
-
-<style id="phase5-ruaha">
-.rh-hero{min-height:100svh!important;grid-template-columns:minmax(0,.74fr) minmax(360px,.46fr)!important}
-.rh-hero__img{background-position:58% 50%!important}.rh-hero__veil{background:linear-gradient(90deg,rgba(8,12,9,.87) 0%,rgba(8,12,9,.50) 37%,rgba(8,12,9,.07) 69%,rgba(8,12,9,.16)),linear-gradient(180deg,rgba(8,12,9,.02),rgba(8,12,9,.56))!important}
-.rh-hero h1{font-size:clamp(68px,8.1vw,122px)!important;max-width:7.2ch!important}.rh-hero__lede{max-width:44ch!important}
-.rh-distance-field{position:relative;min-height:clamp(680px,84svh,920px);overflow:hidden;background:#0e1511}
-.rh-distance-field__image{position:absolute;inset:0;background:url('assets/images/w/ruaha-1400.webp') 54% 52%/cover no-repeat;filter:saturate(.84) contrast(1.06)}
-.rh-distance-field__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,9,.80),rgba(7,11,9,.50) 32%,rgba(7,11,9,.08) 64%,rgba(7,11,9,.02)),linear-gradient(180deg,rgba(7,11,9,.04),rgba(7,11,9,.52))}
-.rh-distance-field__copy{position:absolute;z-index:3;left:clamp(1.5rem,6vw,6rem);bottom:clamp(4.5rem,9vh,7.5rem);width:min(560px,43vw);color:#f1eadc}
-.rh-distance-field__copy h2{font-family:'Fraunces',serif;font-size:clamp(62px,7.7vw,114px);font-weight:300;line-height:.88;letter-spacing:-.05em;margin:.75rem 0 1.2rem}.rh-distance-field__copy h2 em{font-style:italic;color:#a3b293}
-.rh-distance-field__copy p{font-size:14px;line-height:1.85;max-width:44ch;color:rgba(241,234,220,.78)}
-.rh-distance-field__line{position:absolute;z-index:3;top:clamp(1.5rem,3vw,2.8rem);left:clamp(1.5rem,6vw,6rem);right:clamp(1.5rem,6vw,6rem);display:flex;align-items:center;gap:.8rem;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(241,234,220,.68)}.rh-distance-field__line i{height:1px;flex:1;background:rgba(241,234,220,.18)}
-.rh-thesis{grid-template-columns:minmax(300px,.50fr) minmax(0,1.50fr)!important}.rh-thesis__grid{grid-template-columns:1fr!important}.rh-thesis__item{display:grid;grid-template-columns:110px minmax(180px,.68fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:start;border-right:0!important}.rh-thesis__item strong{margin:0!important}.rh-thesis__item p{max-width:47ch}
-@media(max-width:900px){.rh-distance-field__copy{width:auto;right:1.5rem}.rh-thesis__item{grid-template-columns:1fr;gap:.5rem}}
 </style>
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/place.css">
@@ -341,6 +191,7 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 <link rel="stylesheet" href="assets/css/place-sim.css">
 <script src="assets/js/place-sim.js" defer></script>
 <link rel="stylesheet" href="assets/css/depth.css">
+<link rel="stylesheet" href="assets/css/chapters.css">
 <link rel="stylesheet" href="assets/css/footer.css">
 <link rel="stylesheet" href="assets/css/place-rest.css">
 <link rel="stylesheet" href="assets/css/living.css">
@@ -449,13 +300,6 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div class="pl-note"><h2>Do not add Ruaha. Build around it.</h2><p>It takes effort to reach. Give it enough nights to be the journey, not one more pin on the map.</p></div>
 </section>
 
-<section class="rh-strip pr pr-dark">
-  <div class="rh-strip__item"><span>Park area</span><strong>20,226 km²</strong></div>
-  <div class="rh-strip__item"><span>Water</span><strong>Great Ruaha River</strong></div>
-  <div class="rh-strip__item"><span>Birdlife</span><strong>574 recorded species</strong></div>
-  <div class="rh-strip__item"><span>Stay</span><strong>4 to 6 nights</strong></div>
-</section>
-
 <section class="sm sm--river" data-sim="river">
   <canvas aria-hidden="true"></canvas>
   <div class="sm-body">
@@ -469,65 +313,19 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div><a class="sm-ask" href="begin.html" data-talk data-talk-topic="We are thinking of Ruaha in">Ask when to go</a><details><summary>How this is worked out</summary><p>Days without flow in the Great Ruaha at Msembe, inside the park, each dry season from 1990 to 2025, from the <a href="https://usangu.majiyetu.org/table-zero-flow-periods-msembe-bridge-ruaha-park-1990-2025/">table kept by the Usangu water project</a>. Where there are several counts we use the park’s own, then the ministry’s, then the satellites’. They do not always agree: for 2005 one says 46 days and another 98. The reason is upstream. <a href="https://assets.publishing.service.gov.uk/media/57a08c0de5274a31e0000f7a/R8064-IWMI-RR116.pdf">Researchers link it</a> to the growing use of water on the Usangu plains, where the wetland that feeds the river falls too low to pass it on. The landscape is a drawing. The numbers are not ours.</p></details></div>
 </section>
 
-<section class="rh-thesis pr pr-dark">
-  <div class="rh-thesis__copy"><h2>Nothing here is waiting for you.</h2><p>There is no famous plain to park beside. Your guide reads sand, shade and silence. The better the guide, the better the park, more than anywhere else in Tanzania.</p></div>
-  <div class="rh-thesis__grid">
-    <div class="rh-thesis__item"><span class="rh-kicker">Water</span><strong>Follow the last pools.</strong><p>When the river stops, elephants dig for water in the sand. Others drink after them.</p></div>
-    <div class="rh-thesis__item"><span class="rh-kicker">Predators</span><strong>Big cats, no promises.</strong><p>Lion, leopard, wild dog. The park is very large, so give it time.</p></div>
-    <div class="rh-thesis__item"><span class="rh-kicker">Species mix</span><strong>North meets south.</strong><p>Kudu, sable and roan: antelope you will not meet on the northern road.</p></div>
-    <div class="rh-thesis__item"><span class="rh-kicker">Method</span><strong>Walk.</strong><p>In season, where it is allowed, with an authorised guide. You will see less and notice more.</p></div>
-  </div>
-</section>
-
-<section class="rh-systems pr pr-light" id="systems">
-  <div class="rh-systems__head"><div><h2>Four Ruahas.</h2></div><p>Choose one. Where you sleep decides which one you get.</p></div>
-  <div class="rh-system-layout"><div class="rh-system-nav" id="rhSystemNav"></div><article class="rh-system-panel" id="rhSystemPanel" aria-live="polite"></article></div>
-</section>
-
-<section class="rh-seasons pr pr-dark" id="season">
-  <div class="rh-seasons__head"><div><h2>Dry season is not the only Ruaha.</h2></div><p>Late in the dry months the animals come to you. In the green months it is colour, birds and an empty road, and some camps close.</p></div>
-  <div class="rh-season-tabs" id="rhSeasonTabs"></div>
-  <div class="rh-season-panel" id="rhSeasonPanel"></div>
-</section>
-
-<section class="rh-depth pr pr-light">
-  <div class="rh-depth__copy"><h2>It is far. Make it worth it.</h2><p>You will probably fly in on a small plane. Two nights is possible, but we would stay three or more.</p></div>
-  <div class="rh-depth__body"><div class="rh-stay-grid" id="rhStayGrid"></div><div class="rh-access" id="rhAccess"></div></div>
-</section>
-
-<section class="rh-fit pr pr-dark">
-  <div class="rh-fit__head"><div><h2>“Fewer people” is not a good enough reason.</h2></div><p>Come if you also want what goes with it: longer stays, slower days, and nobody to ask when it goes quiet.</p></div>
-  <div class="rh-fit-grid" id="rhFitGrid"></div>
-</section>
-
-<section class="rh-routes pr pr-light">
-  <div class="rh-routes__head"><div><h2>Three journeys we would build around it.</h2></div><p>We have not taken guests to Ruaha yet, so there is no story here. When we have one, it will be true.</p></div>
-  <div class="rh-route-grid" id="rhRoutes"></div>
-</section>
-
-<section class="rh-compose pr pr-dark" id="ruaha-composer">
-  <div class="rh-compose__copy"><h2>Is it for you?</h2><p>Four questions. For many people the honest answer is “not on your first trip”.</p></div>
-  <div class="rh-compose__panel">
-    <div class="rh-q" data-k="nights"><label>How many Ruaha nights?</label><div class="rh-opts"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5+</button></div></div>
-    <div class="rh-q" data-k="experience"><label>Your safari experience?</label><div class="rh-opts"><button data-v="first">First safari</button><button data-v="some">Some safari experience</button><button data-v="repeat">Repeat safari traveller</button></div></div>
-    <div class="rh-q" data-k="period"><label>When?</label><div class="rh-opts"><button data-v="jun-jul">Jun–Jul</button><button data-v="aug-oct">Aug–Oct</button><button data-v="nov-jan">Nov–Jan</button><button data-v="feb-early-mar">Feb–early Mar</button></div></div>
-    <div class="rh-q" data-k="priority"><label>What matters most?</label><div class="rh-opts"><button data-v="predators">Predators</button><button data-v="walking">Walking</button><button data-v="quiet">Space</button><button data-v="species">Special species / habitat</button></div></div>
-    <div class="rh-result" id="rhResult"><span class="rh-kicker">Our first answer</span><h3>Answer the four questions.</h3><p>We will tell you: go, or not yet.</p></div>
-  </div>
-</section>
+<section class="cp" id="landscapes"><div class="cp-head"><h2>The water goes under the sand.</h2><p>In the dry months the small rivers stop, and the big one nearly does. The elephants know where to dig.</p></div>
+  <div class="cp-cut"><svg viewBox="0 0 1200 330" role="img" aria-label="A drawing of Ruaha cut from side to side: woods on the hills, a dry river where elephants dig down to the water under the sand, a baobab, the last pools of the great river with hippos, and a green wetland with birds"><path class="earth" d="M0,150L60,138L130,144L200,136L262,150L300,176L322,214L336,238L380,243L450,244L520,242L538,222L556,204L590,198L626,204L648,232L662,258L700,268L760,272L820,268L856,256L872,234L900,226L960,224L1030,226L1100,224L1200,226V330H0Z"/><path d="M0,150L60,138L130,144L200,136L262,150L300,176L322,214L336,238L380,243L450,244L520,242L538,222L556,204L590,198L626,204L648,232L662,258L700,268L760,272L820,268L856,256L872,234L900,226L960,224L1030,226L1100,224L1200,226"/><path class="lake" d="M348,272Q430,262 512,272Q470,292 430,292Q384,292 348,272Z"/><path class="tide" d="M340,262Q430,252 520,262"/><path class="sky2" d="M420,243Q428,270 440,270Q452,270 460,244Z"/><path d="M420,243Q428,270 440,270Q452,270 460,244"/><path class="lake" d="M430,264Q440,274 450,264Z"/><path class="lake" d="M682,264H770L760,272L700,268Z"/><path class="lake" d="M796,266L820,268L846,262H792Z"/><path d="M682,264H770M790,263H844"/><path d="M18,146V123M18,134L24,124"/><ellipse class="leaf" cx="11" cy="118" rx="10" ry="8"/><ellipse class="leaf b" cx="24" cy="117" rx="11" ry="8"/><ellipse class="leaf" cx="18" cy="110" rx="10" ry="8"/><path d="M43,141V111M43,125L51,113"/><ellipse class="leaf" cx="34" cy="105" rx="13" ry="10"/><ellipse class="leaf b" cx="51" cy="103" rx="14" ry="11"/><ellipse class="leaf" cx="43" cy="94" rx="13" ry="10"/><path d="M68,138V116M68,126L74,117"/><ellipse class="leaf" cx="61" cy="111" rx="9" ry="7"/><ellipse class="leaf b" cx="74" cy="110" rx="10" ry="8"/><ellipse class="leaf" cx="68" cy="103" rx="9" ry="7"/><path d="M93,140V113M93,125L100,114"/><ellipse class="leaf" cx="85" cy="107" rx="12" ry="9"/><ellipse class="leaf b" cx="100" cy="105" rx="13" ry="10"/><ellipse class="leaf" cx="93" cy="97" rx="12" ry="9"/><path d="M118,142V120M118,130L124,121"/><ellipse class="leaf" cx="111" cy="115" rx="9" ry="7"/><ellipse class="leaf b" cx="124" cy="115" rx="10" ry="8"/><ellipse class="leaf" cx="118" cy="108" rx="9" ry="7"/><path d="M143,142V119M143,130L149,120"/><ellipse class="leaf" cx="136" cy="114" rx="10" ry="8"/><ellipse class="leaf b" cx="149" cy="113" rx="11" ry="9"/><ellipse class="leaf" cx="143" cy="106" rx="10" ry="8"/><path d="M168,139V109M168,123L176,110"/><ellipse class="leaf" cx="159" cy="102" rx="13" ry="10"/><ellipse class="leaf b" cx="176" cy="101" rx="14" ry="11"/><ellipse class="leaf" cx="168" cy="92" rx="13" ry="10"/><path d="M193,136V113M193,124L199,114"/><ellipse class="leaf" cx="186" cy="108" rx="10" ry="8"/><ellipse class="leaf b" cx="199" cy="107" rx="10" ry="8"/><ellipse class="leaf" cx="193" cy="100" rx="10" ry="8"/><path d="M218,140V113M218,126L225,114"/><ellipse class="leaf" cx="210" cy="107" rx="11" ry="9"/><ellipse class="leaf b" cx="225" cy="106" rx="12" ry="10"/><ellipse class="leaf" cx="218" cy="98" rx="11" ry="9"/><path d="M243,145V120M243,132L250,121"/><ellipse class="leaf" cx="235" cy="114" rx="11" ry="8"/><ellipse class="leaf b" cx="250" cy="113" rx="12" ry="9"/><ellipse class="leaf" cx="243" cy="106" rx="11" ry="8"/><path d="M268,154V129M268,141L275,130"/><ellipse class="leaf" cx="260" cy="123" rx="11" ry="8"/><ellipse class="leaf b" cx="275" cy="122" rx="12" ry="9"/><ellipse class="leaf" cx="268" cy="115" rx="11" ry="8"/><g transform="translate(588,199) scale(1) translate(-176,-120)"><path class="bark" d="M163,120Q167,90 166,71L142,55L143,52L169,64L162,46L165,45L176,61L187,44L190,45L182,64L207,50L209,53L186,71Q185,90 189,120Z"/><path class="twig" d="M143,53l9,-11M143,53l6,-9M143,53l-3,-6M163,46l-4,-5M163,46l5,-7M163,46l6,-7M189,45l8,-10M189,45l-9,-6M189,45l7,-8M207,52l9,-7M207,52l-8,-9M207,52l5,-7M152,50l-7,-7M152,50l8,-10M152,50l-7,-6M199,48l-7,-5M199,48l5,-6M199,48l1,-8"/></g><path d="M618,203V190L611,172M618,190L626,172"/><path class="thorn" d="M591,173Q603,161 618,160Q634,161 645,173Q618,178 591,173Z"/><path d="M872,234V218L863,197M872,218L882,197"/><path class="thorn" d="M839,198Q854,182 872,181Q892,182 905,198Q872,203 839,198Z"/><path class="tusk" d="M-19.2,-35.5L-21.7,-25.4L-21.7,-16.2L-23.0,-15.9L-23.0,-10.8L-22.7,-13.0L-21.7,-14.0L-19.2,-8.6L-15.1,-8.2L-14.1,-8.9L-14.8,-10.2L-16.3,-10.5L-17.9,-12.1L-18.9,-21.9L-16.3,-24.7L-12.2,-26.0L-10.0,-25.7L-9.0,-24.4L-9.0,-12.7L-7.8,-9.2L-7.8,-4.1L-9.0,-2.2L-11.3,-1.3L-11.3,0.0L-0.5,-2.9L-0.5,-11.7L1.4,-16.5L9.7,-14.9L10.3,-13.6L10.3,-7.6L9.0,-5.4L9.0,-3.2L10.0,-2.2L12.8,-3.8L12.5,-7.9L16.0,-14.9L17.0,-14.9L18.6,-12.4L19.5,-5.4L16.0,-3.5L16.3,-1.9L18.2,-1.9L19.8,-5.4L22.4,-5.7L22.0,-12.4L23.0,-14.3L23.0,-27.3L21.1,-31.1L17.0,-36.2L2.7,-36.2L-0.5,-38.1L-6.5,-38.7L-10.9,-37.8L-16.7,-37.8Z" transform="translate(398,245) scale(1.05,1.05)"/><path class="tusk" d="M-17.2,-39.8L-19.0,-37.6L-19.0,-34.3L-14.6,-28.1L-12.8,-16.4L-10.6,-12.1L-11.0,-5.8L-12.1,-3.7L-8.8,-2.2L-6.9,-2.6L-5.1,-17.2L-3.3,-19.4L-1.5,-13.5L-1.5,-3.7L0.4,-0.4L3.7,0.0L4.8,-1.8L6.6,-1.8L6.6,-2.6L3.3,-4.0L2.6,-6.2L2.6,-13.9L4.4,-15.3L9.9,-15.0L12.8,-12.4L12.8,-6.6L9.5,-0.7L11.0,0.0L16.8,-2.9L19.0,-5.1L17.2,-12.1L19.0,-27.4L16.8,-34.0L9.9,-35.1L6.2,-38.7L2.6,-40.2L-1.5,-40.2L-6.6,-38.0L-11.3,-38.0L-12.1,-39.8L-13.5,-40.6Z" transform="translate(492,244) scale(-0.95,0.95)"/><path class="tusk" d="M-17.2,-39.8L-19.0,-37.6L-19.0,-34.3L-14.6,-28.1L-12.8,-16.4L-10.6,-12.1L-11.0,-5.8L-12.1,-3.7L-8.8,-2.2L-6.9,-2.6L-5.1,-17.2L-3.3,-19.4L-1.5,-13.5L-1.5,-3.7L0.4,-0.4L3.7,0.0L4.8,-1.8L6.6,-1.8L6.6,-2.6L3.3,-4.0L2.6,-6.2L2.6,-13.9L4.4,-15.3L9.9,-15.0L12.8,-12.4L12.8,-6.6L9.5,-0.7L11.0,0.0L16.8,-2.9L19.0,-5.1L17.2,-12.1L19.0,-27.4L16.8,-34.0L9.9,-35.1L6.2,-38.7L2.6,-40.2L-1.5,-40.2L-6.6,-38.0L-11.3,-38.0L-12.1,-39.8L-13.5,-40.6Z" transform="translate(352,243) scale(0.72,0.72)"/><path class="tusk" d="M-17.2,-39.8L-19.0,-37.6L-19.0,-34.3L-14.6,-28.1L-12.8,-16.4L-10.6,-12.1L-11.0,-5.8L-12.1,-3.7L-8.8,-2.2L-6.9,-2.6L-5.1,-17.2L-3.3,-19.4L-1.5,-13.5L-1.5,-3.7L0.4,-0.4L3.7,0.0L4.8,-1.8L6.6,-1.8L6.6,-2.6L3.3,-4.0L2.6,-6.2L2.6,-13.9L4.4,-15.3L9.9,-15.0L12.8,-12.4L12.8,-6.6L9.5,-0.7L11.0,0.0L16.8,-2.9L19.0,-5.1L17.2,-12.1L19.0,-27.4L16.8,-34.0L9.9,-35.1L6.2,-38.7L2.6,-40.2L-1.5,-40.2L-6.6,-38.0L-11.3,-38.0L-12.1,-39.8L-13.5,-40.6Z" transform="translate(664,262) scale(0.9,0.9)"/><path class="tusk" d="M709,265Q711,257 722,257Q730,257 732,261Q734,256 738,258Q746,260 746,265Z"/><path class="tusk" d="M740,266Q742,260 750,260Q757,260 758,263Q760,259 763,260Q770,262 770,266Z"/><path class="tusk" d="M791,263q8,-3 16,-4l3,-2l3,2l3,-2l3,2l3,-1q9,0 13,2l14,1l0,2Z"/><path class="lake" d="M914,225Q941,238 968,225Z"/><path class="reed" d="M906,226q-1.8,-10 1.8,-19M911,226q1.3,-10 -1.9,-16M916,226q-1.7,-10 0.9,-16M921,226q0.7,-10 1.1,-19M926,226q-0.6,-10 -0.4,-16M931,226q-1.8,-10 0.4,-21M936,226q0.2,-10 -1.5,-21M941,226q-0.9,-10 0.7,-16M946,226q-0.6,-10 -1.3,-19M951,226q1.9,-10 0.1,-21M956,226q-0.8,-10 1.0,-14M961,226q1.8,-10 -1.1,-20M966,226q1.0,-10 -1.2,-14M971,226q0.3,-10 2.0,-17M976,226q0.7,-10 -2.9,-16"/><path class="lake" d="M1000,225Q1036,238 1072,225Z"/><path class="reed" d="M992,226q1.1,-10 1.0,-14M997,226q-0.6,-10 -0.2,-18M1002,226q1.9,-10 -2.2,-19M1007,226q-0.5,-10 -0.1,-15M1012,226q0.7,-10 -1.6,-17M1017,226q-1.8,-10 2.8,-17M1022,226q-0.2,-10 1.3,-17M1027,226q1.6,-10 -2.9,-20M1032,226q-0.1,-10 1.9,-21M1037,226q1.9,-10 -1.9,-19M1042,226q-1.6,-10 -2.0,-14M1047,226q-0.7,-10 -2.9,-20M1052,226q-0.8,-10 1.7,-18M1057,226q-1.2,-10 -1.2,-16M1062,226q0.6,-10 -1.6,-18M1067,226q1.6,-10 2.2,-16M1072,226q-0.2,-10 -0.1,-16M1077,226q-0.7,-10 2.9,-14"/><path class="lake" d="M1106,225Q1143,238 1180,225Z"/><path class="reed" d="M1098,226q-0.2,-10 -1.0,-21M1103,226q1.9,-10 -1.7,-20M1108,226q-1.1,-10 2.1,-20M1113,226q-0.8,-10 -2.3,-18M1118,226q-0.0,-10 2.4,-14M1123,226q1.4,-10 -2.3,-14M1128,226q1.3,-10 -0.8,-18M1133,226q-1.9,-10 -2.7,-20M1138,226q-1.3,-10 -1.7,-19M1143,226q-1.2,-10 1.0,-21M1148,226q-1.5,-10 -2.3,-20M1153,226q1.3,-10 0.9,-21M1158,226q-1.4,-10 -1.3,-16M1163,226q-0.0,-10 -0.1,-16M1168,226q1.9,-10 1.0,-17M1173,226q1.9,-10 -0.6,-18M1178,226q-0.7,-10 2.0,-19M1183,226q-0.7,-10 1.7,-15M1188,226q1.3,-10 -0.2,-14"/><path class="fly" d="M930,150q4,-5 8,0q4,-5 8,0M958,136q4,-5 8,0q4,-5 8,0M1046,160q4,-5 8,0q4,-5 8,0M1120,140q4,-5 8,0q4,-5 8,0M1146,152q4,-5 8,0q4,-5 8,0"/><path class="heron" d="M985,224v-14M988,224v-14M982,211q6,-7 11,0ZM992,209q3,-7 0,-13l5,1"/><path class="heron" d="M1090,224v-14M1093,224v-14M1087,211q6,-7 11,0ZM1097,209q3,-7 0,-13l5,1"/></svg></div>
+  <ol class="cp-four"><li><h3>The woods</h3><p>Miombo woodland meets open savanna here. Kudu, sable and roan: antelope you will not meet on the northern road.</p></li><li><h3>The sand rivers</h3><p>Elephants dig for water, and others drink after them. There are fresh tracks every morning, and a good guide reads them.</p></li><li><h3>The Great Ruaha</h3><p>The last pools. Elephants, buffalo, hippos, and lions who know that everyone must drink.</p></li><li><h3>The wet edge</h3><p>Usangu, to the south-west. Water, reeds and birds, and camps that open only in some months.</p></li></ol></section>
+<section class="cp cp-dark" id="season"><div class="cp-head"><h2>Dry season is not the only Ruaha.</h2><p>Late in the dry months the animals come to you. In the green months it is colour, birds and an empty road, and some camps close.</p></div><ul class="cp-lines"><li><h3>June and July</h3><p>Dry roads, still some green, and the animals start to come to the water.</p></li><li><h3>August to October</h3><p>The best months for animals and for walking. Also heat, dust and bare trees.</p></li><li><h3>November to January</h3><p>The short rains turn it green fast, and the animals leave the river. Come for the light and the birds.</p></li><li><h3>February and early March</h3><p>Green, quiet and full of birds. Good if you have been on safari before and do not mind looking.</p></li><li><h3>From mid-March to May</h3><p>The long rains. Many camps close, so we check which are open before anything else.</p></li></ul></section>
+<section class="cp" id="stay"><div class="cp-head"><h2>It is far. Make it worth it.</h2><p>You will probably fly in on a small plane. Two nights is possible, but we would stay three or more.</p></div><ul class="cp-lines"><li><h3>Two nights</h3><p>You can. You would spend as long getting there as being there.</p></li><li><h3>Three nights</h3><p>Enough to know one part of the park, if the flights fit.</p></li><li><h3>Four nights</h3><p>Drives, slow mornings by the river, and a walk if the camp offers it. This is what we would do.</p></li><li><h3>Five to seven nights</h3><p>Two camps, or proper walking, and still time to do nothing.</p></li></ul>
+  <div class="cp-after"><p class="cp-say">For many people the honest answer is: not on your first trip.</p><p>It goes well with <a href="nyerere.html">Nyerere</a>: dry country and cats first, then the river and the boat. We have not taken guests to Ruaha yet, so there is no story here. When we have one, it will be true.</p></div></section>
+<section class="cp cp-sand" id="with-you"><div class="cp-head"><h2>Who is with you.</h2><p>You are not dropped at a lodge and collected the next day. From the plan to the last evening, somebody from Enkiama is close. <a href="care.html">How we look after you</a></p></div><ul class="cp-lines"><li><h3>Before you come</h3><p>We ask the camps which are open that month, which ones walk, and how the planes connect. Only then do we choose the nights.</p></li><li><h3>On the way</h3><p>You are met when you land in Tanzania, and you never have to find the next plane by yourself.</p></li><li><h3>In the evening</h3><p>Somebody from Enkiama asks how the day went. If something should change tomorrow, we arrange it that night.</p></li><li><h3>At night</h3><p>Security is one of the first things we look at when we choose where you sleep. Where animals walk through the camp, somebody walks with you after dark.</p></li></ul></section>
 
 <!-- ANIMALS_START --><section class="an-here"><div><h2>Who lives here.</h2><p><a href="animals.html">All the animals, and the honest odds</a></p></div><ul><li><a href="animals.html#wild-dog"><img src="assets/images/wild/wild-dog-s.webp" srcset="assets/images/wild/wild-dog-s.webp 800w, assets/images/wild/wild-dog.webp 1700w" sizes="(max-width:700px) 62vw, 25vw" width="1700" height="1133" alt="African wild dog" style="object-position:55% 45%" loading="lazy" decoding="async"><b>African wild dog</b><small>Photographed in South Africa</small></a></li><li><a href="animals.html#kudu"><img src="assets/images/wild/kudu-s.webp" srcset="assets/images/wild/kudu-s.webp 800w, assets/images/wild/kudu.webp 1700w" sizes="(max-width:700px) 62vw, 25vw" width="1700" height="1298" alt="Greater kudu" style="object-position:42% 30%" loading="lazy" decoding="async"><b>Greater kudu</b><small>Photographed in South Africa</small></a></li><li><a href="animals.html#buffalo"><img src="assets/images/wild/buffalo-s.webp" srcset="assets/images/wild/buffalo-s.webp 800w, assets/images/wild/buffalo.webp 1700w" sizes="(max-width:700px) 62vw, 25vw" width="1700" height="1133" alt="Buffalo" style="object-position:60% 40%" loading="lazy" decoding="async"><b>Buffalo</b></a></li><li><a href="animals.html#roller"><img src="assets/images/wild/roller-s.webp" srcset="assets/images/wild/roller-s.webp 800w, assets/images/wild/roller.webp 1700w" sizes="(max-width:700px) 62vw, 25vw" width="1700" height="1133" alt="Lilac-breasted roller" style="object-position:55% 45%" loading="lazy" decoding="async"><b>Lilac-breasted roller</b><small>Photographed in Namibia</small></a></li></ul></section><!-- ANIMALS_END -->
 
 <section class="end end-dark"><h2>If you are still reading, it may be for you.</h2><div><a class="end-go" href="begin.html" data-talk data-talk-topic="We think Ruaha may be for us. We are">Write to Enkiama</a><p>We read it and answer, usually within a day. It commits you to nothing.</p></div></section>
 
-<section class="rh-explore pr pr-light">
-  <a href="nyerere.html"><span>Southern circuit</span><strong>Nyerere →</strong></a>
-  <a href="mahale.html"><span>Western Tanzania</span><strong>Mahale →</strong></a>
-  <a href="serengeti.html"><span>Compare the parks</span><strong>Serengeti →</strong></a>
-  <a href="compose.html"><span>Start from what you want</span><strong>Compose →</strong></a>
-</section>
 </main>
-<script src="assets/js/ruaha-system.js" defer></script>
 
 <footer class="ef">
   <div class="ef-top">

@@ -10,9 +10,9 @@ for (const place of ['serengeti', 'tarangire', 'ngorongoro', 'zanzibar', 'manyar
   for (let y = 0; y < 30; y++) await page.mouse.wheel(0, 900);
   for (const r of await page.locator('main input[type=range]').all()) for (const k of [0, .3, .6, 1]) { await r.evaluate((e, k) => { e.value = +e.min + (e.max - e.min) * k; e.dispatchEvent(new Event('input', { bubbles: true })); }, k); await page.waitForTimeout(80); await look(); }
   for (let k = 0; k < 12; k++) { await page.evaluate(k => document.querySelectorAll('main [data-k]').forEach((q, i) => { const b = q.querySelectorAll('button'); if (b.length) b[(k + i * (k % 3)) % b.length].click(); }), k); await page.waitForTimeout(20); await look(); }
-  // Lake Manyara has no questionnaire: its answer is written on the page
-  const calm = { manyara: 'Tarangire', ngorongoro: 'segundo día', serengeti: 'avioneta', tarangire: 'cráter' };
-  if (calm[place]) await expect(page.locator('#stay .cp-say')).toContainText(calm[place]); else await expect(page.locator('main .ans-send').first()).toHaveText('Envíanos esta respuesta');
+  // the answer to "how long" is written on the page
+  const calm = { manyara: 'Tarangire', ngorongoro: 'segundo día', serengeti: 'avioneta', tarangire: 'cráter', zanzibar: 'madrugando', stonetown: 'perdeos', ruaha: 'primer viaje', nyerere: 'Hipopótamos', mahale: 'protege', arusha: 'primer día', 'great-rift': 'Natron' };
+  await expect(page.locator('#stay .cp-say')).toContainText(calm[place]);
   // single words in the short lists: "lions", "photographs"
   expect(await page.evaluate(async () => { const out = [], words = new Set((await (await fetch('/i18n/es.txt')).text()).split('\n').filter((l, i, a) => /^[a-z]+$/.test(l) && (a[i + 1] || '').startsWith('= ') && a[i + 1] !== '= ' + l)); for (const b of document.querySelectorAll('main button')) { b.click(); await new Promise(r => setTimeout(r, 5)); const w = document.createTreeWalker(document.querySelector('main'), 4); while (w.nextNode()) if (!/STYLE|SCRIPT/.test(w.currentNode.parentElement.tagName)) w.currentNode.data.split(' · ').forEach(x => { if (words.has(x.trim())) out.push(x.trim()); }); } return [...new Set(out)]; })).toEqual([]);
   expect([...left]).toEqual([]); expect(bad).toEqual([]);

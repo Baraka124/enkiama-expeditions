@@ -11,8 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/voice.css">
-<style>@layer enk-premium;</style>
-<link rel="preload" href="../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@layer enk-premium;</style><link rel="preload" href="../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/menu.css">
 <meta property="og:type" content="website">
@@ -29,8 +28,8 @@
 <meta name="twitter:description" content="La ciudad al pie del monte Meru donde empiezan casi todos los viajes del norte, y que merece algo mejor que ser una escala.">
 <meta name="twitter:image" content="https://enkiama.com/assets/enkiama-share.jpg">
 
-<style>
-/* ── footer layout hoisted into <head> to prevent a flash of unstyled footer ── */
+<style>/* ── footer layout hoisted into <head> to prevent a flash of unstyled footer ── */
+
 footer .f-brand{margin-bottom:clamp(2.5rem,5vw,3.5rem);}
 footer .f-logo-img{height:34px;width:auto;display:block;opacity:.95;}
 footer .f-tagline{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:300;color:rgba(237,230,214,0.55);letter-spacing:0;margin-top:8px;}
@@ -115,302 +114,22 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
 .reveal.in{opacity:1;transform:translateY(0);}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
-</style>
-<style id="arusha-system-v2">
-.ar-page{background:var(--ink);color:var(--bone);overflow:hidden}
-.ar-hero{min-height:92vh;position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:end;overflow:hidden;background:var(--ink)}
-.ar-hero:before{content:"";position:absolute;inset:0;background:url('../assets/images/w/arusha-1400.webp') center/cover no-repeat;transform:scale(1.01)}
-.ar-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,9,.96) 0%,rgba(8,12,9,.68) 48%,rgba(8,12,9,.2) 78%),linear-gradient(180deg,rgba(8,12,9,.08),rgba(8,12,9,.72))}
-.ar-hero__copy{position:relative;z-index:2;padding:clamp(8rem,15vh,11rem) 5vw clamp(4.5rem,8vh,6rem);max-width:900px}
-.ar-hero__note{position:relative;z-index:2;align-self:end;margin:0 5vw 5rem auto;max-width:360px;border-top:1px solid rgba(237,230,214,.32);padding-top:1.1rem}
-.ar-hero__note strong{display:block;font-family:'Fraunces',serif;font-size:clamp(24px,2.6vw,36px);font-weight:300;line-height:1.12;margin:.65rem 0}
-.ar-hero__note p{font-size:14px;line-height:1.75;color:rgba(237,230,214,.68);max-width:36ch}
-.ar-eye,.ar-kicker{font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth)}
-.ar-hero h1,.ar-section h2,.ar-arrival h2{font-family:'Fraunces',serif;font-weight:300;letter-spacing:-.04em}
-.ar-hero h1{font-size:clamp(52px,6.7vw,96px);line-height:.92;max-width:9ch;margin:.8rem 0 1.5rem}
-.ar-hero h1 em{font-style:italic;color:#8ea17e}.ar-hero__copy>p{font-size:clamp(15px,1.35vw,18px);line-height:1.82;color:rgba(237,230,214,.8);max-width:58ch}
-.ar-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bone2);color:var(--ink)}
-.ar-strip div{padding:1.65rem clamp(1.2rem,2.6vw,2.2rem);border-right:1px solid rgba(15,23,18,.1)}.ar-strip div:last-child{border-right:0}
-.ar-strip span{font-size:14px;letter-spacing:0;text-transform:none;color:#75603f}.ar-strip strong{display:block;font-family:'Fraunces',serif;font-size:20px;font-weight:300;margin-top:.45rem}
-.ar-arrival{display:grid;grid-template-columns:.68fr 1.32fr;background:var(--ink2)}
-.ar-arrival__copy{padding:clamp(4.5rem,7vw,7rem);border-right:1px solid var(--rule)}
-.ar-arrival h2{font-size:clamp(40px,4.8vw,68px);line-height:.98;max-width:9ch;margin:.8rem 0 1.3rem}
-.ar-arrival__copy p{font-size:15px;line-height:1.85;color:rgba(237,230,214,.64);max-width:48ch}
-.ar-arrival__steps{display:grid;grid-template-columns:1fr 1fr}
-.ar-step{padding:clamp(2.5rem,4vw,4rem);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.ar-step:nth-child(2n){border-right:0}.ar-step:nth-last-child(-n+2){border-bottom:0}
-.ar-step strong{display:block;font-family:'Fraunces',serif;font-size:26px;font-weight:300;line-height:1.12;margin:.8rem 0}.ar-step p{font-size:15px;line-height:1.75;color:rgba(237,230,214,.62)}
-.ar-section{padding:clamp(5rem,8vw,8rem) 5vw}.ar-section.light{background:var(--bone2);color:var(--ink)}
-.ar-head{display:grid;grid-template-columns:.62fr 1.38fr;gap:3rem;align-items:end;margin-bottom:2.7rem}.ar-section h2{font-size:clamp(40px,4.8vw,68px);line-height:.98}
-.ar-head p{font-size:15px;line-height:1.82;max-width:56ch;color:rgba(15,23,18,.65)}.ar-section:not(.light) .ar-head p{color:rgba(237,230,214,.62)}
-.ar-grid{display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid rgba(15,23,18,.14);border-bottom:1px solid rgba(15,23,18,.14)}
-.ar-card{grid-column:span 3;padding:2.2rem 1.8rem 2.5rem;min-height:280px;border-right:1px solid rgba(15,23,18,.12);background:transparent}
-.ar-card:first-child{grid-column:span 4}.ar-card:nth-child(2){grid-column:span 3}.ar-card:nth-child(3){grid-column:span 3}.ar-card:last-child{grid-column:span 2;border-right:0}
-.ar-card h3{font-family:'Fraunces',serif;font-size:clamp(24px,2.2vw,31px);font-weight:300;line-height:1.08;margin:.85rem 0}.ar-card p{font-size:15px;line-height:1.75;color:rgba(15,23,18,.64)}
-.ar-stay{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.ar-stay .ar-card{grid-column:auto;background:transparent;border-right:1px solid var(--rule);min-height:230px}.ar-stay .ar-card:last-child{border-right:0}.ar-stay .ar-card p{color:rgba(237,230,214,.62)}
-.ar-compose{display:grid;grid-template-columns:.72fr 1.28fr;background:#111a14}.ar-compose>div{padding:clamp(3.5rem,6vw,6rem)}
-.ar-compose__copy{border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}.ar-compose h2{font-family:'Fraunces',serif;font-size:clamp(40px,4.8vw,66px);font-weight:300;line-height:.98;max-width:10ch;margin:.8rem 0 1.3rem}
-.ar-compose p{font-size:15px;line-height:1.82;color:rgba(237,230,214,.62)}.ar-q{margin:0 0 1.8rem}.ar-q label{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:var(--earth);margin-bottom:.7rem}
-.ar-q button{background:transparent;border:0;border-bottom:1px solid rgba(237,230,214,.2);color:var(--bone);padding:.75rem .2rem;margin:0 1.1rem .35rem 0;font:inherit;font-size:14px;cursor:pointer}.ar-q button.active{border-color:var(--bone);color:var(--earth)}
+</style><style id="arusha-system-v2">
+.ar-page{background:var(--ink);color:var(--bone);overflow:clip}
 #arResult{border-top:1px solid var(--rule);padding-top:1.6rem}#arResult h3{font-family:'Fraunces',serif;font-size:30px;font-weight:300;margin:.5rem 0}
-.ar-links{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bone2)}.ar-links a{padding:2.3rem;color:var(--ink);text-decoration:none;border-right:1px solid rgba(15,23,18,.1)}.ar-links a:last-child{border-right:0}.ar-links strong{font-family:'Fraunces',serif;font-size:23px;font-weight:300}
-@media(max-width:1000px){.ar-hero{grid-template-columns:1fr}.ar-hero__note{margin:0 5vw 4rem}.ar-arrival{grid-template-columns:1fr}.ar-arrival__copy{border-right:0;border-bottom:1px solid var(--rule)}.ar-grid{grid-template-columns:1fr 1fr}.ar-card,.ar-card:first-child,.ar-card:nth-child(2),.ar-card:nth-child(3),.ar-card:last-child{grid-column:auto;border-right:1px solid rgba(15,23,18,.12)}.ar-card:nth-child(2n){border-right:0}.ar-stay,.ar-strip,.ar-links{grid-template-columns:1fr 1fr}.ar-head,.ar-compose{grid-template-columns:1fr}.ar-compose__copy{border-right:0;border-bottom:1px solid var(--rule)}}
-@media(max-width:620px){.ar-grid,.ar-stay,.ar-links,.ar-arrival__steps{grid-template-columns:1fr}.ar-hero__copy{padding-left:1.4rem;padding-right:1.4rem}.ar-hero__note{margin-left:1.4rem;margin-right:1.4rem}.ar-card,.ar-card:nth-child(2n),.ar-step,.ar-step:nth-child(2n){border-right:0;border-bottom:1px solid var(--rule)}.ar-step:last-child,.ar-card:last-child{border-bottom:0}}
-</style>
-<style id="phase1-arusha-editorial">
+</style><style id="phase1-arusha-editorial">/* Phase 1 · editorial de-cardification */
 
-/* Phase 1 · editorial de-cardification */
+
 .ar-page{background:#0d1511}
-.ar-hero{
-  min-height:88svh!important;display:grid!important;
-  grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr)!important;
-  align-items:end!important;padding:0!important;max-width:none!important;margin:0!important;
-  position:relative;overflow:hidden;border-bottom:1px solid rgba(190,158,104,.12)
-}
-.ar-hero::before{
-  content:'';position:absolute;inset:0 0 0 48%;
-  background:
-    linear-gradient(90deg,rgba(12,20,16,.25),rgba(12,20,16,.02) 36%),
-    linear-gradient(180deg,rgba(10,15,12,.04),rgba(10,15,12,.50)),
-    url('../assets/images/w/arusha-1400.webp') center 52%/cover no-repeat
-}
-.ar-hero__copy{
-  grid-column:1;position:relative;z-index:2;
-  padding:clamp(8rem,12vw,12rem) clamp(2rem,6vw,6rem) clamp(5rem,8vw,8rem)!important;
-  max-width:none!important
-}
-.ar-hero__copy h1{font-size:clamp(56px,6.8vw,104px)!important;line-height:.94!important;max-width:9ch!important}
-.ar-hero__copy p{max-width:48ch!important}
-.ar-hero__note{
-  grid-column:2;position:relative;z-index:2;align-self:end!important;
-  margin:0 clamp(2rem,4vw,4rem) clamp(2.5rem,4vw,4rem)!important;
-  padding:1.4rem 0 0!important;background:transparent!important;border:0!important;border-top:1px solid rgba(237,230,214,.24)!important;
-  max-width:430px!important;color:#ede6d6!important
-}
-.ar-hero__note p{color:rgba(237,230,214,.72)!important}
-.ar-strip{
-  display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;
-  padding:0 clamp(1.5rem,5vw,5rem)!important;background:#101813!important;border:0!important;border-bottom:1px solid rgba(190,158,104,.11)!important
-}
-.ar-strip>div{padding:2rem 2rem 2.2rem!important;border:0!important;border-right:1px solid rgba(190,158,104,.11)!important}
-.ar-strip>div:last-child{border-right:0!important}
-
-.ar-arrival{
-  display:grid!important;grid-template-columns:minmax(280px,.62fr) minmax(0,1.38fr)!important;
-  gap:clamp(3rem,8vw,8rem)!important;padding:clamp(6rem,9vw,9rem) clamp(1.5rem,5vw,5rem)!important;
-  align-items:start!important
-}
-.ar-arrival__copy{position:sticky;top:7rem}
-.ar-arrival__copy h2{font-size:clamp(42px,5vw,70px)!important;line-height:1!important;max-width:9ch!important}
-.ar-arrival__steps{display:block!important}
-.ar-step{
-  display:grid!important;grid-template-columns:130px minmax(0,.8fr) minmax(260px,1.2fr)!important;
-  gap:clamp(1.5rem,3vw,3rem)!important;align-items:start!important;
-  padding:2rem 0!important;border:0!important;border-top:1px solid rgba(190,158,104,.14)!important;background:transparent!important
-}
-.ar-step:last-child{border-bottom:1px solid rgba(190,158,104,.14)!important}
-.ar-step strong{font-family:'Fraunces',serif!important;font-size:clamp(24px,2.4vw,34px)!important;font-weight:400!important}
-.ar-step p{margin:0!important;max-width:46ch!important}
-
-.ar-section{padding:clamp(6rem,9vw,9rem) clamp(1.5rem,5vw,5rem)!important}
-.ar-section.light{background:#e9e0ce!important;color:#0f1712!important}
-.ar-section.light .ar-head p,.ar-section.light .ar-card p{color:rgba(15,23,18,.68)!important}
-.ar-head{
-  display:grid!important;grid-template-columns:minmax(250px,.65fr) minmax(0,1.35fr)!important;
-  gap:clamp(3rem,8vw,8rem)!important;align-items:end!important;margin-bottom:3rem!important
-}
-.ar-head h2{font-size:clamp(42px,5vw,70px)!important;line-height:1!important;max-width:10ch!important}
-.ar-head>p{max-width:52ch!important;justify-self:end!important}
-.ar-grid,.ar-stay{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;border-top:1px solid currentColor!important;border-bottom:1px solid currentColor!important}
-.ar-card{
-  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
-  padding:2.4rem 2rem 3rem!important;min-height:270px!important
-}
-.ar-card+.ar-card{border-left:1px solid rgba(15,23,18,.13)!important}
-.ar-section:not(.light) .ar-card+.ar-card{border-left-color:rgba(190,158,104,.12)!important}
-.ar-card h3{font-size:clamp(26px,2.4vw,34px)!important;line-height:1.05!important}
-.ar-card p{max-width:30ch!important}
-
-.ar-compose{
-  display:grid!important;grid-template-columns:minmax(280px,.65fr) minmax(0,1.35fr)!important;
-  gap:clamp(3rem,8vw,8rem)!important;padding:clamp(6rem,9vw,9rem) clamp(1.5rem,5vw,5rem)!important;
-  background:#0b120e!important;border-top:1px solid rgba(190,158,104,.10)!important
-}
-.ar-compose__copy{position:sticky;top:7rem}
-.ar-compose__copy h2{font-size:clamp(40px,4.7vw,66px)!important;line-height:1!important}
-.ar-q{padding:1.8rem 0!important;border:0!important;border-top:1px solid rgba(190,158,104,.13)!important}
-.ar-q button{min-height:44px!important;min-width:44px;
-  border:0!important;border-bottom:1px solid rgba(237,230,214,.25)!important;background:transparent!important;border-radius:0!important;
-  padding:.45rem 0!important;margin:0 1.2rem .6rem 0!important;color:rgba(237,230,214,.72)!important
-}
-.ar-q button.active,.ar-q button:hover{color:#ede6d6!important;border-bottom-color:#be9e68!important}
 #arResult{margin-top:2rem!important;padding:2rem 0 0!important;border:0!important;border-top:1px solid rgba(190,158,104,.18)!important;background:transparent!important}
-.ar-links{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important}
-.ar-links a{border:0!important;border-right:1px solid rgba(190,158,104,.11)!important;padding:2.4rem!important}
-.ar-links a:last-child{border-right:0!important}
 
-@media(max-width:900px){
-  .ar-hero{grid-template-columns:1fr!important;min-height:82svh!important;background:linear-gradient(180deg,rgba(9,15,11,.2),rgba(9,15,11,.90)),url('../assets/images/w/arusha-1400.webp') center/cover no-repeat!important}
-  .ar-hero::before{display:none}
-  .ar-hero__copy,.ar-hero__note{grid-column:1!important}
-  .ar-hero__note{margin-left:1.5rem!important;margin-right:1.5rem!important}
-  .ar-strip{grid-template-columns:1fr 1fr!important}
-  .ar-strip>div:nth-child(2){border-right:0!important}
-  .ar-arrival,.ar-compose{grid-template-columns:1fr!important}
-  .ar-arrival__copy,.ar-compose__copy{position:static}
-  .ar-step{grid-template-columns:1fr!important;gap:.7rem!important}
-  .ar-head{grid-template-columns:1fr!important;gap:1.5rem!important}
-  .ar-head>p{justify-self:start!important}
-  .ar-grid,.ar-stay{grid-template-columns:1fr 1fr!important}
-  .ar-card:nth-child(odd){border-left:0!important}
-  .ar-links{grid-template-columns:1fr 1fr!important}
-}
-@media(max-width:560px){
-  .ar-strip,.ar-grid,.ar-stay,.ar-links{grid-template-columns:1fr!important}
-  .ar-strip>div,.ar-card,.ar-links a{border-right:0!important;border-left:0!important;border-bottom:1px solid rgba(190,158,104,.11)!important}
-  .ar-card{min-height:0!important}
-}
-
-</style>
-
-<style id="phase5-arusha">
-.ar-hero{min-height:96svh!important;grid-template-columns:minmax(0,.72fr) minmax(420px,.58fr)!important}.ar-hero__copy{align-self:end;padding-bottom:clamp(4rem,8vh,6rem)!important}.ar-hero h1{font-size:clamp(64px,8vw,118px)!important;max-width:7.7ch!important}.ar-hero__lede{max-width:42ch!important}.ar-hero__media{min-height:76svh!important}
-.ar-threshold-field{position:relative;min-height:clamp(620px,76svh,840px);overflow:hidden;background:#101713}.ar-threshold-field__image{position:absolute;inset:0;background:url('../assets/images/w/arusha-1400.webp') 54% 52%/cover no-repeat;filter:saturate(.88) contrast(1.04)}.ar-threshold-field__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,9,.78),rgba(7,11,9,.46) 32%,rgba(7,11,9,.08) 62%,rgba(7,11,9,.02)),linear-gradient(180deg,rgba(7,11,9,.02),rgba(7,11,9,.48))}
-.ar-threshold-field__copy{position:absolute;z-index:3;left:clamp(1.5rem,6vw,6rem);bottom:clamp(4rem,8vh,7rem);width:min(560px,43vw);color:#f1eadc}.ar-threshold-field__copy h2{font-family:'Fraunces',serif;font-size:clamp(60px,7.4vw,110px);font-weight:300;line-height:.88;letter-spacing:-.05em;margin:.75rem 0 1.2rem}.ar-threshold-field__copy h2 em{font-style:italic;color:#aab99d}.ar-threshold-field__copy p{font-size:14px;line-height:1.85;max-width:44ch;color:rgba(241,234,220,.78)}
-.ar-threshold-field__axis{position:absolute;z-index:3;top:clamp(1.5rem,3vw,2.8rem);left:clamp(1.5rem,6vw,6rem);right:clamp(1.5rem,6vw,6rem);display:flex;align-items:center;gap:.8rem;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(241,234,220,.68)}.ar-threshold-field__axis i{height:1px;flex:1;background:rgba(241,234,220,.18)}
-.ar-grid,.ar-stay{grid-template-columns:1fr!important}.ar-card{display:grid!important;grid-template-columns:110px minmax(180px,.7fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:start;min-height:0!important}.ar-card h3{margin:0!important}.ar-card p{max-width:47ch}
-@media(max-width:900px){.ar-threshold-field__copy{width:auto;right:1.5rem}.ar-card{grid-template-columns:1fr;gap:.5rem}}
-</style>
-<style id="phase26a-arusha-editorial-register">
-/* Phase 26A · remove the last repeated card grids from Arusha. */
-.ar-section.light .ar-grid{
-  display:block!important;
-  border:0!important;
-  border-top:1px solid rgba(15,23,18,.18)!important;
-  counter-reset:ar-role;
-}
-.ar-section.light .ar-grid .ar-card{
-  counter-increment:ar-role;
-  display:grid!important;
-  grid-template-columns:minmax(72px,.18fr) minmax(220px,.62fr) minmax(280px,1.2fr)!important;
-  gap:clamp(1.5rem,4vw,4rem)!important;
-  align-items:start!important;
-  min-height:0!important;
-  padding:2rem 0 2.15rem!important;
-  border:0!important;
-  border-bottom:1px solid rgba(15,23,18,.14)!important;
-  background:transparent!important;
-}
-.ar-section.light .ar-grid .ar-card::before{
-  content:"0" counter(ar-role);
-  font-family:'Instrument Sans',sans-serif;
-  font-size:14px;letter-spacing:0;color:#75603f;
-  padding-top:.35rem;
-}
-.ar-section.light .ar-grid .ar-card .ar-kicker{display:none}
-.ar-section.light .ar-grid .ar-card h3{
-  margin:0!important;
-  font-size:clamp(27px,2.7vw,38px)!important;
-  line-height:1.02!important;
-  max-width:9ch;
-}
-.ar-section.light .ar-grid .ar-card p{
-  margin:0!important;
-  max-width:48ch!important;
-  font-size:15px!important;
-  line-height:1.8!important;
-}
-
-/* Stay logic becomes a duration axis rather than another four-column card set. */
-.ar-section:not(.light) .ar-stay{
-  position:relative;
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:clamp(1rem,2.5vw,2.5rem)!important;
-  border:0!important;
-  padding-top:2.4rem;
-}
-.ar-section:not(.light) .ar-stay::before{
-  content:'';
-  position:absolute;left:0;right:0;top:1.45rem;height:1px;
-  background:linear-gradient(90deg,rgba(190,158,104,.68),rgba(190,158,104,.12));
-}
-.ar-section:not(.light) .ar-stay .ar-card{
-  position:relative;
-  min-height:0!important;
-  padding:1.8rem 0 0!important;
-  border:0!important;
-  background:transparent!important;
-}
-.ar-section:not(.light) .ar-stay .ar-card::before{
-  content:'';
-  position:absolute;left:0;top:-1.23rem;width:8px;height:8px;border-radius:50%;
-  background:var(--earth);
-  box-shadow:0 0 0 6px #0d1511;
-}
-.ar-section:not(.light) .ar-stay .ar-card .ar-kicker{
-  display:block;
-  font-family:'Fraunces',serif;
-  font-size:clamp(28px,3vw,42px)!important;
-  font-weight:300;line-height:1;
-  letter-spacing:-.03em;text-transform:none;
-  color:var(--bone)!important;
-  margin-bottom:.85rem;
-}
-.ar-section:not(.light) .ar-stay .ar-card h3{
-  margin:0 0 .75rem!important;
-  font-size:clamp(20px,2vw,28px)!important;
-}
-.ar-section:not(.light) .ar-stay .ar-card p{
-  margin:0!important;
-  max-width:28ch!important;
-  font-size:14px!important;
-  line-height:1.7!important;
-  color:rgba(237,230,214,.6)!important;
-}
-
-@media(max-width:900px){
-  .ar-section.light .ar-grid .ar-card{
-    grid-template-columns:56px minmax(180px,.65fr) minmax(0,1.35fr)!important;
-    gap:1.25rem!important;
-  }
-  .ar-section:not(.light) .ar-stay{
-    grid-template-columns:1fr 1fr!important;
-    row-gap:3rem!important;
-  }
-  .ar-section:not(.light) .ar-stay::before{display:none}
-  .ar-section:not(.light) .ar-stay .ar-card{
-    padding:0 1.2rem 0 1.1rem!important;
-    border-left:1px solid rgba(190,158,104,.2)!important;
-  }
-  .ar-section:not(.light) .ar-stay .ar-card::before{
-    left:-4px;top:.4rem;width:7px;height:7px;box-shadow:0 0 0 5px #0d1511;
-  }
-}
-@media(max-width:620px){
-  .ar-section.light .ar-grid .ar-card{
-    grid-template-columns:42px minmax(0,1fr)!important;
-    gap:.8rem 1rem!important;
-    padding:1.6rem 0 1.8rem!important;
-  }
-  .ar-section.light .ar-grid .ar-card h3{max-width:12ch}
-  .ar-section.light .ar-grid .ar-card p{
-    grid-column:2;
-    max-width:none!important;
-  }
-  .ar-section:not(.light) .ar-stay{
-    grid-template-columns:1fr!important;
-    row-gap:2.25rem!important;
-  }
-  .ar-section:not(.light) .ar-stay .ar-card{padding-left:1.2rem!important}
-}
 </style>
 <link rel="stylesheet" href="../assets/css/talk.css">
 <link rel="stylesheet" href="../assets/css/place.css">
 <script src="../assets/js/es.js" defer></script>
 <script src="../assets/js/talk.js" defer></script>
 <link rel="stylesheet" href="../assets/css/depth.css">
+<link rel="stylesheet" href="../assets/css/chapters.css">
 <link rel="stylesheet" href="../assets/css/footer.css">
 <link rel="stylesheet" href="../assets/css/place-rest.css">
 <link rel="stylesheet" href="../assets/css/living.css">
@@ -519,34 +238,21 @@ a:focus-visible,button:focus-visible{outline:1px solid rgba(190,158,104,0.5);out
   <div class="pl-note"><h2>Descansa primero, y verás más al día siguiente.</h2><p>Una noche tranquila aquí salva la primera mañana allí. Y si una maleta llega tarde, llega tarde en una ciudad y no en un parque.</p></div>
   <p class="pl-ask"><a class="end-go" href="begin.html" data-talk data-talk-topic="Aterrizamos en Arusha el">Dinos cuándo aterrizas</a></p>
 </section>
-<section class="ar-strip pr pr-dark"><div><span>Lo normal</span><strong>1 noche al llegar</strong></div><div><span>Animales cerca</span><strong>Parque nacional de Arusha</strong></div><div><span>Montaña</span><strong>Monte Meru</strong></div><div><span>Y después</span><strong>Kilimanjaro · safari · Rift</strong></div></section>
-<section class="ar-arrival pr pr-dark">
-  <div class="ar-arrival__copy"><h2>No le pongas tareas al primer día.</h2><p>Primero, dormir. Luego un buen desayuno y una mirada a la montaña, si le apetece dejarse ver.</p></div>
-  <div class="ar-arrival__steps">
-    <article class="ar-step"><span class="ar-kicker">Aterrizar</span><strong>Aterrizar.</strong><p>Maletas, dinero, un teléfono que funcione, algo caliente para cenar. Y luego, nada.</p></article>
-    <article class="ar-step"><span class="ar-kicker">Descansar</span><strong>Descansar.</strong><p>Una noche tranquila gana a cualquier cosa que pudiéramos enseñarte esa tarde.</p></article>
-    <article class="ar-step"><span class="ar-kicker">Ver algo</span><strong>Solo si suma.</strong><p>El parque nacional pequeño, la zona del café, las tierras altas. Está bien, si tu ruta no lo repite después.</p></article>
-    <article class="ar-step"><span class="ar-kicker">Salir</span><strong>Salir.</strong><p>Cuando te vayas, vete descansado.</p></article>
-  </div>
-</section>
-<section class="ar-section light pr pr-light"><div class="ar-head"><div><h2>Para qué sirve Arusha.</h2></div><p>No añadimos aquí una noche para llenar una página.</p></div><div class="ar-grid">
-<article class="ar-card"><span class="ar-kicker">Llegada</span><h3>Aterrizar con suavidad</h3><p>Dormir, maletas, dinero, un día en calma.</p></article>
-<article class="ar-card"><span class="ar-kicker">Fauna</span><h3>Parque nacional de Arusha</h3><p>Bosque, lagos pequeños, jirafas, monos y el Meru encima de todo. Un primer día suave que no pretende ser el Serengeti.</p></article>
-<article class="ar-card"><span class="ar-kicker">Montaña</span><h3>Monte Meru</h3><p>Una subida seria. Hay quien la hace antes para preparar los pulmones para el Kilimanjaro.</p></article>
-<article class="ar-card"><span class="ar-kicker">Tierras altas</span><h3>Tierra de café</h3><p>Fincas en las laderas, y alguien que te enseña cómo se hace el café de verdad. Lleva toda la mañana.</p></article>
-</div></section>
 <section class="dp" aria-labelledby="dpA"><div><h2 id="dpA">Un día pequeño antes de los grandes.</h2><ul class="dp-names"><li><button type="button" aria-pressed="true">El lago Duluti</button></li><li><button type="button" aria-pressed="false">Los que van de blanco y negro</button></li><li><button type="button" aria-pressed="false">Alguien más alto</button></li><li><button type="button" aria-pressed="false">El mercado</button></li></ul></div><div class="dp-pics" aria-live="polite"><figure class="dp-pic"><img src="../assets/images/living/duluti.webp" srcset="../assets/images/living/duluti-1000.webp 1000w, ../assets/images/living/duluti.webp 1800w" sizes="(max-width:860px) 100vw, 60vw" width="1800" height="1350" alt="Canoas en el lago Duluti, cerca de Arusha" loading="lazy" decoding="async"><figcaption>Un pequeño lago de cráter a la salida de la ciudad, con bosque todo alrededor. Subes a una canoa, alguien rema, y tu cuerpo averigua qué hora es. <small>Fotografía de <a href="https://commons.wikimedia.org/wiki/File:Lake_duluti.jpg" rel="noopener">Kessy Gift</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, redimensionada, color ajustado.</small></figcaption></figure><figure class="dp-pic"><img src="../assets/images/living/arusha-colobus.webp" srcset="../assets/images/living/arusha-colobus-1000.webp 1000w, ../assets/images/living/arusha-colobus.webp 1800w" sizes="(max-width:860px) 100vw, 60vw" width="1800" height="1201" alt="Un colobo blanco y negro en pleno salto, en Arusha" loading="lazy" decoding="async"><figcaption>Los colobos viven en lo alto de los árboles del parque nacional de Arusha. Casi siempre están sentados. Y de pronto uno hace esto. <small>Fotografía de <a href="https://commons.wikimedia.org/wiki/File:Kilimanjaro_guereza_(Colobus_guereza_caudatus)_jumping_Arusha.jpg" rel="noopener">Charles J. Sharp</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, redimensionada, color ajustado.</small></figcaption></figure><figure class="dp-pic"><img src="../assets/images/living/arusha-giraffe.webp" srcset="../assets/images/living/arusha-giraffe-1000.webp 1000w, ../assets/images/living/arusha-giraffe.webp 1800w" sizes="(max-width:860px) 100vw, 60vw" width="1800" height="1013" alt="Una jirafa en el parque nacional de Arusha" loading="lazy" decoding="async"><figcaption>En el mismo parque es fácil encontrarse con jirafas, a menudo a pie y con un guarda. Ellas te miran primero. Se toman su tiempo. <small>Fotografía de <a href="https://commons.wikimedia.org/wiki/File:Giraffe,_Arusha_National_Park,_Tanzania.jpg" rel="noopener">Christoph Strässler</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a>, redimensionada, color ajustado.</small></figcaption></figure><figure class="dp-pic"><img src="../assets/images/album/kilombero-market.webp" srcset="../assets/images/album/kilombero-market-s.webp 700w, ../assets/images/album/kilombero-market.webp 1700w" sizes="(max-width:860px) 100vw, 60vw" width="1700" height="1133" alt="La parte de las verduras del mercado de Kilombero, en Arusha." loading="lazy" decoding="async"><figcaption>Kilombero. Tomates, cotilleos, sombrillas. Compra algo pequeño y quédate un rato. <small>Fotografía de <a href="https://commons.wikimedia.org/wiki/File:Busy_Vegetable_Section_at_Kilombero_Market.jpg" rel="noopener">Adamshaha2030</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0 1.0</a>, redimensionada, color ajustado.</small></figcaption></figure></div></section>
-<section class="ar-section pr pr-dark"><div class="ar-head"><div><h2>Ninguna, una, dos. Rara vez tres.</h2></div><p>Depende de tu vuelo y de lo que hagas a la mañana siguiente.</p></div><div class="ar-stay"><article class="ar-card"><span class="ar-kicker">0 noches</span><h3>Seguir de largo</h3><p>Si aterrizas temprano y la carretera es corta.</p></article><article class="ar-card"><span class="ar-kicker">1 noche</span><h3>Lo normal</h3><p>Lo que haríamos con casi todo el mundo.</p></article><article class="ar-card"><span class="ar-kicker">2 noches</span><h3>Sitio para respirar</h3><p>Un día para descansar, para el parque pequeño o para el café.</p></article><article class="ar-card"><span class="ar-kicker">3 noches o más</span><h3>Solo por el Meru</h3><p>U otra buena razón. Cuéntanos la tuya.</p></article></div></section>
-<section class="ar-compose pr pr-dark"><div class="ar-compose__copy"><h2>¿Cuánto conviene quedarse?</h2><p>Dos preguntas, y te lo diremos.</p></div><div><div class="ar-q" data-k="nights"><label>Noches que tienes</label><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3+</button></div><div class="ar-q" data-k="priority"><label>Razón principal</label><button data-v="rest">Descanso / margen</button><button data-v="park">Parque de Arusha</button><button data-v="meru">Monte Meru</button><button data-v="context">Tierras altas</button></div><div id="arResult"><h3>Elige las noches y la razón.</h3><p>No añadiremos una noche que no necesites.</p></div></div></section>
+<section class="cp" id="landscapes"><div class="cp-head"><h2>Lo que hay alrededor.</h2><p>No añadimos aquí una noche para llenar una página.</p></div>
+  <div class="cp-cut cp-cut--start"><svg viewBox="0 0 1200 330" role="img" aria-label="Un dibujo de Arusha cortada de lado a lado: lagos pequeños con flamencos, bosque, el cono pequeño y la pared alta del monte Meru, filas de café bajo los árboles, y la ciudad"><path class="lake" d="M52,262H138L120,268L70,266Z"/><path class="earth" d="M0,262L40,258L70,266L120,268L146,258L190,250L230,232L262,214L286,196L300,176L312,196L330,212L352,214L366,170L380,112L396,60L410,46L430,66L470,104L520,142L580,176L640,204L700,224L780,242L860,252L940,258L1200,262V330H0Z"/><path d="M0,262L40,258L70,266L120,268L146,258L190,250L230,232L262,214L286,196L300,176L312,196L330,212L352,214L366,170L380,112L396,60L410,46L430,66L470,104L520,142L580,176L640,204L700,224L780,242L860,252L940,258L1200,262"/><path d="M52,262H138"/><ellipse class="leaf" cx="150" cy="250" rx="11" ry="9"/><ellipse class="leaf" cx="161" cy="248" rx="8" ry="6"/><ellipse class="leaf" cx="175" cy="246" rx="9" ry="8"/><ellipse class="leaf" cx="190" cy="243" rx="11" ry="9"/><ellipse class="leaf" cx="204" cy="236" rx="9" ry="7"/><ellipse class="leaf" cx="215" cy="231" rx="11" ry="9"/><ellipse class="leaf" cx="227" cy="225" rx="8" ry="7"/><ellipse class="leaf b" cx="239" cy="219" rx="8" ry="7"/><ellipse class="leaf" cx="250" cy="214" rx="12" ry="10"/><ellipse class="leaf" cx="560" cy="158" rx="7" ry="6"/><ellipse class="leaf b" cx="576" cy="167" rx="8" ry="7"/><ellipse class="leaf" cx="591" cy="175" rx="8" ry="7"/><ellipse class="leaf b" cx="606" cy="181" rx="7" ry="6"/><ellipse class="leaf" cx="619" cy="187" rx="8" ry="6"/><ellipse class="leaf" cx="631" cy="194" rx="9" ry="7"/><path class="mist" d="M430,40q20,-10 38,0t34,8t36,16M452,70q18,-6 30,4t34,12"/><g transform="translate(64,263) scale(0.95,0.95)"><path class="leg" d="M-1,0V-9M1.6,0V-9"/><ellipse class="bird" cx="0" cy="-11" rx="6" ry="3.6"/><path class="neck" d="M5,-12q5,-3 2,-8q-1,-4 3,-4"/></g><g transform="translate(84,263) scale(0.95,0.95)"><path class="leg" d="M-1,0V-9M1.6,0V-9"/><ellipse class="bird" cx="0" cy="-11" rx="6" ry="3.6"/><path class="neck" d="M5,-12q5,-3 2,-8q-1,-4 3,-4"/></g><g transform="translate(103,263) scale(-0.95,0.95)"><path class="leg" d="M-1,0V-9M1.6,0V-9"/><ellipse class="bird" cx="0" cy="-11" rx="6" ry="3.6"/><path class="neck" d="M5,-12q5,-3 2,-8q-1,-4 3,-4"/></g><g transform="translate(121,263) scale(0.95,0.95)"><path class="leg" d="M-1,0V-9M1.6,0V-9"/><ellipse class="bird" cx="0" cy="-11" rx="6" ry="3.6"/><path class="neck" d="M5,-12q5,-3 2,-8q-1,-4 3,-4"/></g><path d="M22,259V246L15,228M22,246L30,228"/><path class="thorn" d="M-5,229Q7,217 22,216Q38,217 49,229Q22,234 -5,229Z"/><ellipse class="leaf" cx="652" cy="204" rx="6" ry="5"/><ellipse class="leaf b" cx="667" cy="209" rx="6" ry="5"/><ellipse class="leaf" cx="682" cy="214" rx="6" ry="5"/><ellipse class="leaf b" cx="697" cy="219" rx="6" ry="5"/><ellipse class="leaf" cx="712" cy="223" rx="6" ry="5"/><ellipse class="leaf b" cx="727" cy="226" rx="6" ry="5"/><ellipse class="leaf" cx="742" cy="229" rx="6" ry="5"/><ellipse class="leaf b" cx="757" cy="233" rx="6" ry="5"/><ellipse class="leaf" cx="772" cy="236" rx="6" ry="5"/><ellipse class="leaf b" cx="787" cy="239" rx="6" ry="5"/><ellipse class="leaf" cx="802" cy="241" rx="6" ry="5"/><ellipse class="leaf b" cx="817" cy="243" rx="6" ry="5"/><ellipse class="leaf" cx="832" cy="244" rx="6" ry="5"/><ellipse class="leaf b" cx="847" cy="246" rx="6" ry="5"/><ellipse class="leaf" cx="862" cy="248" rx="6" ry="5"/><ellipse class="leaf b" cx="877" cy="249" rx="6" ry="5"/><path class="man" d="M699.5,223L701.0,214.4L699.1,205.9Q702,204.0 704.9,205.9L703.1,214.4L704.9,223H703.1L702,216.3L701.0,223Z"/><circle class="man" cx="702" cy="201.6" r="2.6"/><path class="man" d="M789.5,243L791.0,234.4L789.1,225.9Q792,224.0 794.9,225.9L793.1,234.4L794.9,243H793.1L792,236.3L791.0,243Z"/><circle class="man" cx="792" cy="221.6" r="2.6"/><path d="M676,216V181M676,197L685,182"/><ellipse class="leaf" cx="665" cy="173" rx="15" ry="12"/><ellipse class="leaf b" cx="685" cy="171" rx="16" ry="13"/><ellipse class="leaf" cx="676" cy="161" rx="15" ry="12"/><path d="M744,233V198M744,214L753,199"/><ellipse class="leaf" cx="733" cy="190" rx="15" ry="12"/><ellipse class="leaf b" cx="753" cy="188" rx="16" ry="13"/><ellipse class="leaf" cx="744" cy="178" rx="15" ry="12"/><path d="M822,247V212M822,228L831,213"/><ellipse class="leaf" cx="811" cy="204" rx="15" ry="12"/><ellipse class="leaf b" cx="831" cy="202" rx="16" ry="13"/><ellipse class="leaf" cx="822" cy="192" rx="15" ry="12"/><path d="M888,254V219M888,235L897,220"/><ellipse class="leaf" cx="877" cy="211" rx="15" ry="12"/><ellipse class="leaf b" cx="897" cy="209" rx="16" ry="13"/><ellipse class="leaf" cx="888" cy="199" rx="15" ry="12"/><path class="wall" d="M914,257V227H942V257Z"/><path class="win" d="M920.8,236h5v9h-5Z"/><path class="win" d="M930.2,236h5v9h-5Z"/><path class="wall" d="M946,259V207H980V259Z"/><path class="win" d="M954.8,216h5v9h-5Z"/><path class="win" d="M966.2,216h5v9h-5Z"/><path class="win" d="M954.8,238h5v9h-5Z"/><path class="win" d="M966.2,238h5v9h-5Z"/><path class="wall" d="M984,259V221H1008V259Z"/><path class="win" d="M993.5,230h5v9h-5Z"/><path class="wall" d="M1012,260V190H1052V260Z"/><path class="win" d="M1019.5,199h5v9h-5Z"/><path class="win" d="M1029.5,199h5v9h-5Z"/><path class="win" d="M1039.5,199h5v9h-5Z"/><path class="win" d="M1019.5,221h5v9h-5Z"/><path class="win" d="M1029.5,221h5v9h-5Z"/><path class="win" d="M1039.5,221h5v9h-5Z"/><path class="wall" d="M1056,260V216H1086V260Z"/><path class="win" d="M1063.5,225h5v9h-5Z"/><path class="win" d="M1073.5,225h5v9h-5Z"/><path class="wall" d="M1090,261V227H1136V261Z"/><path class="win" d="M1099.0,236h5v9h-5Z"/><path class="win" d="M1110.5,236h5v9h-5Z"/><path class="win" d="M1122.0,236h5v9h-5Z"/><path class="wall" d="M1140,262V204H1170V262Z"/><path class="win" d="M1147.5,213h5v9h-5Z"/><path class="win" d="M1157.5,213h5v9h-5Z"/><path class="win" d="M1147.5,235h5v9h-5Z"/><path class="win" d="M1157.5,235h5v9h-5Z"/><path class="wall" d="M890,256V214H902V256Z"/><path class="wall" d="M887,214H905L896,203Z"/><circle class="wall" cx="896" cy="223" r="4"/><path class="man" d="M977.9,261L979.2,253.8L977.6,246.6Q980,245.0 982.4,246.6L981.0,253.8L982.4,261H981.0L980,255.4L979.2,261Z"/><circle class="man" cx="980" cy="243.0" r="2.2"/><path class="man" d="M1049.9,261L1051.2,253.8L1049.6,246.6Q1052,245.0 1054.4,246.6L1053.0,253.8L1054.4,261H1053.0L1052,255.4L1051.2,261Z"/><circle class="man" cx="1052" cy="243.0" r="2.2"/><path class="fly" d="M180,130q4,-5 8,0q4,-5 8,0M206,116q4,-5 8,0q4,-5 8,0M780,120q4,-5 8,0q4,-5 8,0"/><g class="car" style="offset-path:path('M860,252L900,256L960,259L1192,262')"><path d="M-13,-3V-8L-9,-14H7L12,-8V-3Z"/><circle cx="-7" cy="-3" r="3.4"/><circle cx="7" cy="-3" r="3.4"/></g></svg></div>
+  <ol class="cp-four"><li><h3>El parque pequeño</h3><p>El Parque Nacional de Arusha. Bosque, lagos pequeños, jirafas y monos. Un primer día suave que no pretende ser el Serengeti.</p></li><li><h3>Monte Meru</h3><p>Una subida seria. Hay quien la hace antes para preparar los pulmones para el Kilimanjaro.</p></li><li><h3>Tierra de café</h3><p>Fincas en las laderas, y alguien que te enseña cómo se hace el café de verdad. Lleva toda la mañana.</p></li><li><h3>La ciudad</h3><p>Maletas, dinero, un teléfono que funcione, una cena caliente. Y a dormir.</p></li></ol></section>
+<section class="cp cp-dark" id="stay"><div class="cp-head"><h2>Ninguna, una, dos. Rara vez tres.</h2><p>Depende de tu vuelo y de lo que hagas a la mañana siguiente.</p></div><ul class="cp-lines"><li><h3>Ninguna noche</h3><p>Si aterrizáis temprano y el camino es corto. Un vuelo con retraso, y el primer día se pierde.</p></li><li><h3>Una noche</h3><p>Aterrizar, cenar, dormir y salir después del desayuno. Es lo que haríamos nosotros.</p></li><li><h3>Dos noches</h3><p>Un día para descansar, o para el parque pequeño, o para el café. Las tres cosas están bien.</p></li><li><h3>Tres noches o más</h3><p>Solo para el monte Meru, o por una buena razón vuestra. Contádnosla.</p></li></ul>
+  <div class="cp-after"><p class="cp-say">No le pongas tareas al primer día.</p><p>Primero, dormir. Luego un buen desayuno y una mirada a la montaña, si le apetece dejarse ver.</p></div></section>
+<section class="cp cp-sand" id="with-you"><div class="cp-head"><h2>Quién va con vosotros.</h2><p>No os dejamos en un alojamiento para recogeros al día siguiente. Desde el plan hasta la última noche, alguien de Enkiama está cerca. <a href="care.html">Cómo cuidamos de vosotros</a></p></div><ul class="cp-lines"><li><h3>Cuando aterrizáis</h3><p>Alguien de Enkiama os espera en el aeropuerto y os lleva hasta la cama.</p></li><li><h3>Si una maleta se retrasa</h3><p>La seguimos nosotros mientras dormís. Mejor que se retrase aquí que en un parque.</p></li><li><h3>A la mañana siguiente</h3><p>Conocéis a vuestro guía y el coche, y repasamos juntos el plan antes de salir a la carretera.</p></li><li><h3>Por la noche</h3><p>La seguridad es una de las primeras cosas que miramos al elegir dónde dormís.</p></li></ul></section>
+
 <!-- ANIMALS_START --><section class="an-here"><div><h2>Quién vive aquí.</h2><p><a href="animals.html">Todos los animales, y qué probabilidad hay de verlos</a></p></div><ul><li><a href="animals.html#colobus"><img src="../assets/images/living/arusha-colobus-1000.webp" srcset="../assets/images/living/arusha-colobus-1000.webp 1000w, ../assets/images/living/arusha-colobus.webp 1800w" sizes="(max-width:700px) 62vw, 25vw" width="1800" height="1201" alt="Colobo blanco y negro" style="object-position:50% 45%" loading="lazy" decoding="async"><b>Colobo blanco y negro</b></a></li><li><a href="animals.html#giraffe"><img src="../assets/images/living/arusha-giraffe-1000.webp" srcset="../assets/images/living/arusha-giraffe-1000.webp 1000w, ../assets/images/living/arusha-giraffe.webp 1800w" sizes="(max-width:700px) 62vw, 25vw" width="1800" height="1013" alt="Jirafa" style="object-position:50% 30%" loading="lazy" decoding="async"><b>Jirafa</b></a></li><li><a href="animals.html#buffalo"><img src="../assets/images/wild/buffalo-s.webp" srcset="../assets/images/wild/buffalo-s.webp 800w, ../assets/images/wild/buffalo.webp 1700w" sizes="(max-width:700px) 62vw, 25vw" width="1700" height="1133" alt="Buffalo" style="object-position:60% 40%" loading="lazy" decoding="async"><b>Buffalo</b></a></li><li><a href="animals.html#waterbuck"><img src="../assets/images/wild/waterbuck-s.webp" srcset="../assets/images/wild/waterbuck-s.webp 800w, ../assets/images/wild/waterbuck.webp 1700w" sizes="(max-width:700px) 62vw, 25vw" width="1700" height="1134" alt="Antílope acuático" style="object-position:50% 45%" loading="lazy" decoding="async"><b>Antílope acuático</b><small>Fotografiado en Uganda</small></a></li></ul></section><!-- ANIMALS_END -->
 
 <section class="end end-dark"><h2>Dinos cuándo aterrizas. Lo demás es cosa nuestra.</h2><div><a class="end-go" href="begin.html" data-talk data-talk-topic="Aterrizamos el">Escribir a Enkiama</a><p>La leemos y contestamos, casi siempre en un día. No te compromete a nada.</p></div></section>
 
-<section class="ar-links pr pr-light"><a href="kilimanjaro.html"><span class="ar-kicker">Montaña</span><strong>Kilimanjaro →</strong></a><a href="tarangire.html"><span class="ar-kicker">Fauna</span><strong>Tarangire →</strong></a><a href="manyara.html"><span class="ar-kicker">El borde del Rift</span><strong>Lago Manyara →</strong></a><a href="ngorongoro.html"><span class="ar-kicker">Tierras altas</span><strong>Ngorongoro →</strong></a></section>
 </main>
-<script>window.EnkPlace={"park":"parque","Two nights":"Dos noches","Water":"Agua","Time":"Tiempo","Mount Meru":"Monte Meru","Land":"Aterrizar","Straight through":"Seguir de largo","Straight through, if the flight behaves.":"Sigue de largo, si el vuelo se porta bien.","Only if you land early. One late flight and your first day is gone.":"Solo si aterrizas temprano. Un retraso, y adiós al primer día.","One night.":"Una noche.","Land, eat, sleep, leave after breakfast. This is what we would do.":"Aterrizar, cenar, dormir y salir después del desayuno. Es lo que haríamos nosotros.","Two nights, one real day.":"Dos noches, un día de verdad.","The small park, a coffee farm, or your bed. All three are good answers.":"El parque pequeño, una finca de café o la cama. Las tres son buenas respuestas.","Three? Then climb something.":"¿Tres? Entonces sube algo.","Three nights or more make sense for Mount Meru, or for a reason of your own. Tell us which.":"Tres noches o más tienen sentido por el monte Meru, o por una razón tuya. Cuéntanos cuál.","Meru is a serious mountain. It needs days, fitness and planning.":"El Meru es una montaña seria. Pide días, forma física y preparación.","The small park is a lovely first day. It is not the Serengeti and does not try to be.":"El parque pequeño es un primer día precioso. No es el Serengeti ni lo intenta.","photographs":"las fotos","shade":"la sombra","Listen":"Escuchar","the crater":"el cráter","One night":"Una noche","Three nights":"Tres noches"}</script>
+<script>window.EnkPlace={"Water":"Agua","Time":"Tiempo","photographs":"las fotos","shade":"la sombra","Listen":"Escuchar","the crater":"el cráter"}</script>
 <script src="../assets/js/es-place.js"></script>
-<script src="../assets/js/arusha-system.js" defer></script>
 <footer class="ef">
   <div class="ef-top">
     <a class="ef-logo" href="index.html" aria-label="Enkiama, inicio"><img src="../assets/logo-footer.png" alt="Enkiama Tanzania" width="160" height="46" loading="lazy"></a>

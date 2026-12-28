@@ -11,12 +11,31 @@ test('the letter can start itself from what was read, in this tab only', async (
   expect(await page.evaluate(() => Object.keys(localStorage).filter(k => /trail/.test(k)))).toEqual([]);
 });
 
-test('an answer from a planner can be sent as it stands', async ({ page }) => {
-  await page.goto('/ruaha.html');
-  await page.waitForTimeout(300);
-  await page.evaluate(() => document.querySelectorAll('.rh-q').forEach(g => g.querySelectorAll('button')[1].click()));
-  await page.click('.ans-send');
-  await expect(page.locator('#tkMsg')).toHaveValue(/About Ruaha\. We chose: .+ Your page answered: “.+”/);
+test('every place is drawn once, explained in four parts, and says who is with you', async ({ page }) => {
+  const DRAWN = ['ngorongoro', 'tarangire', 'zanzibar', 'stonetown', 'ruaha', 'nyerere', 'mahale', 'arusha', 'great-rift'];
+  for (const p of DRAWN) {
+    await page.setViewportSize({ width: 1366, height: 800 }); await page.goto(`/${p}.html`);
+    await expect(page.locator('.cp-cut svg[role=img]'), p).toHaveCount(1); await expect(page.locator('.cp-four li'), p).toHaveCount(4); await expect(page.locator('#with-you li'), p).toHaveCount(4);
+    expect(await page.locator('#stay .cp-lines li').count(), p).toBeGreaterThan(2);
+    // no quiz, no tabs, no boxes: what there is to know is written
+    expect(await page.locator('main [data-k], main [id$="Result"], main .pr').count(), p).toBe(0);
+  }
+  // on a phone the whole drawing goes by while you read down
+  await page.setViewportSize({ width: 390, height: 844 });
+  const x = async f => { await page.evaluate(f => { const r = document.querySelector('.cp-cut').getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight * f, behavior: 'instant' }); }, f); await page.waitForTimeout(150); return page.evaluate(() => { const r = document.querySelector('.cp-cut svg').getBoundingClientRect(); return [r.left, r.right].map(Math.round); }); };
+  for (const p of DRAWN) { await page.goto(`/${p}.html`); expect((await x(.95))[0], p).toBe(0); expect(Math.abs((await x(-.2))[1] - 390), p).toBeLessThan(3); }
+});
+
+test('an answer from the mountain can be sent as it stands', async ({ page }) => {
+  for (const [l, send] of [['', 'Send us this answer'], ['es/', 'Envíanos esta respuesta']]) {
+    await page.goto(`/${l}kilimanjaro.html`); await page.waitForTimeout(800);
+    await page.evaluate(() => document.querySelectorAll('.km-question').forEach(q => q.querySelectorAll('button')[1].click()));
+    await expect(page.locator('.ans-send')).toContainText(send);
+  }
+  await page.goto('/kilimanjaro.html'); await page.waitForTimeout(800);
+  await page.evaluate(() => { document.querySelectorAll('.km-question').forEach(q => q.querySelectorAll('button')[1].click()); }); await page.waitForSelector('.ans-send', { state: 'attached' });
+  await page.evaluate(() => document.querySelector('.ans-send').click());
+  await expect(page.locator('#tkMsg')).toHaveValue(/About Kilimanjaro\. We chose: .+ Your page answered: “.+”/);
 });
 
 test('every place ends with a way to write, and nothing touches the edge of the screen', async ({ page }) => {
