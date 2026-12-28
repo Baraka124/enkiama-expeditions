@@ -1794,6 +1794,201 @@
    "page": "manyara",
    "say": "Nobody was going to move before four.",
    "light": 134
+  },
+  {
+   "id": "wild-buffalo",
+   "f": "assets/images/wild/buffalo.webp",
+   "s": "assets/images/wild/buffalo-s.webp",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    800,
+    533
+   ],
+   "g": "west",
+   "page": "ruaha",
+   "say": "An old bull does not move for a car. The car waits.",
+   "light": 134
+  },
+  {
+   "id": "wild-warthog",
+   "f": "assets/images/wild/warthog.webp",
+   "s": "assets/images/wild/warthog-s.webp",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    800,
+    533
+   ],
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "It kneels to eat, and runs with its tail straight up.",
+   "light": 158
+  },
+  {
+   "id": "wild-impala",
+   "f": "assets/images/wild/impala.webp",
+   "s": "assets/images/wild/impala-s.webp",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    800,
+    533
+   ],
+   "g": "seren",
+   "page": "serengeti",
+   "say": "It can jump over another impala, and often does, for no clear reason.",
+   "light": 142
+  },
+  {
+   "id": "wild-ostrich",
+   "f": "assets/images/wild/ostrich.webp",
+   "s": "assets/images/wild/ostrich-s.webp",
+   "w": 1700,
+   "h": 1129,
+   "t": [
+    800,
+    531
+   ],
+   "g": "rift",
+   "page": "great-rift",
+   "say": "She sits on the eggs by day and he does by night. The colours explain why.",
+   "light": 144
+  },
+  {
+   "id": "wild-hyena",
+   "f": "assets/images/wild/hyena.webp",
+   "s": "assets/images/wild/hyena-s.webp",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    800,
+    533
+   ],
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "The females are in charge, and they hunt far more than people think.",
+   "light": 149
+  },
+  {
+   "id": "wild-crocodile",
+   "f": "assets/images/wild/crocodile.webp",
+   "s": "assets/images/wild/crocodile-s.webp",
+   "w": 1700,
+   "h": 1222,
+   "t": [
+    800,
+    575
+   ],
+   "g": "west",
+   "page": "nyerere",
+   "say": "It can wait longer than you can.",
+   "light": 144
+  },
+  {
+   "id": "wild-jackal",
+   "f": "assets/images/wild/jackal.webp",
+   "s": "assets/images/wild/jackal-s.webp",
+   "w": 1700,
+   "h": 1275,
+   "t": [
+    800,
+    600
+   ],
+   "g": "crater",
+   "page": "ngorongoro",
+   "say": "Pairs stay together, and last year’s young help with the new ones.",
+   "light": 148
+  },
+  {
+   "id": "wild-eland",
+   "f": "assets/images/wild/eland.webp",
+   "s": "assets/images/wild/eland-s.webp",
+   "w": 1700,
+   "h": 1133,
+   "t": [
+    800,
+    533
+   ],
+   "g": "seren",
+   "page": "serengeti",
+   "say": "The largest antelope of them all, and the first to leave.",
+   "light": 118
+  },
+  {
+   "id": "wild-red-colobus",
+   "f": "assets/images/wild/red-colobus.webp",
+   "s": "assets/images/wild/red-colobus-s.webp",
+   "w": 1700,
+   "h": 1700,
+   "t": [
+    800,
+    800
+   ],
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "It lives in Zanzibar, and nowhere else on earth.",
+   "light": 135
+  },
+  {
+   "id": "wild-serval",
+   "f": "assets/images/wild/serval.webp",
+   "s": "assets/images/wild/serval-s.webp",
+   "w": 1133,
+   "h": 1700,
+   "t": [
+    800,
+    1200
+   ],
+   "g": "seren",
+   "page": "serengeti",
+   "say": "The longest legs of any cat, for its size. It hunts by listening.",
+   "light": 111
+  },
+  {
+   "id": "wild-fox",
+   "f": "assets/images/wild/fox.webp",
+   "s": "assets/images/wild/fox-s.webp",
+   "w": 1700,
+   "h": 912,
+   "t": [
+    800,
+    429
+   ],
+   "g": "seren",
+   "page": "serengeti",
+   "say": "It listens for insects under the ground. With those ears, it hears them.",
+   "light": 141
+  },
+  {
+   "id": "wild-dolphin",
+   "f": "assets/images/wild/dolphin.webp",
+   "s": "assets/images/wild/dolphin-s.webp",
+   "w": 1700,
+   "h": 1279,
+   "t": [
+    800,
+    602
+   ],
+   "g": "coast",
+   "page": "zanzibar",
+   "say": "Ask for a boat that keeps its distance. We do.",
+   "light": 137
+  },
+  {
+   "id": "wild-lion-manyara",
+   "f": "assets/images/wild/lion-manyara.webp",
+   "s": "assets/images/wild/lion-manyara-s.webp",
+   "w": 1700,
+   "h": 1124,
+   "t": [
+    800,
+    529
+   ],
+   "g": "rift",
+   "page": "manyara",
+   "say": "The lions of Lake Manyara climb. Nobody is quite sure why.",
+   "light": 104
   }
  ]
 }

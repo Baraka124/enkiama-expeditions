@@ -1354,11 +1354,6 @@
 "how": "abd450b65f25b7b6",
 "is": "60dc38187df3a0d2"
 },
-"assets/images/w/manyara-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "e1481f64981405a0"
-},
 "assets/images/w/ngorongoro-1400.webp": {
 "from": "8d0f50e7dcc1",
 "how": "150c04c768e5db4d",
@@ -1433,6 +1428,276 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "216b6623f4b6b2cb"
+},
+"assets/images/wild/baboon-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "caf79eda3d89de61"
+},
+"assets/images/wild/baboon.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "54235ebef0efdd10"
+},
+"assets/images/wild/buffalo-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "5b2efa1005c35b8c"
+},
+"assets/images/wild/buffalo.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "dff04e2c4348814b"
+},
+"assets/images/wild/chimpanzee-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "116ea2bc2d65c082"
+},
+"assets/images/wild/chimpanzee.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "4cb708fbf1311734"
+},
+"assets/images/wild/crane-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "dbc5bf4e40cbe4e0"
+},
+"assets/images/wild/crane.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "56667882670d8db7"
+},
+"assets/images/wild/crocodile-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "e0655a02be816df8"
+},
+"assets/images/wild/crocodile.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "02280d61958634e9"
+},
+"assets/images/wild/dolphin-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "fd2cca40da9e5233"
+},
+"assets/images/wild/dolphin.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "565bc10696557d9e"
+},
+"assets/images/wild/eagle-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "c4c8c6a0c7311839"
+},
+"assets/images/wild/eagle.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "61a69cc450dd94ae"
+},
+"assets/images/wild/eland-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "c31ed6bb9c9ef199"
+},
+"assets/images/wild/eland.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "02585680e754ca66"
+},
+"assets/images/wild/fox-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "ad2937c48a62fb9e"
+},
+"assets/images/wild/fox.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "21faa5aed7f2496a"
+},
+"assets/images/wild/gerenuk-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "c0e819f2aaf939c7"
+},
+"assets/images/wild/gerenuk.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "5ddca1558c485987"
+},
+"assets/images/wild/hyena-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "449259daa1202ff8"
+},
+"assets/images/wild/hyena.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "a831e167d3f59c8f"
+},
+"assets/images/wild/impala-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "bc215435b85b596a"
+},
+"assets/images/wild/impala.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "bbe9bf07fbf1f544"
+},
+"assets/images/wild/jackal-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "a1e46a9e44a8c04f"
+},
+"assets/images/wild/jackal.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "7bfd21ed918a336f"
+},
+"assets/images/wild/kudu-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "eed1ef2bde735959"
+},
+"assets/images/wild/kudu.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "42c94f6e192b8aa1"
+},
+"assets/images/wild/lion-manyara-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "a6e549d466704b32"
+},
+"assets/images/wild/lion-manyara.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "d77d3fb5d78531ea"
+},
+"assets/images/wild/oryx-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "2d9f4b792bf0bfc7"
+},
+"assets/images/wild/oryx.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "5c43bc8baf00381a"
+},
+"assets/images/wild/ostrich-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "d531b0a75b3907ae"
+},
+"assets/images/wild/ostrich.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "f27438e8483d439a"
+},
+"assets/images/wild/red-colobus-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "316db68fc406482a"
+},
+"assets/images/wild/red-colobus.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "c1dca52dc9e86ba1"
+},
+"assets/images/wild/roller-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "8cf8769dd164fc25"
+},
+"assets/images/wild/roller.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "214e947d8dcdc579"
+},
+"assets/images/wild/secretary-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "d0445e47e8472966"
+},
+"assets/images/wild/secretary.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "41a13f75c2983678"
+},
+"assets/images/wild/serval-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "82e0a3815185a067"
+},
+"assets/images/wild/serval.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "77b08fb4c649a6d6"
+},
+"assets/images/wild/topi-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "952cba8552be68ac"
+},
+"assets/images/wild/topi.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "92299b63795d0d03"
+},
+"assets/images/wild/turtle-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "0fb8389ae95ad207"
+},
+"assets/images/wild/turtle.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "8951f525c51b0538"
+},
+"assets/images/wild/vulture-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "1cce76f770651bca"
+},
+"assets/images/wild/vulture.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "bae7654d06c2df6c"
+},
+"assets/images/wild/warthog-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "108f69f20a8ee6fa"
+},
+"assets/images/wild/warthog.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "345ee8493ccea21d"
+},
+"assets/images/wild/waterbuck-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "2651600072c2af4d"
+},
+"assets/images/wild/waterbuck.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "f9d1d7922eb5f6a4"
+},
+"assets/images/wild/wild-dog-s.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "33862d745e57fa56"
+},
+"assets/images/wild/wild-dog.webp": {
+"from": "85cd0f4a75c0",
+"how": "abd450b65f25b7b6",
+"is": "f5c04b6b8ed62e42"
 },
 "assets/images/worlds/coast-1100.webp": {
 "from": "8d0f50e7dcc1",

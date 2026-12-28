@@ -14064,3 +14064,87 @@ Who lives here.
 
 All the animals, and the honest odds
 = Todos los animales, y qué probabilidad hay de verlos
+
+A young lion in a tree, Lake Manyara
+= Un león joven en un árbol, lago Manyara
+
+Buffalo, Tanzania
+= Búfalo, Tanzania
+
+Warthog, Tanzania
+= Facóquero, Tanzania
+
+Impala, Tanzania
+= Impala, Tanzania
+
+Baboon, Ghana
+= Babuino, Ghana
+
+Ostrich, Tanzania
+= Avestruz, Tanzania
+
+Waterbuck, Uganda
+= Antílope acuático, Uganda
+
+Lilac-breasted roller, Namibia
+= Carraca lila, Namibia
+
+Spotted hyena, Tanzania
+= Hiena manchada, Tanzania
+
+Nile crocodile, Tanzania
+= Cocodrilo del Nilo, Tanzania
+
+Jackal, Tanzania
+= Chacal, Tanzania
+
+Topi, Uganda
+= Topi, Uganda
+
+Eland, Tanzania
+= Eland, Tanzania
+
+Grey crowned crane, Uganda
+= Grulla coronada, Uganda
+
+Secretary bird, Kenya
+= Secretario, Kenia
+
+African fish eagle, Botswana
+= Pigargo vocinglero, Botsuana
+
+Zanzibar red colobus, Tanzania
+= Colobo rojo de Zanzíbar, Tanzania
+
+White-backed vulture, South Africa
+= Buitre dorsiblanco, Sudáfrica
+
+African wild dog, South Africa
+= Perro salvaje africano, Sudáfrica
+
+Serval, Tanzania
+= Serval, Tanzania
+
+Chimpanzee, Uganda
+= Chimpancé, Uganda
+
+Greater kudu, South Africa
+= Gran kudú, Sudáfrica
+
+Bat-eared fox, Tanzania
+= Zorro orejudo, Tanzania
+
+Fringe-eared oryx, Kenya
+= Órix de orejas con flecos, Kenia
+
+Gerenuk, Kenya
+= Gerenuc, Kenia
+
+Green turtle, French Polynesia
+= Tortuga verde, Polinesia Francesa
+
+Dolphin, Tanzania
+= Delfín, Tanzania
+
+The lions of Lake Manyara climb. Nobody is quite sure why.
+= Los leones del lago Manyara trepan. Nadie sabe muy bien por qué.

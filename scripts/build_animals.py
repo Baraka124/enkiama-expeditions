@@ -20,10 +20,14 @@ PLACE = {"serengeti": "Serengeti", "ngorongoro": "Ngorongoro", "ruaha": "Ruaha",
          "manyara": "Lake Manyara", "mahale": "Mahale", "zanzibar": "Zanzibar", "great-rift": "The Great Rift", "kilimanjaro": "Kilimanjaro"}
 # the picture that opens each part of the page, and the few that stand on each place page
 OPEN = {1: "buffalo", 2: "hyena", 3: "wild-dog"}
+# and one that closes a part, so that no row is left with a single picture
+CLOSE = {2: "vulture"}
 HERE = {"serengeti": ["serval", "topi", "fox", "secretary"], "ngorongoro": ["hyena", "crane", "jackal", "eland"], "tarangire": ["roller", "waterbuck", "oryx", "vulture"],
-        "manyara": ["baboon", "eagle", "flamingo", "hippo"], "ruaha": ["wild-dog", "kudu", "buffalo", "roller"], "nyerere": ["crocodile", "wild-dog", "eagle", "waterbuck"],
+        "manyara": ["lion", "baboon", "eagle", "hippo"], "ruaha": ["wild-dog", "kudu", "buffalo", "roller"], "nyerere": ["crocodile", "wild-dog", "eagle", "waterbuck"],
         "mahale": ["chimpanzee", "eagle", "crocodile"], "zanzibar": ["red-colobus", "turtle", "dolphin"], "arusha": ["colobus", "giraffe", "buffalo", "waterbuck"],
         "great-rift": ["flamingo", "gerenuk", "oryx", "ostrich"]}
+# where a place has its own picture of one
+OWN = {("manyara", "lion"): {"large": ["assets/images/wild/lion-manyara.webp", 1700, 1124], "small": ["assets/images/wild/lion-manyara-s.webp", 800, 529], "focus": "50% 40%"}}
 RING = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 1 74 0 90 9C103 18 97 33 72 37C46 41 9 39 4 25C0 12 22 3 58 3"/></svg>'
 esc = lambda s: html.escape(s, quote=True)
 
@@ -37,7 +41,7 @@ def image(a, sizes):
 def credit(a):
     c, out = CREDITS[a["large"][0]], []
     if c["origin"] == "licensed":
-        out.append(f'<a href="{esc(c["source"])}" rel="noopener">{esc(c["by"])}</a>, <a href="{esc(c.get("licenseUrl", "https://unsplash.com/license"))}" rel="noopener">{esc(c["license"])}</a>')
+        out.append(f'<span><a href="{esc(c["source"])}" rel="noopener">{esc(c["by"])}</a>, <a href="{esc(c.get("licenseUrl", "https://unsplash.com/license"))}" rel="noopener">{esc(c["license"])}</a></span>')
     if a["taken"]:
         out.insert(0, f'<span>Photographed in {esc(a["taken"])}</span>')
     return f'<small>{" ".join(out)}</small>' if out else ""
@@ -51,12 +55,18 @@ def plate(a, tag="li", sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 
 
 
 def part(n):
-    rest = "\n".join(plate(a) for a in ALL if a["odds"] == n and a["id"] != OPEN[n])
-    return plate(BY[OPEN[n]], "div", "100vw").replace('class="an-one"', 'class="an-one an-open"', 1) + f'\n<ul class="an-wall">{rest}</ul>'
+    rest = "\n".join(plate(a) for a in ALL if a["odds"] == n and a["id"] not in (OPEN[n], CLOSE.get(n)))
+    wide = lambda i: plate(BY[i], "div", "100vw").replace('class="an-one"', 'class="an-one an-open"', 1)
+    return wide(OPEN[n]) + f'\n<ul class="an-wall">{rest}</ul>' + ("\n" + wide(CLOSE[n]) if n in CLOSE else "")
+
+
+def taken(page, i):
+    t = "" if (page, i) in OWN else BY[i]["taken"]
+    return f'<small>Photographed in {esc(t)}</small>' if t else ""
 
 
 def strip(page):
-    few = "".join(f'<li><a href="animals.html#{i}">{image(BY[i], "(max-width:700px) 62vw, 25vw")}<b>{esc(BY[i]["en"])}</b></a></li>' for i in HERE[page])
+    few = "".join(f'<li><a href="animals.html#{i}">{image({**BY[i], **OWN.get((page, i), {})}, "(max-width:700px) 62vw, 25vw")}<b>{esc(BY[i]["en"])}</b>{taken(page, i)}</a></li>' for i in HERE[page])
     return f'<section class="an-here"><div><h2>Who lives here.</h2><p><a href="animals.html">All the animals, and the honest odds</a></p></div><ul>{few}</ul></section>'
 
 
