@@ -16,7 +16,7 @@ async function room(page, o = {}) {
 test('a letter that asks for Enkiama messages gets its own page, and the page opens', async ({ page }) => {
   const db = await room(page); await page.goto('/index.html'); await page.click('.eh-talk');
   await page.fill('#tkMsg', 'Four friends, February.'); await page.fill('#tkMail', 'ana@gmail.com');
-  await page.locator('.tk input[value=message]').check({ force: true }); await expect(page.locator('.tk .rc-num')).toBeHidden(); await expect(page.locator('.rc-why')).toContainText('private page');
+  await page.locator('.tk label:has(input[value=message])').click(); await expect(page.locator('.tk .rc-num')).toBeHidden(); await expect(page.locator('.rc-why')).toContainText('private page');
   await page.click('.tk-form .tk-send'); await expect(page.locator('.rc-read')).toContainText('On your private page with Enkiama'); await page.click('.rc-go');
   await expect(page.locator('.tk-done')).toContainText('We will answer on your private page.');
   expect(db.sent[0]).toMatchObject({ contact: 'ana@gmail.com', answer_by: 'message', phone: null }); expect(db.sent[0].room).toMatch(/^[a-f0-9]{32}$/);
