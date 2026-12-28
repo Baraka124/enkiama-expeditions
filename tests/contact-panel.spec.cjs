@@ -44,7 +44,7 @@ for (const [width, height] of [[360, 640], [390, 844], [1366, 768]]) {
     await expect(page.locator('.tk-done')).toBeHidden();
     status.now = 201;
     await page.click('.rc-go');
-    await expect(page.locator('.tk-done h2')).toHaveText('Asante, Ana. Your letter has been sent.');
+    await expect(page.locator('.tk-done h2')).toHaveText('One last step, Ana: open your email.');
     const row = sent[sent.length - 1];
     expect(row).toMatchObject({ contact: 'ana@gmail.com', phone: '+34 600 111 222', answer_by: 'whatsapp' });
     expect(row.message).toContain('Answer by: WhatsApp');

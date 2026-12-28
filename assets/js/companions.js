@@ -48,6 +48,6 @@
     var name=document.getElementById('scName').value.trim(),to=way.value(),text=words();
     L.review(box,{letter:text,rows:[[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way.say()]],
       send:function(){return window.Enkiama.insert('companions',{name:name||null,contact:to.contact,phone:to.phone,answer_by:to.answer_by,room:to.room,journey:text});},
-      done:function(){say.clear();thanks();way.door(document.querySelector('#scThanks p'));window.scrollTo({top:document.querySelector('.sc-wrap').offsetTop-120,behavior:'smooth'});}});
+      done:function(){say.clear();thanks();document.querySelector('#scThanks p').textContent=way.told();window.scrollTo({top:document.querySelector('.sc-wrap').offsetTop-120,behavior:'smooth'});}});
   });
 })();

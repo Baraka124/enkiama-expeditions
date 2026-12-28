@@ -82,7 +82,7 @@
     opt=opt||{};
     var mailCheck=mail(el),id=opt.id||'tk',box=document.createElement('div');box.className='rc';
     box.innerHTML='<fieldset class="tk-how"><legend>'+T('Where would you like our answer?')+'</legend><div>'+[['email',T('Email')],['whatsapp','WhatsApp'],['message',T('Enkiama messages')]].map(function(h,i){return '<label><input type="radio" name="'+id+'How" value="'+h[0]+'"'+(i?'':' checked')+'><span>'+h[1]+'</span></label>';}).join('')+'</div></fieldset>'+
-      '<p class="rc-num" hidden><label for="'+id+'Phone"></label><input id="'+id+'Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="26"></p><p class="rc-why" hidden>'+T('We answer on a private page, here on enkiama.com. You get its link when you send, and an email when there is an answer.')+'</p>';
+      '<p class="rc-num" hidden><label for="'+id+'Phone"></label><input id="'+id+'Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="26"></p><p class="rc-why" hidden>'+T('We answer on a private page, here on enkiama.com. You get its link when you confirm your email, and an email when there is an answer.')+'</p>';
     var key='';try{key=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(n){return ('0'+n.toString(16)).slice(-2);}).join('');}catch(e){}
     after.insertAdjacentElement('afterend',box);
     var num=box.querySelector('.rc-num'),tel=num.querySelector('input');
@@ -102,10 +102,8 @@
         return /^\+[0-9][0-9 ().-]{6,24}$/.test(tel.value)&&tel.value.replace(/\D/g,'').length>=8?null:{el:tel,text:T('Start with your country code, for example +34, then the full number.')};
       },
       value:function(){var h=by();return {contact:el.value.trim(),answer_by:h,phone:h==='whatsapp'?tel.value.trim():null,room:h==='message'?key:null};},
-      told:function(){var h=by();return h==='email'?T('We will answer by email, at {to}.',{to:el.value.trim()}):h==='whatsapp'?T('We will answer on WhatsApp, at {to}.',{to:tel.value.trim()}):T('We will answer on your private page.');},
-      /* the way to the private page, put where the person reads that the letter is sent; a new letter gets a new key */
-      door:function(after){var old=after.parentNode.querySelector('.rc-door');if(old)old.remove();if(by()!=='message')return;var a=document.createElement('a');a.className='rc-door';a.href='messages.html#k='+key;a.textContent=T('Open your page, and keep its link');after.insertAdjacentElement('afterend',a);
-        try{key=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(n){return ('0'+n.toString(16)).slice(-2);}).join('');}catch(e){}},
+      /* a letter is real when the owner of the address says so */
+      told:function(){return T('We have sent an email to {to}. Open it and confirm that the letter is yours. Then we read it and answer, usually within a day.',{to:el.value.trim()})+' '+T('Not there after a few minutes? Look in the spam folder, or check the address and write again.');},
       say:function(){var h=by();return h==='email'?T('By email, to {to}',{to:el.value.trim()}):h==='whatsapp'?T('On WhatsApp, {to}',{to:tel.value.trim()}):T('On your private page with Enkiama');}};
   }
   /* what is wrong, said beside the place, with the repair one tap away */
@@ -236,9 +234,9 @@
   }
   function done(name){
     form.hidden=true;$('.tk-top').hidden=true;$('.tk-now').hidden=true;$('.tk-done').hidden=false;
-    $('.tk-done h2').textContent=T('Asante{n}. Your letter has been sent.',{n:name?', '+name:''});
-    $('.tk-done p').textContent=way2.told()+' '+T('Usually within a day. If there is a mistake in the address, write to us again.');
-    way2.door($('.tk-done p'));$('.tk-done h2').focus();
+    $('.tk-done h2').textContent=T('One last step{n}: open your email.',{n:name?', '+name:''});
+    $('.tk-done p').textContent=way2.told();
+    $('.tk-done h2').focus();
   }
   /* what this visitor has been reading, kept in this tab only and never sent unless they put it in the letter */
   var PLACE={kilimanjaro:'Kilimanjaro','great-rift':'the Great Rift',serengeti:'the Serengeti',ngorongoro:'Ngorongoro',tarangire:'Tarangire',manyara:'Lake Manyara',ruaha:'Ruaha',nyerere:'Nyerere',mahale:'Mahale',zanzibar:'Zanzibar',stonetown:'Stone Town'};

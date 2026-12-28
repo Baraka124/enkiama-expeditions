@@ -17,7 +17,7 @@ test.describe('from a phone in Spain', () => {
     await page.fill('#tkMail', 'ana@gmail.com'); await page.locator('.tk input[value=whatsapp]').check({ force: true });
     await expect(page.locator('#tkPhone')).toHaveValue('+34 ');
     await page.fill('#tkPhone', '600 111 222'); await page.click('.tk-form .tk-send'); await page.click('.rc-go');
-    await expect(page.locator('.tk-done p').first()).toContainText('on WhatsApp, at +34 600 111 222');
+    await expect(page.locator('.tk-done p').first()).toContainText('We have sent an email to');
     expect(sent[0].message).toBe('We are two people, thinking of September. Most of all, we want the animals and the sea.\n\nAnswer by: WhatsApp, +34 600 111 222');
     expect(sent[0]).toMatchObject({ contact: 'ana@gmail.com', phone: '+34 600 111 222' });
   });

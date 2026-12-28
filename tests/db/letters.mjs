@@ -1,4 +1,4 @@
-// The door in supabase/009, 010 and 011, checked on a private database in memory.
+// The door in supabase/009 to 012, checked on a private database in memory.
 // Run: npm i --no-save @electric-sql/pglite && node tests/db/letters.mjs
 import {PGlite} from '@electric-sql/pglite';import fs from 'fs';
 const db=new PGlite();const q=async(s,p)=>(await db.query(s,p)).rows;let bad=0;
@@ -11,7 +11,7 @@ create table told(kind text,author text);create function notify_arrival() return
 create policy "operator reads interest" on journey_interest for select to authenticated using(auth.uid()='11111111-1111-4111-8111-111111111111'::uuid);
 create table letters(id uuid primary key default gen_random_uuid(),created_at timestamptz not null default now(),name text,letter text not null,place text,journey text,lat numeric,lng numeric,consent_to_publish boolean not null default false,published_excerpt text,status text not null default 'private',notes text);
 grant insert on enquiries,companions,journey_interest,letters to anon;insert into companions(contact,journey) values('+34 600','from before the rule');`);
-for(const f of ['009_room_for_an_email','010_no_letter_without_an_email','011_messages']){const s=fs.readFileSync(new URL('../../supabase/'+f+'.sql',import.meta.url),'utf8');await db.exec(s);await db.exec(s);}
+for(const f of ['009_room_for_an_email','010_no_letter_without_an_email','011_messages','012_the_guest_confirms']){const s=fs.readFileSync(new URL('../../supabase/'+f+'.sql',import.meta.url),'utf8');await db.exec(s);await db.exec(s);}
 const ok=(n,c)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n)};
 const no=async(n,s,p,re)=>{try{await q(s,p);ok(n,false)}catch(e){ok(n+' ('+e.message.slice(0,60)+')',re.test(e.message))}};
 await db.exec('set role anon');
@@ -31,6 +31,16 @@ await q(E,['ana.gil+tz@gmail.com',W+' And the sea.','email','+34 600 111 222']);
 const K='0123456789abcdef0123456789abcdef',I='insert into enquiries(contact,name,message,answer_by,room) values($1,$2,$3,$4,$5)',rd=async k=>(await q('select read_room($1) g',[k]))[0].g,wr=async(k,b)=>(await q('select write_room($1,$2) g',[k,b]))[0].g;
 await no('a private page without its key',I,['eva@gmail.com','Eva',W,'message','short'],/needs its key/);
 await q(I,['eva@gmail.com','Eva',W,'message',K]);
+const peek=async k=>(await q('select read_letter($1) g',[k]))[0].g,yes=async(k,m)=>(await q('select confirm_letter($1,$2) g',[k,m]))[0].g;
+ok('the page stays shut until the letter is confirmed',await rd(K)===null&&(await wr(K,'hello')).why==='link');
+await no('the sender never sees the confirmation key','select confirm_key from enquiries',[],/permission denied/);await no('nor chooses it',"insert into enquiries(contact,message,confirm_key) values('eva@gmail.com',$1,$2)",[W,K],/permission denied/);await no('nor confirms by itself',"insert into enquiries(contact,message,confirmed_at) values('eva@gmail.com',$1,now())",[W],/permission denied/);
+await db.exec('reset role');const CK=(await q('select confirm_key k from enquiries where room=$1',[K]))[0].k,told=async()=>(await q("select count(*)::int n from told where kind='enquiries'"))[0].n,t0=await told();await db.exec('set role anon');
+ok('the owner of the address reads the letter first',(await peek(CK)).letter===W&&(await peek(CK)).done===false&&(await peek(CK)).room===null&&await peek('f'.repeat(32))===null&&await peek(null)===null);
+ok('a wrong key confirms nothing',await yes('f'.repeat(32),true)===null&&await yes('x',true)===null&&await yes(CK,null)===null);
+ok('yes, I wrote this',(await yes(CK,true)).done===true&&(await yes(CK,true)).room===K);ok('and it cannot be deleted afterwards',(await yes(CK,false)).deleted===false&&(await peek(CK)).done);
+await db.exec('reset role');ok('the desk is told once',await told()===t0+1);
+await db.exec('set role anon');await q(I,['noa@gmail.com','Noa',W,'email',null]);await db.exec('reset role');const NK=(await q("select confirm_key k from enquiries where contact='noa@gmail.com'"))[0].k;await db.exec('set role anon');
+ok('no, this was not me: it is deleted',(await yes(NK,false)).deleted===true&&await peek(NK)===null);
 let g=await rd(K);ok('the page opens with its key',g.name==='Eva'&&g.letter===W&&g.messages.length===0&&!('contact' in g));
 ok('a wrong key opens nothing',await rd('f'.repeat(32))===null&&await rd('')===null&&await rd(null)===null&&(await wr('f'.repeat(32),'hello')).why==='link');
 ok('the guest writes',(await wr(K,'One more thing: my mother is 80.')).ok&&(await wr(K,'One more thing: my mother is 80.')).ok&&(await rd(K)).messages.length===1);
@@ -44,5 +54,5 @@ await db.exec('reset role');ok('both sides are told',(await q("select count(*)::
 await q("update enquiries set status='archived' where room=$1",[K]);await db.exec('set role anon');ok('an archived letter closes its page',await rd(K)===null);
 await q("reset role").catch(()=>{});await db.exec('reset role');await q("delete from enquiries where room=$1",[K]);const r=await q('select * from enquiries order by created_at');
 ok('saved once, tidy',r.length===2&&r[0].contact==='ana.gil+tz@gmail.com'&&r[0].phone==='+34 600 111 222'&&r[0].answer_by==='whatsapp');ok('no number kept when email is enough',r[1].phone===null&&r[1].answer_by==='email');
-ok('older rows are untouched',(await q('select count(*)::int n from companions'))[0].n===2);
+ok('older rows are untouched',(await q('select count(*)::int n from companions'))[0].n===2&&(await q("select confirmed_by b from companions where contact='+34 600'"))[0].b==='before');
 console.log(bad?bad+' wrong':'all right');process.exit(bad?1:0);

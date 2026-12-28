@@ -382,7 +382,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
         <select class="filter" id="enqFilter">
           <option value="">All</option><option value="new">New</option>
           <option value="read">Read</option><option value="replied">Replied</option>
-          <option value="archived">Archived</option>
+          <option value="archived">Archived</option><option value="held">Not confirmed</option>
         </select>
         <button class="act" id="enqExport">Export CSV</button>
       </div>
@@ -648,6 +648,11 @@ function replyBtn(contact, subject, d={}){
   return intl ? `<a class="act go" href="https://wa.me/${n}" target="_blank" rel="noopener">Reply on WhatsApp</a>`
               : `<span class="card-meta">No country code: check the number before replying</span>`;
 }
+/* a letter counts when the owner of the address has confirmed it; the others wait, seen but silent */
+const real = d => !d.confirm_key || !!d.confirmed_at;
+const realFirst = L => [...L.filter(real), ...L.filter(d=>!real(d))];
+const proof = d => !real(d) ? '<span class="pill">not confirmed</span> ' : d.confirmed_by==='guest' ? '<span class="pill ok">email confirmed</span> ' : d.confirmed_by==='desk' ? '<span class="pill">accepted by you</span> ' : '';
+const acceptBtn = (d,table) => real(d) ? '' : `<p class="card-extra">They have not pressed the button in our email yet. It may be a mistake in the address, or somebody else's.</p><div class="card-acts"><button class="act go" data-accept="${d.id}" data-accepttable="${table}">I know this person, accept it</button></div>`;
 const daysSince = ts => (Date.now() - new Date(ts)) / 864e5;
 
 /* audit every consequential admin action (#10) */
@@ -661,12 +666,12 @@ function renderToday(){
   const d = new Date();
   $('todayDate').textContent = d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 
-  const newEnq   = ENQ.filter(x=>x.status==='new');
+  const newEnq   = ENQ.filter(x=>x.status==='new' && real(x));
   const waiting  = LET.filter(x=>x.status==='private' && x.consent_to_publish);
-  const pendCom  = COM.filter(x=>x.status==='pending');
-  const stale    = ENQ.filter(x=>x.status!=='replied' && x.status!=='archived' && daysSince(x.created_at) >= 3);
+  const pendCom  = COM.filter(x=>x.status==='pending' && real(x));
+  const stale    = ENQ.filter(x=>real(x) && x.status!=='replied' && x.status!=='archived' && daysSince(x.created_at) >= 3);
 
-  const askJoin  = INT.filter(x=>x.status==='new');
+  const askJoin  = INT.filter(x=>x.status==='new' && real(x));
   const bits = [];
   const answers  = REPL.filter(x=>x.status==='new');
   const written  = [...ENQ,...COM,...INT].reduce((n,x)=>n+unread(x),0);
@@ -675,8 +680,10 @@ function renderToday(){
   if(askJoin.length) bits.push(`${askJoin.length} ${askJoin.length===1?'person asks':'people ask'} to join a journey`);
   if(newEnq.length)  bits.push(`${newEnq.length} new ${newEnq.length===1?'enquiry':'enquiries'}`);
   if(waiting.length) bits.push(`${waiting.length} ${waiting.length===1?'letter awaits':'letters await'} your blessing`);
+  const held = [...ENQ,...COM,...INT].filter(x=>!real(x) && !['archived','closed','declined'].includes(x.status)).length;
   if(pendCom.length) bits.push(`${pendCom.length} companion ${pendCom.length===1?'journey':'journeys'} pending`);
   $('todayLede').textContent = bits0.concat(bits).length ? ('Today: ' + bits0.concat(bits).join(' · ') + '.') : 'Nothing needs you right now. The plains are quiet.';
+  if(held) $('todayLede').textContent += ` ${held} ${held===1?'letter waits':'letters wait'} for the writer to confirm the email.`;
 
   const card = (n,label,hint,view) => `
     <div class="today-card" data-goto="${view}">
@@ -763,24 +770,24 @@ async function loadEnquiries(){
   const { data, error } = await sb.from('enquiries').select('*').order('created_at',{ascending:false});
   if(error){ $('enqList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
   ENQ = data;
-  const fresh = data.filter(d=>d.status==='new').length;
+  const fresh = data.filter(d=>d.status==='new' && real(d)).length;
   const b=$('cEnq'); if(fresh){ b.textContent=fresh; b.style.display='inline-flex'; } else b.style.display='none';
   paintEnquiries();
 }
 
 function paintEnquiries(){
   const q=$('enqSearch').value.trim(), f=$('enqFilter').value;
-  const data = ENQ.filter(d => (!f || d.status===f) && matches(d,q));
+  const data = realFirst(ENQ).filter(d => (!f || (f==='held' ? !real(d) : d.status===f)) && matches(d,q));
   $('enqList').innerHTML = data.length ? data.map(d=>`
     <div class="card">
       <div class="card-top">
         <span class="card-name">${esc(d.name)||'Someone'}</span>
-        <span class="card-meta"><span class="pill ${d.status==='new'?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
+        <span class="card-meta">${proof(d)}<span class="pill ${d.status==='new'&&real(d)?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
       </div>
       ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
       <div class="card-body">${esc(d.message)}</div>
       ${d.composed_journey?`<div class="card-extra">Composed: ${esc(d.composed_journey)}</div>`:''}
-      ${threadOf(d,'enquiries')}
+      ${real(d)?threadOf(d,'enquiries'):acceptBtn(d,'enquiries')}
       <div class="card-acts">
         ${replyBtn(d.contact,'A conversation with Enkiama',d)}
         <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
@@ -841,23 +848,23 @@ async function loadCompanions(){
   const { data, error } = await sb.from('companions').select('*').order('created_at',{ascending:false});
   if(error){ $('comList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
   COM = data;
-  const p = data.filter(d=>d.status==='pending').length;
+  const p = data.filter(d=>d.status==='pending' && real(d)).length;
   const b=$('cCom'); if(p){ b.textContent=p; b.style.display='inline-flex'; } else b.style.display='none';
   paintCompanions();
 }
 
 function paintCompanions(){
   const q=$('comSearch').value.trim(), f=$('comFilter').value;
-  const data = COM.filter(d => (!f || d.status===f) && matches(d,q));
+  const data = realFirst(COM).filter(d => (!f || d.status===f) && matches(d,q));
   $('comList').innerHTML = data.length ? data.map(d=>`
     <div class="card">
       <div class="card-top">
         <span class="card-name">${esc(d.name)||'Someone'}</span>
-        <span class="card-meta"><span class="pill ${d.status==='pending'?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
+        <span class="card-meta">${proof(d)}<span class="pill ${d.status==='pending'&&real(d)?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
       </div>
       ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
       <div class="card-body">${esc(d.journey)}</div>
-      ${threadOf(d,'companions')}
+      ${real(d)?threadOf(d,'companions'):acceptBtn(d,'companions')}
       <div class="card-acts">
         <button class="act" data-com="${d.id}" data-to="reviewing">Reviewing</button>
         <button class="act go" data-com="${d.id}" data-to="matched">Matched</button>
@@ -900,22 +907,22 @@ async function loadJourneys(){
 async function loadInterest(){
   const { data, error } = await sb.from('journey_interest').select('*').order('created_at',{ascending:false});
   if(error){ $('intList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
-  INT = data;
-  const n = data.filter(d=>d.status==='new').length, b=$('cInt');
+  INT = realFirst(data);
+  const n = data.filter(d=>d.status==='new' && real(d)).length, b=$('cInt');
   b.textContent = n||''; b.style.display = n?'inline-flex':'none';
   const kind = {summer:'Summer with Baraka',climb:'Kilimanjaro climb',group:'A small group',open:'A shared journey'};
-  $('intList').innerHTML = data.length ? data.map(d=>{
+  $('intList').innerHTML = INT.length ? INT.map(d=>{
     const j = JOU.find(x=>x.id===d.journey_id);
     return `
     <div class="card">
       <div class="card-top">
         <span class="card-name">${esc(d.name)||'Someone'}</span>
-        <span class="card-meta"><span class="pill ${d.status==='new'?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
+        <span class="card-meta">${proof(d)}<span class="pill ${d.status==='new'&&real(d)?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
       </div>
       <div class="card-contact">${esc(d.contact)}</div>
       <div class="card-extra">${esc(j?j.name:kind[d.program])}</div>
       <div class="card-body">${esc(d.words)}</div>
-      ${threadOf(d,'journey_interest')}
+      ${real(d)?threadOf(d,'journey_interest'):acceptBtn(d,'journey_interest')}
       <div class="card-acts">
         ${replyBtn(d.contact,'Travelling together with Enkiama',d)}
         ${['called','waiting','joined','declined'].filter(s=>s!==d.status).map(s=>`<button class="act" data-int="${d.id}" data-to="${s}">Mark ${s}</button>`).join('')}
@@ -992,6 +999,12 @@ document.addEventListener('click', async e => {
   if(b.dataset.jdel){
     if(!confirm('Delete this journey permanently?')) return;
     if(!await write(sb.from('open_journeys').delete().eq('id',b.dataset.jdel))) return; audit('journey deleted','open_journeys',b.dataset.jdel); toast('Deleted'); loadJourneys();
+  }
+  if(b.dataset.accept){
+    const t = b.dataset.accepttable;
+    if(!await write(sb.from(t).update({ confirmed_at:new Date().toISOString(), confirmed_by:'desk' }).eq('id',b.dataset.accept))) return;
+    audit('accepted without confirmation', t, b.dataset.accept); toast('Accepted');
+    if(t==='enquiries') await loadEnquiries(); else if(t==='companions') await loadCompanions(); else await loadInterest(); renderToday();
   }
   if(b.dataset.room){
     const box = b.closest('.thread').querySelector('.thread-in'), body = box.value.trim();

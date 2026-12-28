@@ -14871,3 +14871,57 @@ We have your letter. Our answer will appear here, usually within a day, and we s
 
 Send
 = Enviar
+
+One last step: open your email.
+= Un último paso: abre tu correo.
+
+We have sent you an email. Confirm that the letter is yours, and we answer, usually within a day.
+= Te hemos mandado un correo. Confirma que la carta es tuya, y te contestamos, casi siempre en un día.
+
+You confirm, and we answer.
+= Confirmas, y contestamos.
+
+We send you an email with one button, so we know the letter is yours. Then a person answers, usually within a day.
+= Te mandamos un correo con un botón, para saber que la carta es tuya. Después te contesta una persona, casi siempre en un día.
+
+Confirm your letter
+= Confirma tu carta
+
+Tell us that the letter is yours, and we answer it.
+= Dinos que la carta es tuya, y la contestamos.
+
+One moment.
+= Un momento.
+
+Did you write this letter?
+= ¿Has escrito tú esta carta?
+
+Yes, I wrote this
+= Sí, la he escrito yo
+
+No, delete it
+= No, borradla
+
+Asante. We have your letter.
+= Asante. Tenemos tu carta.
+
+Open your page with Enkiama
+= Abre tu página con Enkiama
+
+It is deleted.
+= Está borrada.
+
+We have not kept your email address, and we will not write to you about it.
+= No hemos guardado tu correo, y no te escribiremos por esto.
+
+There is no letter at this link.
+= No hay ninguna carta en este enlace.
+
+It may have been cut short when it was copied, or the letter was deleted.
+= Quizá se cortó al copiarlo, o la carta se borró.
+
+We could not open it just now.
+= No hemos podido abrirla ahora.
+
+Check your connection and try again.
+= Comprueba la conexión e inténtalo otra vez.

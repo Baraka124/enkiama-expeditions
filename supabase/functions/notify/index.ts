@@ -72,22 +72,22 @@ async function answered(room: string) {
   return { ok: res.ok, sent: res.ok, status: res.status, detail: res.ok ? undefined : (await res.text()).slice(0, 200) };
 }
 
-// A short word to the traveller. It never repeats what was typed, so nobody can use the form to send their own words to a stranger.
-async function thank(contact: string, words: string, room = ""): Promise<string> {
-  if (!EMAIL.test(contact)) return "no email address";
-  if (await lately(contact) > 1 || await lately() > 40) return "already written to, or too many today";
-  const es = spanish(words);
+// Before anybody is alerted, the owner of the address says whether the letter is theirs.
+// The email never repeats what was typed, so nobody can use the form to send their own words to a stranger.
+async function ask(contact: string, words: string, key: string): Promise<"asked" | "waits" | "failed"> {
+  if (!EMAIL.test(contact)) return "failed";
+  const all = await lately();
+  if (await lately(contact) > 3 || all > 60) {
+    if (all === 61) await send({ from: FROM, to: [TO], subject: "Many letters today: please look at the desk", text: "More than sixty letters arrived in one day. The new ones wait at the desk under Not confirmed.\n\nhttps://enkiama.com/admin.html" });
+    return "waits";
+  }
+  const es = spanish(words), url = `https://enkiama.com/${es ? "es/" : ""}confirm.html#k=${key}`;
   const t = es
-    ? { s: "Tu carta ha llegado", p: ["Karibu.", "Tu carta ha llegado. Las leemos todas, y te contestará una persona, casi siempre en un día.", "No tienes que hacer nada más. Si has olvidado algo, responde a este correo.", "Si no nos has escrito tú, no hagas caso de este mensaje."] }
-    : { s: "Your letter has arrived", p: ["Karibu.", "Your letter has arrived. We read every one, and a person will answer you, usually within a day.", "There is nothing else to do. If you forgot something, reply to this email.", "If you did not write to us, you can ignore this message."] };
-  const door: [string, string] | undefined = /^[a-f0-9]{32}$/.test(room) ? [es ? "Abrir tu página" : "Open your page", page(room, es)] : undefined;
-  if (door) t.p.splice(2, 0, es ? "Te contestaremos en tu página privada. Guarda este enlace para ti." : "We will answer on your private page. Keep this link for yourself.");
-  const res = await send({
-    from: TRAVELLERS, to: [contact], reply_to: TO, subject: t.s, text: t.p.join("\n\n") + (door ? `\n\n${door[1]}` : "") + "\n\nEnkiama Expeditions\nhttps://enkiama.com",
-    html: paper(es, t.p, door),
-  });
-  if (!res.ok) { console.log("thank: not sent", res.status, await res.text()); return "not sent"; }
-  return "sent";
+    ? { s: "Confirma tu carta a Enkiama", b: "Ver y confirmar la carta", p: ["Karibu.", "Hemos recibido una carta para Enkiama Expeditions con este correo. Si es tuya, confírmala: entonces la leemos, y te contesta una persona, casi siempre en un día.", "Si no la has escrito tú, no tienes que hacer nada."] }
+    : { s: "Confirm your letter to Enkiama", b: "See and confirm the letter", p: ["Karibu.", "We have received a letter to Enkiama Expeditions with this email address. If it is yours, please confirm it: then we read it, and a person answers you, usually within a day.", "If you did not write it, there is nothing you need to do."] };
+  const res = await send({ from: TRAVELLERS, to: [contact], reply_to: TO, subject: t.s, text: t.p.join("\n\n") + "\n\n" + url + "\n\nEnkiama Expeditions", html: paper(es, t.p, [t.b, url]) });
+  if (!res.ok) { console.error("ask: not sent", res.status, await res.text()); return "failed"; }
+  return "asked";
 }
 
 Deno.serve(async (req: Request) => {
@@ -108,13 +108,24 @@ Deno.serve(async (req: Request) => {
     return reply({ ok: res.ok, sent: res.ok }, res.ok ? 200 : 502);
   }
 
+  const contact = String(row.contact ?? "").trim();
+  const words = row.message ?? row.words ?? row.journey ?? row.letter ?? "";
+  const unconfirmed = typeof row.confirm_key === "string" && !row.confirmed_at;
+  let unreached = false;
+  if (unconfirmed && RESEND_KEY) {
+    let out = "failed";
+    try { out = await ask(contact, String(words), String(row.confirm_key)); } catch (e) { console.error("ask: exception", e); }
+    if (out !== "failed") return reply({ ok: true, sent: out === "asked", state: out });
+    unreached = true; // our email could not leave: a real letter must not be lost, so the desk hears of it now
+  }
+
   const who = String(row.name ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 80) || "Someone";
   const did = kind === "proposal_replies" ? (row.kind === "yes" ? "said yes to your plan" : "asks for a change in your plan") : WHAT[kind] ?? "sent something";
   const subject = `${who} ${did}`;
-  const contact = String(row.contact ?? "").trim();
-  const words = row.message ?? row.words ?? row.journey ?? row.letter ?? "";
   const p = (html: string) => `<p style="margin:0 0 16px;white-space:pre-wrap">${html}</p>`;
   const parts = [
+    unreached && p("<strong>Not confirmed.</strong> We could not send the confirmation email to this address."),
+    row.confirmed_by === "guest" && p("They confirmed this email address."),
     contact && p(`<strong>${esc(contact)}</strong>${row.phone ? `<br>${esc(row.phone)}` : ""}${row.answer_by ? `<br>Answer by: ${esc(({ email: "email", whatsapp: "WhatsApp", message: "Enkiama messages, from the desk" } as Record<string, string>)[String(row.answer_by)] ?? "email")}` : ""}`),
     words && p(esc(words)),
     row.composed_journey && p(esc(row.composed_journey)),
@@ -135,9 +146,6 @@ Deno.serve(async (req: Request) => {
       console.error("notify: resend error", res.status, out);
       return reply({ ok: false, status: res.status }, 502);
     }
-    // answered after this reply, so it can never delay or lose the founder's alert
-    // deno-lint-ignore no-explicit-any
-    if (kind !== "letter" && kind !== "proposal_replies") (globalThis as any).EdgeRuntime.waitUntil(thank(contact, String(words), String(row.room ?? "")).then((r) => console.log("thank:", r)).catch((e) => console.error("thank: failed", e)));
     return reply({ ok: true, sent: true });
   } catch (e) {
     console.error("notify: exception", e);
