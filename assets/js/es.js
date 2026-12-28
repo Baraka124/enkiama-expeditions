@@ -3,6 +3,14 @@
 (function(){
   'use strict';
   var W={
+    '{n} animals.':'{n} animales.',
+    'For these we would go to {p}.':'Para estos iríamos a {p}.',
+    'For this we would go to {p}.':'Para esto iríamos a {p}.',
+    'That is two journeys. We would tell you which to take first.':'Son dos viajes. Te diríamos cuál hacer primero.',
+    'Part of the way is by small plane.':'Una parte del camino es en avioneta.',
+    'All of it fits in one journey, by road.':'Todo cabe en un solo viaje, por carretera.',
+    'And there is a beach.':'Y hay playa.',
+    'We would like to see: {a}. Your page says {p}. We are ':'Nos gustaría ver: {a}. Vuestra página dice {p}. Somos ',
     /* Gazeti, day by day */
     'Five of our travellers, and a road with nothing on it.':'Cinco viajeros nuestros, y una carretera sin nada.',
     'Ask for a window seat.':'Pide ventanilla.',

@@ -64,7 +64,7 @@
     </div>
   </div>
   <nav class="mn-rest" aria-label="More">
-    <p><span>To look at</span><a href="album.html">The album</a><a href="stories.html">Journeys that happened</a><a href="notes.html">Field notes</a></p>
+    <p><span>To look at</span><a href="animals.html">The animals</a><a href="album.html">The album</a><a href="stories.html">Journeys that happened</a><a href="notes.html">Field notes</a></p>
     <p><span>Who we are</span><a href="why.html">Why Enkiama</a><a href="how.html">How we work</a><a href="care.html">Who looks after you</a></p>
     <p><span>Before you go</span><a href="practical.html">Papers, health, packing</a><a href="faq.html">Questions</a><a href="companions.html">Journeys with a free place</a></p>
     <p class="mn-end"><a class="lang" hreflang="es" lang="es" href="es/index.html">Español</a></p>
