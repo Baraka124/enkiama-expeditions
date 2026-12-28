@@ -12,11 +12,11 @@ test('the letter can start itself from what was read, in this tab only', async (
 });
 
 test('an answer from a planner can be sent as it stands', async ({ page }) => {
-  await page.goto('/tarangire.html');
+  await page.goto('/ruaha.html');
   await page.waitForTimeout(300);
-  await page.evaluate(() => document.querySelectorAll('.tg-q').forEach(g => g.querySelectorAll('button')[1].click()));
+  await page.evaluate(() => document.querySelectorAll('.rh-q').forEach(g => g.querySelectorAll('button')[1].click()));
   await page.click('.ans-send');
-  await expect(page.locator('#tkMsg')).toHaveValue(/About Tarangire\. We chose: .+ Your page answered: “.+”/);
+  await expect(page.locator('#tkMsg')).toHaveValue(/About Ruaha\. We chose: .+ Your page answered: “.+”/);
 });
 
 test('every place ends with a way to write, and nothing touches the edge of the screen', async ({ page }) => {

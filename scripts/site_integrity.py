@@ -45,9 +45,9 @@ REQUIRED_DESIGN_MARKERS = {
 
     # Phase 4/5 — destination ecosystem.
     "tanzania.html": ('class="hs', 'assets/css/where.css'),
-    "serengeti.html": ('id="phase4-serengeti-motion"',),
+    "serengeti.html": ('class="cp-year"',),
     "ngorongoro.html": ('class="cp-cut"',),
-    "tarangire.html": ('id="phase4-tarangire-river"',),
+    "tarangire.html": ('cp-cut--start',),
     "arusha.html": ('id="phase5-arusha"',),
     "great-rift.html": ('id="phase5-rift"',),
     "kilimanjaro.html": ('id="phase5-kilimanjaro"',),

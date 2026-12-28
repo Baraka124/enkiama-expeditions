@@ -9,7 +9,7 @@
 .cp-cut{margin:clamp(2.4rem,5vw,5rem) calc(-1*clamp(1.35rem,4vw,4rem)) 0}
 .cp-cut svg{display:block;width:100%;height:auto;overflow:hidden}
 .cp-cut :is(path,line,circle,ellipse){fill:none;stroke:#0f1712;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.cp-cut .earth{fill:#e2d3b1;stroke:none}.cp-cut .leaf{fill:#33513c;stroke:none}.cp-cut .leaf.b{fill:#48684a}.cp-cut .bird{fill:#cf8f80;stroke:none}.cp-cut .neck{stroke:#cf8f80;stroke-width:2.6}.cp-cut .thorn{fill:#6d7a45;stroke:none}.cp-cut .lake{fill:#9fbab2;stroke:none}.cp-cut .mist{stroke:#8d9a91;stroke-width:2.4}.cp-cut .herd{fill:#4a3c2a;stroke:none}.cp-cut circle.walk{fill:#a4522a;stroke:none}.cp-cut path.walk{stroke:#a4522a}.cp-cut .car *{fill:#a4522a;stroke:none}
+.cp-cut .earth{fill:#e2d3b1;stroke:none}.cp-cut .leaf{fill:#33513c;stroke:none}.cp-cut .leaf.b{fill:#48684a}.cp-cut .bird{fill:#cf8f80;stroke:none}.cp-cut .neck{stroke:#cf8f80;stroke-width:2.6}.cp-cut .thorn{fill:#6d7a45;stroke:none}.cp-cut .lake{fill:#9fbab2;stroke:none}.cp-cut .mist{stroke:#8d9a91;stroke-width:2.4}.cp-cut .herd{fill:#4a3c2a;stroke:none}.cp-cut circle.walk{fill:#a4522a;stroke:none}.cp-cut path.walk{stroke:#a4522a}.cp-cut .tusk{fill:#4a4438;stroke:none}.cp-cut .bark{fill:#6f5a44;stroke:none}.cp-cut .twig{stroke:#6f5a44;stroke-width:1.3}.cp-cut .marsh{fill:#8aa06a;stroke:none}.cp-cut .reed{stroke:#48684a;stroke-width:1.8}.cp-cut .fly{stroke-width:1.3}.cp-cut .tent{fill:#f4eddf}.cp-cut .car *{fill:#a4522a;stroke:none}
 .cp-four{list-style:none;margin:-1px calc(-1*clamp(1.35rem,4vw,4rem)) calc(-1*clamp(4.5rem,8.5vw,9rem));padding:clamp(1.2rem,2vw,2rem) clamp(1.35rem,4vw,4rem) clamp(3.4rem,6vw,6rem);background:#e2d3b1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.4rem,2.6vw,3rem)}
 /* a line for each season, or each length of stay */
 .cp-lines{list-style:none;margin:clamp(2.4rem,4.5vw,4.5rem) 0 0;padding:0}
@@ -17,5 +17,12 @@
 .cp-lines p{max-width:31em}
 .cp-after{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.4rem clamp(2rem,6vw,7rem);margin-top:clamp(1.8rem,3vw,3rem);padding-top:1.6rem;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
 @layer enk-premium{.cp-after .cp-say{max-width:21em;font:400 clamp(22px,2vw,32px)/1.25 'Fraunces',serif!important}}
+.cp-year{margin-top:clamp(2.4rem,4.5vw,4.5rem);--g:minmax(0,.62fr) minmax(0,1.5fr) minmax(0,1.05fr);--s:clamp(1.4rem,3.4vw,4rem)}
+.cp-year ol{list-style:none;margin:0;padding:0}.cp-year li{display:grid;grid-template-columns:var(--g);gap:.4rem var(--s);align-items:center}.cp-months{display:grid;grid-template-columns:repeat(12,1fr)}
+.cp-year li{padding:1.3rem 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+@layer enk-premium{.cp .cp-months{margin:0 0 .7rem calc((100% - 2*var(--s))*.1956 + var(--s))!important;width:calc((100% - 2*var(--s))*.4732);text-align:center;font-size:16px!important}}
+.cp-year svg{display:block;width:100%;height:44px;overflow:visible}.cp-year path{fill:#8d3f1c}.cp-year li:nth-child(3) path:not(.base){fill:#33513c}.cp-year li:nth-child(4) path:not(.base){fill:#b98a3a}.cp-year .base{fill:none;stroke:#0f1712;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 5;opacity:.6}
+:lang(es) .cp-months span:first-child{font-size:0}:lang(es) .cp-months span:first-child::after{content:'E';font-size:16px}
+@media(max-width:860px){.cp-year li{grid-template-columns:minmax(0,1fr);gap:.5rem}.cp-year{--s:0px}.cp-year ol{position:relative}@layer enk-premium{.cp .cp-months{position:sticky;top:76px;z-index:2;margin:0!important;width:100%;padding:.5rem 0;background:#f4eddf}}}
 @supports(animation-timeline:view()) and (offset-path:path('M0 0H1')){@media(prefers-reduced-motion:no-preference){.cp-cut .car{animation:cp-drive linear both;animation-timeline:view();animation-range:entry 60% exit 10%}@keyframes cp-drive{from{offset-distance:0%}to{offset-distance:100%}}}}
-@media(max-width:860px){.cp-head,.cp-lines li,.cp-after{grid-template-columns:minmax(0,1fr)}.cp-cut{overflow:hidden}.cp-cut svg{width:122%;max-width:none;margin-left:-22%}.cp-four{grid-template-columns:minmax(0,1fr);gap:2rem}.cp-lines li{padding:1.1rem 0}}
+@media(max-width:860px){.cp-head,.cp-lines li,.cp-after{grid-template-columns:minmax(0,1fr)}.cp-cut{overflow:hidden}.cp-cut svg{width:122%;max-width:none;margin-left:-22%}.cp-cut--start svg{margin-left:0}.cp-four{grid-template-columns:minmax(0,1fr);gap:2rem}.cp-lines li{padding:1.1rem 0}}
