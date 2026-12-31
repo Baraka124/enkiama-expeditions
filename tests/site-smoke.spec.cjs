@@ -134,6 +134,8 @@ for (const viewport of viewports) {
         });
 
         await page.waitForTimeout(200);
+        // a picture still on its way is not a broken one: give those that have started time to arrive
+        await page.waitForFunction(() => [...document.images].every(i => i.complete || (i.loading === 'lazy' && i.getBoundingClientRect().top > innerHeight * 3)), null, { timeout: 8000 }).catch(() => {});
 
         const metrics = await page.evaluate(() => {
           const root = document.documentElement;
