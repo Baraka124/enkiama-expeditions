@@ -39,7 +39,7 @@
     return script('kili-ground').then(function(){return Promise.all(['kili-stand','kili-sound','kili-page'].map(script));}).then(function(){return es?script('kili-es').then(function(){return script('es-place');}):null;}).then(function(){
       EnkKiliBegin({names:c.names,route:c.route,top:c.top,notes:[],word:'',open:true});});
   }
-  $('cmCopy').addEventListener('click',function(){var l=link(now),s=$('cmNote');(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){s.textContent=T('Copied. Paste it wherever they will read it.');},function(){prompt(T('Copy this link'),l);});});
+  $('cmCopy').addEventListener('click',function(){if(window.Enkiama&&window.Enkiama.step)window.Enkiama.step('climb');var l=link(now),s=$('cmNote');(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){s.textContent=T('Copied. Paste it wherever they will read it.');},function(){prompt(T('Copy this link'),l);});});
   $('cmWa').addEventListener('click',function(){var w=open('https://wa.me/?text='+encodeURIComponent(T('Kilimanjaro, for {n}.',{n:now.names})+' '+link(now)),'_blank');if(w)try{w.opener=null;}catch(e){}});
   $('cmChange').addEventListener('click',function(){door(now);scrollTo({top:0,behavior:'instant'});$('cmNames').focus({preventScroll:true});});
   addEventListener('hashchange',function(){location.reload();});

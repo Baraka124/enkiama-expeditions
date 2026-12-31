@@ -55,6 +55,8 @@
       h.textContent=x.p.name;t.textContent=why(x.p,m);n.className='wg-n';n.textContent=x.s<2?T('Not our first choice this month'):nights(x.p);
       d.appendChild(h);d.appendChild(t);d.appendChild(n);a.appendChild(im);a.appendChild(d);li.appendChild(a);ol.appendChild(li);
     });
+    var S=function(x){return /ruaha|nyerere/.test(x.p.k)?'s':x.p.k==='mahale'?'w':/zanzibar|stonetown/.test(x.p.k)?'':'n';},apart=R.map(S).filter(function(c,i,a){return c&&a.indexOf(c)===i;}).length>1,say=$('wgApart');
+    if(!say){say=document.createElement('p');say.id='wgApart';ol.insertAdjacentElement('afterend',say);}say.hidden=!apart;say.textContent=apart?T('These are not one journey. The north, the south and the west lie far apart, so choose one of them and give it the days.'):'';
     var names=R.map(function(x){return x.p.name;}),z=names.pop();
     $('wgAsk').setAttribute('data-talk-topic',T('We are thinking of Tanzania in {m}',{m:ES?MON[m].toLowerCase():MON[m]})+(W.length?T(', for {w}',{w:W.map(function(b){var s=b.nextElementSibling.textContent;return s.charAt(0).toLowerCase()+s.slice(1);}).join(', ')}):'')+'. '+T('Your map says {p}.',{p:(names.length?names.join(', ')+T(' and '):'')+z})+' '+T('We are')+' ');
   }

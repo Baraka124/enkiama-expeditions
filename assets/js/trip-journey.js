@@ -166,6 +166,34 @@
   }
   [].forEach.call($('yjBoth').querySelectorAll('button'),function(b){b.addEventListener('click',function(){ocean=b.dataset.ocean==='1';render(true);});});
 
+  /* ── can it be done: beds, roads and flights, and what happens if they want one place more ── */
+  var MORE=['kilimanjaro','tarangire','manyara','ngorongoro','great-rift','serengeti','stonetown','zanzibar','ruaha','nyerere','mahale'],asked=[],
+    LABEL={kilimanjaro:'Kilimanjaro',tarangire:'Tarangire',manyara:'Lake Manyara',ngorongoro:'Ngorongoro','great-rift':'Lake Natron',serengeti:'Serengeti',stonetown:'Stone Town',zanzibar:'Zanzibar',ruaha:'Ruaha',nyerere:'Nyerere',mahale:'Mahale'},
+    REAL=[['july-five-travellers-2026',['kilimanjaro','tarangire','ngorongoro','serengeti','great-rift'],'Five travellers did something very close to this in July 2026.'],
+      ['couple-northern-tanzania-zanzibar',['kilimanjaro','tarangire','ngorongoro','serengeti','stonetown','zanzibar'],'Two travellers did something very close to this in October 2025.'],
+      ['hakuna-matata-three-travellers',['kilimanjaro','arusha','tarangire','serengeti','manyara'],'Three travellers did something very close to this, in October.']];
+  function fit(){
+    var A=T.asks(trip),dl=$('yjAsks'),keys=trip.stops.map(function(s){return s.key;}),more=$('yjMore');dl.textContent='';more.textContent='';asked=asked.filter(function(k){return keys.indexOf(k)<0;});
+    $('yjCan').textContent=tr(trip.ocean?'Yes. It stays in the north, and ends with one flight to the sea.':'Yes. It stays in the north, so the days go to the places and not to the driving.');
+    [['Beds',tr('{b} in {n} nights',{b:A.beds,n:A.nights})],['Longest day on the road',A.longest||tr('None. You fly.')],['Flights inside Tanzania',String(A.flights)]].forEach(function(r){var d=el('div');d.appendChild(el('dt',null,tr(r[0])));d.appendChild(el('dd',null,r[1]));dl.appendChild(d);});
+    MORE.filter(function(k){return keys.indexOf(k)<0;}).forEach(function(k){
+      var b=el('button',null,tr(LABEL[k]));b.type='button';b.setAttribute('aria-pressed',String(asked.indexOf(k)>-1));
+      b.addEventListener('click',function(){
+        var on=asked.indexOf(k)<0;asked=on?asked.concat(k):asked.filter(function(x){return x!==k;});b.setAttribute('aria-pressed',String(on));
+        var w=on&&T.weigh(trip,k);$('yjWeigh').textContent=w?w.text+' '+tr('We will talk about it: it is in your letter now.'):tr('Touch a place and we tell you whether it fits.');$('yjWeigh').dataset.fits=w?w.fits:'';
+        if(on)step('asked',k+':'+w.fits);
+      });
+      more.appendChild(b);
+    });
+    $('yjWeigh').textContent=tr('Touch a place and we tell you whether it fits.');$('yjWeigh').dataset.fits='';
+    var best=REAL.map(function(r){var both=r[1].filter(function(k){return keys.indexOf(k)>-1;}).length;return {r:r,n:both,s:both/(r[1].length+keys.filter(function(k){return k!=='arusha';}).length-both)};}).sort(function(x,y){return y.s-x.s;})[0],near=$('yjNear');
+    near.textContent='';near.hidden=!(best.n>2&&best.s>=.6);
+    if(!near.hidden){near.appendChild(document.createTextNode(tr(best.r[2])+' '));var a=el('a',null,tr('Read their journey'));a.href='trip.html?slug='+best.r[0];near.appendChild(a);}
+  }
+  /* what is counted: a step and the answers, never a name or an address */
+  function step(n,d){if(window.Enkiama&&window.Enkiama.step)window.Enkiama.step(n,d);}
+  function code(){return T.encode(answers).split('~')[0];}
+
   /* ── the sky: near the equator the crescent lies on its back, so the light rises from below ── */
   function moon(age,r){
     var lit=(1-Math.cos(2*Math.PI*age))/2,k=1-2*lit,c=r+1,b=Math.abs(k)*r;
@@ -235,6 +263,7 @@
     });
   }
   function blob(){return new Promise(function(ok){$('yjPoster').toBlob(ok,'image/png');});}
+  var first=true;
   function status(t){$('yjStatus').textContent=t;}
   function link(){return location.origin+location.pathname+'#'+T.encode(answers);}
   function actions(){
@@ -243,14 +272,15 @@
     if(window.EnkiamaJourneyDraft) window.EnkiamaJourneyDraft.write({source:'compose',preferences:{pull:answers.pull,time:answers.time,season:answers.month?String(answers.month):'unsure',pace:answers.pace,coast:answers.coast,who:answers.who},
       labels:{pull:T.WORDS.pull[answers.pull],time:T.WORDS.time[answers.time],season:answers.month?T.MONTHS[answers.month-1]:'Timing open',pace:T.WORDS.pace[answers.pace],coast:T.WORDS.coast[answers.coast],who:T.WORDS.who[answers.who]},
       route:trip.stops.map(function(s){return s.name;}),message:trip.sentence+' '+link()});
+    step(first?'drew':'changed',code());first=false;
   }
   $('yjShare').addEventListener('click',function(){
-    var d={title:trip.title,text:trip.title+', '+trip.subtitle+'. '+tr('This is our journey.'),url:link()};
+    var d={title:trip.title,text:trip.title+', '+trip.subtitle+'. '+tr('This is our journey.'),url:link()};step('shared',code());
     if(navigator.share){navigator.share(d).catch(function(){});return;}
     (navigator.clipboard?navigator.clipboard.writeText(link()):Promise.reject()).then(function(){status(tr('Link copied. Paste it to whoever is coming.'));},function(){status(tr('Copy this link: {l}',{l:link()}));});
   });
   $('yjSave').addEventListener('click',function(){
-    blob().then(function(b){
+    step('saved',code());blob().then(function(b){
       var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='our-tanzania.png';document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(a.href);},4000);status(tr('Poster saved.'));
     });
@@ -263,7 +293,7 @@
   function keep(){
     if(same()){try{localStorage.removeItem(KEPT);}catch(e){}kept();status(tr('Forgotten.'));say(tr('Forgotten.'));return;}
     try{localStorage.setItem(KEPT,JSON.stringify({code:T.encode(answers),time:answers.time,month:answers.month}));}catch(e){}
-    var ok=same(),t=ok?tr('Kept. You will find it on the home page.'):tr('This browser does not let us keep it. Copy the link instead.');kept();status(t);say(t);
+    step('kept',code());var ok=same(),t=ok?tr('Kept. You will find it on the home page.'):tr('This browser does not let us keep it. Copy the link instead.');kept();status(t);say(t);
   }
   $('yjKeep').addEventListener('click',keep);$('yjBarKeep').addEventListener('click',keep);
 
@@ -286,10 +316,10 @@
       e.preventDefault();var bad=check();if(bad)return L.tell($('yjErr'),bad);
       if(window.Enkiama.isBot&&window.Enkiama.isBot(form))return done();
       var name=who.value.trim(),route=trip.stops.map(function(s){return s.name;}),out=[$('yjText'),$('yjBoth')],was=out.map(function(x){return x.hidden;});
-      var row={name:name||null,contact:mail.value.trim(),phone:null,answer_by:'email',room:null,message:trip.sentence+'\n\nAnswer by: email',composed_journey:('Journey they drew: '+route.join(', ')+'\n'+link()+'\n\nWritten from: Your journey').slice(0,2000),source_page:'begin'};
+      var row={name:name||null,contact:mail.value.trim(),phone:null,answer_by:'email',room:null,message:trip.sentence+'\n\nAnswer by: email',composed_journey:('Journey they drew: '+route.join(', ')+'\n'+link()+(asked.length?'\nThey also asked about: '+asked.map(function(k){return LABEL[k];}).join(', '):'')+'\n\nWritten from: Your journey').slice(0,2000),source_page:'begin'};
       out.forEach(function(x){x.hidden=true;});
-      L.review(form,{letter:trip.sentence,rows:[[tr('With it'),tr('The journey you drew')+': '+route.join(', ')],[tr('From'),[name,row.contact].filter(Boolean).join(', ')],[tr('We answer'),tr('By email, to {to}',{to:row.contact})]],
-        send:function(){return window.Enkiama.insert('enquiries',row);},back:function(){out.forEach(function(x,i){x.hidden=was[i];});},done:done});
+      step('checked',code());L.review(form,{letter:trip.sentence,rows:[[tr('With it'),tr('The journey you drew')+': '+route.join(', ')]].concat(asked.length?[[tr('And'),tr('You also asked about {p}',{p:asked.map(function(k){return tr(LABEL[k]);}).join(', ')})]]:[],[[tr('From'),[name,row.contact].filter(Boolean).join(', ')],[tr('We answer'),tr('By email, to {to}',{to:row.contact})]]),
+        send:function(){return window.Enkiama.insert('enquiries',row).then(function(r){if(r&&r.ok)step('sent',code());return r;});},back:function(){out.forEach(function(x,i){x.hidden=was[i];});},done:done});
     });
   }
   if(document.readyState==='complete')letters();else addEventListener('load',letters);
@@ -297,11 +327,11 @@
   function render(changed,focus){
     trip=T.build(answers,{ocean:ocean});answers=trip.answers;
     if(changed) history.replaceState(null,'','#'+T.encode(answers));
-    cover(!changed);stage();letter(focus);sky();poster();actions();kept();$('yjBarSay').textContent=trip.subtitle;aside();
+    cover(!changed);stage();fit();letter(focus);sky();poster();actions();kept();$('yjBarSay').textContent=trip.subtitle;aside();
   }
   map=M($('yjMap'));
   var going=false;
-  addEventListener('scroll',function(){if(going)return;going=true;requestAnimationFrame(function(){going=false;scrub();aside();});},{passive:true});
+  addEventListener('scroll',function(){if(going)return;going=true;requestAnimationFrame(function(){going=false;scrub();aside();['fit','send'].forEach(function(i){if($(i).getBoundingClientRect().top<innerHeight*.5)step(i==='fit'?'walked':'letter');});});},{passive:true});
   addEventListener('resize',scrub);
   addEventListener('hashchange',function(){var a=T.decode(location.hash);if(a){answers=a;ocean=true;render(false);scrollTo(0,0);}});
   $('yjAgain').addEventListener('click',function(){cover(true);});

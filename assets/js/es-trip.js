@@ -3,6 +3,42 @@
 (function(){
   'use strict';
   var W={
+    /* can it be done */
+    'the Serengeti':'el Serengeti',
+    'no':'ninguna',
+    'one':'una',
+    '{a} to {b}, a full day, or a short flight':'De {a} a {b}, un día entero, o un vuelo corto',
+    '{a} to {b}, about {h}':'De {a} a {b}, unas {h}',
+    'Mahale':'Mahale',
+    'Nyerere':'Nyerere',
+    '{p} is another journey. It is far to the west, by small plane and boat, and it needs {n} nights to be worth it. We would build a journey around it, not add it to this one.':'{p} es otro viaje. Está muy al oeste, se llega en avioneta y en barco, y pide {n} noches para que merezca la pena. Haríamos un viaje alrededor de él, no lo añadiríamos a este.',
+    '{p} is another journey. It belongs to the south, and this one is in the north: the flights and at least {n} nights would come out of the days you have. We would choose one or the other.':'{p} es otro viaje. Está en el sur, y este va por el norte: los vuelos y al menos {n} noches saldrían de los días que tenéis. Elegiríamos uno u otro.',
+    'Not in {M}. The road to Lake Natron can close in the long rains, so we would leave it for a drier month.':'En {M}, no. La carretera al lago Natron puede cerrarse con las lluvias largas, así que lo dejaríamos para un mes más seco.',
+    'Only by hurrying. It would need one more night, or one place fewer.':'Solo con prisas. Haría falta una noche más, o un lugar menos.',
+    'Only by hurrying. It would need {n} more nights, or one place fewer.':'Solo con prisas. Harían falta {n} noches más, o un lugar menos.',
+    'There are nights for it, but you would pack almost every morning. We would take another place out.':'Hay noches para ello, pero haríais la maleta casi cada mañana. Quitaríamos otro lugar.',
+    'We would take one night from {p}.':'Le quitaríamos una noche a {p}.',
+    'We would take {n} nights from {p}.':'Le quitaríamos {n} noches a {p}.',
+    'We would take a night here and there from the longer stays.':'Quitaríamos alguna noche a las estancias más largas.',
+    'It fits, at the end, after a flight.':'Cabe, al final, después de un vuelo.',
+    'It fits, at the beginning.':'Cabe, al principio.',
+    'It fits, and it is on the way.':'Cabe, y queda de camino.',
+    'By road to an airstrip in the morning, and then by light aircraft.':'Por carretera hasta una pista por la mañana, y después en avioneta.',
+    'Yes. It stays in the north, and ends with one flight to the sea.':'Sí. Se queda en el norte y acaba con un vuelo al mar.',
+    'Yes. It stays in the north, so the days go to the places and not to the driving.':'Sí. Se queda en el norte, así que los días son para los lugares y no para la carretera.',
+    'Beds':'Camas',
+    '{b} in {n} nights':'{b} en {n} noches',
+    'Longest day on the road':'El día más largo de carretera',
+    'None. You fly.':'Ninguno. Voláis.',
+    'Flights inside Tanzania':'Vuelos dentro de Tanzania',
+    'We will talk about it: it is in your letter now.':'Lo hablaremos: ya está en vuestra carta.',
+    'Touch a place and we tell you whether it fits.':'Tocad un lugar y os decimos si cabe.',
+    'Five travellers did something very close to this in July 2026.':'Cinco viajeros hicieron algo muy parecido en julio de 2026.',
+    'Two travellers did something very close to this in October 2025.':'Dos viajeros hicieron algo muy parecido en octubre de 2025.',
+    'Three travellers did something very close to this, in October.':'Tres viajeros hicieron algo muy parecido, en octubre.',
+    'Read their journey':'Leed su viaje',
+    'And':'Y',
+    'You also asked about {p}':'También habéis preguntado por {p}',
     'January':'enero','February':'febrero','March':'marzo','April':'abril','May':'mayo','June':'junio','July':'julio','August':'agosto','September':'septiembre','October':'octubre','November':'noviembre','December':'diciembre',
     'Kilimanjaro':'Kilimanjaro','Arusha':'Arusha','Tarangire':'Tarangire','Ngorongoro':'Ngorongoro','Serengeti':'Serengeti','Ruaha':'Ruaha','Stone Town':'Stone Town',
     'Kilimanjaro foothills':'Las faldas del Kilimanjaro','Lake Manyara':'Lago Manyara','Lake Natron':'Lago Natron','Zanzibar':'Zanzíbar',
@@ -68,7 +104,7 @@
     'Poster':'Póster','Share it with someone':'Compartidlo con alguien','Share it with who is coming':'Compartidlo con quien viene','This is our journey.':'Este es nuestro viaje.','Link copied. Paste it to whoever is coming.':'Enlace copiado. Pegádselo a quien venga.','Copy this link: {l}':'Copia este enlace: {l}','Poster saved.':'Póster guardado.'
   },before=window.EnkT;
   function fill(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;}
-  window.EnkT=function(s,v){return Object.prototype.hasOwnProperty.call(W,s)?fill(W[s],v):before?before(s,v):fill(s,v);};
+  window.EnkT=function(s,v){return Object.prototype.hasOwnProperty.call(W,s)?fill(W[s],v).replace(/ a el /g,' al ').replace(/ de el /g,' del '):before?before(s,v):fill(s,v);};
   /* [before, answer, after]: a letter written in Spanish, not an English one with its words changed */
   window.EnkLetter=function(a,tr){
     var I=a.who==='solo';function w(we,me){return I?me:we;}

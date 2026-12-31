@@ -267,7 +267,7 @@
   form.elements.when.value=iso(first);form.elements.when.min=iso(Date.now());
   form.elements.when.addEventListener('click',function(){try{this.showPicker();}catch(e){}});
   /* an example until somebody touches it */
-  form.addEventListener('input',function(){if(root.classList.contains('gz-own'))return;root.classList.add('gz-own');put('.gz-ex',T('This edition is yours. Nobody else has it.'));put('.gz-kind',T('Tomorrow\u2019s news, today'));});
+  form.addEventListener('input',function(){if(window.Enkiama&&window.Enkiama.step)window.Enkiama.step('paper');if(root.classList.contains('gz-own'))return;root.classList.add('gz-own');put('.gz-ex',T('This edition is yours. Nobody else has it.'));put('.gz-kind',T('Tomorrow\u2019s news, today'));});
   /* the lines are also the way in: touch a day and its page opens */
   var walk=$('.gz-walk'),at=$('.gz-at'),tell=$('.gz-night'),first_=tell.textContent;
   function step(){

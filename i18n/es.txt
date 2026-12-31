@@ -1359,8 +1359,8 @@ Short answers. If yours is not here, ask us, and it will probably end up on this
 When is the best time to go?
 = ¿Cuál es la mejor época para ir?
 
-For seeing many animals easily, June to October: it is dry and they gather at the water. For the calves, green country and fewer people, January to March. April and May are wet and quiet. There is no bad month, only months that suit you or do not.
-= Para ver muchos animales con facilidad, de junio a octubre: todo está seco y se juntan donde hay agua. Para las crías, el campo verde y menos gente, de enero a marzo. Abril y mayo son lluviosos y tranquilos. No hay mes malo, solo meses que os van bien o no.
+For seeing many animals easily, June to October: it is dry and they gather at the water. For the calves, green country and fewer people, January to March. April and May are wet and quiet. For Kilimanjaro, or for the south, we would choose another month.
+= Para ver muchos animales con facilidad, de junio a octubre: todo está seco y se juntan donde hay agua. Para las crías, el campo verde y menos gente, de enero a marzo. Abril y mayo son lluviosos y tranquilos. Para el Kilimanjaro, o para el sur, elegiríamos otro mes.
 
 What does it cost?
 = ¿Cuánto cuesta?
@@ -15651,3 +15651,18 @@ Forget it
 
 If you draw a journey and press “Keep it”, your browser remembers that journey until you press “Forget it”. It is not sent to us.
 = Si dibujas un viaje y pulsas «Guardar», tu navegador lo recuerda hasta que pulses «Olvidarlo». No se nos envía.
+
+Can it be done?
+= ¿Se puede hacer?
+
+Would you add somewhere?
+= ¿Añadiríais algún sitio?
+
+Touch a place and we tell you whether it fits.
+= Tocad un lugar y os decimos si cabe.
+
+Distance is one thing we weigh. The others come from you: your flights, who tires first, who hates mornings, and the one thing you would be sorry to miss. We put them in order, so that all you have to do is be there.
+= La distancia es una de las cosas que pesamos. Las demás vienen de vosotros: vuestros vuelos, quién se cansa antes, quién odia madrugar y eso que os daría pena perderos. Nosotros lo ordenamos todo, para que a vosotros solo os quede estar allí.
+
+When you visit, we count the pages that are opened and a few steps: whether a journey was drawn, for how long and in which month, and whether a letter was sent. We use it to see what is useful. It carries a random key that your browser forgets when you close the tab, and never your name or your address. If your browser asks not to be tracked, we count nothing.
+= Cuando nos visitas, contamos las páginas que se abren y unos pocos pasos: si se ha dibujado un viaje, de cuánto tiempo y en qué mes, y si se ha enviado una carta. Nos sirve para saber qué es útil. Va con una clave al azar que tu navegador olvida cuando cierras la pestaña, y nunca con tu nombre ni tu dirección. Si tu navegador pide que no se le siga, no contamos nada.

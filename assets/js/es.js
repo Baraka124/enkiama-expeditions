@@ -440,7 +440,7 @@
     'I have an invitation to travel with {g}{b}. I might come. ':'Tengo una invitación para viajar con {g}{b}. Quizá vaya. ',
     'Give the group a name first. It goes in the headline.':'Ponle antes un nombre al grupo. Va en el titular.',
     'Copied. Paste it wherever they will read it.':'Copiado. Pégalo donde lo vayan a leer.',
-    'Copy this link':'Copia este enlace',
+    'Copy this link':'Copia este enlace','These are not one journey. The north, the south and the west lie far apart, so choose one of them and give it the days.':'No son un solo viaje. El norte, el sur y el oeste están muy lejos entre sí, así que elegid uno y dadle los días.',
     'a week':'una semana','ten days':'diez días','two weeks':'dos semanas',
     'Kept here':'Guardado aquí',
     'Kept':'Guardado',

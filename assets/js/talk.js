@@ -195,7 +195,7 @@
     return {label:T('The journey you drew goes with it: {a} to {b}, {n} places.',{a:d.route[0],b:d.route[d.route.length-1],n:d.route.length}),
       text:'Journey they drew: '+d.route.join(', ')+(d.message?'\n'+d.message:'')};
   }
-  function open(topic,from){
+  function open(topic,from){if(window.Enkiama&&window.Enkiama.step)window.Enkiama.step('opened');
     if(!box) build();
     last=from||document.activeElement;
     ask=from&&from.getAttribute&&from.getAttribute('data-talk-program')?{program:from.getAttribute('data-talk-program'),journey_id:from.getAttribute('data-talk-journey')||null}:null;
@@ -232,7 +232,7 @@
     if(ask){table='journey_interest';row={program:ask.program,journey_id:ask.journey_id,name:row.name,contact:to.contact,phone:to.phone,answer_by:to.answer_by,room:to.room,words:[row.message,context&&context.text].filter(Boolean).join('\n\n').slice(0,3000)};}
     $('.tk-now').hidden=true;
     open2=review(form,{letter:msg,rows:[[T('With it'),context&&context.label],[T('From'),[name,to.contact].filter(Boolean).join(', ')],[T('We answer'),way2.say()]],
-      send:function(){return window.Enkiama.insert(table,row);},
+      send:function(){return window.Enkiama.insert(table,row).then(function(r){if(r&&r.ok&&window.Enkiama.step)window.Enkiama.step('wrote');return r;});},
       back:function(){open2=null;$('.tk-now').hidden=false;},
       done:function(){open2=null;$('#tkMsg').value='';say.clear();keep();done(name);}});
   }

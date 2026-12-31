@@ -58,16 +58,44 @@
     return !!(f && f.value);
   };
 
+  /* ── WHO IS COUNTED ───────────────────────────────────
+     Only the real site, only people who have not asked to be left alone,
+     and never the founder's own devices: signing in to the desk marks a
+     device as ours, and it stays ours after signing out.   */
+  function counted(){
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return false;
+    if (!/(^|\.)enkiama\.com$/.test(location.hostname) || navigator.webdriver) return false;
+    if (/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)) return false;
+    try { if (localStorage.getItem('enkiama.ours') || localStorage.getItem('sb-trhwjbavwiiqujcsjppo-auth-token')) return false; } catch (e) {}
+    return true;
+  }
+  /* A step is a word from a short list and, at most, the answers of a drawing. Never a name, never an address. */
+  var SKEY = 'enk_s', DONE = 'enk_steps';
+  function session(){
+    var s = sessionStorage.getItem(SKEY);
+    if (!s) { s = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 18); sessionStorage.setItem(SKEY, s); }
+    return s;
+  }
+  window.Enkiama.step = function (step, detail) {
+    try {
+      if (!counted()) return;
+      var id = step + '|' + (detail || ''), done = JSON.parse(sessionStorage.getItem(DONE) || '[]');
+      if (done.indexOf(id) > -1 || done.length > 40) return;
+      done.push(id); sessionStorage.setItem(DONE, JSON.stringify(done));
+      api('visit_steps', 'POST', { session_key: session(), step: step, detail: detail || null, lang: document.documentElement.lang === 'es' ? 'es' : 'en' }).catch(function () {});
+    } catch (e) {}
+  };
+  /* a hand, not a machine: the first touch, scroll or key of the visit */
+  ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (n) {
+    addEventListener(n, function () { window.Enkiama.step('person'); }, { passive: true, once: true });
+  });
+
   /* ── ANALYTICS ────────────────────────────────────────
      No cookies. No persistent identifier. A random key per
      browser session only, so repeat views in one visit are
      not double-counted. Nothing personal is recorded.      */
   try {
-    if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
-    /* only the real site counts: not a preview, not a computer running tests */
-    if (!/(^|\.)enkiama\.com$/.test(location.hostname) || navigator.webdriver) return;
-    /* nor the founder, on a device where he is signed in to the desk */
-    try { if (localStorage.getItem('sb-trhwjbavwiiqujcsjppo-auth-token')) return; } catch (e) {}
+    if (!counted()) return;
 
     var KEY = 'enk_s';
     var sess = sessionStorage.getItem(KEY);

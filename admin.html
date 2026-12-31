@@ -227,6 +227,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 @media(max-width:760px){.pd-half,.pd-day .form-row{grid-template-columns:1fr}.pd-wide{grid-column:auto}.pd-end{position:static}}
 
 /* analytics */
+.ours-btn{margin-left:.3rem;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.2rem;}
 .stat{background:linear-gradient(180deg,var(--ink2),var(--forest-lo));border:1px solid var(--rule);
   border-radius:2px;padding:1.5rem 1.3rem;text-align:left;position:relative;overflow:hidden;
@@ -350,7 +351,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
     <button class="tab" data-view="bookings">Plans <span class="count" id="cPlan" style="display:none"></span></button>
     <button class="tab" data-view="money">Money</button>
     <button class="tab" data-view="posters">Posters</button>
-    <button class="tab" data-view="analytics">Analytics</button>
+    <button class="tab" data-view="analytics">Visitors</button>
   </div>
 
   <div class="wrap">
@@ -502,12 +503,25 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
     <div class="view" id="v-analytics">
       <div class="view-head">
         <span class="view-eye">Your own data</span>
-        <h1 class="view-h">Analytics</h1>
-        <p class="view-sub">No cookies, no third parties, nothing personal recorded.</p>
+        <h1 class="view-h">Visitors</h1>
+        <p class="view-sub">People, not robots: a visit counts when somebody touched or scrolled the page, came from another site, or opened a second page. No names, no cookies.</p>
+        <p class="view-sub" id="oursLine"></p>
       </div>
       <div class="stats" id="statCards"></div>
       <div class="a-card">
-        <div class="a-top"><span class="a-name">Views by day</span><span class="a-meta">last 30 days</span></div>
+        <div class="a-top"><span class="a-name">From a visit to a letter</span><span class="a-meta" id="funnelSince">last 30 days</span></div>
+        <div class="bars" id="barFunnel"></div>
+      </div>
+      <div class="a-card">
+        <div class="a-top"><span class="a-name">What they drew</span><span class="a-meta">the last version each visitor made</span></div>
+        <div class="bars" id="barDrew"></div>
+      </div>
+      <div class="a-card">
+        <div class="a-top"><span class="a-name">Places they asked to add</span><span class="a-meta">and whether they fit</span></div>
+        <div class="bars" id="barAsked"></div>
+      </div>
+      <div class="a-card">
+        <div class="a-top"><span class="a-name">Pages opened by people, by day</span><span class="a-meta">last 30 days</span></div>
         <div class="chart" id="chartDays"></div>
         <div class="chart-x" id="chartX"></div>
       </div>
@@ -592,6 +606,7 @@ function enter(session){
   $('shell').classList.add('on');
   $('whoami').textContent = session.user.email;
   window.__enkOperator = session.user.email;
+  try{ if(localStorage.getItem('enkiama.ours')===null) localStorage.setItem('enkiama.ours','1'); }catch(e){}   /* this device is never counted as a visitor, signed in or not */
   loadAll();
 }
 
@@ -1136,11 +1151,11 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
   const original = backupBtn.textContent;
   backupBtn.textContent = 'Gathering everything…';
   try {
-    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','proposals','proposal_replies','messages','contact_log','admin_audit','page_views'];
+    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','proposals','proposal_replies','messages','contact_log','admin_audit','page_views','visit_steps'];
     const failed = [];
     const dump = { exported_at: new Date().toISOString(), by: OPERATOR(), data: {} };
     for (const t of tables) {
-      const { data, error } = await allRows(() => sb.from(t).select('*').order(t==='page_views'?'viewed_at':'created_at'));
+      const { data, error } = await allRows(() => sb.from(t).select('*').order(t==='page_views'?'viewed_at':t==='visit_steps'?'at':'created_at'));
       dump.data[t] = error ? { error: error.message } : data;
       if(error) failed.push(t);
     }
@@ -1160,21 +1175,69 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
   }
 });
 
+/* Who was a person. Before 1 January 2027 only pages were recorded, so a visit from another site or with a second page is taken as one.
+   The two days when our own tests were recorded as visits are left out: 25 and 26 December 2026. */
+function visitors(rows, S){
+  const by = {}; rows.forEach(d => (by[d.session_key] ||= []).push(d));
+  const touched = new Set(S.map(s => s.session_key)), people = new Set();
+  for (const [k, v] of Object.entries(by)) {
+    const t = v[0].viewed_at.slice(0,10), test = t === '2026-12-25' || t === '2026-12-26';
+    const span = new Date(v[v.length-1].viewed_at) - new Date(v[0].viewed_at), pages = new Set(v.map(d=>d.path.replace(/^\/es\//,'/'))).size;
+    if (touched.has(k) || (!test && (v.some(d=>d.referrer_host) || (pages > 1 && span > 4000 && span / pages > 1500)))) people.add(k);
+  }
+  touched.forEach(k => people.add(k));
+  return { people, left: Object.keys(by).filter(k => !people.has(k)).length };
+}
+const PULL = {0:'space and quiet',1:'the wildlife',2:'the people',3:'a bit of everything'}, LONG = {0:'a week',1:'ten days',2:'two weeks'},
+  MONTH = ['no month yet','January','February','March','April','May','June','July','August','September','October','November','December'], SEA = {0:'and the sea',1:'mainland only',2:'perhaps the sea'};
+function rowsHtml(rows, empty){
+  if(!rows.length) return '<div class="empty">'+empty+'</div>';
+  const max = Math.max(1, ...rows.map(r=>r[1]));
+  return rows.map(([l,n,m])=>`<div class="bar-row"><span class="bar-lbl" title="${esc(l)}">${esc(l)}</span><span class="bar-track"><span class="bar-fill" style="width:${Math.round(n/max*100)}%"></span></span><span class="bar-val">${n}${m?' &nbsp;'+esc(m):''}</span></div>`).join('');
+}
+function drawSteps(V, S, err){
+  if (err) { ['barFunnel','barDrew','barAsked'].forEach(i => $(i).innerHTML = '<div class="empty">The steps are not being recorded yet.</div>'); return; }
+  if (S.length) $('funnelSince').textContent = 'since ' + new Date(S[0].at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const did = (...k) => new Set(S.filter(s=>k.includes(s.step)).map(s=>s.session_key)), all = new Set(S.map(s=>s.session_key));
+  const of = n => all.size ? Math.round(n/all.size*100)+'%' : '';
+  const line = (l, ...k) => { const n = did(...k).size; return [l, n, of(n)]; };
+  $('barFunnel').innerHTML = !all.size ? '<div class="empty">Nobody has been counted yet. It begins with the next visitor.</div>' : rowsHtml([
+    ['Touched the page', all.size, ''], line('Drew a journey','drew'), line('Walked to the end of the days','walked'), line('Changed their answers','changed'), line('Reached the letter','letter'),
+    line('Kept, shared or saved it','kept','shared','saved'), line('Read the letter before sending','checked'), line('Sent the drawn journey','sent'), line('Opened “Write to us”','opened'), line('Sent a letter another way','wrote'),
+    line('Changed the Gazeti','paper'), line('Made a climb link','climb')], '');
+  const last = {}; S.filter(s=>(s.step==='drew'||s.step==='changed')&&/^1[0-3][0-2][0-9a-c]/.test(s.detail||'')).forEach(s=>last[s.session_key]=s.detail);
+  const T = {}; Object.values(last).forEach(c=>{ [PULL[c[1]], LONG[c[2]], MONTH[parseInt(c[3],16)], SEA[c[5]]].forEach(x=>{ if(x) T[x]=(T[x]||0)+1; }); });
+  $('barDrew').innerHTML = rowsHtml(Object.entries(T).sort((a,b)=>b[1]-a[1]), 'No journey drawn yet.');
+  const A = {}, FIT = {yes:'fits',tight:'only by hurrying',no:'not that month',other:'another journey'};
+  S.filter(s=>s.step==='asked').forEach(s=>{ const [p,f]=(s.detail||'').split(':'); const k=p+'|'+f; A[k]=(A[k]||0)+1; });
+  $('barAsked').innerHTML = rowsHtml(Object.entries(A).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{ const [p,f]=k.split('|'); return [p[0].toUpperCase()+p.slice(1).replace('-',' ')+', '+(FIT[f]||''), n]; }), 'Nobody has asked for another place yet.');
+}
+function oursLine(){
+  let ours = '1'; try { ours = localStorage.getItem('enkiama.ours'); } catch(e) {}
+  const p = $('oursLine'); p.textContent = ours ? 'This device is yours and is not counted, even when you are signed out. Sign in here once on each phone and computer you use, and the same happens there. ' : 'This device is being counted as a visitor. ';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ours-btn'; b.textContent = ours ? 'Count this device' : 'Do not count this device';
+  b.onclick = () => { try { localStorage.setItem('enkiama.ours', ours ? '' : '1'); } catch(e) {} oursLine(); }; p.appendChild(b);
+}
+
 async function loadAnalytics(){
   const since = new Date(Date.now()-30*864e5).toISOString();
-  const { data, error } = await allRows(() => sb.from('page_views').select('path,referrer_host,session_key,viewed_at,lang,country').gte('viewed_at',since).order('viewed_at'));
+  const { data: raw, error } = await allRows(() => sb.from('page_views').select('path,referrer_host,session_key,viewed_at,lang,country').gte('viewed_at',since).order('viewed_at'));
   if(error){ $('statCards').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
 
-  const views=data.length;
-  const visits=new Set(data.map(d=>d.session_key)).size;
-  const today=data.filter(d=>new Date(d.viewed_at).toDateString()===new Date().toDateString()).length;
-  const week=data.filter(d=>(Date.now()-new Date(d.viewed_at))<7*864e5).length;
+  const steps = await allRows(() => sb.from('visit_steps').select('session_key,step,detail,at,lang').gte('at',since).order('at'));
+  const S = steps.error ? [] : steps.data, V = visitors(raw, S);
+  const data = raw.filter(d=>V.people.has(d.session_key));
+  const day = t => new Date(t).toDateString(), now = day(Date.now());
+  const visitsIn = f => new Set(data.filter(f).map(d=>d.session_key)).size;
+  const visits=V.people.size, today=visitsIn(d=>day(d.viewed_at)===now), week=visitsIn(d=>(Date.now()-new Date(d.viewed_at))<7*864e5);
 
   $('statCards').innerHTML = `
-    <div class="stat"><div class="stat-n">${views}</div><div class="stat-l">views · 30 days</div></div>
-    <div class="stat"><div class="stat-n">${visits}</div><div class="stat-l">visits · 30 days</div></div>
-    <div class="stat"><div class="stat-n">${week}</div><div class="stat-l">views · 7 days</div></div>
-    <div class="stat"><div class="stat-n">${today}</div><div class="stat-l">views today</div></div>`;
+    <div class="stat"><div class="stat-n">${today}</div><div class="stat-l">people today</div></div>
+    <div class="stat"><div class="stat-n">${week}</div><div class="stat-l">people, 7 days</div></div>
+    <div class="stat"><div class="stat-n">${visits}</div><div class="stat-l">people, 30 days</div></div>
+    <div class="stat"><div class="stat-n">${V.left}</div><div class="stat-l">visits left out</div></div>`;
+  oursLine();
+  drawSteps(V, S, steps.error);
 
   const tally = (arr, key) => {
     const m={}; arr.forEach(d=>{ const k=d[key]||'direct'; m[k]=(m[k]||0)+1; });

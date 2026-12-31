@@ -15,22 +15,31 @@
     tarangire:{name:'Tarangire',lon:36,lat:-3.95,alt:1100,min:1,weight:2,cap:3,image:'tarangire',page:'tarangire.html',sky:true},
     manyara:{name:'Lake Manyara',lon:35.83,lat:-3.6,alt:960,min:1,weight:1,cap:2,image:'manyara',page:'manyara.html'},
     ngorongoro:{name:'Ngorongoro',lon:35.58,lat:-3.2,alt:2300,min:1,weight:1,cap:2,image:'ngorongoro',page:'ngorongoro.html'},
-    'great-rift':{name:'Lake Natron',lon:36,lat:-2.42,alt:610,min:1,weight:1.5,cap:2,image:'great-rift',page:'great-rift.html',sky:true},
+    'great-rift':{name:'Lake Natron',lon:36,lat:-2.42,alt:610,min:2,weight:1.5,cap:2,image:'great-rift',page:'great-rift.html',sky:true},
     serengeti:{name:'Serengeti',lon:34.83,lat:-2.33,alt:1500,min:2,weight:3.2,cap:5,image:'../hero-serengeti',page:'serengeti.html',sky:true},
     ruaha:{name:'Ruaha',lon:34.9,lat:-7.7,alt:900,min:3,weight:2.4,cap:4,image:'ruaha',page:'ruaha.html',sky:true},
     stonetown:{name:'Stone Town',lon:39.19,lat:-6.17,alt:5,min:1,weight:1,cap:1,image:'stonetown',page:'stonetown.html'},
     zanzibar:{name:'Zanzibar',lon:39.33,lat:-5.95,alt:3,min:2,weight:3,cap:4,image:'zanzibar',page:'zanzibar.html'}
   };
 
+  /* Circuits: places that belong to one road. A journey takes one circuit, and the sea after it if they want it.
+     North and south are two journeys, not one long one, so nothing is drawn across them.
+     We draw only where we have taken people: the north and the coast. The rest is answered in weigh(). */
+  var CIRCUIT={kilimanjaro:'north',arusha:'north',tarangire:'north',manyara:'north',ngorongoro:'north','great-rift':'north',serengeti:'north',
+    stonetown:'coast',zanzibar:'coast',ruaha:'south',nyerere:'south',mahale:'west'};
+  var FAR={ruaha:{name:'Ruaha',nights:3},nyerere:{name:'Nyerere',nights:3},mahale:{name:'Mahale',nights:4}};
+  /* the fewest nights a place deserves, in a journey this long */
+  function least(k,time){return k==='serengeti'&&time!=='short'?3:PLACES[k].min;}
+
   /* what each kind of traveller should reach first; later entries need more time */
   var PRIORITY={
-    spectacle:['serengeti','ngorongoro','tarangire','ruaha','great-rift','manyara'],
-    stillness:['serengeti','tarangire','great-rift','ruaha','ngorongoro','manyara'],
+    spectacle:['serengeti','ngorongoro','tarangire','great-rift','manyara'],
+    stillness:['serengeti','tarangire','great-rift','ngorongoro','manyara'],
     people:['kilimanjaro','ngorongoro','serengeti','great-rift','tarangire','manyara'],
     all:['serengeti','ngorongoro','kilimanjaro','tarangire','great-rift','manyara']
   };
   var DAYS={short:7,mid:10,long:14};
-  var NIGHTS_PER_STOP={slow:2.7,balanced:2.1,full:1.6};
+  var NIGHTS_PER_STOP={slow:3.2,balanced:2.7,full:2};
 
   var WORDS={
     pull:{stillness:'space and quiet',spectacle:'wildlife',people:'people and culture',all:'a bit of everything'},
@@ -68,9 +77,9 @@
     return String(v||'').normalize('NFC').replace(/<[^>]*>/g,'').replace(/\S+(:\/\/|www\.)\S*|\S+\.\w{2,}\/\S*/g,'').replace(/[^\p{L}\p{M}\s&,'’.\-]/gu,'').replace(/\.(?=\S)/g,'').replace(/\s+/g,' ').trim().slice(0,40).trim();
   }
 
-  function share(keys,total,slow){
+  function share(keys,total,slow,time){
     var n={},left=total,w=0;
-    keys.forEach(function(k){n[k]=PLACES[k].min;left-=n[k];});
+    keys.forEach(function(k){n[k]=least(k,time);left-=n[k];});
     while(left>0){
       var best=null,score=-1;
       keys.forEach(function(k){
@@ -96,7 +105,6 @@
     var main=nights-coast.reduce(function(s,c){return s+c[1];},0);
 
     var want=PRIORITY[a.pull].filter(function(k){
-      if(k==='ruaha') return a.time==='long'&&!wet(a.month)&&a.month!==3;
       if(k==='great-rift') return !wet(a.month)&&a.time!=='short';
       return true;
     });
@@ -107,7 +115,7 @@
     var picked=want.slice(0,count);
     function need(){
       var first=picked.indexOf('kilimanjaro')>-1?0:1;
-      return first+picked.reduce(function(s,k){return s+PLACES[k].min;},0);
+      return first+picked.reduce(function(s,k){return s+least(k,a.time);},0);
     }
     while(picked.length>1&&need()>main) picked.pop();
     /* never fill time by overstaying: if the places are full, the route earns another one */
@@ -121,11 +129,16 @@
     });
 
     var order=picked.indexOf('great-rift')>-1
-      ?['kilimanjaro','arusha','tarangire','manyara','great-rift','serengeti','ngorongoro','ruaha']
-      :['kilimanjaro','arusha','tarangire','manyara','ngorongoro','serengeti','ruaha'];
+      ?['kilimanjaro','arusha','tarangire','manyara','great-rift','serengeti','ngorongoro']
+      :['kilimanjaro','arusha','tarangire','manyara','ngorongoro','serengeti'];
+    /* from the mountain to Lake Natron is too far for one day: a night under the wall of the Rift, or not at all */
+    if(picked.indexOf('great-rift')>-1&&picked.indexOf('kilimanjaro')>-1&&picked.indexOf('tarangire')<0&&picked.indexOf('manyara')<0){
+      if(need()+1<=main) picked.push('manyara');
+      else picked=picked.filter(function(k){return k!=='great-rift';}).concat(need()-PLACES['great-rift'].min+1<=main?['tarangire']:[]);
+    }
     if(picked.indexOf('kilimanjaro')<0) picked.push('arusha');
     var keys=order.filter(function(k){return picked.indexOf(k)>-1;});
-    var n=share(keys,main,a.pace==='slow');
+    var n=share(keys,main,a.pace==='slow',a.time);
 
     var night=0,stops=keys.map(function(k){return [k,n[k]];}).concat(coast).map(function(s,i,all){
       var p=PLACES[s[0]],from=night+1;night+=s[1];
@@ -146,6 +159,7 @@
     if((from==='serengeti'||to==='serengeti')&&h&&m>=6&&m<=10&&from!=='great-rift')
       return {mode:'long',text:tr('A full day by road, or a short flight, because the herds are usually far from the crater now.')};
     if(h) return {mode:'road',hours:h,text:h>=5.5?tr('About {h} by road, some of it rough. We make a day of it.',{h:say(h)}):tr('About {h} by road.',{h:say(h)})};
+    if(CIRCUIT[to]==='coast'&&from!=='serengeti'&&from!=='arusha') return {mode:'air',text:tr('By road to an airstrip in the morning, and then by light aircraft.')};
     return {mode:'air',text:tr('By light aircraft.')};
   }
   function say(h){return tr(h===1?'{n} hour':'{n} hours',{n:h%1?Math.floor(h)+'½':h});}
@@ -206,6 +220,32 @@
       stonetown:['Carved doors, and lanes that do not go where you thought','Darajani market in the morning: fish, spices, noise','The old slave market and its cathedral, with someone who can explain them','The house where Freddie Mercury’s family lived','Dinner from the grills at Forodhani, by the sea'],
       zanzibar:['Nungwi, where wooden dhows are still built on the beach','Kendwa, for a swim at almost any tide, and music at Kendwa Rocks around the full moon','A dhow at sunset','Lunch at The Rock, a restaurant on a rock in the sea','Snorkelling at the reef by Mnemba, or red colobus monkeys in Jozani forest']
     }[k].map(function(x){return tr(x);});
+  }
+
+  function the(k,name){return k==='serengeti'?tr('the Serengeti'):name;}
+  function num(n){return tr(['no','one','two','three','four','five'][n]||String(n));}
+  /* what the route asks of them: beds, the longest day on the road, flights */
+  function asks(t){
+    var far=null,air=0;
+    t.stops.forEach(function(s,i){
+      if(!s.move)return;var h=s.move.mode==='long'?8:s.move.hours||0;
+      if(s.move.mode==='air')air++;
+      if(h&&(!far||h>far.h))far={h:h,full:s.move.mode==='long',from:the(t.stops[i-1].key,t.stops[i-1].short),to:the(s.key,s.short)};
+    });
+    return {beds:t.stops.length,nights:t.nights,flights:air,longest:far&&(far.full?tr('{a} to {b}, a full day, or a short flight',{a:far.from,b:far.to}):tr('{a} to {b}, about {h}',{a:far.from,b:far.to,h:say(far.h)}))};
+  }
+  /* Can this be added? Weighed against the nights, the roads, the month and the circuit. */
+  function weigh(t,k){
+    var a=t.answers,far=FAR[k],p=PLACES[k],have=t.stops.some(function(s){return s.key===k;}),M=a.month?tr(MONTHS[a.month-1]):'';
+    if(have||!(far||p)) return null;
+    if(far) return {fits:'other',text:tr(CIRCUIT[k]==='west'?'{p} is another journey. It is far to the west, by small plane and boat, and it needs {n} nights to be worth it. We would build a journey around it, not add it to this one.':'{p} is another journey. It belongs to the south, and this one is in the north: the flights and at least {n} nights would come out of the days you have. We would choose one or the other.',{p:tr(far.name),n:num(far.nights)})};
+    if(k==='great-rift'&&wet(a.month)) return {fits:'no',text:tr('Not in {M}. The road to Lake Natron can close in the long rains, so we would leave it for a drier month.',{M:M})};
+    var need=least(k,a.time),spare=t.stops.map(function(s){return {s:s,n:Math.max(0,s.nights-least(s.key,a.time))};}).sort(function(x,y){return y.n-x.n;});
+    if(k==='great-rift'&&!t.stops.some(function(s){return /tarangire|manyara|arusha/.test(s.key);})) need++;
+    var sum=spare.reduce(function(s,x){return s+x.n;},0),sea=CIRCUIT[k]==='coast'&&!t.ocean;
+    if(t.stops.length+1>Math.ceil(t.nights/2)+1||sum<need) return {fits:'tight',text:sum<need?tr(need-sum===1?'Only by hurrying. It would need one more night, or one place fewer.':'Only by hurrying. It would need {n} more nights, or one place fewer.',{n:num(need-sum)}):tr('There are nights for it, but you would pack almost every morning. We would take another place out.')};
+    var from=spare[0].n>=need?tr(need===1?'We would take one night from {p}.':'We would take {n} nights from {p}.',{n:num(need),p:the(spare[0].s.key,spare[0].s.short)}):tr('We would take a night here and there from the longer stays.');
+    return {fits:'yes',text:tr(sea?'It fits, at the end, after a flight.':k==='kilimanjaro'?'It fits, at the beginning.':'It fits, and it is on the way.')+' '+from};
   }
 
   function season(k,m){return tr(when(k,m));}
@@ -300,5 +340,5 @@
     return y;
   }
 
-  root.EnkiamaTrip={build:build,clean:clean,letter:letter,encode:encode,decode:decode,moons:moons,nextYear:nextYear,MONTHS:MONTHS,WORDS:WORDS,PLACES:PLACES,CODE:CODE};
+  root.EnkiamaTrip={build:build,asks:asks,weigh:weigh,CIRCUIT:CIRCUIT,clean:clean,letter:letter,encode:encode,decode:decode,moons:moons,nextYear:nextYear,MONTHS:MONTHS,WORDS:WORDS,PLACES:PLACES,CODE:CODE};
 })(typeof window!=='undefined'?window:globalThis);
