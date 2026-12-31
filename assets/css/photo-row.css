@@ -1,0 +1,9 @@
+/* Photographs in one row, all at the same height and none of them cut. On a phone they slide. */
+section.ph3,.hs section.ph3{padding:clamp(2.6rem,5vw,5rem) 0!important;background:#f4eddf;color:#0f1712;overflow:hidden}
+section.ph3--dark{background:#12211a;color:#f4eddf}
+.ph3 ul{list-style:none;margin:0 auto;padding:0 clamp(1.35rem,4vw,4rem);display:flex;gap:clamp(10px,1.4vw,22px);max-width:1500px}
+.ph3 li{flex:var(--r) 1 0;min-width:0;margin:0;padding:0;border:0}
+.ph3 figure{margin:0}.ph3 img{display:block;width:100%;height:auto}
+.ph3 figcaption{margin:.8rem 0 0;font:400 17px/1.45 'Instrument Sans',sans-serif;max-width:24em}
+@media(max-width:860px){.ph3 ul{overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:1.35rem;scrollbar-width:none}.ph3 ul::-webkit-scrollbar{display:none}
+.ph3 li{flex:0 0 auto;width:min(78vw,calc(66svh*var(--r)));scroll-snap-align:start}.ph3 li:nth-child(n){min-width:min(56vw,300px)}}

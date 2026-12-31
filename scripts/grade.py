@@ -28,6 +28,9 @@ OWN = {
     # already pushed hard by whoever made them: take some of it back
     r"serengeti(-1100|-1400|-700)?\.(webp|jpg)|tarangire(-|\.)|savannas|craters|ngorongoro(-|\.)|w/a-": dict(clarity=-.1, open=.3, sat=.84, blue=.62, curve=.17),
     r"cheetahs|lioness-gold|zebra": dict(open=.2, clarity=.04, sat=.88),
+    # soft light somebody waited for: leave it soft
+    r"natron-(mirror|light|pelicans|shore)|lengai-(hut|still)|highland-huts|walkers-dusk|deck-breakfast": dict(open=.12, clarity=.02, curve=.06, sat=.97, blue=.88, green=.85),
+    r"selfie-road": dict(curve=.05, lift=.04, sat=.9, clarity=0, open=.2),
     r"zanzibar-gold|acacia-s": dict(sat=.84, curve=.08),
     r"kili-(ice|stars|summit)|crater-(mist|cloud)|ice-": dict(temp=0),
 }

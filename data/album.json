@@ -1989,6 +1989,188 @@
    "page": "manyara",
    "say": "The lions of Lake Manyara climb. Nobody is quite sure why.",
    "light": 104
+  },
+  {
+   "id": "lengai-still",
+   "w": 960,
+   "h": 1192,
+   "t": [
+    700,
+    869
+   ],
+   "s": "assets/images/album/lengai-still-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Ol Doinyo Lengai, a man and the water. Nobody is in a hurry.",
+   "light": 151
+  },
+  {
+   "id": "natron-pelicans",
+   "w": 962,
+   "h": 1220,
+   "t": [
+    700,
+    888
+   ],
+   "s": "assets/images/album/natron-pelicans-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Pelicans at Lake Natron. Two of them have seen something.",
+   "light": 158
+  },
+  {
+   "id": "lengai-hut",
+   "w": 1052,
+   "h": 1426,
+   "t": [
+    700,
+    949
+   ],
+   "s": "assets/images/album/lengai-hut-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "A house below the mountain, before the haze lifts.",
+   "light": 153
+  },
+  {
+   "id": "natron-mirror",
+   "w": 1044,
+   "h": 1352,
+   "t": [
+    700,
+    907
+   ],
+   "s": "assets/images/album/natron-mirror-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "The same mountain twice, and one man between them.",
+   "light": 143
+  },
+  {
+   "id": "natron-shore",
+   "w": 1028,
+   "h": 1244,
+   "t": [
+    700,
+    847
+   ],
+   "s": "assets/images/album/natron-shore-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "The shore of Natron from above, drawn by water that has gone.",
+   "light": 128
+  },
+  {
+   "id": "natron-light",
+   "w": 976,
+   "h": 1226,
+   "t": [
+    700,
+    879
+   ],
+   "s": "assets/images/album/natron-light-s.webp",
+   "g": "rift",
+   "page": "great-rift",
+   "say": "Where the lake ends and the light does not.",
+   "light": 158
+  },
+  {
+   "id": "moshi-road",
+   "w": 1058,
+   "h": 2026,
+   "t": [
+    700,
+    1340
+   ],
+   "s": "assets/images/album/moshi-road-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro",
+   "say": "A road in Moshi. The mountain is behind him every day.",
+   "light": 141
+  },
+  {
+   "id": "moshi-tree",
+   "w": 1052,
+   "h": 1734,
+   "t": [
+    700,
+    1154
+   ],
+   "s": "assets/images/album/moshi-tree-s.webp",
+   "g": "kili",
+   "page": "kilimanjaro",
+   "say": "Lunch under a tree in Moshi, with Kilimanjaro behind it.",
+   "light": 121
+  },
+  {
+   "id": "selfie-road",
+   "w": 1056,
+   "h": 1394,
+   "t": [
+    700,
+    924
+   ],
+   "s": "assets/images/album/selfie-road-s.webp",
+   "g": "towns",
+   "page": "society-and-culture",
+   "say": "Good company on the road.",
+   "light": 141
+  },
+  {
+   "id": "walkers-dusk",
+   "w": 1050,
+   "h": 1126,
+   "t": [
+    700,
+    751
+   ],
+   "s": "assets/images/album/walkers-dusk-s.webp",
+   "g": "towns",
+   "page": "society-and-culture",
+   "say": "Two men walking as the light goes.",
+   "light": 150
+  },
+  {
+   "id": "highland-huts",
+   "w": 1056,
+   "h": 1976,
+   "t": [
+    700,
+    1310
+   ],
+   "s": "assets/images/album/highland-huts-s.webp",
+   "g": "towns",
+   "page": "society-and-culture",
+   "say": "Houses on a green slope, and the cloud coming down to them.",
+   "light": 123
+  },
+  {
+   "id": "deck-breakfast",
+   "w": 936,
+   "h": 1024,
+   "t": [
+    700,
+    766
+   ],
+   "s": "assets/images/album/deck-breakfast-s.webp",
+   "g": "towns",
+   "page": "partners",
+   "say": "Breakfast is on the deck before the sun is up properly.",
+   "light": 97
+  },
+  {
+   "id": "plains-camp",
+   "w": 1054,
+   "h": 781,
+   "t": [
+    700,
+    519
+   ],
+   "s": "assets/images/album/plains-camp-s.webp",
+   "g": "towns",
+   "page": "partners",
+   "say": "A camp on the plains. In the evening everybody ends up around the fire.",
+   "light": 119
   }
  ]
 }
