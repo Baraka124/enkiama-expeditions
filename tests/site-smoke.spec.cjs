@@ -41,6 +41,7 @@ const allPages = [
   'experience-view.html',
   'trip.html',
   'kilimanjaro-route.html',
+  'climb.html',
 
   // support / utilities
   'privacy.html',

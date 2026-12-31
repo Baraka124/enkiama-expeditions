@@ -441,6 +441,13 @@
     'Give the group a name first. It goes in the headline.':'Ponle antes un nombre al grupo. Va en el titular.',
     'Copied. Paste it wherever they will read it.':'Copiado. Pégalo donde lo vayan a leer.',
     'Copy this link':'Copia este enlace',
+    '{r}, {n} days':'{r}, {n} días',
+    'You start walking on {a} and are down on {b}. The moon that night: {m}%.':'Empezáis a andar el {a} y estáis abajo el {b}. La luna, esa noche: {m} %.',
+    'Write at least one name. It stands behind the mountain.':'Escribid al menos un nombre. Va detrás de la montaña.',
+    'Choose a morning that has not happened yet.':'Elegid una mañana que todavía no haya llegado.',
+    'We have looked at a climb for {n}: {r}, reaching the top on {d}. ':'Hemos visto una subida para {n}: {r}, para llegar arriba el {d}. ',
+    'Kilimanjaro, for {n}.':'Kilimanjaro, para {n}.',
+    'We could not open it just now. Check the connection and try again.':'No se ha podido abrir. Comprobad la conexión y probad otra vez.',
     /* the letter */
     'Write to Enkiama Expeditions':'Escribe a Enkiama Expeditions','Close':'Cerrar','Dear Enkiama,':'Querida Enkiama:',
     'We read every letter ourselves, and answer.':'Leemos cada carta, y contestamos.',

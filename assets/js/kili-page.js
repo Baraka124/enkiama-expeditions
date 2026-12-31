@@ -1,7 +1,7 @@
 /* The Kilimanjaro page: you scroll, and you climb. The ground, the trails and the sun are real (kili-ground.js); this file only walks. */
 (function(){
   'use strict';
-  /* PLAN is null on the public page. In a private plan it carries {names, route, top (day of the summit, ms), notes, word}: their climb, and nothing to choose. */
+  /* PLAN is null on the public page. In a private plan it carries {names, route, top (day of the summit, ms), notes, word}: their climb, and nothing to choose. climb.html adds open: nobody has looked at these dates yet, so the rains are mentioned. */
   function begin(PLAN){
   var root=document.querySelector('.ki');if(!root||!window.EnkGround)return;
   var K=window.EnkGround,mix=K.mix,clamp=K.clamp,step=K.step,E=K.E,R=Math.PI/180,es=document.documentElement.lang==='es',base=/\/es\/[^/]*$/.test(location.pathname)?'../':'';
@@ -216,8 +216,9 @@
     if(lit>.06)say+=' '+(!up.length?(es?'Se habrá ido antes de que empieces.':'It has gone before you start.'):all?(es?'Sube contigo hasta arriba.':'It goes with you all the way to the top.'):up[0]<24.2?(es?'Se pone a las '+clock2(up[up.length-1])+'.':'It sets at '+clock2(up[up.length-1])+'.'):(es?'Sale a las '+clock2(up[0])+'.':'It rises at '+clock2(up[0])+'.'));
     if(PLAN&&es)say=say.replace('Quizá no necesites','Quizá no necesitéis').replace('de las que has visto','de las que habéis visto').replace('antes de que empieces','antes de que empecéis').replace('Sube contigo','Sube con vosotros');
     b.push(el('p','ki-night-day',said2(topDay,{weekday:'long',year:'numeric'})));var dl=el('dl');facts(dl,[[es?'Sale el sol':'Sunrise',hhmm(rises)],[es?'Luna':'Moon',Math.round(lit*100)+'%']]);b.push(dl,el('p','',say));
-    var wet=!PLAN&&(m===3&&dd>14)||m===4||m===5,short=!PLAN&&(m===11||(m===10&&dd>24));if(wet)b.push(el('p','ki-far',es?'Es la época de las lluvias largas. Antes, hablaríamos.':'This is the season of the long rains. We would talk first.'));else if(short)b.push(el('p','ki-far',es?'Son las lluvias cortas. Muchas veces bien, a veces mojado.':'The short rains. Often fine, sometimes wet.'));
+    var loose=!PLAN||PLAN.open,wet=loose&&(m===3&&dd>14)||m===4||m===5,short=loose&&(m===11||(m===10&&dd>24));if(wet)b.push(el('p','ki-far',es?'Es la época de las lluvias largas. Antes, hablaríamos.':'This is the season of the long rains. We would talk first.'));else if(short)b.push(el('p','ki-far',es?'Son las lluvias cortas. Muchas veces bien, a veces mojado.':'The short rains. Often fine, sometimes wet.'));
     nOut.textContent='';b.forEach(function(x){nOut.append(x);});
+    var own=$('.ki-own');if(own)own.href='climb.html#'+route+'/'+iso(topDay)+'/';
     var r=byslug(route).name,when0=said2(topDay,{year:'numeric'});nAsk.setAttribute('data-talk-topic',es?'Estamos pensando en el Kilimanjaro, por la ruta '+r+', para llegar arriba el '+when0+'. Somos':'We are thinking of Kilimanjaro by the '+r+' route, reaching the top on '+when0+'. We are');
   }
   function setDay(t,byHand){topDay=t;hours0();nightMemo=null;if(steps.length)days();plan();dirty=true;wake();if(byHand){var u=new URL(location.href);u.searchParams.set('top',iso(t));history.replaceState(null,'',u.pathname+u.search+u.hash);try{sessionStorage.setItem('enkiama.kilimanjaro.top',iso(t));}catch(e){}}}
@@ -293,7 +294,7 @@
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',function(){size();});
   setInterval(function(){if(hourNow==null&&seen&&pos<1){dirty=true;wake();}},30000);
   new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(!seen&&snd&&snd.state.on)hear(false);inside();wake();}).observe(root);
-  function inside(){var r=root.getBoundingClientRect();document.body.classList.toggle('ki-in',r.top<90&&r.bottom>90);document.body.classList.toggle('ki-out',r.bottom<innerHeight*.45);}addEventListener('scroll',inside,{passive:true});inside();
+  function inside(){var r=root.getBoundingClientRect();document.body.classList.toggle('ki-in',r.top<90&&r.bottom>90);document.body.classList.toggle('ki-out',r.bottom<innerHeight*.72);}addEventListener('scroll',inside,{passive:true});inside();
 
   /* ── begin ── */
   function get(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}

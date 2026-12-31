@@ -24,10 +24,10 @@ test('the places scroll with the keyboard', async ({ page }) => {
 });
 
 test('the places scroll under a finger, and stay still behind the open menu', async ({ browser }) => {
-  test.setTimeout(120_000); const c = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, baseURL: test.info().project.use.baseURL }), page = await c.newPage(); await offline(page);
+  test.setTimeout(240_000); const c = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, baseURL: test.info().project.use.baseURL }), page = await c.newPage(); await offline(page);
   const cdp = await c.newCDPSession(page), touch = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 195, y }] });
   const swipe = async () => { await touch('touchStart', 650); for (let y = 620; y > 150; y -= 30) { await touch('touchMove', y); await page.waitForTimeout(16); } await touch('touchEnd'); };
-  for (const p of PLACES) { await page.goto(`/${p}.html`); await expect.poll(async () => { await swipe(); await page.waitForTimeout(300); return at(page); }, { message: p, timeout: 20_000 }).toBeGreaterThan(200); }
+  for (const p of PLACES) { await page.goto(`/${p}.html`, { waitUntil: 'load' }); await expect.poll(async () => { await swipe(); await page.waitForTimeout(300); return at(page); }, { message: p, timeout: 60_000 /* the runner draws the 3D mountain without a graphics card */ }).toBeGreaterThan(200); }
   await page.goto('/tarangire.html'); await page.click('#ehTrigger'); await page.waitForTimeout(700); const y = await at(page); await swipe(); await page.waitForTimeout(300); expect(Math.abs(await at(page) - y)).toBeLessThan(5);
   await c.close();
 });
