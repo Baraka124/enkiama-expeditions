@@ -199,6 +199,16 @@
 "how": "abd450b65f25b7b6",
 "is": "2f6b31257d5bbce5"
 },
+"assets/images/album/deck-breakfast-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "30bc19ea1a37b9cd"
+},
+"assets/images/album/deck-breakfast.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "aa3584e2c8fdac3f"
+},
 "assets/images/album/duluti-canoe-s.webp": {
 "from": "8d0f50e7dcc1",
 "how": "5bc750c86398d634",
@@ -343,6 +353,16 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "7e380ba3cd35b0db"
+},
+"assets/images/album/highland-huts-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "697602d66de21fbc"
+},
+"assets/images/album/highland-huts.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "1df49a3758c7e0f0"
 },
 "assets/images/album/hill-shadow.webp": {
 "from": "8d0f50e7dcc1",
@@ -559,6 +579,16 @@
 "how": "abd450b65f25b7b6",
 "is": "c284759b67c35efa"
 },
+"assets/images/album/lengai-hut-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "d5199b9152d70f78"
+},
+"assets/images/album/lengai-hut.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "cad4d597b4bac949"
+},
 "assets/images/album/lengai-lake-s.webp": {
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
@@ -588,6 +618,16 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "2423cd82ee97fb88"
+},
+"assets/images/album/lengai-still-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "5690e750bc9e3536"
+},
+"assets/images/album/lengai-still.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "5b739bec20d52344"
 },
 "assets/images/album/leopard-tree-s.webp": {
 "from": "8d0f50e7dcc1",
@@ -694,6 +734,26 @@
 "how": "abd450b65f25b7b6",
 "is": "672bd28a11eed34e"
 },
+"assets/images/album/moshi-road-s.webp": {
+"from": "6cd63b34a97f",
+"how": "abd450b65f25b7b6",
+"is": "b38d083c449056cb"
+},
+"assets/images/album/moshi-road.webp": {
+"from": "6cd63b34a97f",
+"how": "abd450b65f25b7b6",
+"is": "7e76d4376f1135c1"
+},
+"assets/images/album/moshi-tree-s.webp": {
+"from": "6cd63b34a97f",
+"how": "abd450b65f25b7b6",
+"is": "7bc7768fced6dc49"
+},
+"assets/images/album/moshi-tree.webp": {
+"from": "6cd63b34a97f",
+"how": "abd450b65f25b7b6",
+"is": "23051c19968d083d"
+},
 "assets/images/album/natron-flamingos-s.webp": {
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
@@ -703,6 +763,26 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "a127cc00356fe8ca"
+},
+"assets/images/album/natron-light-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "f3a8732973f13f7a"
+},
+"assets/images/album/natron-light.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "318a6ee1af3c059a"
+},
+"assets/images/album/natron-mirror-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "15e4900d835c36b8"
+},
+"assets/images/album/natron-mirror.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "f7c36dd6d25f862b"
 },
 "assets/images/album/natron-morning-s.webp": {
 "from": "8d0f50e7dcc1",
@@ -714,10 +794,30 @@
 "how": "abd450b65f25b7b6",
 "is": "692c39385e8fb67a"
 },
+"assets/images/album/natron-pelicans-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "16b42d5db93ee5aa"
+},
+"assets/images/album/natron-pelicans.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "4c75de4ec4d332e8"
+},
 "assets/images/album/natron-river.webp": {
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "6ba5ae1bc89cfc53"
+},
+"assets/images/album/natron-shore-s.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "297868b729870137"
+},
+"assets/images/album/natron-shore.webp": {
+"from": "6cd63b34a97f",
+"how": "1209d4e58a275aea",
+"is": "c6ee51e4ce048fc8"
 },
 "assets/images/album/ngome-kongwe-s.webp": {
 "from": "8d0f50e7dcc1",
@@ -738,6 +838,16 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "db93310d8b247e12"
+},
+"assets/images/album/plains-camp-s.webp": {
+"from": "6cd63b34a97f",
+"how": "abd450b65f25b7b6",
+"is": "b931e4bc2cb23271"
+},
+"assets/images/album/plains-camp.webp": {
+"from": "6cd63b34a97f",
+"how": "abd450b65f25b7b6",
+"is": "367c45e124703c48"
 },
 "assets/images/album/plains-far.webp": {
 "from": "8d0f50e7dcc1",
@@ -803,6 +913,16 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "814a605f6d5eeecc"
+},
+"assets/images/album/selfie-road-s.webp": {
+"from": "6cd63b34a97f",
+"how": "e434c686d8e2c4f8",
+"is": "a8a6c38fed8665df"
+},
+"assets/images/album/selfie-road.webp": {
+"from": "6cd63b34a97f",
+"how": "e434c686d8e2c4f8",
+"is": "ed5b8d0dd209f34c"
 },
 "assets/images/album/serengeti-gate-s.webp": {
 "from": "8d0f50e7dcc1",
@@ -908,6 +1028,16 @@
 "from": "8d0f50e7dcc1",
 "how": "abd450b65f25b7b6",
 "is": "16044e0c60f8e3de"
+},
+"assets/images/album/walkers-dusk-s.webp": {
+"from": "6cd63b34a97f",
+"how": "34b5571754e0ff1e",
+"is": "cb5694dff5ecfde9"
+},
+"assets/images/album/walkers-dusk.webp": {
+"from": "6cd63b34a97f",
+"how": "34b5571754e0ff1e",
+"is": "2e11e55b062834cd"
 },
 "assets/images/album/wildebeest-climb.webp": {
 "from": "8d0f50e7dcc1",
@@ -1349,11 +1479,6 @@
 "how": "5bc750c86398d634",
 "is": "e5c58d57dafb206f"
 },
-"assets/images/w/mahale-1400.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "60dc38187df3a0d2"
-},
 "assets/images/w/ngorongoro-1400.webp": {
 "from": "8d0f50e7dcc1",
 "how": "150c04c768e5db4d",
@@ -1363,11 +1488,6 @@
 "from": "8d0f50e7dcc1",
 "how": "150c04c768e5db4d",
 "is": "6ec4414fb91fa049"
-},
-"assets/images/w/nyerere-700.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "166fb8bf26fe8ae6"
 },
 "assets/images/w/rift-1400.webp": {
 "from": "8d0f50e7dcc1",
@@ -1379,11 +1499,6 @@
 "how": "abd450b65f25b7b6",
 "is": "3687c841ab0a5435"
 },
-"assets/images/w/ruaha-1400.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "8e64d5e60e0f6d08"
-},
 "assets/images/w/serengeti-1400.webp": {
 "from": "8d0f50e7dcc1",
 "how": "150c04c768e5db4d",
@@ -1393,11 +1508,6 @@
 "from": "8d0f50e7dcc1",
 "how": "150c04c768e5db4d",
 "is": "ca54fa421fd5d011"
-},
-"assets/images/w/stonetown-1400.webp": {
-"from": "8d0f50e7dcc1",
-"how": "abd450b65f25b7b6",
-"is": "ebcbb37161c9e67b"
 },
 "assets/images/w/tarangire-1400.webp": {
 "from": "8d0f50e7dcc1",
