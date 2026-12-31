@@ -22,6 +22,6 @@
 .ld .ld-say{margin:0!important;max-width:27em!important;font:400 clamp(19px,1.5vw,24px)/1.42 'Fraunces',serif!important;color:#17150f!important}
 .ld .ld-who{color:#17150f!important;max-width:30em!important}
 }
-.ld-after{background:#f4eddf;color:#0f1712;padding:clamp(3rem,6vw,6rem) clamp(1.35rem,4vw,4rem)}
+.ld-after{background:#f4eddf;color:#0f1712;padding:min(clamp(3rem,6vw,6rem),max(2.6rem,6svh)) clamp(1.35rem,4vw,4rem)}
 @media(max-width:860px){.ld{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}.ld-body{position:relative;padding-top:5.4rem;min-height:max(100svh,49rem);box-sizing:border-box}.ld-top{grid-template-columns:minmax(0,1fr)}
   .ld-names button{font-size:15px;min-width:44px}.ld canvas{touch-action:pan-y}}

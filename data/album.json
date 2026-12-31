@@ -2141,7 +2141,7 @@
    "s": "assets/images/album/highland-huts-s.webp",
    "g": "towns",
    "page": "society-and-culture",
-   "say": "Houses on a green slope, and the cloud coming down to them.",
+   "say": "Houses on a green slope in Ngorongoro, and the cloud coming down to them.",
    "light": 123
   },
   {
@@ -2169,7 +2169,7 @@
    "s": "assets/images/album/plains-camp-s.webp",
    "g": "towns",
    "page": "partners",
-   "say": "A camp on the plains. In the evening everybody ends up around the fire.",
+   "say": "A camp in Ngorongoro. In the evening everybody ends up around the fire.",
    "light": 119
   }
  ]

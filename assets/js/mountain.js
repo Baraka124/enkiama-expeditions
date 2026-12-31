@@ -39,7 +39,7 @@
     function Y(h){return y1-(h-1500)/(5895-1500)*(y1-y0);}
     function draw(s){
       var g=s.g,W=s.W,H=s.H,pad=W<861?22:Math.max(22,W*.04),X=function(x){return pad+x*(W-2*pad);},x,k,q;
-      var sky=g.createLinearGradient(0,0,0,y1);sky.addColorStop(0,'#0c1620');sky.addColorStop(.62,'#1b3036');sky.addColorStop(1,'#5d5a4a');g.fillStyle=sky;g.fillRect(0,0,W,H);
+      var sky=g.createLinearGradient(0,0,0,y1);sky.addColorStop(0,'#0d1712');sky.addColorStop(.62,'#22352b');sky.addColorStop(1,'#5d5a4a');g.fillStyle=sky;g.fillRect(0,0,W,H);
       g.fillStyle='#fbf3e2';stars.forEach(function(t){g.globalAlpha=.16+.5*t[2];g.fillRect(t[0]*W,t[1]*y1*.86,1+t[2],1+t[2]);});g.globalAlpha=1;
       function path(d){g.beginPath();g.moveTo(-4,H);g.lineTo(-4,Y(hAt(0))+d);for(q=0;q<=300;q+=2)g.lineTo(X(q/300),Y(hAt(q/300))+d);g.lineTo(W+4,Y(hAt(1))+d);g.lineTo(W+4,H);g.closePath();}
       var f=g.createLinearGradient(0,Y(5895),0,Y(1500));[[5895,'#f3efe4'],[5550,'#d6cfc0'],[5250,'#8f7f6b'],[4400,'#6e5843'],[3900,'#6c6238'],[3200,'#4b5a33'],[2850,'#264430'],[1500,'#152a1f']].forEach(function(c){f.addColorStop(clamp((5895-c[0])/4395,0,1),c[1]);});
@@ -105,7 +105,7 @@
         if(v>5250&&u>.8){var s6=q*(60+130*c);g.fillStyle='rgba(246,244,238,.92)';blob(g,x,y,s6,s6*.1);}});
       /* the ice wall near the top */
       var ix=W/2+(5720-h)*px/sl;if(ix<W+600&&ix>-600){var iw=W*(sm?.62:.4),ih=sm?44:66,e0=function(j){return ix-iw/2+iw*j/40;},ty=function(j){var u=j/40;return gy(e0(j),.12)-ih*Math.pow(Math.sin(Math.PI*clamp(u*.94+.03,0,1)),.32)*(1+.09*Math.sin(j*.9)+.06*Math.sin(j*2.3));};
-        var ig=g.createLinearGradient(0,gy(ix,.12)-ih*1.2,0,gy(ix,.12)+8);ig.addColorStop(0,'#fbfbf6');ig.addColorStop(.35,'#d8e6ea');ig.addColorStop(1,'#7fa3b4');g.fillStyle=ig;g.beginPath();g.moveTo(e0(0),gy(e0(0),.12)+4);for(var j=0;j<=40;j++)g.lineTo(e0(j),ty(j));for(j=40;j>=0;j--)g.lineTo(e0(j),gy(e0(j),.12)+4+3*Math.sin(j*1.7));g.fill();
+        var ig=g.createLinearGradient(0,gy(ix,.12)-ih*1.2,0,gy(ix,.12)+8);ig.addColorStop(0,'#fbfbf6');ig.addColorStop(.35,'#e6e8da');ig.addColorStop(1,'#a3b196');g.fillStyle=ig;g.beginPath();g.moveTo(e0(0),gy(e0(0),.12)+4);for(var j=0;j<=40;j++)g.lineTo(e0(j),ty(j));for(j=40;j>=0;j--)g.lineTo(e0(j),gy(e0(j),.12)+4+3*Math.sin(j*1.7));g.fill();
         g.lineWidth=1.4;for(j=1;j<80;j++){var fx=ix-iw/2+iw*j/80,f0=ty(j/2),f1=gy(fx,.12);g.strokeStyle=j%3?'rgba(70,112,134,.28)':'rgba(255,255,255,.5)';g.beginPath();g.moveTo(fx,f0+3+((j*37)%11));g.lineTo(fx+1.5,mix(f0,f1,.55+((j*53)%40)/100));g.stroke();}}
       /* cloud in the forest, then rain: as many drops as the gauge says */
       var w=rain(h),m=clamp((3300-h)/900,0,1);if(m>0){var c=g.createLinearGradient(0,cy-120,0,cy+90);c.addColorStop(0,'rgba(214,222,212,0)');c.addColorStop(.5,'rgba(214,222,212,'+.34*m+')');c.addColorStop(1,'rgba(214,222,212,0)');g.fillStyle=c;g.fillRect(0,cy-120,W,210);}

@@ -262,7 +262,7 @@ nav.scrolled .n-links a{letter-spacing:0;}
 .w-s .wr-film{background:linear-gradient(148deg,#201a0e 0%,#130e06 60%,#090706 100%);}
 .w-c .wr-film{background:linear-gradient(148deg,#121a12 0%,#0a100a 60%,#060806 100%);}
 .w-cu .wr-film{background:linear-gradient(148deg,#1c1408 0%,#110d06 60%,#090706 100%);}
-.w-co .wr-film{background:linear-gradient(148deg,#0e1018 0%,#0a101a 60%,#080a12 100%);}
+.w-co .wr-film{background:linear-gradient(148deg,#12211a 0%,#0f1a14 60%,#0b120e 100%);}
 .wr-film::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 28%,rgba(4,9,6,0.7) 100%);}
 .wr-film-tag{position:absolute;top:2rem;right:2rem;z-index:2;font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;font-size:14px;letter-spacing:0;padding:5px 12px;border:1px solid rgba(190,158,104,0.14);color:rgba(190,158,104,0.38);}
 .wr-film-lbl{position:absolute;bottom:1.75rem;left:2rem;z-index:2;font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;font-size:14px;letter-spacing:0;color:rgba(190,158,104,0.18);}
@@ -570,11 +570,38 @@ nav.scrolled::before{ opacity:.035; }
     </div>
   </section>
 
-  <section class="yj-letter">
-    <h2>Cambiad vuestra carta y el viaje cambia con ella.</h2>
-    <p class="yj-text" id="yjText"></p>
-    <p class="yj-both" id="yjBoth" hidden><span>Habéis pedido ver los dos.</span><button type="button" data-ocean="1">Con el mar</button><button type="button" data-ocean="0">Solo el continente</button></p>
-    <p class="yj-note">Los tiempos de carretera son cálculos francos, y los animales son probables, nunca prometidos. Confirmamos las carreteras y los campamentos adecuados cuando sabemos vuestras fechas.</p>
+  <section class="yj-letter" id="send">
+    <div class="yj-pen">
+      <div><h2>Vuestra carta ya está escrita.</h2>
+      <p class="yj-help">Tocad cualquier palabra subrayada para cambiarla. Respondemos con un plan y un solo precio claro. No se reserva nada hasta que lo digáis.</p></div>
+      <div class="yj-sheet" id="yjSheet">
+        <p class="yj-text" id="yjText"></p>
+        <p class="yj-both" id="yjBoth" hidden><span>Habéis pedido ver los dos.</span><button type="button" data-ocean="1">Con el mar</button><button type="button" data-ocean="0">Solo el continente</button></p>
+        <form id="yjForm" novalidate>
+          <p><label for="yjMail">Tu correo electrónico</label><input id="yjMail" maxlength="200" enterkeyhint="next" aria-describedby="yjErr"></p>
+          <p><label for="yjWho">Tu nombre</label><input id="yjWho" type="text" maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="done"></p>
+          <p class="yj-err" id="yjErr" role="alert"></p>
+          <button type="submit" class="yj-check">Revisar y enviar</button>
+          <p class="yj-small">Todavía no se envía nada. Antes la leéis una vez más. <a href="begin.html?draft=1" id="yjTalk" data-talk>Contar más, o pedir WhatsApp</a></p>
+        </form>
+        <div class="yj-done" id="yjDone" hidden><h3 tabindex="-1"></h3><p></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="yj-send" id="keep">
+    <figure class="yj-poster"><canvas id="yjPoster" width="1080" height="1350" role="img"></canvas></figure>
+    <div class="yj-send-copy">
+      <h2>¿Aún no queréis escribir? Guardadlo.</h2>
+      <p>Se queda en este navegador, y la portada os lo recordará. No se nos envía nada.</p>
+      <p class="yj-acts">
+        <button type="button" class="tj-button" id="yjKeep">Guardarlo aquí</button>
+        <button type="button" class="tj-button tj-button--line" id="yjShare">Compartidlo con quien viene</button>
+        <button type="button" class="tj-button tj-button--line" id="yjSave">Guardar el póster</button>
+      </p>
+      <p class="yj-status" id="yjStatus" role="status"></p>
+      <p class="yj-note">Los tiempos de carretera son estimaciones honestas, y los animales son probables, nunca prometidos. Vuestros nombres solo están en el enlace: quien lo tenga puede verlos.</p>
+    </div>
   </section>
 
   <section class="yj-sky" id="sky">
@@ -584,22 +611,7 @@ nav.scrolled::before{ opacity:.035; }
     </div>
     <ol class="yj-moons" id="yjMoons"></ol>
   </section>
-
-  <section class="yj-send" id="send">
-    <figure class="yj-poster"><canvas id="yjPoster" width="1080" height="1350" role="img"></canvas></figure>
-    <div class="yj-send-copy">
-      <h2>Esta es la forma. Ahora hablemos.</h2>
-      <p>Enviádnoslo y empezamos desde aquí: vuestras fechas, los campamentos, la gente que irá con vosotros y un solo precio claro. No se reserva nada hasta que vosotros lo digáis.</p>
-      <p>También ayudamos con lo que suele quedar en vuestras manos: el visado, el seguro obligatorio, la duda de la fiebre amarilla, la maleta. Preguntadnos lo que queráis.</p>
-      <p class="yj-acts">
-        <a class="tj-button" id="yjTalk" href="begin.html?draft=1" data-talk>Enviárselo a Enkiama</a>
-        <button type="button" class="tj-button tj-button--line" id="yjShare">Compartidlo con quien viene</button>
-        <button type="button" class="tj-button tj-button--line" id="yjSave">Guardar el póster</button>
-      </p>
-      <p class="yj-status" id="yjStatus" role="status"></p>
-      <p class="yj-note">¿Preferís escribir? <a href="begin.html?draft=1">Enviadlo con una nota</a>. Vuestros nombres están solo en vuestro enlace: quien tenga el enlace puede verlos, y nosotros no los guardamos.</p>
-    </div>
-  </section>
+  <div class="yj-bar" id="yjBar" role="region" aria-label="Vuestro viaje"><p id="yjBarSay"></p><button type="button" id="yjBarKeep">Guardar</button><a href="#send" id="yjBarSend">Enviar</a></div>
 </main>
 <section class="yj-empty" id="yjEmpty" hidden>
   <h1>En este enlace todavía no hay ningún viaje.</h1>

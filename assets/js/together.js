@@ -16,11 +16,11 @@
     T('Ten, and a long table. If there are more of you, we plan it as a group of your own.')];
   var S=118,x0=150,H=430,ns='http://www.w3.org/2000/svg';
   function plate(x,y,top,i){                                                 /* chair, plate, cup, fork and knife */
-    var d=top?-1:1,cy=y,ch=y+d*92,c=['#a8482a','#2f5a4a','#b98a3a','#6a3d2c','#40626f'][i%5];
+    var d=top?-1:1,cy=y,ch=y+d*92,c=['#a8482a','#2f5a4a','#b98a3a','#6a3d2c','#5a5f4a'][i%5];
     return '<g class="seat" style="--from:'+d*46+'px" data-i="'+i+'"><rect x="'+(x-34)+'" y="'+(ch-(top?20:14))+'" width="68" height="34" rx="9" fill="'+c+'"/><path d="M'+(x-24)+' '+(ch-(top?20:14)+17)+'H'+(x+24)+'" stroke="rgba(251,243,226,.28)" stroke-width="2"/>'+
-      '<ellipse cx="'+(x+3)+'" cy="'+(cy+5)+'" rx="37" ry="37" fill="rgba(30,16,6,.34)"/><circle cx="'+x+'" cy="'+cy+'" r="36" fill="url(#tbP)"/><circle cx="'+x+'" cy="'+cy+'" r="35" fill="none" stroke="#2c4f7a" stroke-width="2.4"/><circle cx="'+x+'" cy="'+cy+'" r="24" fill="none" stroke="rgba(60,60,50,.18)" stroke-width="1.5"/>'+
+      '<ellipse cx="'+(x+3)+'" cy="'+(cy+5)+'" rx="37" ry="37" fill="rgba(30,16,6,.34)"/><circle cx="'+x+'" cy="'+cy+'" r="36" fill="url(#tbP)"/><circle cx="'+x+'" cy="'+cy+'" r="35" fill="none" stroke="#2f5a4a" stroke-width="2.4"/><circle cx="'+x+'" cy="'+cy+'" r="24" fill="none" stroke="rgba(60,60,50,.18)" stroke-width="1.5"/>'+
       '<path d="M'+(x-47)+' '+(cy-17)+'v34m-3.5-34v10m7-10v10M'+(x+47)+' '+(cy-17)+'v34" stroke="#e9e4d6" stroke-width="2.6" stroke-linecap="round" fill="none"/>'+
-      '<circle cx="'+(x+36)+'" cy="'+(cy-d*46)+'" r="11.5" fill="#f6f1e4" stroke="#2c4f7a" stroke-width="2"/><circle cx="'+(x+36)+'" cy="'+(cy-d*46)+'" r="8.6" fill="#8a4a1e"/></g>';
+      '<circle cx="'+(x+36)+'" cy="'+(cy-d*46)+'" r="11.5" fill="#f6f1e4" stroke="#2f5a4a" stroke-width="2"/><circle cx="'+(x+36)+'" cy="'+(cy-d*46)+'" r="8.6" fill="#8a4a1e"/></g>';
   }
   function draw(){
     var g='',i,pl='';

@@ -65,7 +65,7 @@
       return {draw:function(m){
         var s=sun(today+m*6e4,-3.17,35.58),alt=s.alt,L=alt>.05?WALL/Math.tan(alt*R):999,k=clamp((alt+8)/16,0,1);
         var hz=H*(phone?.3:.34),grd=g.createLinearGradient(0,0,0,hz*1.2);
-        grd.addColorStop(0,rgb([10,20,28],[92,140,150],k));grd.addColorStop(1,alt<8?rgb([70,54,48],[238,178,112],clamp((alt+7)/9,0,1)):rgb([238,178,112],[222,214,184],clamp((alt-8)/25,0,1)));
+        grd.addColorStop(0,rgb([11,21,16],[122,140,116],k));grd.addColorStop(1,alt<8?rgb([70,54,48],[238,178,112],clamp((alt+7)/9,0,1)):rgb([238,178,112],[222,214,184],clamp((alt-8)/25,0,1)));
         g.fillStyle=grd;g.fillRect(0,0,W,H);
         var rx=phone?W*.56:Math.min(W*.3,H*.6),ry=rx*.38,cx=phone?W*.5:W*.665,cy=hz+ry*(phone?.95:1.05),wall=rx*2/WIDE*WALL*2.6,dir=s.east?1:-1;
         /* sun, east on the right */
@@ -161,21 +161,21 @@
       return {live:true,draw:function(m,now){
         var t0=today+day*864e5,t=t0+m*6e4,z=level(t),up=level(t+6e5)>z,s=sun(t,-6.16,39.2),k=clamp((s.alt+7)/22,0,1);
         /* sky and sea */
-        var hz=H*(phone?.36:.34),gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,rgb([9,18,28],[22,70,86],k));gr.addColorStop(.7,rgb([22,34,42],[66,128,142],k));gr.addColorStop(1,s.alt>0&&s.alt<10?'rgb(226 160 104)':rgb([34,46,54],[176,212,208],k));g.fillStyle=gr;g.fillRect(0,0,W,hz+1);
+        var hz=H*(phone?.36:.34),gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,rgb([10,20,16],[58,92,80],k));gr.addColorStop(.7,rgb([26,38,31],[118,146,124],k));gr.addColorStop(1,s.alt>0&&s.alt<10?'rgb(226 160 104)':rgb([42,50,42],[176,212,208],k));g.fillStyle=gr;g.fillRect(0,0,W,hz+1);
         var bot=H*(phone?.64:.66),sand=g.createLinearGradient(0,hz,0,bot);sand.addColorStop(0,rgb([52,58,56],[222,212,186],k));sand.addColorStop(1,rgb([64,62,54],[246,236,212],k));g.fillStyle=sand;g.fillRect(0,hz,W,H);
         /* the flat: almost level, so a small fall uncovers a long way */
         var out=clamp((2.1-z)/4.2,0,1),edge=function(x){var w=x/W;return mix(bot*.98,hz+(bot-hz)*.12,Math.pow(out,.86))+Math.sin(w*5+1.4)*9+Math.sin(w*13+(calm?0:now/1600))*3.2;};
         /* pools and ripples left behind */
         var r=seeded(9);for(var i=0;i<70;i++){var px=r()*W,py=hz+(bot-hz)*(.14+r()*.82),q=(py-hz)/(bot-hz);g.beginPath();g.ellipse(px,py,(16+r()*70)*q,(1.5+r()*5)*q,0,0,7);g.fillStyle=i%3?rgb([44,52,52],[204,192,160],k):rgb([40,66,72],[138,196,196],k);g.globalAlpha=.55;g.fill();}g.globalAlpha=1;
         /* seaweed lines and a boat that sits down when the water goes */
-        var sea=g.createLinearGradient(0,hz,0,bot);sea.addColorStop(0,rgb([12,34,46],[24,104,126],k));sea.addColorStop(.45,rgb([16,48,56],[62,168,172],k));sea.addColorStop(1,rgb([28,66,70],[176,226,214],k));
+        var sea=g.createLinearGradient(0,hz,0,bot);sea.addColorStop(0,rgb([14,36,30],[44,104,96],k));sea.addColorStop(.45,rgb([20,50,42],[92,158,142],k));sea.addColorStop(1,rgb([28,66,70],[176,226,214],k));
         g.fillStyle=sea;g.beginPath();g.moveTo(0,hz);g.lineTo(W,hz);for(var x=W;x>=-8;x-=8)g.lineTo(x,edge(x));g.fill();
         g.strokeStyle='rgba(255,255,255,'+(.25+.6*k)+')';g.lineWidth=3;g.beginPath();for(x=0;x<=W;x+=8)g.lineTo(x,edge(x));g.stroke();
         var bx=W*(phone?.72:.7),by=hz+(bot-hz)*.52,wet=edge(bx)>by+4,bs=phone?.7:1.15,bob=wet&&!calm?Math.sin(now/900)*2:0;
         g.save();g.translate(bx,by+bob);g.rotate(wet?0:.16);g.scale(bs,bs);g.fillStyle='rgb(40 44 36)';g.beginPath();g.moveTo(-62,-16);g.quadraticCurveTo(0,14,66,-20);g.lineTo(52,2);g.quadraticCurveTo(0,20,-50,2);g.fill();g.fillRect(-3,-92,3.4,88);g.strokeStyle='rgb(40 44 36)';g.lineWidth=2.4;g.beginPath();g.moveTo(-44,-52);g.lineTo(46,-112);g.stroke();g.restore();
         /* the day's curve */
         var y0=bot,h=(phone?H*.1:H*.115),cy=y0+h*.48+24,xx=function(q){return pad+(W-2*pad)*q/1440;},pad=phone?22:Math.max(22,W*.05),YY=function(v){return cy-v/2.1*h*.36;};
-        g.fillStyle='#12302f';g.fillRect(0,y0,W,H);
+        g.fillStyle='#12291f';g.fillRect(0,y0,W,H);
         g.strokeStyle='rgba(251,243,226,.85)';g.lineWidth=2;g.beginPath();for(var q=0;q<=1440;q+=10)g.lineTo(xx(q),YY(level(t0+q*6e4)));g.stroke();
         g.beginPath();g.arc(xx(m),YY(z),8,0,7);g.fillStyle='#e6cf9f';g.fill();
         g.fillStyle='rgba(251,243,226,.88)';g.font='400 14px "Instrument Sans"';g.textAlign='center';
@@ -235,7 +235,7 @@
         [[-.42,-.95],[-.22,-1.06],[.03,-1.1],[.27,-1.02],[.44,-.88],[-.5,-.74],[.52,-.7]].forEach(function(b,n){g.lineWidth=s*(n<5?.05:.035);g.beginPath();g.moveTo(x+(b[0]>0?.05:-.05)*s,y-s*.58);g.quadraticCurveTo(x+b[0]*s*.6,y-s*.72,x+b[0]*s,y+b[1]*s);g.stroke();for(var e=-1;e<2;e+=2){g.lineWidth=s*.018;g.beginPath();g.moveTo(x+b[0]*s*.8,y+b[1]*s*.9);g.lineTo(x+(b[0]*1.05+e*.09)*s,y+(b[1]-.07)*s);g.stroke();}});}
       return {live:true,draw:function(v,now){
         var a=Math.floor(v),b=Math.min(DRY.length-1,a+1),d=mix(DRY[a],DRY[b],v-a),n=Math.round(v),k=clamp(d/125,0,1);
-        var hz=H*(phone?.2:.27),bot=H*(phone?.44:.62),gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,rgb([70,112,122],[128,98,82],k));gr.addColorStop(1,rgb([226,216,180],[240,194,136],k));g.fillStyle=gr;g.fillRect(0,0,W,hz+2);
+        var hz=H*(phone?.2:.27),bot=H*(phone?.44:.62),gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,rgb([112,126,102],[128,98,82],k));gr.addColorStop(1,rgb([226,216,180],[240,194,136],k));g.fillStyle=gr;g.fillRect(0,0,W,hz+2);
         [[.0,.16,rgb([112,134,124],[176,136,106],k),.0045],[2,.08,rgb([86,112,86],[146,110,74],k),.008]].forEach(function(h){g.fillStyle=h[2];g.beginPath();g.moveTo(0,hz+4);for(var x=0;x<=W+10;x+=10)g.lineTo(x,hz-H*h[1]*(.35+.3*Math.sin(x*h[3]+h[0])+.12*Math.sin(x*h[3]*2.7)));g.lineTo(W,hz+4);g.fill();});
         gr=g.createLinearGradient(0,hz,0,bot);gr.addColorStop(0,rgb([104,124,70],[176,136,80],k));gr.addColorStop(1,rgb([66,90,48],[126,88,48],k));g.fillStyle=gr;g.fillRect(0,hz,W,H);
         /* the river bed comes towards you */
@@ -279,7 +279,7 @@
       var THINGS=[['A dung beetle',.018,1.1,.3,beetle,.02],['You',1.75,.25,-.22,person,1.75],['Our car',5,.5,.2,car,2.2],['Your boot',.3,.6,.12,boot,.2],['An acacia',12,.8,-.08,acacia,11.5],['The Eiffel Tower, visiting',330,.22,-.1,tower,330],['Ol Doinyo Lengai',2200,.9,0,lengai,2200]];
       return {draw:function(v){
         var y=years(v),gap=y*RATE,cx=W*(phone?.5:.68),half=W*(phone?.33:.215),px=2*half/gap,ground=H*(phone?.47:.8);
-        var gr=g.createLinearGradient(0,0,0,ground);gr.addColorStop(0,'#5d8790');gr.addColorStop(.62,'#dfd1a6');gr.addColorStop(1,'#efc48d');g.fillStyle=gr;g.fillRect(0,0,W,ground);
+        var gr=g.createLinearGradient(0,0,0,ground);gr.addColorStop(0,'#7d9078');gr.addColorStop(.62,'#dfd1a6');gr.addColorStop(1,'#efc48d');g.fillStyle=gr;g.fillRect(0,0,W,ground);
         g.fillStyle='#8a6a3e';g.fillRect(0,ground,W,H);
         /* everything that fits stands on the same floor, at true size */
         var tags=[];

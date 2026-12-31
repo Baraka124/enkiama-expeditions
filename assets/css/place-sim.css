@@ -1,5 +1,5 @@
 /* One true thing per place, moved by hand (assets/js/place-sim.js) */
-.sm{position:relative;isolation:isolate;height:100svh;min-height:640px;max-height:1300px;overflow:hidden;background:#12302f;color:#fbf3e2}
+.sm{position:relative;isolation:isolate;height:100svh;min-height:640px;max-height:1300px;overflow:hidden;background:#12291f;color:#fbf3e2}
 .sm-photo{position:absolute;z-index:-3;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 90%}
 .sm canvas:first-of-type{display:block}
 .sm>canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.sm>canvas:active{cursor:grabbing}
@@ -32,7 +32,7 @@
 .sm--tide .sm-big{font-size:clamp(58px,7vw,122px)}.sm--tide .sm-say{min-height:2.7em;margin:0 0 .4rem;max-width:24em}
 .sm--tide .sm-hand{margin-top:auto}
 html:has(.sm) .eh-bar{transition:translate .35s}
-.sm-after{background:#f4eddf;color:#0f1712;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem clamp(2rem,7vw,8rem);align-items:end;padding:clamp(4rem,7vw,7.5rem) clamp(1.35rem,4vw,4rem)}
+.sm-after{background:#f4eddf;color:#0f1712;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem clamp(2rem,7vw,8rem);align-items:end;padding:min(clamp(4rem,7vw,7.5rem),max(4rem,9svh)) clamp(1.35rem,4vw,4rem)}
 .sm-after a.sm-ask{display:inline-flex;align-items:center;min-height:56px;padding:.6rem 1.6rem;background:#1c3325;color:#fbf3e2;font:500 17px/1.2 'Instrument Sans',sans-serif;text-decoration:none}
 .sm-after a.sm-ask:hover{background:#0f1f16}
 .sm-after a:focus-visible,.sm-after summary:focus-visible{outline:2px solid #1c3325;outline-offset:4px}

@@ -305,5 +305,16 @@
     var row=document.querySelector(at[0]),dk;if(!row)return;
     dk=document.createElement('a');dk.className=at[1];dk.href='/admin.html';dk.textContent=T('Your desk');var lg=row.querySelector('.lang');lg.parentNode.insertBefore(dk,lg);
   });
+  /* going down, the header leaves the whole screen to what is being read; going up, it is back */
+  (function(){
+    var bar=document.querySelector('.eh-bar'),was=scrollY,sum=0,wait=false;if(!bar)return;
+    addEventListener('scroll',function(){if(wait)return;wait=true;requestAnimationFrame(function(){
+      wait=false;var y=scrollY,d=y-was;was=y;
+      if(y<innerHeight*.5){sum=0;bar.classList.remove('eh-up');return;}
+      sum=d>0===sum>0?sum+d:d;
+      if(sum>24)bar.classList.add('eh-up');else if(sum<-24)bar.classList.remove('eh-up');
+    });},{passive:true});
+    bar.addEventListener('focusin',function(){bar.classList.remove('eh-up');});
+  })();
   window.EnkiamaTalk={open:open,whatsapp:wa};
 })();

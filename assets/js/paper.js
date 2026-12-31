@@ -50,7 +50,7 @@
   /* one line per traveller; heights in metres, the camps are those of the Machame route */
   var BED={moshi:900,arusha:1400,karatu:1500,mto:960,central:1500,south:1650,west:1250,north:1450,natron:610,selela:1000,escarp:1300,town:0,coast:0,last:1400},CAMP=[2835,3750,3976,4035,4673,3100],TOP=5895;
   var map=$('.gz-map'),svg=map.querySelector('svg'),LN=[],now=[],anim=0,Q=120;
-  var INK=['#1c3325','#a4522a','#2f6272','#8a6f1c','#6b3f63','#4a5a30','#9a3f3f','#33405e'];
+  var INK=['#1c3325','#a4522a','#3f6b5c','#8a6f1c','#6b3f63','#4a5a30','#9a3f3f','#4a3d30'];
   for(var i=0;i<8;i++){var pth=document.createElementNS(NS,'path');pth.setAttribute('fill','none');pth.setAttribute('stroke',INK[i]);pth.setAttribute('stroke-width','2.6');pth.setAttribute('vector-effect','non-scaling-stroke');pth.setAttribute('stroke-linecap','round');pth.setAttribute('stroke-linejoin','round');svg.appendChild(pth);LN.push(pth);}
   function way(p,climbs){
     var a=[];

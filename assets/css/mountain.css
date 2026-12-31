@@ -21,7 +21,7 @@
 .mt-pick button{min-height:46px;padding:0;border:0;background:none;color:#fbf3e2;font:400 clamp(18px,1.4vw,21px)/1.2 'Fraunces',serif;cursor:pointer}
 .mt-pick button[aria-pressed=true]{text-decoration:underline;text-decoration-color:#e6cf9f;text-decoration-thickness:2px;text-underline-offset:.4em}
 /* seven climbs, side by side */
-.mt-seven{list-style:none;margin:clamp(2rem,4vw,4rem) 0 0;padding:0}
+.mt-seven{list-style:none;margin:min(clamp(2rem,4vw,4rem),max(1.6rem,4svh)) 0 0;padding:0}
 .mt-seven li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(8rem,1.1fr) repeat(3,minmax(0,.8fr));gap:.6rem clamp(1rem,2.6vw,3rem);align-items:center;padding:1.2rem 0;border-top:1px solid rgba(15,23,18,.2)}
 .mt-seven svg{display:block;width:100%;height:64px;overflow:visible}.mt-seven path{fill:#1c3325}
 .mt-seven dl{margin:0}.mt-seven dt{font:400 16px/1.3 'Instrument Sans',sans-serif}.mt-seven dd{margin:.1rem 0 0;font:500 20px/1.2 'Instrument Sans',sans-serif}
@@ -37,15 +37,15 @@
 .mb-scale{position:sticky;top:6rem}.mb-scale svg{display:block;width:min(100%,21rem);height:auto;margin:0 auto;overflow:visible}.mb-hang{transition:transform .7s cubic-bezier(.3,1.7,.5,1)}
 /* four doors on the main page */
 .mt-doors{background:#e6cf9f;color:#0f1712;padding:clamp(4.5rem,8vw,8rem) clamp(1.35rem,4vw,4rem)}
-.mt-doors ul{list-style:none;margin:clamp(2rem,4vw,4rem) 0 0;padding:0}.mt-doors li{border-top:1px solid rgba(15,23,18,.3)}
-.mt-doors a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.4rem clamp(1.5rem,5vw,6rem);align-items:baseline;padding:clamp(1.3rem,2.3vw,2.3rem) 0;color:inherit;text-decoration:none}
+.mt-doors ul{list-style:none;margin:min(clamp(2rem,4vw,4rem),max(1.6rem,4svh)) 0 0;padding:0}.mt-doors li{border-top:1px solid rgba(15,23,18,.3)}
+.mt-doors a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.4rem clamp(1.5rem,5vw,6rem);align-items:baseline;padding:min(clamp(1.3rem,2.3vw,2.3rem),max(1rem,2.2svh)) 0;color:inherit;text-decoration:none}
 @layer enk-premium{
 .mt h2{margin:0 0 .7rem!important;max-width:none!important;font:400 clamp(20px,1.7vw,26px)/1.3 'Fraunces',serif!important;letter-spacing:0!important;color:#fbf3e2!important}
 .mt .mt-big{margin:0!important;max-width:none!important;font:400 clamp(50px,7.4vw,124px)/.9 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.042em!important;color:#fbf3e2!important;text-wrap:balance}
 .mt .mt-say{margin:0!important;max-width:27em!important;font:400 clamp(20px,1.55vw,25px)/1.42 'Fraunces',serif!important;color:#fbf3e2!important}
 .mb .mb-kg{margin:1.6rem 0 0!important;font:400 clamp(64px,8vw,130px)/.86 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.04em!important}
 .mb .mb-say{margin:1rem 0 0!important;max-width:25em!important;font:400 clamp(20px,1.5vw,24px)/1.42 'Fraunces',serif!important}
-.mt-doors h2{margin:0!important;max-width:11em!important;font:400 clamp(40px,5.6vw,98px)/.96 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;color:#0f1712!important}
+.mt-doors h2{margin:0!important;max-width:11em!important;font:400 min(clamp(40px,5.6vw,98px),max(34px,8.8svh))/.96 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;color:#0f1712!important}
 .mt-doors h3{margin:0!important;font:400 clamp(28px,3vw,50px)/1.04 'Fraunces',serif!important;letter-spacing:-.02em!important;color:#0f1712!important}
 .mt-doors p{margin:0!important;max-width:32em!important;font:400 clamp(18px,1.4vw,22px)/1.5 'Instrument Sans',sans-serif!important;color:#0f1712!important}
 .mt-doors a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}

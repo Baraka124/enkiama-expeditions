@@ -15580,14 +15580,14 @@ Good company on the road.
 Two men walking as the light goes.
 = Dos hombres que caminan mientras se va la luz.
 
-Houses on a green slope, and the cloud coming down to them.
-= Casas en una ladera verde, y la nube que baja hacia ellas.
+Houses on a green slope in Ngorongoro, and the cloud coming down to them.
+= Casas en una ladera verde de Ngorongoro, y la nube que baja hacia ellas.
 
 Breakfast is on the deck before the sun is up properly.
 = El desayuno está en la terraza antes de que el sol salga del todo.
 
-A camp on the plains. In the evening everybody ends up around the fire.
-= Un campamento en la llanura. Por la noche, todos acaban junto al fuego.
+A camp in Ngorongoro. In the evening everybody ends up around the fire.
+= Un campamento en Ngorongoro. Por la noche, todos acaban junto al fuego.
 
 Three photographs of Lake Natron
 = Tres fotografías del lago Natron
@@ -15609,3 +15609,45 @@ A house below the mountain, before the haze lifts. Photograph by Sebastian Lehrk
 
 Photograph by Sebastian Lehrke.
 = Fotografía de Sebastian Lehrke.
+
+Your letter is already written.
+= Vuestra carta ya está escrita.
+
+Touch any underlined word to change it. We answer with a plan and one clear price. Nothing is booked until you say so.
+= Tocad cualquier palabra subrayada para cambiarla. Respondemos con un plan y un solo precio claro. No se reserva nada hasta que lo digáis.
+
+Check and send
+= Revisar y enviar
+
+Nothing is sent yet. You read it once more first.
+= Todavía no se envía nada. Antes la leéis una vez más.
+
+Say more, or ask for WhatsApp
+= Contar más, o pedir WhatsApp
+
+Not ready to write? Keep it.
+= ¿Aún no queréis escribir? Guardadlo.
+
+It stays in this browser, and the home page will remind you of it. Nothing is sent to us.
+= Se queda en este navegador, y la portada os lo recordará. No se nos envía nada.
+
+Keep it here
+= Guardarlo aquí
+
+Driving times are honest estimates, and animals are likely, never promised. Your names are only in your link: whoever has the link can see them.
+= Los tiempos de carretera son estimaciones honestas, y los animales son probables, nunca prometidos. Vuestros nombres solo están en el enlace: quien lo tenga puede verlos.
+
+Your journey
+= Vuestro viaje
+
+Keep it
+= Guardar
+
+Send it
+= Enviar
+
+Forget it
+= Olvidarlo
+
+If you draw a journey and press “Keep it”, your browser remembers that journey until you press “Forget it”. It is not sent to us.
+= Si dibujas un viaje y pulsas «Guardar», tu navegador lo recuerda hasta que pulses «Olvidarlo». No se nos envía.

@@ -18,3 +18,14 @@
   if(box)box.innerHTML='<svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice" fill="#fbf3e2">'+o+'</svg>';
   now();setInterval(now,20000);
 })();
+/* a journey they asked this browser to keep: shown instead of the hour, until they forget it */
+(function(){
+  'use strict';
+  var box=document.getElementById('hkKept'),now=document.getElementById('hkNow'),k=null,T=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,x){return v[x];}):s;};if(!box)return;
+  try{k=JSON.parse(localStorage.getItem('enkiama.kept')||'null');}catch(e){}
+  if(!k||!/^1[0-9a-f]{6}(~[^#<>]{0,160})?$/.test(k.code||''))return;
+  var t={short:T('a week'),mid:T('ten days'),long:T('two weeks')}[k.time],m=k.month>=1&&k.month<=12?new Date(Date.UTC(2027,k.month-1,15)).toLocaleDateString(document.documentElement.lang==='es'?'es-ES':'en-GB',{month:'long',timeZone:'UTC'}):'',a=box.querySelector('a');
+  a.href='your-journey.html#'+k.code;a.textContent=t&&m?T('The journey you kept: {t} in {m}',{t:t,m:m}):T('Open the journey you kept');
+  box.hidden=false;if(now)now.style.display='none';
+  box.querySelector('button').addEventListener('click',function(){try{localStorage.removeItem('enkiama.kept');}catch(e){}box.hidden=true;if(now)now.style.display='';});
+})();

@@ -14,7 +14,7 @@ footer.ef a:focus-visible{outline:2px solid #e6cf9f!important;outline-offset:4px
 .ef-write{display:inline-flex;align-items:center;min-height:44px;font-size:18px}
 .ef ul{list-style:none;margin:0;padding:0}
 /* the way down: every place at its own height, from the summit to the sea */
-.ef-down{position:relative;margin:clamp(1.6rem,3vw,3rem) 0 0;padding-bottom:clamp(2rem,3vw,3rem);border-bottom:1px solid rgba(251,243,226,.22)}
+.ef-down{position:relative;margin:min(clamp(1.6rem,3vw,3rem),max(1.2rem,3svh)) 0 0;padding-bottom:clamp(2rem,3vw,3rem);border-bottom:1px solid rgba(251,243,226,.22)}
 .ef-down svg{display:block;width:100%;height:126px;overflow:visible}.ef-down path{fill:none;stroke:#e6cf9f;stroke-width:1.4;vector-effect:non-scaling-stroke}
 .ef-down ul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .ef-down li{position:relative;text-align:center;padding-top:.9rem;line-height:1.2}

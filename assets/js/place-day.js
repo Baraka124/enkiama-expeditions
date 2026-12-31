@@ -31,7 +31,7 @@
   }
 
   /* sky by the sun's height: [degrees, top, horizon, land, stars] */
-  var SKY=[[-20,[7,13,18],[20,38,46],[9,16,14],1],[-10,[13,27,36],[52,49,50],[12,21,18],.75],[-5,[28,48,58],[150,86,58],[24,31,24],.15],[0,[58,82,90],[226,136,78],[58,52,34],0],[8,[88,122,126],[240,186,124],[104,94,58],0],[25,[86,136,144],[226,212,174],[132,122,76],0],[90,[66,124,138],[188,208,196],[142,132,82],0]];
+  var SKY=[[-20,[8,15,12],[28,42,34],[9,16,14],1],[-10,[17,28,22],[56,50,42],[12,21,18],.75],[-5,[38,50,42],[150,86,58],[24,31,24],.15],[0,[74,86,74],[226,136,78],[58,52,34],0],[8,[112,124,104],[240,186,124],[104,94,58],0],[25,[124,140,114],[226,212,174],[132,122,76],0],[90,[116,134,108],[206,210,184],[142,132,82],0]];
   function sky(h){var i=0;while(i<SKY.length-2&&h>SKY[i+1][0])i++;var a=SKY[i],b=SKY[i+1],k=clamp((h-a[0])/(b[0]-a[0]),0,1);return {top:rgb(a[1],b[1],k),low:rgb(a[2],b[2],k),land:rgb(a[3],b[3],k),stars:mix(a[4],b[4],k),day:clamp((h+8)/24,0,1)};}
 
   /* pictures, tinted by the hour */
@@ -98,7 +98,7 @@
     }},
     mountain:{hz:[.6,.48],draw:function(hz,s,m,t){
       var w=phone?W*1.9:Math.max(W*1.04,H*1.35),h=w*.45,h0=height(m),night=1-ease(h0,-9,9),pink=ease(h0,-4,1)*(1-ease(h0,3,11));
-      var c=tinted('kilimanjaro',w,h,rgb([10,20,24],[150,62,52],pink),'source-atop',Math.max(night*.86*(1-pink*.45),pink*.3).toFixed(2)),x=(W-w)*(phone?.5:.5),y=hz-Math.min(h*.8,hz-H*(phone?.2:.17));
+      var c=tinted('kilimanjaro',w,h,rgb([12,22,17],[150,62,52],pink),'source-atop',Math.max(night*.86*(1-pink*.45),pink*.3).toFixed(2)),x=(W-w)*(phone?.5:.5),y=hz-Math.min(h*.8,hz-H*(phone?.2:.17));
       if(c){g.drawImage(c,Math.round(x),Math.round(y));}
       /* cloud: thin at dawn, heavy at midday, thin again before dark */
       var k=ease(m,510,660)*(1-ease(m,SET-75,SET-5)),q=seeded(3),n;
@@ -113,7 +113,7 @@
       var e=mix(H*(phone?.66:.74),H*(phone?.52:.6),clamp((1.7-tide(m))/3,0,1));
       var sand=g.createLinearGradient(0,hz,0,H);sand.addColorStop(0,rgb([26,32,32],[196,184,152],s.day));sand.addColorStop(.62,rgb([14,22,20],[84,84,66],s.day));sand.addColorStop(1,'rgb(14 23 20)');g.fillStyle=sand;g.fillRect(0,hz,W,H-hz);
       var edge=function(x){return e+Math.sin(x/W*5+1)*H*.009+Math.sin(x/W*14+(calm?0:t/1500))*H*.003;};
-      var sea=g.createLinearGradient(0,hz,0,e);sea.addColorStop(0,h<14?s.low:rgb([10,26,34],[34,112,128],s.day));sea.addColorStop(.3,rgb([11,30,38],[38,120,132],s.day));sea.addColorStop(1,rgb([24,48,50],[142,204,192],s.day));
+      var sea=g.createLinearGradient(0,hz,0,e);sea.addColorStop(0,h<14?s.low:rgb([12,28,24],[52,112,104],s.day));sea.addColorStop(.3,rgb([14,34,28],[62,124,112],s.day));sea.addColorStop(1,rgb([24,48,50],[142,204,192],s.day));
       g.beginPath();g.moveTo(0,hz);g.lineTo(W,hz);for(var x=W;x>=-8;x-=8)g.lineTo(x,edge(x));g.closePath();g.fillStyle=sea;g.fill();
       g.save();g.clip();
       /* the sun, or the moon, on the water */

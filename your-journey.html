@@ -262,7 +262,7 @@ nav.scrolled .n-links a{letter-spacing:0;}
 .w-s .wr-film{background:linear-gradient(148deg,#201a0e 0%,#130e06 60%,#090706 100%);}
 .w-c .wr-film{background:linear-gradient(148deg,#121a12 0%,#0a100a 60%,#060806 100%);}
 .w-cu .wr-film{background:linear-gradient(148deg,#1c1408 0%,#110d06 60%,#090706 100%);}
-.w-co .wr-film{background:linear-gradient(148deg,#0e1018 0%,#0a101a 60%,#080a12 100%);}
+.w-co .wr-film{background:linear-gradient(148deg,#12211a 0%,#0f1a14 60%,#0b120e 100%);}
 .wr-film::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 28%,rgba(4,9,6,0.7) 100%);}
 .wr-film-tag{position:absolute;top:2rem;right:2rem;z-index:2;font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;font-size:14px;letter-spacing:0;padding:5px 12px;border:1px solid rgba(190,158,104,0.14);color:rgba(190,158,104,0.38);}
 .wr-film-lbl{position:absolute;bottom:1.75rem;left:2rem;z-index:2;font-family:'Instrument Sans',sans-serif;font-variant-caps:all-small-caps;font-size:14px;letter-spacing:0;color:rgba(190,158,104,0.18);}
@@ -567,11 +567,38 @@ nav.scrolled::before{ opacity:.035; }
     </div>
   </section>
 
-  <section class="yj-letter">
-    <h2>Change your letter and the journey changes with it.</h2>
-    <p class="yj-text" id="yjText"></p>
-    <p class="yj-both" id="yjBoth" hidden><span>You asked to see both.</span><button type="button" data-ocean="1">With the ocean</button><button type="button" data-ocean="0">Mainland only</button></p>
-    <p class="yj-note">Driving times are honest estimates, and animals are likely, never promised. We confirm the roads and the right camps once we know your dates.</p>
+  <section class="yj-letter" id="send">
+    <div class="yj-pen">
+      <div><h2>Your letter is already written.</h2>
+      <p class="yj-help">Touch any underlined word to change it. We answer with a plan and one clear price. Nothing is booked until you say so.</p></div>
+      <div class="yj-sheet" id="yjSheet">
+        <p class="yj-text" id="yjText"></p>
+        <p class="yj-both" id="yjBoth" hidden><span>You asked to see both.</span><button type="button" data-ocean="1">With the ocean</button><button type="button" data-ocean="0">Mainland only</button></p>
+        <form id="yjForm" novalidate>
+          <p><label for="yjMail">Your email</label><input id="yjMail" maxlength="200" enterkeyhint="next" aria-describedby="yjErr"></p>
+          <p><label for="yjWho">Your name</label><input id="yjWho" type="text" maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="done"></p>
+          <p class="yj-err" id="yjErr" role="alert"></p>
+          <button type="submit" class="yj-check">Check and send</button>
+          <p class="yj-small">Nothing is sent yet. You read it once more first. <a href="begin.html?draft=1" id="yjTalk" data-talk>Say more, or ask for WhatsApp</a></p>
+        </form>
+        <div class="yj-done" id="yjDone" hidden><h3 tabindex="-1"></h3><p></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="yj-send" id="keep">
+    <figure class="yj-poster"><canvas id="yjPoster" width="1080" height="1350" role="img"></canvas></figure>
+    <div class="yj-send-copy">
+      <h2>Not ready to write? Keep it.</h2>
+      <p>It stays in this browser, and the home page will remind you of it. Nothing is sent to us.</p>
+      <p class="yj-acts">
+        <button type="button" class="tj-button" id="yjKeep">Keep it here</button>
+        <button type="button" class="tj-button tj-button--line" id="yjShare">Share it with who is coming</button>
+        <button type="button" class="tj-button tj-button--line" id="yjSave">Save the poster</button>
+      </p>
+      <p class="yj-status" id="yjStatus" role="status"></p>
+      <p class="yj-note">Driving times are honest estimates, and animals are likely, never promised. Your names are only in your link: whoever has the link can see them.</p>
+    </div>
   </section>
 
   <section class="yj-sky" id="sky">
@@ -581,22 +608,7 @@ nav.scrolled::before{ opacity:.035; }
     </div>
     <ol class="yj-moons" id="yjMoons"></ol>
   </section>
-
-  <section class="yj-send" id="send">
-    <figure class="yj-poster"><canvas id="yjPoster" width="1080" height="1350" role="img"></canvas></figure>
-    <div class="yj-send-copy">
-      <h2>This is the shape of it. Now let us talk.</h2>
-      <p>Send it to us and we start from here: your dates, the camps, the people who will be with you, and one clear price. Nothing is booked until you say so.</p>
-      <p>We also help with the parts that are usually left to you: the visa, the compulsory insurance, the yellow fever question, the bag. Please ask us anything.</p>
-      <p class="yj-acts">
-        <a class="tj-button" id="yjTalk" href="begin.html?draft=1" data-talk>Send it to Enkiama</a>
-        <button type="button" class="tj-button tj-button--line" id="yjShare">Share it with who is coming</button>
-        <button type="button" class="tj-button tj-button--line" id="yjSave">Save the poster</button>
-      </p>
-      <p class="yj-status" id="yjStatus" role="status"></p>
-      <p class="yj-note">Prefer to write? <a href="begin.html?draft=1">Send it with a note</a>. Your names are only in your link: whoever has the link can see them, and we do not store them.</p>
-    </div>
-  </section>
+  <div class="yj-bar" id="yjBar" role="region" aria-label="Your journey"><p id="yjBarSay"></p><button type="button" id="yjBarKeep">Keep it</button><a href="#send" id="yjBarSend">Send it</a></div>
 </main>
 <section class="yj-empty" id="yjEmpty" hidden>
   <h1>There is no journey in this link yet.</h1>

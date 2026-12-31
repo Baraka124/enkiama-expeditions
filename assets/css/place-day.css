@@ -3,7 +3,7 @@
 .pd canvas{display:none}
 .pd-body{padding:clamp(4.5rem,8.5vw,8rem) clamp(1.35rem,4vw,4rem)}
 .pd-head p{margin:1rem 0 0;max-width:33em;font:400 clamp(17px,1.25vw,20px)/1.5 'Instrument Sans',sans-serif}
-.pd-list{list-style:none;margin:clamp(2rem,4vw,4rem) 0 0;padding:0}
+.pd-list{list-style:none;margin:min(clamp(2rem,4vw,4rem),max(1.6rem,4svh)) 0 0;padding:0}
 .pd-m{display:grid;grid-template-columns:minmax(5.5rem,1fr) minmax(0,3fr);gap:.4rem 2rem;padding:1.5rem 0;border-top:1px solid rgba(251,243,226,.22)}
 .pd-m time{font:400 clamp(24px,2.2vw,36px)/1.1 'Fraunces',serif;color:#e6cf9f}
 .pd-m p{margin:.6rem 0 0;max-width:30em;font:400 clamp(18px,1.4vw,22px)/1.5 'Instrument Sans',sans-serif}
@@ -37,7 +37,7 @@
 .pd-after summary{display:inline-flex;align-items:center;min-height:56px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}.pd-after summary::marker{content:""}.pd-after summary::-webkit-details-marker{display:none}
 .pd-after a{color:inherit;text-underline-offset:.25em}.pd-after :is(a,summary):focus-visible{outline:2px solid #1c3325;outline-offset:4px}
 @layer enk-premium{
-.pd h2{margin:0!important;max-width:11em!important;font:400 clamp(38px,5vw,86px)/1 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;color:inherit!important}
+.pd h2{margin:0!important;max-width:11em!important;font:400 min(clamp(38px,5vw,86px),max(34px,8.8svh))/1 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;color:inherit!important}
 .pd h3{margin:0!important;font:400 clamp(26px,2.7vw,46px)/1.08 'Fraunces',serif!important;letter-spacing:-.02em!important;color:inherit!important;text-wrap:balance}
 .pd p,.pd-after p{color:inherit!important}.pd-after p{margin:.3rem 0 0!important;font:inherit!important}
 }

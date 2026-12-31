@@ -112,7 +112,7 @@
       b.addEventListener('click',function(){scrollTo({top:place(n-.5),behavior:calm?'auto':'smooth'});});
       ticks.appendChild(b);
     })(n);
-    $('days').style.height=(100+trip.stops.length*78)+'svh';
+    $('days').style.height=(100+trip.stops.length*56)+'svh';
     active=-1;scrub();
   }
   /* each place gets the same amount of scrolling, however many nights it has */
@@ -256,14 +256,52 @@
     });
   });
 
+  /* ── keep it: in this browser, only when they ask, until they forget it ── */
+  var KEPT='enkiama.kept';
+  function same(){try{var k=JSON.parse(localStorage.getItem(KEPT)||'null');return !!k&&k.code===T.encode(answers);}catch(e){return false;}}
+  function kept(){var y=same();$('yjKeep').textContent=y?tr('Kept here'):tr('Keep it here');$('yjBarKeep').textContent=y?tr('Kept'):tr('Keep it');[$('yjKeep'),$('yjBarKeep')].forEach(function(b){b.setAttribute('aria-pressed',String(y));});}
+  function keep(){
+    if(same()){try{localStorage.removeItem(KEPT);}catch(e){}kept();status(tr('Forgotten.'));say(tr('Forgotten.'));return;}
+    try{localStorage.setItem(KEPT,JSON.stringify({code:T.encode(answers),time:answers.time,month:answers.month}));}catch(e){}
+    var ok=same(),t=ok?tr('Kept. You will find it on the home page.'):tr('This browser does not let us keep it. Copy the link instead.');kept();status(t);say(t);
+  }
+  $('yjKeep').addEventListener('click',keep);$('yjBarKeep').addEventListener('click',keep);
+
+  /* ── the bar: the way on is there from the first screen, and steps aside when the letter is ── */
+  var bar=$('yjBar'),back=0;document.body.classList.add('yj-barred');
+  function say(t){$('yjBarSay').textContent=t;clearTimeout(back);back=setTimeout(function(){$('yjBarSay').textContent=trip.subtitle;},3200);}
+  function aside(){var l=$('send').getBoundingClientRect(),k=$('keep').getBoundingClientRect(),h=innerHeight;bar.classList.toggle('off',l.top<h*.72&&k.bottom>h*.3||k.bottom<=h*.3&&$('sky').getBoundingClientRect().bottom<h*1.02);}
+  $('yjBarSend').addEventListener('click',function(e){e.preventDefault();$('send').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});});   /* the address holds the journey, so # stays as it is */
+
+  /* ── the letter goes: an address, a name, once more to read, and then it is sent ── */
+  function letters(){
+    var L=window.EnkiamaLetter,form=$('yjForm'),mail=$('yjMail'),who=$('yjWho');if(!L||!window.Enkiama)return;
+    var check=L.mail(mail);if(answers.names&&!who.value)who.value=answers.names;if(window.Enkiama.honeypot)window.Enkiama.honeypot(form);
+    function done(){form.hidden=true;$('yjText').hidden=$('yjBoth').hidden=true;var d=$('yjDone'),n=who.value.trim();d.hidden=false;
+      d.querySelector('h3').textContent=tr('One last step{n}: open your email.',{n:n?', '+n:''});
+      d.querySelector('p').textContent=tr('We have sent an email to {to}. Open it and confirm that the letter is yours. Then we read it and answer, usually within a day.',{to:mail.value.trim()})+' '+tr('Not there after a few minutes? Look in the spam folder, or check the address and write again.');
+      d.querySelector('h3').focus();document.body.classList.remove('yj-barred');bar.hidden=true;}
+    form.addEventListener('input',function(){$('yjErr').textContent='';});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();var bad=check();if(bad)return L.tell($('yjErr'),bad);
+      if(window.Enkiama.isBot&&window.Enkiama.isBot(form))return done();
+      var name=who.value.trim(),route=trip.stops.map(function(s){return s.name;}),out=[$('yjText'),$('yjBoth')],was=out.map(function(x){return x.hidden;});
+      var row={name:name||null,contact:mail.value.trim(),phone:null,answer_by:'email',room:null,message:trip.sentence+'\n\nAnswer by: email',composed_journey:('Journey they drew: '+route.join(', ')+'\n'+link()+'\n\nWritten from: Your journey').slice(0,2000),source_page:'begin'};
+      out.forEach(function(x){x.hidden=true;});
+      L.review(form,{letter:trip.sentence,rows:[[tr('With it'),tr('The journey you drew')+': '+route.join(', ')],[tr('From'),[name,row.contact].filter(Boolean).join(', ')],[tr('We answer'),tr('By email, to {to}',{to:row.contact})]],
+        send:function(){return window.Enkiama.insert('enquiries',row);},back:function(){out.forEach(function(x,i){x.hidden=was[i];});},done:done});
+    });
+  }
+  if(document.readyState==='complete')letters();else addEventListener('load',letters);
+
   function render(changed,focus){
     trip=T.build(answers,{ocean:ocean});answers=trip.answers;
     if(changed) history.replaceState(null,'','#'+T.encode(answers));
-    cover(!changed);stage();letter(focus);sky();poster();actions();
+    cover(!changed);stage();letter(focus);sky();poster();actions();kept();$('yjBarSay').textContent=trip.subtitle;aside();
   }
   map=M($('yjMap'));
   var going=false;
-  addEventListener('scroll',function(){if(going)return;going=true;requestAnimationFrame(function(){going=false;scrub();});},{passive:true});
+  addEventListener('scroll',function(){if(going)return;going=true;requestAnimationFrame(function(){going=false;scrub();aside();});},{passive:true});
   addEventListener('resize',scrub);
   addEventListener('hashchange',function(){var a=T.decode(location.hash);if(a){answers=a;ocean=true;render(false);scrollTo(0,0);}});
   $('yjAgain').addEventListener('click',function(){cover(true);});

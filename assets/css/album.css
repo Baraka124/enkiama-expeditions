@@ -1,8 +1,8 @@
 /* The album: a wall of photographs, none shown larger than it really is */
-.hs section.al{padding-top:clamp(1rem,2vw,2rem);padding-bottom:clamp(3rem,6vw,6rem);background:#12211a;color:#fbf3e2}
-.hs section.al-top{padding-top:clamp(7.5rem,16svh,11rem);padding-bottom:clamp(1.6rem,3vw,3rem);background:#12211a;color:#fbf3e2}
+.hs section.al{padding-top:clamp(1rem,2vw,2rem);padding-bottom:min(clamp(3rem,6vw,6rem),max(2.6rem,6svh));background:#12211a;color:#fbf3e2}
+.hs section.al-top{padding-top:clamp(7.5rem,16svh,11rem);padding-bottom:min(clamp(1.6rem,3vw,3rem),max(1.2rem,3svh));background:#12211a;color:#fbf3e2}
 .al-top p{max-width:31em;margin:clamp(1.2rem,2vw,2rem) 0 0;font-size:clamp(19px,1.5vw,23px);line-height:1.5}
-.al-how{display:flex;flex-wrap:wrap;gap:.4rem 3rem;align-items:center;justify-content:space-between;margin-top:clamp(1.4rem,2.6vw,2.6rem)}
+.al-how{display:flex;flex-wrap:wrap;gap:.4rem 3rem;align-items:center;justify-content:space-between;margin-top:min(clamp(1.4rem,2.6vw,2.6rem),max(1.2rem,2.8svh))}
 .al-how .mb-row{margin:0}.al-how .mb-opts path{stroke:#e6cf9f}.al-how .mb-opts input:focus-visible+span{outline-color:#fbf3e2}
 .al-light{min-height:46px;padding:0;border:0;background:none;color:inherit;font:400 18px/1.2 'Instrument Sans',sans-serif;text-decoration:underline;text-underline-offset:.35em;cursor:pointer}
 .al-wall{--h:clamp(170px,21vw,340px);list-style:none;display:flex;flex-wrap:wrap;gap:clamp(5px,.6vw,10px);margin:0;padding:0}

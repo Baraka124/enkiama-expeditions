@@ -4,7 +4,7 @@
 .ki{display:grid;grid-template-columns:minmax(0,1fr)}.ki[hidden]{display:none}.ki>.ki-stage,.ki>.ki-track{grid-area:1/1;min-width:0}
 .ki-stage{position:sticky;top:0;align-self:start;z-index:0;height:100vh;height:100svh;overflow:hidden;background:#12211a}
 .ki-stage>*{position:absolute;inset:0}
-.ki-sky{background:linear-gradient(180deg,#26343f 0%,#7d7d78 42%,#c9ab84 68%)}
+.ki-sky{background:linear-gradient(180deg,#2a342c 0%,#7d7d78 42%,#c9ab84 68%)}
 .ki-stars,.ki-ground{width:100%;height:100%;pointer-events:none}.ki-stars{opacity:0}
 .ki .ki-glow{inset:0 auto auto 0;width:0;height:0;opacity:0}
 .ki-glow::before{content:"";position:absolute;width:90vmax;height:90vmax;left:-45vmax;top:-45vmax;background:radial-gradient(closest-side,rgba(var(--c),.95) 0%,rgba(var(--c),.62) 3.2%,rgba(var(--c),.30) 9%,rgba(var(--c),.11) 32%,rgba(var(--c),0) 100%)}
