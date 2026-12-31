@@ -22,20 +22,26 @@
     follow(home,function(x,y){home.style.setProperty('--px',x.toFixed(4));home.style.setProperty('--py',y.toFixed(4));});
   }
 
-  /* five worlds: look around, and jump between them */
+  /* five worlds: on a computer one is open and the others wait beside it; on a phone they slide */
   var stack=document.querySelector('.wd-stack');
   if(stack){
-    var worlds=[].slice.call(stack.querySelectorAll('.wd'));
+    var worlds=[].slice.call(stack.querySelectorAll('.wd')),wide=matchMedia('(min-width:861px)'),wait=0;
     if(fine&&!calm) worlds.forEach(function(w){w.classList.add('wd-look');follow(w,function(x,y){w.style.setProperty('--px',x.toFixed(4));w.style.setProperty('--py',y.toFixed(4));});});
-    if(innerHeight>560){
-      var nav=document.createElement('nav');nav.className='wd-nav';nav.setAttribute('aria-label',T('The five worlds'));
-      nav.innerHTML='<div>'+[T('Savannas'),T('Craters'),T('Rift Valley'),T('Culture'),T('Coast')].map(function(t,i){return '<a href="#'+worlds[i].id+'">'+t+'</a>';}).join('')+'</div>';
-      stack.insertBefore(nav,stack.firstChild);
-      var links=[].slice.call(nav.querySelectorAll('a')),h=function(){return worlds[0].offsetHeight;},top=function(){return stack.getBoundingClientRect().top;},cur=-1,q=false;
-      links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:scrollY+top()+h()*i,behavior:calm?'instant':'smooth'});});});
-      var mark=function(){q=false;var i=clamp(Math.round(-top()/h()),0,4);if(i!==cur){cur=i;links.forEach(function(a,n){if(n===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}};
-      addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(mark);}},{passive:true});mark();
-    }
+    var opens=worlds.map(function(w){var b=document.createElement('button'),h=w.querySelector('h3');b.type='button';b.className='wd-open';b.textContent=h.firstChild.textContent.trim();w.appendChild(b);return b;});
+    var open=function(i,focus){worlds.forEach(function(w,n){w.classList.toggle('on',n===i);});if(focus){var a=worlds[i].querySelector('.wd-go a');requestAnimationFrame(function(){a.focus({preventScroll:true});});}};
+    opens.forEach(function(b,i){
+      b.addEventListener('click',function(e){clearTimeout(wait);open(i,!e.detail);});
+      /* passing over on the way elsewhere opens nothing: the hand has to stay */
+      if(fine){b.addEventListener('pointerenter',function(){clearTimeout(wait);wait=setTimeout(function(){open(i);},220);});b.addEventListener('pointerleave',function(){clearTimeout(wait);});}
+    });
+    open(0);stack.classList.add('wd-live');
+    var nav=document.createElement('nav');nav.className='wd-nav';nav.setAttribute('aria-label',T('The five worlds'));
+    nav.innerHTML='<div>'+[T('Savannas'),T('Craters'),T('Rift Valley'),T('Culture'),T('Coast')].map(function(t,i){return '<a href="#'+worlds[i].id+'">'+t+'</a>';}).join('')+'</div>';
+    stack.parentNode.insertBefore(nav,stack);
+    var links=[].slice.call(nav.querySelectorAll('a')),q=false,edge=function(i){return worlds[i].offsetLeft-worlds[0].offsetLeft;};
+    links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();stack.scrollTo({left:edge(i),behavior:calm?'instant':'smooth'});});});
+    var mark=function(){q=false;if(wide.matches)return;var x=stack.scrollLeft,n=0,last=x+stack.clientWidth>=stack.scrollWidth-4;worlds.forEach(function(w,i){if(Math.abs(edge(i)-x)<Math.abs(edge(n)-x))n=i;});if(last)n=worlds.length-1;links.forEach(function(a,i){if(i===n)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});};
+    stack.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(mark);}},{passive:true});addEventListener('resize',mark);mark();
   }
 
   /* the route: slide along the land and read the height under you */

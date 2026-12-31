@@ -16,3 +16,6 @@
 .cf h1:focus{outline:0}.cf-s>p{margin:1.4rem 0 0;max-width:30em;font-size:19px;line-height:1.5}.cf-s a{color:inherit;text-underline-offset:.3em}.cf-room{font:400 clamp(21px,1.7vw,26px)/1.3 'Fraunces',serif}
 .cf blockquote{margin:clamp(1.8rem,3vw,3rem) 0;padding:1.6rem 0;border:solid rgba(15,23,18,.28);border-width:1px 0;font:400 clamp(20px,1.6vw,26px)/1.5 'Fraunces',serif;white-space:pre-line;overflow-wrap:anywhere;max-width:34em}
 .cf-b{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;max-width:none!important}.cf-no{min-height:48px;padding:0;border:0;background:none;color:inherit;font:400 17px/1.3 'Instrument Sans',sans-serif;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}.cf button:disabled{opacity:.5}
+.cf-next{list-style:none;margin:clamp(2rem,4vw,3.6rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem clamp(1.4rem,3vw,3.4rem)}.cf-next li{border-top:2px solid #12211a;padding-top:1rem}.cf-next p{margin:.5rem 0 0;font-size:18px;line-height:1.5;max-width:24em}
+@layer enk-premium{.hs .cf-next h2{margin:0!important;font:400 clamp(25px,2vw,34px)/1.12 'Fraunces',serif!important;letter-spacing:-.015em!important}}
+@media(max-width:860px){.cf-next{grid-template-columns:minmax(0,1fr)}}

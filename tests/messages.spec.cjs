@@ -76,6 +76,7 @@ test('opening the email confirms nothing; the button does', async ({ page }) => 
   await expect(page.locator('.cf blockquote')).toHaveText('We are two people.\n<b>September</b>'); await page.waitForTimeout(500); expect(db.calls).toEqual([]);
   db.fail = true; await page.click('[data-mine="1"]'); await expect(page.locator('.cf .rm-say')).toContainText('did not work'); db.fail = false;
   await page.click('[data-mine="1"]'); await expect(page.locator('[data-s=done]')).toContainText('We have your letter'); expect(db.calls).toEqual([true]);
+  await expect(page.locator('.cf-next li')).toHaveCount(3); await expect(page.locator('.cf-late')).toContainText(new Date(Date.now() + 2 * 864e5).toLocaleDateString('en-GB', { weekday: 'long' }));
   await expect(page.locator('.cf-room')).toHaveAttribute('href', 'messages.html#k=' + 'a'.repeat(32));
   for (const width of [340, 768, 1440]) { await page.setViewportSize({ width, height: 800 }); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); }
 });

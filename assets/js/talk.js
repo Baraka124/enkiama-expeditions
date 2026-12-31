@@ -23,6 +23,8 @@
     var WHO=[[1,T('one person')],[2,T('two people')],[3,T('three people')],[4,T('four people')],[5,T('five people')],[6,T('six people')],[7,T('seven people')],[8,T('eight people')],[9,T('more than eight')],['f',T('a family with children')]];
     var WHEN=MONTHS.map(function(m){return [m,month(m)];}).concat([['any',T('any month')]]);
     var WHAT=[['a',T('the animals')],['k',T('Kilimanjaro')],['s',T('the sea')],['ak',T('Kilimanjaro and the animals')],['as',T('the animals and the sea')],['p',T('to meet people')],['all',T('a bit of everything')]];
+    /* how they like to sleep says more than a figure, and nobody has to write one */
+    var BED=[['simple',T('something simple and clean')],['comfort',T('comfort, nothing showy')],['special',T('somewhere special')],['best',T('the best there is')],['mix',T('a mix of these')]];
     var el=document.createElement('p'),picks={},on=true,noMonth=false;el.className='st-say';el.setAttribute('role','group');el.setAttribute('aria-label',T('Start with a tap'));
     function pick(key,ask,name,list){
       var o=document.createElement('span'),t=document.createElement('span'),x=document.createElement('select');o.className='st-pick';t.setAttribute('aria-hidden','true');x.setAttribute('aria-label',name);
@@ -34,11 +36,12 @@
     }
     function part(c){var g=document.createElement('span');[].slice.call(arguments,1).forEach(function(n){g.append(n);});g.className=c;return g;}
     function mark(){var i=document.createElement('span');return i;}
-    var p1=mark(),p2=mark(),p3=mark();
+    var p1=mark(),p2=mark(),p3=mark(),p4=mark(),d;
     /* an open question already ends with its own mark */
-    function marks(){function open(k){return picks[k]&&!picks[k].x.value;}var m=noMonth?'n':'m';p1.textContent=open('n')?'':',';p2.textContent=open(m)?'':'.';p3.textContent=open('w')?'':'.';}
+    function marks(){function open(k){return picks[k]&&!picks[k].x.value;}var m=noMonth?'n':'m';p1.textContent=open('n')?'':',';p2.textContent=open(m)?'':'.';p3.textContent=open('w')?'':'.';p4.textContent=open('s')?'':'.';if(d)d.hidden=opt.want!==false&&open('w');}
     var a=part('',T('We are '),pick('n',T('how many?'),T('How many of you'),WHO)),b=part('',p1,T(' thinking of '),pick('m',T('which month?'),T('Which month'),WHEN)),c=part('',' '+T('Most of all, we want '),pick('w',T('what?'),T('What you want most'),WHAT),p3);
-    el.append(a,b,p2,c);marks();if(opt.want===false)c.hidden=true;
+    d=part('',' '+T('At night, we would like '),pick('s',T('what kind of bed?'),T('How you like to sleep'),BED),p4);
+    el.append(a,b,p2,c,d);marks();if(opt.want===false)c.hidden=true;
     (opt.before||area).insertAdjacentElement('beforebegin',el);
     function v(k){var x=picks[k].x;return x.value?x.options[x.selectedIndex].textContent:'';}
     return {el:el,
@@ -50,6 +53,7 @@
         var n=v('n'),m=noMonth?'':v('m'),w=opt.want===false?'':v('w'),out=[];
         if(n&&m)out.push(T('We are {n}, thinking of {m}.',{n:n,m:m}));else if(n)out.push(T('We are {n}.',{n:n}));else if(m)out.push(T('We are thinking of {m}.',{m:m}));
         if(w)out.push(T('Most of all, we want {w}.',{w:w}));
+        if(!d.hidden&&v('s'))out.push(T('At night, we would like {s}.',{s:v('s')}));
         return out.join(' ');
       }};
   }

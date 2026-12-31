@@ -48,3 +48,10 @@ test('in Spanish the sentence is Spanish', async ({ page }) => {
   await page.fill('#tkMail', 'ana@gmail.com'); await page.click('.tk-form .tk-send'); await expect(page.locator('.rc-read')).toContainText('Todavía no se ha enviado nada'); await page.click('.rc-go'); await expect(page.locator('.tk-done')).toBeVisible();
   expect(sent[0].message).toContain('Somos una familia con niños, pensando en agosto. Sobre todo, queremos el Kilimanjaro.');
 });
+
+test('how they like to sleep is asked only after the rest, and never needed', async ({ page }) => {
+  const sent = await api(page); await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/index.html'); await page.click('.eh-talk'); const s = page.locator('.tk .st-pick select');
+  await expect(page.locator('.tk .st-pick').nth(3)).toBeHidden(); await s.nth(0).selectOption('2'); await s.nth(1).selectOption('June'); await s.nth(2).selectOption('a'); await expect(page.locator('.tk .st-pick').nth(3)).toBeVisible();
+  await s.nth(3).selectOption('special'); await page.fill('#tkMail', 'ana@gmail.com'); await page.click('.tk-form .tk-send'); await page.click('.rc-go'); await expect(page.locator('.tk-done')).toBeVisible();
+  expect(sent[0].message).toContain('Most of all, we want the animals. At night, we would like somewhere special.');
+});

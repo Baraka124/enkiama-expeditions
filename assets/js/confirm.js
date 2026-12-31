@@ -6,6 +6,9 @@
   function state(s){root.dataset.state=s;var h=root.querySelector('[data-s='+s+'] h1');if(h.tabIndex===-1&&h.hasAttribute('tabindex'))h.focus({preventScroll:true});}
   function done(d){
     root.querySelector('.cf-how').textContent=d.answer_by==='whatsapp'?T('We will answer on WhatsApp, usually within a day.'):d.answer_by==='message'?T('We will answer on your private page, usually within a day, and send you an email when we do. Keep the link for yourself.'):T('We will answer by email, usually within a day.');
+    /* two days on, silence means that something went wrong: say which day that is */
+    var late=new Date(Date.now()+2*864e5).toLocaleDateString(document.documentElement.lang==='es'?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+    root.querySelector('.cf-late').textContent=T('If you have heard nothing by {d}, something went wrong. Look in your spam folder, or write to us again.',{d:late});
     var a=root.querySelector('.cf-room');a.hidden=!d.room;if(d.room)a.href='messages.html#k='+d.room;
     state('done');
   }

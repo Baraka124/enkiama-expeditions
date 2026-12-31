@@ -99,7 +99,7 @@
   .gz-mast .gz-ears{grid-template-columns:1fr 1fr;gap:.5rem 1rem}.gz-mast .gz-ears b{grid-row:1;grid-column:1/3;font-size:25px}
   .gz-mast .gz-folio{grid-template-columns:1fr auto}.gz-mast .gz-folio .gz-for{grid-column:1/3}
   .gz-mast strong{font-size:43cqw}.gz-page:not(.gz-cover) .gz-mast strong{font-size:24cqw}.gz-page:not(.gz-cover) :is(.gz-ears>:not(b),.gz-folio .gz-for){display:none}.gz-head,.gz-cover .gz-head{font-size:clamp(38px,14cqw,84px)}
-  .gz-pic img{aspect-ratio:5/4}.gz-plan ol{columns:1}.gz-map svg{height:34cqw}
+  .gz-pic img{aspect-ratio:5/4}.gz-plan ol{columns:1}html:not(.gz-printing) .gz-cover .gz-plan{display:none}.gz-map svg{height:34cqw}
   .gz-tonight{grid-auto-flow:row}.gz-tonight>div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:0 1rem}.gz-tonight svg{grid-row:1/3;height:40px;margin:.1rem 0 0}.gz-tonight>div>:is(h4,p){grid-column:2}
   .gz-turn .gz-where{display:none}.gz-turn{grid-template-columns:auto auto;justify-content:space-between}
 }

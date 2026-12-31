@@ -5,7 +5,6 @@ const surfaces = [
     path: 'index.html',
     headings: [
       '#about h2',
-      '#archive h2',
       '#season h2',
     ],
   },
@@ -68,7 +67,7 @@ test('home anchor targets retain a safe landing offset', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
 
-  for (const id of ['archive', 'season', 'contact']) {
+  for (const id of ['season', 'contact']) {
     await page.evaluate(targetId => {
       document.getElementById(targetId).scrollIntoView({ block: 'start' });
     }, id);

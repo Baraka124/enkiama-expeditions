@@ -46,11 +46,7 @@ test('every answer the first screen offers is one the engine understands', async
   expect(await page.evaluate(list => list.filter(c => EnkiamaTrip.encode(EnkiamaTrip.decode('#' + c)) !== c), codes)).toEqual([]);
 });
 
-test('world scenes stack, and each one leads somewhere', async ({ page }) => {
-  await page.goto('/index.html');
-  await expect(page.locator('.wd')).toHaveCount(5);
-  const top = await page.evaluate(() => document.querySelector('.wd-stack').getBoundingClientRect().top + scrollY);
-  await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), top + (await page.viewportSize()).height * 1.5);
-  await expect.poll(() => page.evaluate(() => Math.round(document.querySelectorAll('.wd')[1].getBoundingClientRect().top))).toBe(0);
+test('there are five worlds, and each one leads somewhere', async ({ page }) => {
+  await page.goto('/index.html'); await expect(page.locator('.wd')).toHaveCount(5);
   for (const href of await page.locator('.wd-go a').evaluateAll(a => a.map(x => x.getAttribute('href')))) expect((await page.request.get('/' + href)).status()).toBe(200);
 });
