@@ -307,10 +307,12 @@
   });
   /* going down, the header leaves the whole screen to what is being read; going up, it is back */
   (function(){
-    var bar=document.querySelector('.eh-bar'),was=scrollY,sum=0,wait=false;if(!bar)return;
+    var bar=document.querySelector('.eh-bar'),was=scrollY,sum=0,wait=false,hand=false;if(!bar)return;
+    /* a page that moves by itself (a reload, a form that shows itself) keeps its menu: only a person's own move hides it */
+    ['wheel','touchmove','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){hand=true;},{passive:true,once:true});});
     addEventListener('scroll',function(){if(wait)return;wait=true;requestAnimationFrame(function(){
       wait=false;var y=scrollY,d=y-was;was=y;
-      if(y<innerHeight*.5){sum=0;bar.classList.remove('eh-up');return;}
+      if(!hand||y<innerHeight*.5){sum=0;bar.classList.remove('eh-up');return;}
       sum=d>0===sum>0?sum+d:d;
       if(sum>24)bar.classList.add('eh-up');else if(sum<-24)bar.classList.remove('eh-up');
     });},{passive:true});

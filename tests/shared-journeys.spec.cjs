@@ -35,10 +35,10 @@ test('group pages ask to join; the general letter stays an enquiry', async ({ pa
   const sent = await stub(page);
   for (const [path, program] of [['/summer.html', 'summer'], ['/climb-together.html', 'climb'], ['/es/together.html', 'group']]) {
     await page.goto(path);
-    await expect(page.locator(`main [data-talk-program="${program}"]`)).toHaveCount(1);
+    await expect(page.locator(`main [data-talk-program="${program}"]`)).toHaveCount(program === 'summer' ? 2 : 1);
   }
   await page.goto('/summer.html');
-  await page.locator('main [data-talk-program]').click();
+  await page.locator('main [data-talk-program]').first().click();
   await page.keyboard.press('Escape');
   await page.locator('.eh-talk').click();
   await page.fill('#tkMsg', 'A question'); await page.fill('#tkMail', 'ana@gmail.com');

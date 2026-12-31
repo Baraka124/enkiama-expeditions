@@ -20,6 +20,10 @@ test('the header steps aside going down and is back going up',async({page})=>{
   await page.mouse.move(700,400);await page.mouse.wheel(0,1400);await expect(page.locator('.eh-bar')).toHaveClass(/eh-up/);await expect(page.locator('.eh-bar')).toBeHidden();
   await page.mouse.wheel(0,-300);await expect(page.locator('.eh-bar')).toBeVisible();await expect(page.locator('#ehTrigger')).toBeVisible();
 });
+test('a page that moves by itself keeps its menu',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await offline(page);await page.goto('begin.html');
+  await page.evaluate(()=>scrollTo(0,900));await page.waitForTimeout(700);await expect(page.locator('#ehTrigger')).toBeVisible();
+});
 test('no navy anywhere in the house colours',async()=>{
   const fs=require('fs'),bad=[];
   for(const f of fs.readdirSync('assets/css').filter(f=>f.endsWith('.css')&&f!=='enkiama.css'&&f!=='tanzania.css')){
