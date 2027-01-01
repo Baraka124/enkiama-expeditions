@@ -29,20 +29,28 @@
 .sn-tools button{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0;border:0;background:none;color:#fbf3e2;font:400 17px/1 'Instrument Sans',sans-serif;cursor:pointer;text-shadow:0 1px 10px rgba(4,8,6,.9)}.sn-tools [hidden]{display:none}
 .sn-tools svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}.sn-ear .w{opacity:.25}.sn-tools button[aria-pressed=true]{color:#ffd275}.sn-ear[aria-pressed=true] .w{opacity:1}
 body.sn-in .eh-bar{background:linear-gradient(180deg,rgba(5,9,7,.6),rgba(5,9,7,0))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important}
+/* the note at the top */
+.sn-note,.sn-noted :is(.sn-who,[data-end]>h2,[data-end]>.sn-place){display:none}.sn-noted .sn-note{display:block;animation:sn-note .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sn-note{from{opacity:0;transform:translateY(22px)}}@media(prefers-reduced-motion:reduce){.sn-noted .sn-note{animation:none}}
+.sn-paper{padding:clamp(1.3rem,2vw,2rem) clamp(1.4rem,2.2vw,2.2rem) clamp(1.3rem,1.9vw,1.9rem);background:#f4eddf;color:#0f1712;text-shadow:none;box-shadow:0 6px 26px rgba(4,8,6,.38);rotate:-.7deg}.sn-note .sn-do{position:relative}@media(min-width:861px){.sn-note .sn-do{width:max-content;max-width:60vw}}
+@layer enk-premium{.hs .sn .sn-paper p{color:#0f1712!important}}
+.sn-paper .sn-hongera{font:400 clamp(48px,4.9vw,86px)/.95 'Fraunces',serif;font-variation-settings:'opsz' 144;letter-spacing:-.035em}
+.sn-paper .sn-hongera+p{margin-top:1rem;font:400 clamp(20px,1.55vw,25px)/1.36 'Fraunces',serif}.sn-paper .sn-thank{margin-top:.8rem;font:400 clamp(20px,1.55vw,25px)/1.36 'Fraunces',serif}.sn-paper .sn-when{margin-top:1rem;font-size:16px;line-height:1.35}
+.sn-note .sn-do a:not(.sn-btn){display:inline-flex;align-items:center;min-height:46px;color:inherit;font-size:17px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
 /* no graphics: a photograph and the same words, one after another */
 .sn-still .sn-stage{position:relative;height:auto;overflow:visible;cursor:auto;user-select:text;-webkit-user-select:text;padding:120px var(--pad) 4rem;background:#080e0b}
-.sn-still :is(.sn-sky,canvas,.sn-lid,.sn-thin,.sn-track,.sn-hud,.sn-tools,.sn-date-l,.sn-moons,.sn-moon,.sn-name-l,.sn-go,.sn-stop,.sn-down-only,.sn-words::before){display:none!important}
-.sn-still .sn-words{position:static;width:min(36rem,100%);opacity:1!important;visibility:visible;margin:0 0 3.4rem;pointer-events:auto!important}
+.sn-still :is(.sn-sky,canvas,.sn-lid,.sn-thin,.sn-track,.sn-hud,.sn-tools,.sn-date-l,.sn-moons,.sn-moon,.sn-name-l,.sn-pic,.sn-go,.sn-stop,.sn-down-only,.sn-words::before){display:none!important}
+.sn-still .sn-note{display:block}.sn-still .sn-words{position:static;width:min(36rem,100%);opacity:1!important;visibility:visible;margin:0 0 3.4rem;pointer-events:auto!important}
 .hs section.sn-after{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2rem clamp(2rem,7vw,8rem);align-items:end}.sn-after p{max-width:34em}.sn-after .sn-do{margin-top:1.6rem}.sn-after .sn-do a:not(.hs-btn){display:inline-flex;align-items:center;min-height:46px;color:inherit;text-decoration:underline;text-underline-offset:.3em}
 .sn-after summary{display:inline-flex;align-items:center;min-height:46px;cursor:pointer;font-size:17px;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}.sn-after details p{margin:.4rem 0 .9rem;font-size:17px;line-height:1.55}
 @media(max-width:860px){
 .sn-words{width:auto;right:var(--pad);bottom:calc(7.4rem + env(safe-area-inset-bottom))}.sn-words::before{inset:-5rem -3rem -9rem}
 .sn-words p{line-height:1.42}.sn-words p+p{margin-top:.7rem}
 .sn-hud{left:var(--pad);right:var(--pad);bottom:4.4rem;justify-content:space-between;gap:.8rem;font-size:16px}.sn-hud p:nth-child(-n+2){font-size:27px}
-.sn-words[data-end] .sn-place,.sn-hud::before{display:none}.sn-do{gap:.5rem 1rem}
+.sn-words[data-end] .sn-place,.sn-hud::before{display:none}.sn-more{display:none}.sn-paper .sn-hongera{font-size:46px}.sn-paper .sn-hongera+p{margin-top:.7rem}.sn-paper p.sn-thank,.sn-paper p.sn-when{margin-top:.6rem}.sn .sn-note .sn-do{margin-top:.9rem;gap:.2rem 1.1rem}.sn-do{gap:.5rem 1rem}
 .sn-tools{bottom:.8rem;right:var(--pad);justify-content:space-between}
 .hs section.sn-after{grid-template-columns:minmax(0,1fr)}}
 /* a low window: the words are beside the walk, and smaller */
 @media(max-height:620px){@layer enk-premium{.hs .sn h1,.hs .sn h2{font-size:clamp(30px,9svh,52px)!important;margin-bottom:.5rem!important}}
-.sn-words{width:min(27rem,46vw);right:auto;bottom:4.2rem}.sn-words p{font-size:16px;line-height:1.38}.sn-words p+p,.sn .sn-words .sn-do{margin-top:.5rem}.sn :is(.sn-date-l,.sn-name-l){margin-top:.5rem}.sn-words .sn-moon{min-height:0}.sn .sn-btn{min-height:46px}.sn-tools{right:auto}.sn-hud{left:auto;bottom:1.1rem;justify-content:flex-end}}
+.sn-words{width:min(27rem,46vw);right:auto;bottom:4.2rem}.sn-words p{font-size:16px;line-height:1.38}.sn-words p+p,.sn .sn-words .sn-do{margin-top:.5rem}.sn :is(.sn-date-l,.sn-name-l){margin-top:.5rem}.sn-words .sn-moon{min-height:0}.sn-more,.sn-paper .sn-when{display:none}.sn-paper{padding:.8rem 1.1rem}.sn-paper .sn-hongera{font-size:38px}.sn-paper p.sn-thanks,.sn-paper p.sn-thank{font-size:17px;margin-top:.4rem}.sn-paper p.sn-when{margin-top:.4rem}.sn .sn-btn{min-height:46px}.sn-tools{right:auto}.sn-hud{left:auto;bottom:1.1rem;justify-content:flex-end}}
 @media print{.sn{display:none!important}}

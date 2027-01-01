@@ -35,6 +35,7 @@
   /* ── the climb ── */
   function show(c){
     now=c;$('cmDoor').hidden=true;$('cmClimb').hidden=$('cmAfter').hidden=false;document.title=c.names+', Kilimanjaro';
+    $('cmPrep').href='prepare.html'+link(c).replace(/^[^#]*/,'');
     $('cmAsk').setAttribute('data-talk-topic',T('We have looked at a climb for {n}: {r}, reaching the top on {d}. ',{n:c.names,r:route(c.route).name,d:said(c.top,1)}));
     return script('kili-ground').then(function(){return Promise.all(['kili-stand','kili-sound','kili-page'].map(script));}).then(function(){return es?script('kili-es').then(function(){return script('es-place');}):null;}).then(function(){
       EnkKiliBegin({names:c.names,route:c.route,top:c.top,notes:[],word:'',open:true});});

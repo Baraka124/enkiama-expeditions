@@ -1,0 +1,29 @@
+/* Your preparation: one private page before the mountain */
+.pp [hidden]{display:none!important}
+.hs section.pp-door,.hs section.pp-head{background:#12211a;color:#fbf3e2}
+.hs section.pp-door{min-height:100svh;display:grid;align-items:center;padding-top:130px}.hs .pp-door h1+p{margin-top:1.6rem;max-width:30em}
+.pp select{display:block;width:100%;min-height:50px;margin:0;padding:.55rem 0;border:0;border-bottom:1px solid rgba(15,23,18,.5);border-radius:0;background:none;color:#0f1712;font:400 19px/1.45 'Instrument Sans',sans-serif}.pp select:focus{outline:0;border-bottom:2px solid #1c3325}
+.hs section.pp-head{padding-top:clamp(120px,19svh,190px);padding-bottom:clamp(2rem,5svh,3.4rem)}
+.pp-head>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem clamp(2rem,6vw,7rem);align-items:end}
+@layer enk-premium{.hs .pp-head h1{grid-column:1/-1;max-width:none!important;font-size:clamp(46px,8.4vw,148px)!important;line-height:.95!important;letter-spacing:-.04em!important;overflow-wrap:anywhere}}
+.pp-head p{margin:0;max-width:30em;font-size:clamp(18px,1.5vw,24px);line-height:1.45}.pp-head .pp-days{font:400 clamp(26px,2.6vw,44px)/1.1 'Fraunces',serif;color:#ffd275;letter-spacing:-.015em}
+.hs section.pp-walks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:0;background:#12211a}
+.pp-walks a{position:relative;display:block;overflow:hidden;color:#fbf3e2;text-decoration:none}.pp-walks img{display:block;width:100%;height:clamp(300px,58svh,620px);object-fit:cover;object-position:62% 60%;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}.pp-walks a:hover img{scale:1.03}.pp-walks a:focus-visible{outline:3px solid #ffd275;outline-offset:-3px}
+.pp-w{position:absolute;inset:auto 0 0;padding:5rem clamp(1.35rem,4vw,4rem) clamp(1.4rem,3.4svh,2.4rem);background:linear-gradient(0deg,rgba(8,14,11,.86),rgba(8,14,11,.55) 55%,rgba(8,14,11,0))}
+.pp-w strong{display:block;font:400 clamp(28px,2.9vw,50px)/1.05 'Fraunces',serif;letter-spacing:-.022em}.pp-w>span{display:block;margin-top:.5rem;max-width:26em;font-size:18px;line-height:1.4}.pp-walks a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media(prefers-reduced-motion:reduce){.pp-walks img{transition:none}.pp-walks a:hover img{scale:none}}
+.hs .pp .pp-lead,.pp .pp-lead{margin-top:1rem;max-width:34em}
+/* the nights, each as high as it is */
+.pp-nights{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:2.2rem}
+.pp-nights svg{position:absolute;inset:0 0 auto;width:100%;height:210px;overflow:visible;pointer-events:none}.pp-nights path{fill:none;stroke:#8d3f1c;stroke-width:2;vector-effect:non-scaling-stroke}
+.pp-n{padding:0 .5rem;text-align:center;font-size:16px;line-height:1.35}.pp-n i{display:block;position:relative;height:210px}.pp-n i::after{content:"";position:absolute;left:50%;top:var(--y);width:13px;height:13px;margin:-6.5px;border-radius:50%;background:#0f1712}.pp-n.top i::after{background:#8d3f1c;width:17px;height:17px;margin:-8.5px}
+.pp-n b{display:block;margin-top:.9rem;font:400 clamp(20px,1.6vw,26px)/1.12 'Fraunces',serif}.pp-n span{display:block}.pp-n .pp-up{color:#3a443d}.pp-n.far .pp-up{color:#8d3f1c;font-weight:500}
+.pp .pp-note{margin-top:1.6rem;max-width:40em;font-size:17px;line-height:1.5}
+.pp-link{min-height:46px;padding:0;border:0;background:none;color:inherit;font:400 18px/1.2 'Instrument Sans',sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}.pp-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.pp-do{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;margin-top:1rem}
+.pp-list h2+.pr-count{margin-top:1.2rem}.pp .pp-by{font-weight:500}.pp .pp-by+p{margin-top:.25rem}.pp-by.now{color:#8d3f1c}
+.pp .pp-src{margin-top:1.8rem;max-width:40em;font-size:16px;line-height:1.5}.pp-src a{color:inherit}
+@media(max-width:860px){.hs section.pp-door{padding-top:112px}.pp-head>div{grid-template-columns:minmax(0,1fr)}.hs section.pp-walks{grid-template-columns:minmax(0,1fr)}.pp-walks img{height:min(62svh,92vw)}
+.pp-nights{grid-auto-flow:row;grid-auto-columns:auto;margin-top:1.6rem}.pp-nights svg,.pp-n i{display:none}.pp-n{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;padding:.75rem 0;border-top:1px solid rgba(15,23,18,.25);text-align:left}.pp-n b{margin:0}.pp-n .pp-h{font:400 21px/1.15 'Fraunces',serif;text-align:right}.pp-n .pp-d{grid-row:2}.pp-n .pp-up{text-align:right}.pp-n.top b,.pp-n.top .pp-h{color:#8d3f1c}}
+/* the doctor's page, alone on paper */
+@media print{body.pp-paper :is(.eh-bar,.eh-overlay,footer,.skip-link,.pp-walks,.pp-list,.pp-body,.pp-end,.pp-noprint,.tk,.ef){display:none!important}body.pp-paper .pp-head,body.pp-paper .pp-doctor{background:#fff!important;color:#000!important;padding:0 0 1rem!important;min-height:0!important}body.pp-paper .pp-head *{color:#000!important}body.pp-paper .pp-head h1{font-size:34px!important}.pp-days{display:none}}

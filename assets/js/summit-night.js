@@ -10,7 +10,7 @@
   var stage=$('.sn-stage'),track=$('.sn-track'),cv=$('.sn-ground'),stars=$('.sn-stars'),fx=$('.sn-fx'),sky=$('.sn-sky'),lid=$('.sn-lid'),words=all('.sn-words'),dateI=$('.sn-date'),out=$('.sn-moon'),hud=$('.sn-hud'),nameI=$('.sn-names');
   var G=null,L=null,N=null,route='lemosho',topDay=0,rises=6.5,W=0,H=0,dpr=1,scale=1,tall=false,small=false,weak=false,raf=0,last=0,slow=0,seen=true,dirty=true,ready=false,down=false,now=-1,sc=null,fine=-1,walked=0,yaw=0,yawTo=0,el=0,elTo=0,touched=performance.now(),atlas=null,people=null,play=false;
   /* how many screens each moment lasts */
-  var LONG=[1.5,2,1.9,1.9,2,1.9,2,1.8,2.4];
+  var LONG=[1.5,2,1.9,1.9,2,1.9,2,1.8,3.6];
 
   function when(day,h){return new Date(day+(h-3)*36e5);}
   function iso(t){return new Date(t).toISOString().slice(0,10);}
@@ -26,7 +26,7 @@
 
   /* ── the night ── */
   var today=noon0(new Date()),first=today+DAY,lastDay=today+1200*DAY;
-  function readDay(v){if(!/^\d{4}-\d\d-\d\d$/.test(v||''))return 0;var t=Date.parse(v+'T00:00:00Z');return t>=first&&t<=lastDay?t:0;}
+  function readDay(v,any){if(!/^\d{4}-\d\d-\d\d$/.test(v||''))return 0;var t=Date.parse(v+'T00:00:00Z');return (t>=first||any&&t>Date.UTC(2025,0,1))&&t<=lastDay?t:0;}
   function store(k,v){try{if(v===undefined)return sessionStorage.getItem('enkiama.kilimanjaro.'+k);sessionStorage.setItem('enkiama.kilimanjaro.'+k,v);}catch(e){}return null;}
   function setDay(t,byHand){
     topDay=t;for(var q=5;q<8;q+=1/60)if(K.sunAt(when(t,q)).h>-.83){rises=q;break;}
@@ -34,14 +34,15 @@
     say=l>.93?(es?'Luna llena. Quizá no necesites el frontal.':'A full moon. You may not need your headlamp.'):l>.45?(es?'Una luna grande, para una parte de la noche.':'A bright moon, for part of the night.'):l>.06?(es?'Una luna fina.':'A thin moon.'):(es?'Sin luna. Es la noche con más estrellas.':'No moon. This is the night with the most stars.');
     if(l>.06)say+=' '+(!up.length?(es?'Se habrá ido antes de que empieces.':'It has gone before you start.'):up.length>rises*6-2?(es?'Sube contigo hasta arriba.':'It goes with you all the way to the top.'):up[0]<24.2?(es?'Se pone a las '+hhmm(up[up.length-1])+'.':'It sets at '+hhmm(up[up.length-1])+'.'):(es?'Sale a las '+hhmm(up[0])+'.':'It rises at '+hhmm(up[0])+'.'));
     out.textContent=say+' '+(es?'El sol sale a las '+hhmm(rises)+'.':'The sun rises at '+hhmm(rises)+'.');
-    if(byHand){store('top',iso(t));var u=new URL(location.href);u.searchParams.set('top',iso(t));history.replaceState(null,'',u.pathname+u.search+u.hash);now=-1;dirty=true;wake();}
+    if(byHand){store('top',iso(t));var u=new URL(location.href);if(mine)u.hash=route+'/'+iso(t)+'/'+(mine[2]||'');else u.searchParams.set('top',iso(t));history.replaceState(null,'',u.pathname+u.search+u.hash);now=-1;dirty=true;wake();}
     asks();
   }
   function clean(s){return String(s||'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/https?:\/\/\S*|www\.\S*/gi,'').replace(/\s+/g,' ').trim().slice(0,40);}
   function asks(){
     if(!N)return;var d=said(topDay,{year:'numeric'}),n=clean(nameI.value),r=N.name,keep=$('.sn-keep');
     document.querySelectorAll('.sn-ask').forEach(function(a){a.setAttribute('data-talk-topic',es?'Estamos pensando en el Kilimanjaro, por la ruta '+r+', para llegar arriba el '+d+'. Somos '+n:'We are thinking of Kilimanjaro by the '+r+' route, reaching the top on '+d+'. We are '+n);});
-    keep.href='climb.html#'+route+'/'+iso(topDay)+'/'+encodeURIComponent(n);
+    var tail='#'+route+'/'+iso(topDay)+'/'+encodeURIComponent(n).replace(/'/g,'%27');keep.href='climb.html'+tail;document.querySelector('.sn-prep').href='prepare.html'+(n?tail:'');
+    $('.sn-to').textContent=n?n+(es?', lo más alto del Kilimanjaro está bajo vuestros pies.':', you are on top of Kilimanjaro.'):(es?'Estás en lo más alto del Kilimanjaro.':'You are on top of Kilimanjaro.');$('.sn-when').textContent=(es?'Pico Uhuru, ':'Uhuru Peak, ')+said(topDay,{year:'numeric'})+', '+hhmm(rises+.1);
   }
   dateI.min=iso(first);dateI.max=iso(lastDay);
   dateI.addEventListener('change',function(){var t=readDay(dateI.value);if(t)setDay(t,true);else dateI.value=iso(topDay);});
@@ -110,7 +111,7 @@
   }
   function person(d,side,kind,hd,up){var p=at(d),x=p[0]+Math.cos(hd)*side/1000,z=p[2]+Math.sin(hd)*side/1000,y=G.foot(x,z);return [x,y-.00003*E+(up||0),z,.0021,.0021,kind,1,0];}
   function frame(t){
-    var q=sc.q,p=cur,i=now,d=q.d+q.len*p,h=mix(q.h0,q.h1,p),a=sc.hd,e=mix(q.e0,q.e1,step(.1,.85,p)),eye=q.top?sc.p:at(d),ph=d/.92,stand=q.ask||q.top||q.camp,ppl=[],pools=new Float32Array(32),n=0,j;
+    var q=sc.q,p=cur,i=now,d=q.d+q.len*p,h=mix(q.h0,q.h1,q.top?step(0,.72,p)*.999:p),a=sc.hd,e=mix(q.e0,q.e1,step(.1,.85,p)),eye=q.top?sc.p:at(d),ph=d/.92,stand=q.ask||q.top||q.camp,ppl=[],pools=new Float32Array(32),n=0,j;
     if(q.ask&&down){h=24+rises+.12+.25*p;a=sc.sun;e=.02;}
     else if(q.back)a=mix(a,turnTo(a,moshi(eye)),step(.12,.52,p));
     else if(q.up)a=mix(a,turnTo(a,sc.milk),step(.35,.85,p));
@@ -118,7 +119,7 @@
     else if(q.ice)a=a-.20*step(.1,.6,p);
     else if(q.top)a=sc.sun+(tall?.03:.02);
     var bob=calm||q.top?0:1,hd=heading(d),lean=function(z){return Math.atan((G.foot(eye[0]+Math.sin(z)*.0065,eye[2]-Math.cos(z)*.0065)-eye[1])/E/.0065);},tilt=q.rim?mix(lean(hd)*.82,lean(a)*.5,step(.25,.72,p)):lean(q.ice?hd:a);
-    if(tall&&(q.top||q.camp))e-=q.top?.17:.15;if(!q.top)e+=tilt*(q.ask&&down?.12:q.rim?1:q.back?mix(.8,.35,step(.12,.52,p)):q.up?.8-.5*step(.3,.8,p):.82);   /* the eye leans with the slope */
+    if(tall&&(q.top||q.camp))e-=q.top?.17+.22*step(.36,.5,p):.15;if(!q.top)e+=tilt*(q.ask&&down?.12:q.rim?1:q.back?mix(.8,.35,step(.12,.52,p)):q.up?.8-.5*step(.3,.8,p):.82);   /* the eye leans with the slope */
     yaw=clamp(yaw,-9,9);a+=yaw;e=clamp(e+el,-.9,1.3);a+=bob*.008*Math.sin(ph*Math.PI);
     eye=[eye[0]+Math.cos(hd)*.00022*Math.sin(ph*Math.PI)*bob,eye[1]+(.00166+bob*.000022*Math.cos(ph*2*Math.PI))*E,eye[2]+Math.sin(hd)*.00022*Math.sin(ph*Math.PI)*bob];
     function pool(dd,s,v){if(n>7)return;var w=at(dd);pools.set([w[0]+Math.cos(hd)*s/1000,w[1]+.0009*E,w[2]+Math.sin(hd)*s/1000,v],n*4);n++;}
@@ -144,7 +145,7 @@
   function dir(v){var m=G.M,w=m[3]*v[0]+m[7]*v[1]+m[11]*v[2];return w<=0?null:[((m[0]*v[0]+m[4]*v[1]+m[8]*v[2])/w*.5+.5)*W,(.5-(m[1]*v[0]+m[5]*v[1]+m[9]*v[2])/w*.5)*H];}
   function spot(p,eye,many){var m=G.M,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<=0)return null;var x=((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5)*W,y=(.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5)*H;if(x<-20||x>W+20||y<-20||y>H+20)return null;
     for(var i=1;i<many;i++){var t=i/many;t*=t;if(G.at(mix(eye[0],p[0],t),mix(eye[2],p[2],t))>mix(eye[1],p[1],t)+.0006*E)return null;}return [x,y,Math.hypot(p[0]-eye[0],(p[1]-eye[1])/E,p[2]-eye[2])*1000];}
-  var puffs=[],nextPuff=0,drift=[];(function(){var r=rnd(5);for(var i=0;i<46;i++)drift.push([r(),r(),.4+r(),r()]);})();
+  var noted=false,puffs=[],nextPuff=0,drift=[];(function(){var r=rnd(5);for(var i=0;i<46;i++)drift.push([r(),r(),.4+r(),r()]);})();
   function paintFx(F,t){
     var x=fx.getContext('2d'),k=fx.width/Math.max(1,W),T=t/1000;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);if(F.on<=.02&&!F.p)return;x.globalCompositeOperation='lighter';
     function glow(a,b,r,o,c){var g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,'rgba(255,252,240,'+o+')');g.addColorStop(.16,'rgba('+c+','+(o*.62)+')');g.addColorStop(.4,'rgba('+c+','+(o*.16)+')');g.addColorStop(1,'rgba('+c+',0)');x.fillStyle=g;x.fillRect(a-r,b-r,2*r,2*r);}
@@ -164,6 +165,7 @@
   function paintWords(F){
     var first1=now===0,last1=now===8||(down&&now===5),p=F.p,dark=Math.max(first1?0:1-step(0,.10,p),last1?0:step(.90,1,p));lid.style.opacity=dark.toFixed(3);
     var o=Math.min(first1?1:step(.10,.22,p),last1?1:1-step(.80,.90,p));words[now].style.opacity=o.toFixed(3);words[now].style.pointerEvents=o>.5?'':'none';
+    var nt=now===8&&p>.46;if(nt!==noted){noted=nt;root.classList.toggle('sn-noted',nt);}
     hud.children[0].textContent=hhmm(F.hour);hud.children[1].textContent=num(now===0?camp[1]:now===8?5895:F.alt)+' m';hud.children[2].firstChild.textContent=Math.round(air(now===8?5895:F.alt)*100)+'%';
     hud.style.opacity=now===0?step(.1,.35,p):1;root.style.setProperty('--breath',calm?0:(.5+.5*Math.sin(performance.now()/1000*6.283/(4.3-2*clamp((F.alt-1700)/4195,0,1)))).toFixed(3));root.style.setProperty('--on',now===8?0:mix(.45,1,F.on).toFixed(2));root.style.setProperty('--thin',(F.on*step(5000,5700,F.alt)).toFixed(2));
   }
@@ -182,6 +184,19 @@
   addEventListener('keydown',function(e){if(play&&/^(Arrow|Page|Home|End| )/.test(e.key)&&e.target!==playB)walk(false);});
   var signT=0;function paintSign(){if(!G||!G.ok)return;window.EnkStand.sign(base,['UHURU PEAK',es?'5.895 m':'5,895 m',clean(nameI.value)||(es?'Lo más alto de África':'The top of Africa')]).then(function(c){G.sign(c);dirty=true;wake();}).catch(function(){});}
   nameI.addEventListener('input',function(){clearTimeout(signT);signT=setTimeout(paintSign,160);asks();touched=performance.now();});
+  /* the picture they take home: what is on the screen, and the note under it. It is made here and goes nowhere. */
+  $('.sn-pic').addEventListener('click',function(){
+    if(!G||!G.ok)return;var b=this,c=document.createElement('canvas'),x=c.getContext('2d'),F=frame(performance.now()),li=G.draw(F),cw=cv.width,ch=cv.height,IW=1080,IH=960;c.width=1080;c.height=1350;
+    var sw=tall?cw:Math.min(cw,ch*IW/IH),sh=sw*IH/IW,sx=tall?0:clamp(cw*.60-sw/2,0,cw-sw),sy=tall?clamp(ch*(noted?.25:.41)-sh/2,0,ch-sh):0;if(sh>ch){sh=ch;sw=sh*IW/IH;}
+    var full=document.createElement('canvas');full.width=cw;full.height=ch;var y=full.getContext('2d'),g=y.createLinearGradient(0,0,0,ch);g.addColorStop(0,rgb(li.top));g.addColorStop(.32,rgb(li.mid));g.addColorStop(.6,rgb(li.low));y.fillStyle=g;y.fillRect(0,0,cw,ch);paintSky(F,li);y.drawImage(stars,0,0,cw,ch);G.draw(F);y.drawImage(cv,0,0);
+    x.imageSmoothingQuality='high';x.fillStyle='#f4eddf';x.fillRect(0,0,1080,1350);x.drawImage(full,sx,sy,sw,sh,0,0,IW,IH);
+    function fit(t,f,z,w){do{x.font=f.replace('#',z);z-=2;}while(x.measureText(t).width>w&&z>20);}
+    x.fillStyle='#0f1712';x.textBaseline='alphabetic';fit('Hongera!',"400 #px Fraunces, serif",104,700);x.fillText('Hongera!',64,1078);var n=clean(nameI.value);
+    fit(n||(es?'En lo más alto del Kilimanjaro':'On top of Kilimanjaro'),"400 #px Fraunces, serif",50,950);x.fillText(n||(es?'En lo más alto del Kilimanjaro':'On top of Kilimanjaro'),66,1154);
+    x.font='400 36px "Instrument Sans", sans-serif';x.fillText($('.sn-when').textContent,66,1210);x.fillText(es?'Gracias por viajar con Enkiama Expeditions.':'Thank you for travelling with Enkiama Expeditions.',66,1290);
+    c.toBlob(function(blob){if(!blob)return;var f=new File([blob],'kilimanjaro-enkiama.jpg',{type:'image/jpeg'});
+      if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},9000);},'image/jpeg',.92);dirty=true;wake();});
   /* sound, only when asked */
   var snd=null,ear=$('.sn-ear'),lastD=null,legs=0;if(!window.EnkSound||!(window.AudioContext||window.webkitAudioContext))ear.hidden=true;
   function hear(on){if(on&&!snd)snd=window.EnkSound.make();if(!snd)return;snd[on?'start':'stop']();ear.setAttribute('aria-pressed',String(on));wake();}
@@ -196,9 +211,10 @@
   /* ── begin ── */
   function get(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
   function img(u){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){no(new Error(u));};i.decoding='async';i.src=base+u;});}
-  var P=new URLSearchParams(location.search),asked=P.get('route')||store('route');
+  var P=new URLSearchParams(location.search),asked=P.get('route')||store('route'),mine=location.hash.slice(1).split('/');   /* a private link carries the climb after the #, so it never reaches a server: #route/date/names */
+  if(mine.length>1&&readDay(mine[1],true)){asked=mine[0];try{nameI.value=clean(decodeURIComponent(mine[2]||''));}catch(e){}}else mine=null;
   function begin(){
-    setDay(readDay(P.get('top'))||readDay(store('top'))||nextMoon(today+50*DAY,false));
+    setDay(mine&&readDay(mine[1],true)||readDay(P.get('top'))||readDay(store('top'))||nextMoon(today+50*DAY,false));
     small=innerWidth<861||(navigator.deviceMemory&&navigator.deviceMemory<=4);
     weak=(function(){var c=document.createElement('canvas').getContext('webgl2');if(!c)return true;var i=c.getExtension('WEBGL_debug_renderer_info'),n=i?String(c.getParameter(i.UNMASKED_RENDERER_WEBGL)):'',x=c.getExtension('WEBGL_lose_context');if(x)x.loseContext();return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);})();
     if(weak){small=true;scale=.6;}

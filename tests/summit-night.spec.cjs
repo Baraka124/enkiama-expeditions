@@ -9,7 +9,7 @@ for (const [w, h] of [[1366, 800], [390, 844]]) test(`the night goes from camp t
   await expect(page.locator('.sn-place').first()).toHaveText('Barafu, 4,672 m'); await expect(page.locator('.sn-date')).toHaveValue('2027-09-15');
   const clock = page.locator('.sn-hud p').nth(0), high = page.locator('.sn-hud p').nth(1); let before = -1;
   for (const i of [1, 3, 5, 6, 8]) {
-    await go(page, i, .5); await expect(page.locator('.sn')).toHaveAttribute('data-at', String(i)); await expect(page.locator('.sn-words.on')).toHaveCount(1); await page.waitForTimeout(700);
+    await go(page, i, i === 8 ? .3 : .5); await expect(page.locator('.sn')).toHaveAttribute('data-at', String(i)); await expect(page.locator('.sn-words.on')).toHaveCount(1); await page.waitForTimeout(700);
     const m = +(await high.textContent()).replace(/\D/g, ''); expect(m).toBeGreaterThan(before); before = m;
     /* what is on the screen is whole, and nothing lies over the controls */
     const o = await page.evaluate(() => { const b = e => document.querySelector(e).getBoundingClientRect(), x = b('.sn-words.on'), t = b('.sn-tools'); return { top: x.top, low: x.bottom, tools: t.top, wide: document.documentElement.scrollWidth - innerWidth }; });
@@ -17,7 +17,11 @@ for (const [w, h] of [[1366, 800], [390, 844]]) test(`the night goes from camp t
   }
   expect(before).toBe(5895); expect((await clock.textContent()).slice(0, 2)).toBe('06');
   await page.locator('.sn-names').fill('Ana and Tom'); await expect(page.locator('.sn-keep')).toHaveAttribute('href', 'climb.html#lemosho/2027-09-15/Ana%20and%20Tom');
+  /* stay a little: the sun climbs, and there is a note */
+  await go(page, 8, .8); await expect(page.locator('.sn-hongera')).toBeVisible(); await expect(page.locator('.sn-to')).toHaveText('Ana and Tom, you are on top of Kilimanjaro.'); await page.waitForTimeout(1200);
+  expect(await page.evaluate(() => document.querySelector('.sn-words.on').getBoundingClientRect().top)).toBeGreaterThan(70);
   await expect(page.locator('.sn-words.on .sn-ask')).toHaveAttribute('data-talk-topic', /15 September 2027\. We are Ana and Tom/);
+  const [pic] = await Promise.all([page.waitForEvent('download'), page.locator('.sn-pic').click()]); expect(pic.suggestedFilename()).toBe('kilimanjaro-enkiama.jpg');
   expect(bad).toEqual([]);
 });
 
@@ -42,4 +46,19 @@ test('without graphics the words are all there', async ({ page }) => {
 
 test('the Kilimanjaro page leads here with the night already chosen', async ({ page }) => {
   await page.goto('/kilimanjaro.html?route=machame&top=2027-09-15'); await expect(page.locator('.ki-walknight')).toHaveAttribute('href', 'summit-night.html?route=machame&top=2027-09-15', { timeout: 20000 });
+});
+
+test('a private link prepares one party: their dates, their nights, their two walks', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-06-01T10:00:00Z')); await page.goto('/prepare.html#lemosho/2027-09-15/Ana%20and%20Tom');
+  await expect(page.locator('#ppWho')).toHaveText('Ana and Tom'); await expect(page.locator('#ppWhen')).toContainText('You start walking on Thursday 9 September'); await expect(page.locator('#ppDays')).toHaveText('100 days from today');
+  await expect(page.locator('.pp-n')).toHaveCount(8); await expect(page.locator('.pp-n.top')).toContainText('5,895 m'); await expect(page.locator('#ppNote')).toContainText('the step to Barafu is bigger');
+  await expect(page.locator('#ppNight')).toHaveAttribute('href', 'summit-night.html#lemosho/2027-09-15/Ana%20and%20Tom');
+  const by = page.locator('.pr-list .pp-by'); await expect(by.nth(0)).toHaveText('Now'); await expect(by.nth(2)).toHaveText('Before 15 July');
+  await page.locator('.pr-list input').nth(2).check(); await expect(page.locator('#ppCount')).toHaveText('6 things left.'); await page.reload(); await expect(page.locator('.pr-list input').nth(2)).toBeChecked();
+});
+
+test('the preparation page opens with a form, and the night keeps the names of the link', async ({ page }) => {
+  test.setTimeout(90000); await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/es/prepare.html'); await page.locator('#ppNames').fill('<b>Luz</b>'); await page.locator('#ppForm button').click();
+  await expect(page.locator('#ppWho')).toHaveText('<b>Luz</b>'); await expect(page.locator('#ppDays')).toContainText('Faltan'); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await open(page, '/summit-night.html#machame/2027-09-15/Ana%20and%20Tom'); await expect(page.locator('.sn-names')).toHaveValue('Ana and Tom'); await expect(page.locator('.sn-date')).toHaveValue('2027-09-15');
 });
