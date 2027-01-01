@@ -6,8 +6,8 @@
   var tr=window.EnkT||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(_,k){return v[k];}):s;},ES=document.documentElement.lang==='es',BASE=(ES?'../':'')+'assets/images/trip/';
   var NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* the part of each photograph that must stay in sight */
-  var EYE={kilimanjaro:[.5,.62],arusha:[.62,.42],tarangire:[.62,.95],manyara:[.45,.4],ngorongoro:[.34,.75],'great-rift':[.5,.8],serengeti:[.6,.95],stonetown:[.75,.95],zanzibar:[.5,.55]};
-  var SIZE={kilimanjaro:[1037,1800],arusha:[1700,1134],tarangire:[1800,1202],manyara:[900,600],ngorongoro:[1500,835],'great-rift':[1700,956],serengeti:[1600,900],stonetown:[1578,1300],zanzibar:[1200,1600]};
+  var EYE={kilimanjaro:[.5,.62],arusha:[.62,.42],tarangire:[.62,.95],manyara:[.45,.4],ngorongoro:[.34,.75],'great-rift':[.5,1],serengeti:[.6,.95],stonetown:[.75,.95],zanzibar:[.5,.55]};
+  var SIZE={kilimanjaro:[1037,1800],arusha:[1700,1134],tarangire:[1800,1202],manyara:[900,600],ngorongoro:[1500,835],'great-rift':[800,530],serengeti:[1600,900],stonetown:[1578,1300],zanzibar:[1200,1600]};
   function $(i){return document.getElementById(i);}
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   var trip,at=0,cells=[],W=0,H=0,raf=0,now=[],code='',seen=false;
