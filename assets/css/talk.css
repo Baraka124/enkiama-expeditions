@@ -73,18 +73,18 @@ html.tk-open{overflow:hidden}
 :is(a,button):active>.go-ic{transform:scale(.94)}
 .eh-talk .go-ic{width:25px;height:18px;margin:0 .6rem 0 0;vertical-align:-3px}.eh-talk .e-seal{r:4.6px}
 @layer enk-premium{
-:is(.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.tk-send,.hk-go,.end-go),#ehOverlay.mn a.mn-begin{
+:is(.hs-btn,.sm-ask,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.tk-send,.hk-go,.end-go),#ehOverlay.mn a.mn-begin{
   --b:#1c3325;--t:#fbf3e2;--l:rgba(230,207,159,.62);display:inline-flex!important;align-items:center!important;justify-content:space-between!important;min-height:70px!important;padding:.75rem 1.35rem .75rem 1.7rem!important;
   border:0!important;border-radius:2px!important;background:var(--b)!important;color:var(--t)!important;font:400 clamp(20px,1.5vw,23px)/1.15 'Fraunces',serif!important;letter-spacing:-.01em!important;text-decoration:none!important;text-transform:none!important;text-align:left!important;
   box-shadow:inset 0 0 0 5px var(--b),inset 0 0 0 6px var(--l)!important;transition:box-shadow .35s,background .35s!important}
 :is(.hk-go,.kr-go,.fr-ask a,.tj-button:not(.tj-button--line),.hs-dark .hs-btn,.end-dark .end-go){--b:#f4eddf;--t:#12211a;--l:rgba(28,51,37,.42);--env:#1c3325;--env2:#0f1f16}
 :is(.hk-go,.kr-go,.fr-ask a,.tj-button:not(.tj-button--line),.hs-dark .hs-btn,.end-dark .end-go) .go-ic :is(.e-fold,.e-flap){stroke:rgba(244,237,223,.55)!important}
-@media(hover:hover){:is(.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.tk-send,.hk-go,.end-go):hover,#ehOverlay.mn a.mn-begin:hover{background:var(--b)!important;color:var(--t)!important;box-shadow:inset 0 0 0 2px var(--b),inset 0 0 0 3px var(--l)!important}}
+@media(hover:hover){:is(.hs-btn,.sm-ask,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.tk-send,.hk-go,.end-go):hover,#ehOverlay.mn a.mn-begin:hover{background:var(--b)!important;color:var(--t)!important;box-shadow:inset 0 0 0 2px var(--b),inset 0 0 0 3px var(--l)!important}}
 .tk-send{width:100%!important}
 .tk .tk-send:disabled{opacity:.7}
 /* quiet links: the line is drawn again under your hand */
-:is(.eh-talk>span,.hk-alt,.kr-alt,.yr-ask,.gz-print,.fr-stop,.hs-rows p>a,.tk-x,.tk-help button){text-decoration:none!important;border-bottom:0!important;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/100% 1px no-repeat!important;transition:background-size .5s cubic-bezier(.3,.7,.2,1)!important}
-@media(hover:hover){:is(.hk-alt,.kr-alt,.yr-ask,.gz-print,.fr-stop,.hs-rows p>a,.tk-x,.tk-help button):hover,.eh-talk:hover>span{animation:line-again .7s cubic-bezier(.3,.7,.2,1)}}
+:is(.eh-talk>span,.hk-alt,.kr-alt,.yr-ask,.fr-stop,.hs-rows p>a,.tk-x,.tk-help button){text-decoration:none!important;border-bottom:0!important;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/100% 1px no-repeat!important;transition:background-size .5s cubic-bezier(.3,.7,.2,1)!important}
+@media(hover:hover){:is(.hk-alt,.kr-alt,.yr-ask,.fr-stop,.hs-rows p>a,.tk-x,.tk-help button):hover,.eh-talk:hover>span{animation:line-again .7s cubic-bezier(.3,.7,.2,1)}}
 .eh-talk>span{background-size:0 1px!important}
 @media(hover:hover){.eh-talk:hover>span{background-size:100% 1px!important;animation:none!important}}
 }
@@ -101,7 +101,7 @@ html.tk-open{overflow:hidden}
 @layer enk-premium{.end h2{margin:0!important;max-width:11em!important;font:400 min(clamp(40px,5.6vw,98px),max(34px,8.8svh))/.98 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.03em!important;color:#fbf3e2!important}.end div p{color:rgba(251,243,226,.9)!important}}
 .ans-send{margin-top:1.6rem!important}
 @media(max-width:860px){.end{grid-template-columns:minmax(0,1fr)}
-  @layer enk-premium{:is(.hs-btn,.sm-ask,.gz-send,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.hk-go,.end-go){width:100%!important}}}
+  @layer enk-premium{:is(.hs-btn,.sm-ask,.fr-ask a,.kr-go,.yr-draw,.tj-button:not(.tj-button--line),.hk-go,.end-go){width:100%!important}}}
 @media(prefers-reduced-motion:reduce){.go-ic *{transition:none!important}}
 /* the other language, beside the letter; on phones it lives in the menu */
 .eh-bar.has-talk .eh-lang{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;color:#faf8f2;font:400 15px/1 'Instrument Sans',sans-serif;text-decoration:none}

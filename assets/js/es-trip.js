@@ -3,6 +3,14 @@
 (function(){
   'use strict';
   var W={
+    'Day {a}':'Día {a}',
+    'two nights':'dos noches',
+    'three nights':'tres noches',
+    'four nights':'cuatro noches',
+    'five nights':'cinco noches',
+    '{n} m':'{n} m',
+    'the sea':'el mar',
+    'The journey begins here.':'El viaje empieza aquí.',
     /* can it be done */
     'the Serengeti':'el Serengeti',
     'no':'ninguna',

@@ -16,21 +16,6 @@ test('every Spanish page loads whole, fits, and leads back to its English twin',
   expect(bad).toEqual([]);
 });
 
-test('the Gazeti is written in Spanish and its map is drawn in its own place', async ({ page }) => {
-  await page.goto('/es/index.html');
-await page.evaluate(() => { const f = document.querySelector('#paper form').elements; for (const [k, x] of [['name', 'Lucía'], ['people', '4'], ['when', '2027-07-24'], ['nights', '18']]) { f[k].value = x; f[k].dispatchEvent(new Event('input', { bubbles: true })); } });
-  await expect(page.locator('.gz-head')).toHaveText('Cuatro salen hacia Tanzania.');
-  await expect(page.locator('.gz-for')).toHaveText('Un ejemplar, para Lucía');
-  await page.locator('.gz-walk').evaluate(w => { w.value = 10; w.dispatchEvent(new Event('input', { bubbles: true })); });
-  await expect(page.locator('.gz-moon h4')).toHaveText('Esta noche no hay luna.');
-  await expect(page.locator('#paper')).not.toContainText(/undefined|NaN/);
-  expect(await page.locator('.gz-fig svg path').count()).toBe(8);
-  await expect(page.locator('.gz-line')).toHaveText(/Somos .*\. Aterrizamos el .* y tenemos /);
-  await page.click('.gz-send');
-  await expect(page.locator('#tkTitle')).toHaveText('Escribe a Enkiama Expeditions');
-  await expect(page.locator('#tkMsg')).toHaveValue(/Cuatro personas, dieciocho noches desde el sábado 24 de julio de 2027, con llegada por la mañana/);
-});
-
 test('the letter answers in Spanish and nothing is lost when sending fails', async ({ page }) => {
   await page.route('**/rest/v1/**', r => r.fulfill({ status: 500, body: '' }));
   await page.goto('/es/why.html');

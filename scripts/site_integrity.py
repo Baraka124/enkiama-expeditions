@@ -37,7 +37,7 @@ SHARED_CHROME_EXEMPT = {
 # (style IDs / section classes), not editorial copy, so wording can evolve.
 REQUIRED_DESIGN_MARKERS = {
     # Phase 1/2 — homepage media hierarchy.
-    "index.html": ('id="paper"', 'id="phase1-media-karibu"', 'id="phase2-home-media-hierarchy"'),
+    "index.html": ('id="phase1-media-karibu"', 'id="phase2-home-media-hierarchy"'),
     "companions.html": ('class="hs', 'assets/css/house.css'),
 
     # Phase 3 — Journeys editorial/media rollout.

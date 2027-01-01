@@ -1,0 +1,29 @@
+/* The land of their journey, in photographs, at its real height */
+.ld{background:#f4eddf;color:#0f1712;padding:max(3.4rem,8svh) 0 max(2.6rem,6svh);overflow:hidden}
+.ld-head,.ld-foot{padding-inline:clamp(1.35rem,4vw,4.8rem)}
+.ld-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem clamp(2rem,6vw,7rem);align-items:end}
+@layer enk-premium{.ld h2{margin:0!important;max-width:12em!important;font:400 min(clamp(36px,4.6vw,78px),max(34px,8.2svh))/1 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.03em!important;color:inherit!important;text-wrap:balance}
+.ld h3{margin:0!important;font:400 min(clamp(30px,3vw,50px),max(28px,5.6svh))/1.05 'Fraunces',serif!important;letter-spacing:-.02em!important;color:inherit!important}}
+.ld p{margin:0}
+.ld-say{font:400 clamp(20px,1.7vw,28px)/1.45 'Fraunces',serif;max-width:24em}
+.ld-pick{position:relative;display:inline-block;border-bottom:1px solid currentColor}.ld-pick select{position:absolute;inset:-.4rem 0;width:100%;opacity:0;cursor:pointer;font-size:16px}
+.ld-pick:focus-within{outline:2px solid currentColor;outline-offset:4px}@media(hover:hover){.ld-pick:hover{border-bottom-width:2px}}
+.ld-view{position:relative;height:clamp(300px,50svh,620px);margin-top:max(.6rem,1.6svh);touch-action:pan-y}
+.ld-view svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ld-view image{transition:opacity .5s,filter .5s}.ld-view g:not(.on)>image{opacity:.8;filter:saturate(.7)}
+.ld-view svg>g{opacity:1}.ld-line{fill:none;stroke:#0f1712;stroke-width:1.5}
+.ld-view button{position:absolute;inset-block:0;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.ld-view button span{position:absolute;left:0;right:0;transform:translateY(-100%);display:block;text-align:center;font:400 clamp(17px,1.35vw,23px)/1.15 'Fraunces',serif;white-space:nowrap}
+.ld-view button b{font-weight:400;display:block}.ld-view button small{display:block;margin-top:.15rem;font:400 15px/1.3 'Instrument Sans',sans-serif}
+.ld-view button[aria-pressed=true] b{font-size:1.35em}
+.ld-view button:focus-visible{outline:0}.ld-view button:focus-visible span b{text-decoration:underline;text-underline-offset:.25em}
+@media(hover:hover){.ld-view button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}}
+.ld-phone button[aria-pressed=false] span{display:none}.ld-phone button span{font-size:22px}
+.ld-foot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) auto;gap:1.2rem clamp(2rem,5vw,6rem);align-items:start;padding-top:max(1.2rem,3svh)}
+.ld-when,.ld-why p,.ld-do p{font:400 clamp(17px,1.2vw,19px)/1.5 'Instrument Sans',sans-serif}.ld-when{margin-bottom:.3rem!important}
+.ld-why{max-width:36em;min-height:6.2em}.ld-move{margin-top:.5rem!important}
+.ld-turn{display:flex;gap:.6rem}.ld-turn button{width:52px;height:52px;padding:0;border:1px solid rgba(15,23,18,.45);border-radius:50%;background:none;color:inherit;cursor:pointer}.ld-turn button:disabled{opacity:.3;cursor:default}
+.ld-turn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;vertical-align:middle}.ld-turn button:focus-visible,.ld a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ld-do p{margin-top:.9rem!important}.ld-do a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;display:inline-block;padding:.35rem 0}
+@media(max-width:860px){.ld-head{grid-template-columns:minmax(0,1fr)}.ld-view{height:clamp(240px,38svh,400px)}.ld-foot{grid-template-columns:minmax(0,1fr) auto}.ld-why{grid-row:2;grid-column:1/-1;min-height:7.4em}.ld-do{display:contents}.ld-do .ld-turn{grid-row:1;grid-column:2}.ld-do p{grid-row:3;grid-column:1/-1;margin:0!important}}
+@media(prefers-reduced-motion:reduce){.ld-view image{transition:none}}

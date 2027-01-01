@@ -1204,7 +1204,7 @@ function drawSteps(V, S, err){
   $('barFunnel').innerHTML = !all.size ? '<div class="empty">Nobody has been counted yet. It begins with the next visitor.</div>' : rowsHtml([
     ['Touched the page', all.size, ''], line('Drew a journey','drew'), line('Walked to the end of the days','walked'), line('Changed their answers','changed'), line('Reached the letter','letter'),
     line('Kept, shared or saved it','kept','shared','saved'), line('Read the letter before sending','checked'), line('Sent the drawn journey','sent'), line('Opened “Write to us”','opened'), line('Sent a letter another way','wrote'),
-    line('Changed the Gazeti','paper'), line('Made a climb link','climb')], '');
+    line('Walked the land on the home page','paper'), line('Made a climb link','climb')], '');
   const last = {}; S.filter(s=>(s.step==='drew'||s.step==='changed')&&/^1[0-3][0-2][0-9a-c]/.test(s.detail||'')).forEach(s=>last[s.session_key]=s.detail);
   const T = {}; Object.values(last).forEach(c=>{ [PULL[c[1]], LONG[c[2]], MONTH[parseInt(c[3],16)], SEA[c[5]]].forEach(x=>{ if(x) T[x]=(T[x]||0)+1; }); });
   $('barDrew').innerHTML = rowsHtml(Object.entries(T).sort((a,b)=>b[1]-a[1]), 'No journey drawn yet.');

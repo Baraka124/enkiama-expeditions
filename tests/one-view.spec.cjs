@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const offline=async page=>page.route(u=>!/127\.0\.0\.1|localhost/.test(u.hostname),r=>r.abort());
 const SIZES=[[1901,830],[1440,780],[1366,650]];
 // a title and what belongs to it are read together: no scrolling back up to remember the question
-const VIEWS=[['index.html',['season','tg-home']],['summer.html',['.tg-hero','.tb']],['great-rift.html',['.dp','stay']],['care.html',['with-you']],['serengeti.html',['.dp','an-here']]];
+const VIEWS=[['index.html',['land','season','tg-home']],['summer.html',['.tg-hero','.tb']],['great-rift.html',['.dp','stay']],['care.html',['with-you']],['serengeti.html',['.dp','an-here']]];
 for(const [w,h] of SIZES)test(`title and content fit one view at ${w} by ${h}`,async({page})=>{
   await page.setViewportSize({width:w,height:h});await offline(page);
   for(const [url,ids] of VIEWS){

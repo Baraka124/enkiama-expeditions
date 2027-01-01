@@ -172,7 +172,7 @@ def sitemap(text):
 def script_words():
     """Everything the shared scripts say through T('…') must have Spanish in es.js."""
     es, gone = (ROOT / "assets/js/es.js").read_text(encoding="utf-8"), []
-    for f in ("talk", "begin", "house", "home-play", "home-chapters", "together", "invite", "trip", "trip-map", "barua", "home-now", "where", "practical", "paper", "paper-pages", "animals", "room", "confirm", "climb", "album", "companions"):
+    for f in ("talk", "begin", "house", "home-play", "home-chapters", "together", "invite", "trip", "trip-map", "barua", "home-now", "where", "practical", "animals", "room", "confirm", "climb", "album", "companions"):
         for s in re.findall(r"\bT\('((?:\\.|[^'\\])*)'", (ROOT / f"assets/js/{f}.js").read_text(encoding="utf-8")):
             if "'" + s + "':" not in es:
                 gone.append(f"{f}.js: {s}")
@@ -249,6 +249,8 @@ def main():
         missing += [f"{page}.html: {x}" for x in dict.fromkeys(gone)]
         if page in ("compose", "your-journey"):      # these scripts run at once, so their Spanish has to be there first
             new = new.replace('<script src="../assets/js/es.js" defer></script>\n', "", 1).replace('<script src="../assets/js/talk.js"', '<script src="../assets/js/es.js"></script>\n<script src="../assets/js/es-trip.js"></script>\n<script src="../assets/js/talk.js"', 1)
+        if page == "index":      # the land of the journey speaks with the words of the drawing
+            new = new.replace('<script src="../assets/js/trip-engine.js" defer>', '<script src="../assets/js/es-trip.js" defer></script>\n<script src="../assets/js/trip-engine.js" defer>', 1)
         put(ROOT / f"es/{page}.html", new)
     put(ROOT / "data/journeys.es.json", journeys(words, missing))
     nights, said = plan_climb(words, missing)
