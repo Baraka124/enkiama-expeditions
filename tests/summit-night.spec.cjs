@@ -1,0 +1,45 @@
+const { test, expect } = require('@playwright/test');
+const LONG = [1.5, 2, 1.9, 1.9, 2, 1.9, 2, 1.8, 2.4];
+const go = (page, i, f) => page.evaluate(([L, i, f]) => { let y = 0; for (let k = 0; k < i; k++) y += L[k]; scrollTo({ top: (y + L[i] * f) * innerHeight + 2, behavior: 'instant' }); }, [LONG, i, f]);
+const open = async (page, u) => { const bad = []; page.on('pageerror', e => { if (!/ViewTransition|transition was/i.test(e.message)) bad.push(e.message); }); await page.goto(u); await page.waitForSelector('.sn-real', { timeout: 60000 }); return bad; };
+
+for (const [w, h] of [[1366, 800], [390, 844]]) test(`the night goes from camp to sunrise at ${w}x${h}`, async ({ page }) => {
+  test.setTimeout(120000); await page.setViewportSize({ width: w, height: h });
+  const bad = await open(page, '/summit-night.html?route=lemosho&top=2027-09-15');
+  await expect(page.locator('.sn-place').first()).toHaveText('Barafu, 4,672 m'); await expect(page.locator('.sn-date')).toHaveValue('2027-09-15');
+  const clock = page.locator('.sn-hud p').nth(0), high = page.locator('.sn-hud p').nth(1); let before = -1;
+  for (const i of [1, 3, 5, 6, 8]) {
+    await go(page, i, .5); await expect(page.locator('.sn')).toHaveAttribute('data-at', String(i)); await expect(page.locator('.sn-words.on')).toHaveCount(1); await page.waitForTimeout(700);
+    const m = +(await high.textContent()).replace(/\D/g, ''); expect(m).toBeGreaterThan(before); before = m;
+    /* what is on the screen is whole, and nothing lies over the controls */
+    const o = await page.evaluate(() => { const b = e => document.querySelector(e).getBoundingClientRect(), x = b('.sn-words.on'), t = b('.sn-tools'); return { top: x.top, low: x.bottom, tools: t.top, wide: document.documentElement.scrollWidth - innerWidth }; });
+    expect(o.top).toBeGreaterThan(70); expect(o.low).toBeLessThanOrEqual(o.tools + 1); expect(o.wide).toBeLessThanOrEqual(0);
+  }
+  expect(before).toBe(5895); expect((await clock.textContent()).slice(0, 2)).toBe('06');
+  await page.locator('.sn-names').fill('Ana and Tom'); await expect(page.locator('.sn-keep')).toHaveAttribute('href', 'climb.html#lemosho/2027-09-15/Ana%20and%20Tom');
+  await expect(page.locator('.sn-words.on .sn-ask')).toHaveAttribute('data-talk-topic', /15 September 2027\. We are Ana and Tom/);
+  expect(bad).toEqual([]);
+});
+
+test('you may turn round, and the sun still comes up', async ({ page }) => {
+  test.setTimeout(120000); const bad = await open(page, '/summit-night.html?route=marangu');
+  await expect(page.locator('.sn-place').first()).toHaveText('Kibo Hut, 4,703 m'); await expect(page.locator('.sn-words').nth(6).locator('h2')).toHaveText("Gilman's Point");
+  await go(page, 5, .5); await page.waitForTimeout(900); await page.locator('.sn-stop').click(); await expect(page.locator('.sn-down-only h2')).toBeVisible(); await expect(page.locator('.sn-up-only')).toBeHidden();
+  await page.waitForTimeout(700); expect((await page.locator('.sn-hud p').first().textContent()).slice(0, 2)).toBe('06');
+  await page.locator('.sn-again').click(); await expect(page.locator('.sn-go')).toBeVisible(); await page.waitForTimeout(700); await page.locator('.sn-go').click(); await expect(page.locator('.sn')).toHaveAttribute('data-at', '6');
+  expect(bad).toEqual([]);
+});
+
+test('it walks by itself until somebody touches the page', async ({ page }) => {
+  test.setTimeout(90000); await open(page, '/summit-night.html'); await page.locator('.sn-play').click(); await page.waitForTimeout(2500);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(40); await page.mouse.move(600, 300); await page.mouse.wheel(0, 30); await expect(page.locator('.sn-play')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('without graphics the words are all there', async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); await page.goto('/summit-night.html'); await expect(page.locator('.sn-still')).toHaveCount(1);
+  for (const t of ['Pole pole.', 'He asks how you are.', 'Uhuru Peak']) await expect(page.getByRole('heading', { name: t })).toBeVisible();
+});
+
+test('the Kilimanjaro page leads here with the night already chosen', async ({ page }) => {
+  await page.goto('/kilimanjaro.html?route=machame&top=2027-09-15'); await expect(page.locator('.ki-walknight')).toHaveAttribute('href', 'summit-night.html?route=machame&top=2027-09-15', { timeout: 20000 });
+});

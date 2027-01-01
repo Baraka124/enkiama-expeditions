@@ -218,7 +218,7 @@
     b.push(el('p','ki-night-day',said2(topDay,{weekday:'long',year:'numeric'})));var dl=el('dl');facts(dl,[[es?'Sale el sol':'Sunrise',hhmm(rises)],[es?'Luna':'Moon',Math.round(lit*100)+'%']]);b.push(dl,el('p','',say));
     var loose=!PLAN||PLAN.open,wet=loose&&(m===3&&dd>14)||m===4||m===5,short=loose&&(m===11||(m===10&&dd>24));if(wet)b.push(el('p','ki-far',es?'Es la época de las lluvias largas. Antes, hablaríamos.':'This is the season of the long rains. We would talk first.'));else if(short)b.push(el('p','ki-far',es?'Son las lluvias cortas. Muchas veces bien, a veces mojado.':'The short rains. Often fine, sometimes wet.'));
     nOut.textContent='';b.forEach(function(x){nOut.append(x);});
-    var own=$('.ki-own');if(own)own.href='climb.html#'+route+'/'+iso(topDay)+'/';
+    var wn=$('.ki-walknight');if(wn)wn.href='summit-night.html?route='+route+'&top='+iso(topDay);var own=$('.ki-own');if(own)own.href='climb.html#'+route+'/'+iso(topDay)+'/';
     var r=byslug(route).name,when0=said2(topDay,{year:'numeric'});nAsk.setAttribute('data-talk-topic',es?'Estamos pensando en el Kilimanjaro, por la ruta '+r+', para llegar arriba el '+when0+'. Somos':'We are thinking of Kilimanjaro by the '+r+' route, reaching the top on '+when0+'. We are');
   }
   function setDay(t,byHand){topDay=t;hours0();nightMemo=null;if(steps.length)days();plan();dirty=true;wake();if(byHand){var u=new URL(location.href);u.searchParams.set('top',iso(t));history.replaceState(null,'',u.pathname+u.search+u.hash);try{sessionStorage.setItem('enkiama.kilimanjaro.top',iso(t));}catch(e){}}}

@@ -96,7 +96,7 @@ body.ki-stand{overflow:hidden}body.ki-stand :is(.eh-bar,.ki-track){visibility:hi
 .ki-word{margin:1.3rem 0 0;padding:1.1rem 1.3rem 1.2rem;background:#f4eddf;color:#0f1712;text-shadow:none;box-shadow:0 18px 50px rgba(4,10,7,.35);rotate:-.6deg}
 .ki-word p{font:400 clamp(19px,1.45vw,23px)/1.42 'Fraunces',serif}.ki-word footer{margin-top:.5rem;font:400 17px/1.2 'Instrument Sans',sans-serif}
 @layer enk-premium{.hs .ki .ki-word p{color:#0f1712!important}}
-.ki-own{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:.3em}
+:is(.ki-own,.ki-walknight){display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:.3em}
 .ki[data-wait] :is(.ki-pick,.ki-date-l,.ki-moons,.ki-night .ki-go){display:none}
 @media print{.ki,.ki-here{display:none!important}}
 /* the bar at the top lets the mountain through */
