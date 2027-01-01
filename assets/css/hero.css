@@ -250,3 +250,6 @@ body[data-page="home"] .wd-nav a:is([aria-current],:hover){background-size:100% 
 @media(max-width:860px){.hk-now{margin-bottom:.6rem}}
 @media(prefers-reduced-motion:reduce){.hk-stars,.hk-sky,.hk .hk-rock{transition:none}}
 .hk-kept{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.2rem;margin:0 0 .8rem;font:400 18px/1.35 'Instrument Sans',sans-serif;color:#fbf3e2}.hk-kept[hidden]{display:none}.hk-kept :is(a,button){min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}.hk-kept button{font-size:16px;opacity:.85}
+/* who we are, before anything is asked */
+.hk-who{margin:0 0 .9rem;max-width:27em;font:400 clamp(17px,1.25vw,20px)/1.45 'Instrument Sans',sans-serif;color:#fbf3e2;text-shadow:0 1px 14px rgba(12,24,20,.8);text-wrap:balance}
+@media(max-width:860px){.hk-who{margin-bottom:.6rem}}

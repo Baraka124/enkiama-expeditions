@@ -393,7 +393,7 @@
     'The Maasai valley':'El valle masái',
     'Past Ol Doinyo Lengai and down the valley. One evening, one fire, nothing staged.':'Junto al Ol Doinyo Lengai y valle abajo. Una noche, un fuego, nada preparado.',
     'Under the wall of the Rift, among people who live here. One evening, one fire.':'Bajo la pared del Rift, entre gente que vive aquí. Una noche, un fuego.',
-    'This edition is yours. Nobody else has it.':'Esta edición es la vuestra. No la tiene nadie más.',
+    'This edition is yours.':'Esta edición es la vuestra.',
     'Tomorrow\u2019s news, today':'Las noticias de mañana, hoy',
     'Night {n}, {d}.':'Noche {n}, {d}.',
     'You: {p}, {h} m.':'Vosotros: {p}, {h} m.',

@@ -67,7 +67,7 @@ def taken(page, i):
 
 def strip(page):
     few = "".join(f'<li><a href="animals.html#{i}">{image({**BY[i], **OWN.get((page, i), {})}, "(max-width:700px) 62vw, 25vw")}<b>{esc(BY[i]["en"])}</b>{taken(page, i)}</a></li>' for i in HERE[page])
-    return f'<section class="an-here"><div><h2>Who lives here.</h2><p><a href="animals.html">All the animals, and the honest odds</a></p></div><ul>{few}</ul></section>'
+    return f'<section class="an-here"><div><h2>Who lives here.</h2><p><a href="animals.html">All the animals, and how likely each one is</a></p></div><ul>{few}</ul></section>'
 
 
 stale = []

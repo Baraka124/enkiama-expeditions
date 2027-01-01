@@ -99,17 +99,18 @@
     get('seasonNow').textContent=S[m][0];
     get('seasonSub').textContent=S[m][1];
     get('seasonDraw').textContent=T('Draw a journey in {m}',{m:name});
-    get('seasonDraw').href='your-journey.html#132'+(m+1).toString(16)+'100';
+    get('seasonDraw').href='your-journey.html#1'+(yr.dataset.pull||1)+(yr.dataset.time||2)+(m+1).toString(16)+'100';
     yr.dataset.season=W[m];
     bs.forEach(function(b,n){b.setAttribute('aria-pressed',n===m);});
   };
   bs.forEach(function(b,m){
-    b.addEventListener('click',function(){show(m);});
+    b.addEventListener('click',function(){show(m);dispatchEvent(new CustomEvent('enkiama:month',{detail:m+1}));});
     b.addEventListener('keydown',function(e){
       var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
-      e.preventDefault();var n=(m+d+12)%12;bs[n].focus();show(n);
+      e.preventDefault();var n=(m+d+12)%12;bs[n].focus();bs[n].click();
     });
   });
   yr.querySelector('.yr-months').hidden=false;
+  addEventListener('enkiama:trip',function(e){yr.dataset.pull=e.detail.pull;yr.dataset.time=e.detail.time;if(e.detail.month)show(e.detail.month-1);});
   show(new Date().getMonth());
 })();

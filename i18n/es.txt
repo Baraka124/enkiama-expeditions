@@ -210,7 +210,7 @@ Four things we do on purpose.
 We plan for one group at a time.
 = Preparamos un solo viaje cada vez.
 
-Yours. Nobody else has your dates, your car or your guide.
+The dates, the car and the guide are yours.
 = El vuestro. Nadie más tiene vuestras fechas, vuestro coche ni vuestro guía.
 
 We own no lodges.
@@ -354,8 +354,8 @@ If a road closes or the weather turns, you hear it from us, with a solution. You
 What it costs.
 = Lo que cuesta.
 
-We do not publish a price, because nobody has your journey yet. Tell us a figure you are comfortable with and we will tell you honestly what it can hold. If it cannot hold what you have in mind, you will know in the first conversation, not in the fifth.
-= No publicamos precios, porque vuestro viaje todavía no existe. Decidnos una cifra con la que estéis cómodos y os diremos con franqueza qué cabe en ella. Si no cabe lo que tenéis en la cabeza, lo sabréis en la primera conversación y no en la quinta.
+We do not publish a price, because your journey does not exist yet. Tell us a figure you are comfortable with and we will tell you what it can hold. If it cannot hold what you have in mind, you will know in the first conversation, not in the fifth.
+= No publicamos precios, porque vuestro viaje todavía no existe. Decidnos una cifra con la que estéis cómodos y os diremos qué cabe en ella. Si no cabe lo que tenéis en la cabeza, lo sabréis en la primera conversación y no en la quinta.
 
 Once the plan is agreed, the price is agreed with it. It only moves if you change the journey.
 = Cuando se acuerda el plan, se acuerda el precio. Solo se mueve si cambiáis el viaje.
@@ -531,8 +531,8 @@ No. Most people only know that they want to go. That is a good start.
 Is there a minimum budget?
 = ¿Hay un presupuesto mínimo?
 
-There is a point below which we would have to do it badly, and then we tell you. Say what you are comfortable with and we will be honest, early.
-= Hay un punto por debajo del cual tendríamos que hacerlo mal, y entonces te lo decimos. Dinos con qué estás cómodo y seremos francos desde el principio.
+There is a point below which we would have to do it badly, and then we tell you. Say what you are comfortable with, and you will know early.
+= Hay un punto por debajo del cual tendríamos que hacerlo mal, y entonces te lo decimos. Dinos con qué estás cómodo y lo sabrás pronto.
 
 As early as you can. Good guides and small camps fill first. If it is late, write anyway.
 = Con toda la que puedas. Los buenos guías y los campamentos pequeños son los primeros en llenarse. Si ya es tarde, escribe igual.
@@ -654,8 +654,8 @@ Or write to us
 Karibu means welcome. It also means near.
 = Karibu quiere decir bienvenido. También quiere decir cerca.
 
-Enkiama Expeditions plans private journeys through Tanzania, one group at a time. We know its seasons, its distances and its people, so we know what to join together, what to leave out and where to slow down. You arrive as a guest, and you are treated as one.
-= Enkiama Expeditions prepara viajes privados por Tanzania, para un solo grupo cada vez. Conocemos sus estaciones, sus distancias y a su gente, y por eso sabemos qué unir, qué dejar fuera y dónde ir más despacio. Llegáis como invitados, y como a invitados se os trata.
+We know Tanzania’s seasons, its distances and its people, so we know what to join together, what to leave out and where to slow down. You arrive as a guest, and you are treated as one.
+= Conocemos las estaciones de Tanzania, sus distancias y a su gente, y por eso sabemos qué unir, qué dejar fuera y dónde ir más despacio. Llegáis como invitados, y como a invitados se os trata.
 
 Read about your journey before you take it.
 = Leed la crónica de vuestro viaje antes de hacerlo.
@@ -993,8 +993,8 @@ Any month
 Every month in Tanzania is good for something.
 = En Tanzania cada mes es bueno para algo.
 
-Tell us when you can travel and we will tell you honestly what that month gives, and what it does not.
-= Decidnos cuándo podéis viajar y os diremos con franqueza qué da ese mes y qué no.
+Tell us when you can travel and we will tell you what that month gives, and what it does not.
+= Decidnos cuándo podéis viajar y os diremos qué da ese mes y qué no.
 
 See your journey drawn
 = Ver vuestro viaje dibujado
@@ -1365,8 +1365,8 @@ For seeing many animals easily, June to October: it is dry and they gather at th
 What does it cost?
 = ¿Cuánto cuesta?
 
-It depends on where, when and how you travel, so a figure here would be a guess. Tell us what you are comfortable spending and we will tell you honestly what it can hold. The plan you receive has one price, with what is in it and what is not.
-= Depende de dónde, cuándo y cómo viajéis, así que una cifra aquí sería una adivinanza. Decidnos con qué gasto estáis cómodos y os diremos con franqueza qué cabe. El plan que recibís tiene un solo precio, con lo que incluye y lo que no.
+It depends on where, when and how you travel, so a figure here would be a guess. Tell us what you are comfortable spending and we will tell you what it can hold. The plan you receive has one price, with what is in it and what is not.
+= Depende de dónde, cuándo y cómo viajéis, así que una cifra aquí sería una adivinanza. Decidnos con qué gasto estáis cómodos y os diremos qué cabe. El plan que recibís tiene un solo precio, con lo que incluye y lo que no.
 
 Is Tanzania safe?
 = ¿Es segura Tanzania?
@@ -1377,8 +1377,8 @@ Most safari travel is straightforward when it is well planned. Conditions differ
 When can I see the Great Migration?
 = ¿Cuándo se ve la Gran Migración?
 
-All year, but in different places. The herds are usually in the south from December to March, in the west around June, and in the north from July to October. River crossings depend on the rain. Nobody can promise you a day.
-= Todo el año, pero en sitios distintos. Las manadas suelen estar en el sur de diciembre a marzo, en el oeste hacia junio y en el norte de julio a octubre. Los cruces del río dependen de la lluvia. Nadie puede prometeros un día.
+All year, but in different places. The herds are usually in the south from December to March, in the west around June, and in the north from July to October. River crossings depend on the rain, and have no fixed day.
+= Todo el año, pero en sitios distintos. Las manadas suelen estar en el sur de diciembre a marzo, en el oeste hacia junio y en el norte de julio a octubre. Los cruces del río dependen de la lluvia y no tienen día fijo.
 
 Can I bring children?
 = ¿Puedo llevar niños?
@@ -1419,8 +1419,8 @@ Fair pay, a fair load, proper food, proper equipment and tips that reach them. I
 I am travelling alone. Can you find me company?
 = Viajo solo. ¿Me podéis encontrar compañía?
 
-Sometimes. If two people want the same dates and the same pace, we ask both whether they would like to meet. Either can say no, and nobody is offended.
-= A veces. Si dos personas quieren las mismas fechas y el mismo ritmo, preguntamos a las dos si les gustaría conocerse. Cualquiera puede decir que no, y nadie se ofende.
+Sometimes. If two people want the same dates and the same pace, we ask both whether they would like to meet. Either can say no.
+= A veces. Si dos personas quieren las mismas fechas y el mismo ritmo, preguntamos a las dos si les gustaría conocerse. Cualquiera puede decir que no.
 
 Papers, health and packing.
 = Papeles, salud y equipaje.
@@ -1548,8 +1548,8 @@ The path from conversation to journey.
 Nothing is binding until you say so, in writing, at step four. Everything before that is a conversation you can walk away from at any moment.
 = Nada es vinculante hasta que lo digáis, por escrito, en el cuarto paso. Todo lo anterior es una conversación que podéis dejar en cualquier momento.
 
-No commitment. We reply within a day, usually sooner, and ask more than we tell.
-= Sin compromiso. Contestamos en un día, casi siempre antes, y preguntamos más de lo que contamos.
+No commitment. We answer, usually within a day, and we ask more than we tell.
+= Sin compromiso. Contestamos, casi siempre en un día, y preguntamos más de lo que contamos.
 
 We talk properly.
 = Hablamos con calma.
@@ -1557,16 +1557,16 @@ We talk properly.
 By email, WhatsApp, or a call &mdash; whichever suits you. We learn who is travelling and what draws you. Still no commitment.
 = Por correo, por WhatsApp o por teléfono, como prefiráis. Así sabemos quién viaja y qué os atrae. Sigue sin haber compromiso.
 
-We compose a proposal.
+We write you a proposal.
 = Componemos una propuesta.
 
-A written journey, with every lodge, guide, and partner named, and a single honest cost covering everything it includes. You may ask us to change it as many times as you wish.
-= El viaje por escrito, con el nombre de cada lodge, cada guía y cada colaborador, y un solo precio honesto que cubre todo lo que incluye. Podéis pedirnos que lo cambiemos cuantas veces queráis.
+A written journey, with every lodge, guide, and partner named, and one price for everything it includes. You may ask us to change it as many times as you wish.
+= El viaje por escrito, con el nombre de cada lodge, cada guía y cada colaborador, y un solo precio por todo lo que incluye. Podéis pedirnos que lo cambiemos cuantas veces queráis.
 
 You confirm, in writing.
 = Confirmáis, por escrito.
 
-Only now does anything become binding. You confirm the proposal and pay the deposit agreed in it. This is the moment the journey becomes real.
+Only now is anything binding. You confirm the proposal and pay the deposit agreed in it. From here the journey is real.
 = Solo ahora hay algo vinculante. Confirmáis la propuesta y pagáis la señal acordada en ella. En este momento el viaje pasa a ser real.
 
 We hold everything for you.
@@ -1611,7 +1611,7 @@ A deposit confirms your journey; the balance is paid before you travel.
 The exact amounts and dates are set out in your written proposal
 = Los importes y las fechas exactas figuran en vuestra propuesta escrita
 
-&mdash; they vary with the journey, the season, and what our partners require, so we state them for your journey specifically rather than pretending one rule fits everything.
+&mdash; they vary with the journey, the season, and what our partners require, so we state them for your journey specifically because one rule does not fit everything.
 = , porque varían según el viaje, la temporada y lo que exigen nuestros colaboradores. Preferimos fijarlos para vuestro viaje en concreto a fingir que una sola regla sirve para todo.
 
 Payment is normally made by bank transfer. We will confirm the account details directly with you, and we will never send you new or changed bank details out of the blue.
@@ -1626,8 +1626,8 @@ If your plans change
 Life interrupts travel. If you need to change dates or cancel, tell us as early as you can and we will do whatever we can to help.
 = La vida interrumpe los viajes. Si necesitáis cambiar las fechas o cancelar, decídnoslo cuanto antes y haremos lo que podamos por ayudar.
 
-Being honest about the limits: once a journey is confirmed, we commit money to lodges, guides, permits, and crews on your behalf, and their own terms bind us.
-= Con franqueza sobre los límites: cuando un viaje se confirma, comprometemos dinero en vuestro nombre con lodges, guías, permisos y equipos, y sus condiciones nos obligan.
+There are limits. Once a journey is confirmed, we commit money to lodges, guides, permits, and crews on your behalf, and their own terms bind us.
+= Hay límites. Cuando un viaje se confirma, comprometemos dinero en vuestro nombre con lodges, guías, permisos y equipos, y sus condiciones nos obligan.
 
 What can be refunded depends on what those partners will release, and how close to departure you are.
 = Lo que se puede devolver depende de lo que esos colaboradores devuelvan y de lo cerca que esté la salida.
@@ -1659,32 +1659,32 @@ practical page
 Passports, visas and health
 = Pasaportes, visados y salud
 
-You are responsible for holding a valid passport, the correct visa, and any vaccinations required for your route. We will tell you honestly what applies to your nationality and your actual flight routing, and check it with you before anything is booked &mdash; but the documents themselves are yours to hold.
-= Os corresponde a vosotros tener un pasaporte válido, el visado correcto y las vacunas que exija vuestra ruta. Os diremos con franqueza qué se aplica a vuestra nacionalidad y a vuestros vuelos reales, y lo comprobaremos juntos antes de reservar nada, pero los documentos son responsabilidad vuestra.
+You are responsible for holding a valid passport, the correct visa, and any vaccinations required for your route. We will tell you what applies to your nationality and your actual flight routing, and check it with you before anything is booked &mdash; but the documents themselves are yours to hold.
+= Os corresponde a vosotros tener un pasaporte válido, el visado correcto y las vacunas que exija vuestra ruta. Os diremos qué se aplica a vuestra nacionalidad y a vuestros vuelos reales, y lo comprobaremos juntos antes de reservar nada, pero los documentos son responsabilidad vuestra.
 
-Safety, and the honest limits of it
+Safety, and its limits
 = La seguridad, y sus límites
 
 We choose partners, guides, and vehicles with care, and we will tell you plainly when we think something is unwise &mdash; including when we think you should not attempt a climb.
 = Elegimos con cuidado a los colaboradores, los guías y los vehículos, y os diremos claramente cuándo algo nos parece imprudente, también si creemos que no deberíais intentar un ascenso.
 
-Wild places carry risk that no operator can remove. Animals are wild, altitude is real, and weather does what it wants. We manage what can be managed, we are honest about what cannot, and we ask you to follow your guides&rsquo; instructions, because they are the people who know.
-= Los lugares salvajes tienen riesgos que ninguna agencia puede eliminar. Los animales son salvajes, la altitud es real y el tiempo hace lo que quiere. Gestionamos lo que se puede gestionar, somos francos con lo que no, y os pedimos que sigáis las instrucciones de vuestros guías, porque son quienes saben.
+Wild places carry risk that no operator can remove. Animals are wild, altitude is real, and weather does what it wants. We manage what can be managed, we tell you what cannot, and we ask you to follow your guides&rsquo; instructions, because they are the people who know.
+= Los lugares salvajes tienen riesgos que ninguna agencia puede eliminar. Los animales son salvajes, la altitud es real y el tiempo hace lo que quiere. Gestionamos lo que se puede gestionar, os decimos lo que no, y os pedimos que sigáis las instrucciones de vuestros guías, porque son quienes saben.
 
 If something goes wrong
 = Si algo sale mal
 
-Tell us immediately, while you are still travelling, so we can fix it rather than apologise for it later. We remain reachable throughout your journey.
-= Decídnoslo de inmediato, durante el viaje, para poder arreglarlo en vez de disculparnos después. Estamos localizables durante todo el viaje.
+Tell us immediately, while you are still travelling, so that we can put it right. We remain reachable throughout your journey.
+= Decídnoslo de inmediato, durante el viaje, para que podamos arreglarlo. Estamos localizables durante todo el viaje.
 
 If something cannot be resolved on the ground, contact us directly on
 = Si algo no se puede resolver allí, contactad directamente con nosotros por
 
-while the issue can still be acted on. We would rather hear a complaint directly than read it later somewhere else.
+while the issue can still be acted on.
 = cuando todavía se pueda hacer algo. Preferimos oír una queja a leerla después en otro sitio.
 
-Nothing here is designed to protect us from you. It is here so that you know, before you commit anything, exactly what you are committing to &mdash; and so that neither of us has to rely on memory when something changes.
-= Nada de esto está pensado para protegernos de vosotros. Está aquí para que sepáis, antes de comprometeros, a qué os comprometéis exactamente, y para que nadie tenga que fiarse de la memoria cuando algo cambie.
+It is here so that you know, before you commit anything, exactly what you are committing to &mdash; and so that neither of us has to rely on memory when something changes.
+= Está aquí para que sepáis, antes de comprometeros, a qué os comprometéis exactamente, y para que nadie tenga que fiarse de la memoria cuando algo cambie.
 
 Your proposal is the agreement
 = Vuestra propuesta es el contrato
@@ -3841,14 +3841,14 @@ We cannot decide between
 Serengeti Safari: Best Time to Visit &amp; the Great Migration &mdash; Enkiama
 = Safari en el Serengeti: mejor época y la gran migración: Enkiama
 
-When to visit the Serengeti and how the great migration moves month by month, with the four regions explained. Honest guidance from Enkiama — private Tanzania safaris composed for one group at a time.
-= Cuándo ir al Serengeti y cómo se mueve la gran migración mes a mes, con sus regiones explicadas. Consejo sincero de Enkiama: viajes privados por Tanzania, pensados para un grupo cada vez.
+When to visit the Serengeti and how the great migration moves month by month, with the four regions explained. Guidance from Enkiama — private Tanzania safaris composed for one group at a time.
+= Cuándo ir al Serengeti y cómo se mueve la gran migración mes a mes, con sus regiones explicadas. Consejo de Enkiama: viajes privados por Tanzania, pensados para un grupo cada vez.
 
 Serengeti National Park &mdash; Enkiama Expeditions
 = Parque Nacional del Serengeti: Enkiama Expeditions
 
-The Serengeti is not one place but a year in motion. Honest guidance on the migration, the four regions, the right month, and how we compose a journey through it.
-= El Serengeti no es un lugar, es un año en movimiento. Consejo sincero sobre la migración, las regiones, el mes que os conviene y cómo preparamos el viaje.
+The Serengeti is not one place but a year in motion. Guidance on the migration, the four regions, the right month, and how we compose a journey through it.
+= El Serengeti no es un lugar, es un año en movimiento. Consejo sobre la migración, las regiones, el mes que os conviene y cómo preparamos el viaje.
 
 A leopard resting on a branch
 = Un leopardo descansa en una rama
@@ -5188,14 +5188,14 @@ This part did not load. Refresh the page, or write to us and we will tell you.
 Ngorongoro Crater Safari: Best Time to Visit &amp; What to Know &mdash; Enkiama
 = Safari en el cráter del Ngorongoro: mejor época y qué saber: Enkiama
 
-When to visit Ngorongoro Crater, how to avoid the crowds, and what makes the caldera unlike anywhere else. Honest advice from Enkiama — private Tanzania safaris composed for one group at a time.
-= Cuándo ir al cráter del Ngorongoro, cómo evitar a la gente y por qué no se parece a nada. Consejo sincero de Enkiama: viajes privados por Tanzania, pensados para un grupo cada vez.
+When to visit Ngorongoro Crater, how to avoid the crowds, and what makes the caldera unlike anywhere else. Advice from Enkiama — private Tanzania safaris composed for one group at a time.
+= Cuándo ir al cráter del Ngorongoro, cómo evitar a la gente y por qué no se parece a nada. Consejo de Enkiama: viajes privados por Tanzania, pensados para un grupo cada vez.
 
 Ngorongoro Crater &mdash; Enkiama Expeditions
 = El cráter del Ngorongoro: Enkiama Expeditions
 
-The largest intact caldera on earth, and one of the few protected areas where people and wildlife share the land by design. Honest advice on timing, crowds and the wider highlands.
-= La mayor caldera intacta de la tierra, y uno de los pocos lugares protegidos donde las personas y los animales comparten el suelo a propósito. Consejo sincero sobre horas, gente y las tierras altas de alrededor.
+The largest intact caldera on earth, and one of the few protected areas where people and wildlife share the land by design. Advice on timing, crowds and the wider highlands.
+= La mayor caldera intacta de la tierra, y uno de los pocos lugares protegidos donde las personas y los animales comparten el suelo a propósito. Consejo sobre horas, gente y las tierras altas de alrededor.
 
 More than the caldera.
 = Más que la caldera.
@@ -7332,8 +7332,8 @@ Who can stop the climb, and who walks down with whom?
 Route direction
 = Vuestra ruta
 
-Four questions, one honest answer.
-= Cuatro preguntas, una respuesta sincera.
+Four questions, one answer.
+= Cuatro preguntas, una respuesta.
 
 It does not judge your fitness and it is not medical advice. It gives you two routes worth talking about.
 = No juzga vuestra forma física y no es consejo médico. Os da dos rutas de las que vale la pena hablar.
@@ -7917,8 +7917,8 @@ Into the forest, to the first hut.
 From Marangu Gate, at about 1,850 metres, to Mandara Hut, at about 2,700. Eight kilometres each way: three or four hours up, two or three down.
 = De la puerta de Marangu, a unos 1.850 metros, al refugio Mandara, a unos 2.700. Ocho kilómetros de ida y ocho de vuelta: tres o cuatro horas subiendo, dos o tres bajando.
 
-Fifteen minutes further there is a small old crater, Maundi, and on a clear day you see Kenya from the edge of it. It is a full day, and an honest one.
-= Quince minutos más allá hay un pequeño cráter antiguo, Maundi, y en un día claro desde su borde se ve Kenia. Es un día completo, y honrado.
+Fifteen minutes further there is a small old crater, Maundi, and on a clear day you see Kenya from the edge of it. It is a full day.
+= Quince minutos más allá hay un pequeño cráter antiguo, Maundi, y en un día claro desde su borde se ve Kenia. Es un día completo.
 
 Onto the Shira Plateau.
 = A la meseta de Shira.
@@ -9815,14 +9815,14 @@ Kilimanjaro →
 The Great Rift &mdash; Engaruka, Ol Doinyo Lengai &amp; Lake Natron &mdash; Enkiama
 = El Gran Rift &mdash; Engaruka, Ol Doinyo Lengai y lago Natron &mdash; Enkiama
 
-The Rift Valley route almost nobody sells: the ruins of Engaruka, the living volcano of Ol Doinyo Lengai, Maasai communities who host on their own terms, and the soda lake at Natron.
-= La ruta del valle del Rift que casi nadie vende: las ruinas de Engaruka, el volcán vivo de Ol Doinyo Lengai, comunidades masáis que reciben a su manera y el lago de sosa de Natron.
+The Rift Valley road: the ruins of Engaruka, the living volcano of Ol Doinyo Lengai, Maasai communities who host on their own terms, and the soda lake at Natron.
+= La carretera del valle del Rift: las ruinas de Engaruka, el volcán vivo de Ol Doinyo Lengai, comunidades masáis que reciben a su manera y el lago de sosa de Natron.
 
 The Great Rift &mdash; Engaruka, Ol Doinyo Lengai &amp; Lake Natron
 = El Gran Rift &mdash; Engaruka, Ol Doinyo Lengai y lago Natron
 
-The Rift Valley route almost nobody sells. Ancient ruins, a living volcano, Maasai communities on their own terms, and a soda lake at the end of it.
-= La ruta del valle del Rift que casi nadie vende. Ruinas antiguas, un volcán vivo, comunidades masáis que reciben a su manera y, al final, un lago de sosa.
+The Rift Valley road. Ancient ruins, a living volcano, Maasai communities on their own terms, and a soda lake at the end of it.
+= La carretera del valle del Rift. Ruinas antiguas, un volcán vivo, comunidades masáis que reciben a su manera y, al final, un lago de sosa.
 
 The Great Rift &mdash; Enkiama Expeditions
 = El Gran Rift &mdash; Enkiama Expeditions
@@ -10037,8 +10037,8 @@ Prefer smoother routing
 We will tell you whether to go.
 = Te diremos si conviene ir.
 
-Would you enjoy this road? Ask us, and we will be honest.
-= ¿Os gustaría esta carretera? Preguntadnos y os contestaremos con franqueza.
+Would you enjoy this road? Ask us.
+= ¿Os gustaría esta carretera? Preguntadnos.
 
 We are thinking of the road to Lake Natron. We are
 = Estamos pensando en la carretera del lago Natron. Somos
@@ -10145,8 +10145,8 @@ The valley floor can be very hot. You walk early, or late, or not at all.
 Flamingos
 = Flamencos
 
-They come and breed when the lake suits them. Nobody can promise you flamingos.
-= Vienen y crían cuando el lago les conviene. Nadie puede prometeros flamencos.
+They come and breed when the lake suits them, and some weeks it does not.
+= Vienen y crían cuando el lago les conviene, y hay semanas en que no.
 
 Lengai
 = Lengai
@@ -13039,7 +13039,7 @@ There is no list of travellers to scroll through, and there will not be one.
 You can say no
 = Podéis decir que no
 
-After one call, or after three. Nobody is offended, and your own journey goes on.
+After one call, or after three. Your own journey goes on.
 = Después de una llamada, o de tres. Nadie se ofende, y tu viaje sigue adelante.
 
 Tell us you would like company.
@@ -13483,8 +13483,8 @@ With the ocean
 Mainland only
 = Solo el continente
 
-Driving times are honest estimates, and animals are likely, never promised. We confirm the roads and the right camps once we know your dates.
-= Los tiempos de carretera son cálculos francos, y los animales son probables, nunca prometidos. Confirmamos las carreteras y los campamentos adecuados cuando sabemos vuestras fechas.
+Driving times are estimates, and animals are likely, never promised. We confirm the roads and the right camps once we know your dates.
+= Los tiempos de carretera son estimaciones, y los animales son probables, nunca prometidos. Confirmamos las carreteras y los campamentos adecuados cuando sabemos vuestras fechas.
 
 This is the shape of it. Now let us talk.
 = Esta es la forma. Ahora hablemos.
@@ -14011,7 +14011,7 @@ Photographed in South Africa
 Photographed in French Polynesia
 = Fotografiado en Polinesia Francesa
 
-The animals of Tanzania, and the honest odds of seeing them | Enkiama Expeditions
+The animals of Tanzania, and how likely you are to see them | Enkiama Expeditions
 = Los animales de Tanzania, y qué probabilidad hay de verlos | Enkiama Expeditions
 
 Thirty-seven animals of Tanzania, in the order of how hard they are to see. Ring the ones you dream of, and we will tell you where to go.
@@ -14023,8 +14023,8 @@ The animals.
 The animals
 = Los animales
 
-They are here in the order of how hard they are to see, and we have tried to be honest about it. Ring the ones you dream of. The page will tell you where to go.
-= Están en el orden de lo difíciles que son de ver, y hemos intentado ser sinceros. Rodead los que soñáis con ver. La página os dirá adónde ir.
+They are here in the order of how hard they are to see, and we have not made it look easier than it is. Ring the ones you dream of. The page will tell you where to go.
+= Están en el orden de lo difíciles que son de ver, y no lo hemos pintado más fácil de lo que es. Rodead los que soñáis con ver. La página os dirá adónde ir.
 
 You would have to try not to see them.
 = Tendríais que esforzaros para no verlos.
@@ -14062,7 +14062,7 @@ Ask how to see them
 Who lives here.
 = Quién vive aquí.
 
-All the animals, and the honest odds
+All the animals, and how likely each one is
 = Todos los animales, y qué probabilidad hay de verlos
 
 A young lion in a tree, Lake Manyara
@@ -14521,8 +14521,8 @@ Stop, and write to us at the address you already have before you send anything. 
 Who must be told first.
 = A quién hay que avisar primero.
 
-After one conversation, or after three. Nobody is offended, and your own journey goes on.
-= Después de una conversación, o de tres. Nadie se ofende, y vuestro viaje sigue.
+After one conversation, or after three. Your own journey goes on.
+= Después de una conversación, o de tres. Vuestro viaje sigue.
 
 Small things can. Choose one and see what we do.
 = Pueden pasar cosas pequeñas. Elegid una y mirad qué hacemos.
@@ -15382,7 +15382,7 @@ Pick-ups, transfers and nights are arranged, and somebody from Enkiama is with y
 First the month, then the part of the park, and only then the camp.
 = Primero el mes, después la zona del parque, y solo entonces el campamento.
 
-It covers nearly 15,000 square kilometres. With four nights, and the herds far from the centre, we divide them two and two. With three, we keep you in one place.
+The park covers nearly 15,000 square kilometres. With four nights, and the herds far from the centre, we divide them two and two. With three, we keep you in one place.
 = Son casi 15.000 kilómetros cuadrados. Con cuatro noches, y las manadas lejos del centro, las repartimos dos y dos. Con tres, os quedáis en un solo sitio.
 
 The side of the rim decides the morning.
@@ -15634,8 +15634,8 @@ It stays in this browser, and the home page will remind you of it. Nothing is se
 Keep it here
 = Guardarlo aquí
 
-Driving times are honest estimates, and animals are likely, never promised. Your names are only in your link: whoever has the link can see them.
-= Los tiempos de carretera son estimaciones honestas, y los animales son probables, nunca prometidos. Vuestros nombres solo están en el enlace: quien lo tenga puede verlos.
+Driving times are estimates, and animals are likely, never promised. Your names are only in your link: whoever has the link can see them.
+= Los tiempos de carretera son estimaciones, y los animales son probables, nunca prometidos. Vuestros nombres solo están en el enlace: quien lo tenga puede verlos.
 
 Your journey
 = Vuestro viaje
@@ -15666,3 +15666,84 @@ Distance is one thing we weigh. The others come from you: your flights, who tire
 
 When you visit, we count the pages that are opened and a few steps: whether a journey was drawn, for how long and in which month, and whether a letter was sent. We use it to see what is useful. It carries a random key that your browser forgets when you close the tab, and never your name or your address. If your browser asks not to be tracked, we count nothing.
 = Cuando nos visitas, contamos las páginas que se abren y unos pocos pasos: si se ha dibujado un viaje, de cuánto tiempo y en qué mes, y si se ha enviado una carta. Nos sirve para saber qué es útil. Va con una clave al azar que tu navegador olvida cuando cierras la pestaña, y nunca con tu nombre ni tu dirección. Si tu navegador pide que no se le siga, no contamos nada.
+
+Last updated: January 2027
+= Última actualización: enero de 2027
+
+Then we plan it with you.
+= Después lo planeamos con vosotros.
+
+We ask a few things, you get a plan for each day with one price, and you change it until it is yours.
+= Os preguntamos algunas cosas, recibís un plan para cada día con un solo precio, y lo cambiáis hasta que sea el vuestro.
+
+Two more questions.
+= Dos preguntas más.
+
+What moves the price.
+= Qué mueve el precio.
+
+The beds.
+= Las camas.
+
+More than anything else. So we ask early what kind of place you sleep well in.
+= Más que ninguna otra cosa. Por eso os preguntamos pronto en qué tipo de sitio dormís bien.
+
+The month.
+= El mes.
+
+From July to October, and at Christmas, the same bed costs more.
+= De julio a octubre, y en Navidad, la misma cama cuesta más.
+
+How many share the car.
+= Cuántos compartís el coche.
+
+The car and the guide cost the same for two as for five.
+= El coche y el guía cuestan lo mismo para dos que para cinco.
+
+Road or small plane.
+= Carretera o avioneta.
+
+A flight saves a day and adds a ticket for each of you.
+= Un vuelo ahorra un día y añade un billete por persona.
+
+Days inside the parks.
+= Los días dentro de los parques.
+
+Every park charges for each person and each day, and the mountain does too.
+= Cada parque cobra por persona y día, y la montaña también.
+
+What moves the price
+= Qué mueve el precio
+
+See Arusha inside a whole journey: two weeks in September
+= Ved Arusha dentro de un viaje entero: dos semanas en septiembre
+
+See Tarangire inside a whole journey: two weeks in September
+= Ved Tarangire dentro de un viaje entero: dos semanas en septiembre
+
+See Lake Manyara inside a whole journey: two weeks in August
+= Ved el lago Manyara dentro de un viaje entero: dos semanas en agosto
+
+See Ngorongoro inside a whole journey: two weeks in September
+= Ved el Ngorongoro dentro de un viaje entero: dos semanas en septiembre
+
+See the Serengeti inside a whole journey: two weeks in August
+= Ved el Serengeti dentro de un viaje entero: dos semanas en agosto
+
+See Lake Natron inside a whole journey: two weeks in August
+= Ved el lago Natron dentro de un viaje entero: dos semanas en agosto
+
+See Zanzibar inside a whole journey: two weeks in August
+= Ved Zanzíbar dentro de un viaje entero: dos semanas en agosto
+
+See Stone Town inside a whole journey: two weeks in August
+= Ved Stone Town dentro de un viaje entero: dos semanas en agosto
+
+See Kilimanjaro inside a whole journey: two weeks in September
+= Ved el Kilimanjaro dentro de un viaje entero: dos semanas en septiembre
+
+Enkiama Expeditions plans private journeys in Tanzania, for one group at a time.
+= Enkiama Expeditions prepara viajes privados por Tanzania, para un solo grupo cada vez.
+
+One page for each day. This is the journey you began above. Change anything underlined, and it becomes yours.
+= Una página por día. Este es el viaje que habéis empezado arriba. Cambiad lo que está subrayado y será el vuestro.

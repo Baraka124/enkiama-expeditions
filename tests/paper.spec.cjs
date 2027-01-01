@@ -10,7 +10,7 @@ test('the front page is set from what the reader chooses, and goes to Enkiama in
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/index.html');
   await expect(page.locator('.gz-ears b')).toHaveText('Enkiama Expeditions');
-  await change(page, { name: 'Amina', people: 4, when: '2027-07-24', nights: 18 });
+  await change(page, { nights: 24, name: 'Amina', people: 4, when: '2027-07-24', climb: '2', back: 'villages', nights: 18 });
   await expect(page.locator('.gz-head')).toHaveText('Four leave for Tanzania.');
   await expect(page.locator('.gz-for')).toHaveText('One copy, for Amina');
   await expect(page.locator('.gz-send')).toHaveCount(2);
@@ -61,7 +61,7 @@ const open = (page, n) => page.locator('.gz-walk').evaluate((w, n) => { w.value 
 test('one page for each day: the place, its picture, that night, and both stories when the party is in two places', async ({ page }) => {
   const errors = [], lost = []; page.on('pageerror', e => errors.push(e.message)); page.on('response', r => { if (r.status() >= 400) lost.push(r.url()); });
   await page.goto('/index.html');
-  await change(page, { people: 5, when: '2027-07-24', nights: 17 });
+  await change(page, { nights: 24, people: 5, when: '2027-07-24', climb: '2', back: 'villages', nights: 17 });
   await open(page, 7);
   await expect(page.locator('.gz-head')).toHaveText('The top of Africa, at sunrise.');
   await expect(page.locator('.gz-n')).toHaveText('Day 7 of 18');

@@ -50,7 +50,7 @@ test('the year: each month speaks and opens a journey in that month', async ({ p
   for (let m = 0; m < 12; m++) {
     await buttons.nth(m).click();
     await expect(buttons.nth(m)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#seasonDraw')).toHaveAttribute('href', 'your-journey.html#132' + (m + 1).toString(16) + '100');
+    await expect(page.locator('#seasonDraw')).toHaveAttribute('href', 'your-journey.html#112' + (m + 1).toString(16) + '100');
     said.add(await page.locator('#seasonNow').textContent());
     const fits = await page.locator('.yr-month').evaluate(el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().right <= innerWidth; });
     expect(fits).toBe(true);

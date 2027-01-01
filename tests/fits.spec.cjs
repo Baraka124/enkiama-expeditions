@@ -35,3 +35,12 @@ for (const es of ['', 'es/']) test('the question goes into the letter, in the ri
   expect(sent.filter(x => /visit_steps|page_views/.test(x[0]))).toHaveLength(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('each place opens a journey that goes there, in the month it says', () => {
+  const M = T.MONTHS, seen = [];
+  for (const [file, key] of Object.entries({ arusha: 'arusha', tarangire: 'tarangire', manyara: 'manyara', ngorongoro: 'ngorongoro', serengeti: 'serengeti', 'great-rift': 'great-rift', zanzibar: 'zanzibar', stonetown: 'stonetown', 'kilimanjaro-park': 'kilimanjaro' })) {
+    const m = fs.readFileSync(path.join(__dirname, '../' + file + '.html'), 'utf8').match(/class="end-see"><a href="your-journey\.html(#\w+)">([^<]+)</), a = T.decode(m[1]), t = T.build(a);
+    expect(t.stops.map(s => s.key), file).toContain(key); expect(m[2], file).toContain('two weeks in ' + M[a.month - 1]); expect(a.time).toBe('long'); seen.push(file);
+  }
+  expect(seen).toHaveLength(9);
+});

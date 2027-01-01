@@ -267,7 +267,7 @@
   form.elements.when.value=iso(first);form.elements.when.min=iso(Date.now());
   form.elements.when.addEventListener('click',function(){try{this.showPicker();}catch(e){}});
   /* an example until somebody touches it */
-  form.addEventListener('input',function(){if(window.Enkiama&&window.Enkiama.step)window.Enkiama.step('paper');if(root.classList.contains('gz-own'))return;root.classList.add('gz-own');put('.gz-ex',T('This edition is yours. Nobody else has it.'));put('.gz-kind',T('Tomorrow\u2019s news, today'));});
+  form.addEventListener('input',function(){if(window.Enkiama&&window.Enkiama.step)window.Enkiama.step('paper');if(root.classList.contains('gz-own'))return;root.classList.add('gz-own');put('.gz-ex',T('This edition is yours.'));put('.gz-kind',T('Tomorrow\u2019s news, today'));});
   /* the lines are also the way in: touch a day and its page opens */
   var walk=$('.gz-walk'),at=$('.gz-at'),tell=$('.gz-night'),first_=tell.textContent;
   function step(){
@@ -300,6 +300,15 @@
   form.addEventListener('input',print);form.addEventListener('submit',function(e){e.preventDefault();});
   $('.gz-print').addEventListener('click',function(){show_(0);document.documentElement.classList.add('gz-printing');window.print();});
   addEventListener('afterprint',function(){document.documentElement.classList.remove('gz-printing');});
+  /* until somebody touches the paper, it prints the journey begun at the top of the page */
+  addEventListener('enkiama:trip',function(e){
+    if(root.classList.contains('gz-own'))return;
+    var d=e.detail,f=form.elements,y=new Date().getUTCFullYear(),t;
+    f.nights.value={0:6,1:9,2:13}[d.time];f.end.value=d.time==='0'?'home':'sea';f.back.value=d.pull==='2'&&d.time==='2'?'villages':'fly';f.parks.value=d.pull==='1'?'herds':'serengeti';
+    [].forEach.call(form.querySelectorAll('input[name=trip]'),function(b){b.checked=d.time==='2'?/coffee|springs|city/.test(b.value):b.value==='coffee';});
+    if(d.month){do{t=Date.UTC(y++,d.month-1,1);while(new Date(t).getUTCDay()!==6)t+=D;}while(t-Date.now()<45*D);f.when.value=iso(t-EAT);}
+    cur=0;print();
+  });
   print();cover=true;root.classList.add('gz-on');
   if('ResizeObserver' in window)new ResizeObserver(function(){root.style.setProperty('--side',$('.gz-side').offsetHeight+'px');names(names.p);}).observe($('.gz-side'));
   window.EnkiamaPaper={newMoon:moonNear,sun:sun};

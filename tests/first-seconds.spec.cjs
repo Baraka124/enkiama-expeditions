@@ -12,12 +12,19 @@ for (const [utc, light, words] of [['20:30', 'night', 'It is 23:30 in Tanzania. 
 test('the Gazeti is an example until it is touched, and can be walked night by night', async ({ page }) => {
   await page.goto('/index.html');
   await expect(page.locator('.gz-kind')).toHaveText('An example edition');
+  /* it is the journey of the sentence above, and follows it */
+  await expect(page.locator('#gzNights')).toHaveValue('13'); await expect(page.locator('#gzWhen')).toHaveValue(/-09-0\d$/);
+  await page.selectOption('#hkMonth', '2'); await page.selectOption('#hkTime', '1'); await expect(page.locator('#gzWhen')).toHaveValue(/-02-0\d$/); await expect(page.locator('#gzNights')).toHaveValue('9'); await expect(page.locator('#seasonMonth')).toHaveText('February');
+  await page.locator('.yr-months button').nth(7).click(); await expect(page.locator('#hkMonth')).toHaveValue('8'); await expect(page.locator('#gzWhen')).toHaveValue(/-08-0\d$/); await expect(page.locator('#seasonDraw')).toHaveAttribute('href', 'your-journey.html#1118100');
+  await expect(page.locator('.gz-kind')).toHaveText('An example edition');
+  await page.locator('.gz-walk').evaluate(w => { w.value = 2; w.dispatchEvent(new Event('input', { bubbles: true })); });
+  await expect(page.locator('.gz-night')).toHaveText(/^Night 2, .* All of you: /);
+  await page.locator('#gzPeople').selectOption('5'); await page.locator('#gzNights').selectOption('17'); await page.locator('select[name=climb]').selectOption('2');
   await page.locator('.gz-walk').evaluate(w => { w.value = 6; w.dispatchEvent(new Event('input', { bubbles: true })); });
   await expect(page.locator('.gz-night')).toHaveText(/^Night 6, .* 2 of you: Kilimanjaro, 4,673 m\. 3 of you: Moshi, 900 m\.$/);
-  await expect(page.locator('.gz-kind')).toHaveText('An example edition');
-  await page.locator('#gzPeople').selectOption('2');
+  const when = await page.locator('#gzWhen').inputValue(); await page.selectOption('#hkMonth', '1'); await expect(page.locator('#gzWhen')).toHaveValue(when); /* theirs now, so the sentence leaves it alone */
   await expect(page.locator('.gz-kind')).toHaveText('Tomorrow’s news, today');
-  await expect(page.locator('.gz-ex')).toHaveText('This edition is yours. Nobody else has it.');
+  await expect(page.locator('.gz-ex')).toHaveText('This edition is yours.');
   await expect(page.locator('#paper')).not.toContainText('Selela');
 });
 
