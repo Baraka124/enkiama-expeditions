@@ -77,7 +77,7 @@
   function ready(b,p,D){
     if(!(p&&(p.state==='accepted'||p.booked))||!b.depart_date||b.status==='complete'||Date.parse(b.depart_date)<Date.now())return Promise.resolve();
     var U=$('jyReadyList'),at=es?'es/':'',c=window.EnkiamaClimb&&EnkiamaClimb(D);U.textContent='';
-    function add(h,words,links){var li=make('li'),d=make('div'),l=make('p','jy-links');li.appendChild(make('h3','',h));d.appendChild(make('p','',words));links.forEach(function(x){var a=make('a','',x[0]);a.href=at+x[1];l.appendChild(a);});d.appendChild(l);li.appendChild(d);U.appendChild(li);}
+    function add(h,words,links){var li=make('li'),d=make('div'),l=make('div','jy-links');li.appendChild(make('h3','',h));d.appendChild(make('p','',words));links.forEach(function(x){var a=make('a','',x[0]);a.href=at+x[1];l.appendChild(a);});d.appendChild(l);li.appendChild(d);U.appendChild(li);}
     function rest(){
       add(L('Papers, health, packing','Papeles, salud, equipaje'),L('Visa, insurance, what to ask your doctor, and a bag that is not too heavy.','El visado, el seguro, qué preguntar al médico y una bolsa que no pese demasiado.'),[[L('Read it, and tick what is done','Leerlo, y marcar lo que ya está'),'practical.html']]);
       $('jyReady').hidden=false;}

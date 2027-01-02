@@ -6,4 +6,4 @@
 .jy-links{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin-top:.5rem}.jy-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
 @media(max-width:860px){.jy-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 1.5rem}.jy-nav::-webkit-scrollbar{display:none}.jy-nav a{white-space:nowrap}}
 @media print{.jy-nav,.jy-talk,#jyReady .jy-links{display:none!important}}
-@layer enk-premium{.hs.jy .jy-links a{text-decoration:none!important}.hs.jy #content>.hs-hero.hs-pic{min-height:calc(100svh - 62px)!important}}.hs.jy #content>.hs-hero.hs-pic{min-height:calc(100svh - 62px)}
+@layer enk-premium{.hs.jy #content>.hs-hero.hs-pic{min-height:calc(100svh - 62px)!important}}.hs.jy #content>.hs-hero.hs-pic{min-height:calc(100svh - 62px)}
