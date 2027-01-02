@@ -26,10 +26,11 @@
 .cp-year svg{display:block;width:100%;height:44px;overflow:visible}.cp-year path{fill:#8d3f1c}.cp-year li:nth-child(3) path:not(.base){fill:#33513c}.cp-year li:nth-child(4) path:not(.base){fill:#b98a3a}.cp-year .base{fill:none;stroke:#0f1712;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 5;opacity:.6}
 :lang(es) .cp-months span:first-child{font-size:0}:lang(es) .cp-months span:first-child::after{content:'E';font-size:16px}
 @media(max-width:860px){.cp-year li{grid-template-columns:minmax(0,1fr);gap:.5rem}.cp-year{--s:0px}.cp-year ol{position:relative}@layer enk-premium{.cp .cp-months{position:sticky;top:76px;z-index:2;margin:0!important;width:100%;padding:.5rem 0;background:#f4eddf}}}
-@supports(animation-timeline:view()) and (offset-path:path('M0 0H1')){@media(prefers-reduced-motion:no-preference){.cp-cut .car{animation:cp-drive linear both;animation-timeline:view();animation-range:entry 60% exit 10%}@keyframes cp-drive{from{offset-distance:0%}to{offset-distance:100%}}}}
 @media(max-width:860px){.cp-head,.cp-lines li,.cp-after{grid-template-columns:minmax(0,1fr)}.cp-cut{overflow-x:auto;scrollbar-width:none}.cp-cut::-webkit-scrollbar{display:none}.cp-cut svg{width:210%;max-width:none}.cp-four{grid-template-columns:minmax(0,1fr);gap:2rem}.cp-lines li{padding:1.1rem 0}}
-/* on a phone the drawing is twice the screen, and it goes by as you read down; without that, a finger moves it */
-@media(max-width:860px){@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.cp-cut{overflow:clip}.cp-cut svg{animation:cp-pass linear both;animation-timeline:view();animation-range:cover 32% cover 78%}@keyframes cp-pass{to{transform:translateX(-52.38%)}}}}}
+/* the drawing lives by itself (chapter-life.js). On a phone it stays at the top while the four texts pass under it, and turns to the one you read; without that, a finger moves it */
+.cp-cut.cp-live{position:relative}.cp-hold{position:absolute;right:clamp(1.35rem,4vw,4rem);bottom:.3rem;min-height:44px;margin-right:-.8rem;padding:0 .8rem;border:0;background:#e2d3b1;color:#0f1712;font:400 16px/1.2 'Instrument Sans',sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}.cp-hold:focus-visible{outline:2px solid #0f1712;outline-offset:3px}
+@media(min-width:861px){.cp-four li{transition:opacity .3s}.cp-four.lit li:not(.on){opacity:.5}}
+@media(max-width:860px){.cp-cut.cp-live{position:sticky;top:0;transition:top .35s;z-index:3;overflow:clip;background:#f4eddf}body:not(:has(.eh-up)) .cp-cut.cp-live{top:78px}.cp-cut.cp-live .cp-hold{bottom:0}.cp-cut.cp-live+.cp-four{gap:0;padding-bottom:5rem}.cp-cut.cp-live+.cp-four li{padding:1.5rem 0 3.4rem}}
 /* the page scrolls, not its body: the drawing has to know which one moves */
 body{overflow-x:clip!important}
 .cp-lines h3::first-letter{text-transform:uppercase}
