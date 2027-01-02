@@ -42,6 +42,7 @@ test('it walks by itself until somebody touches the page', async ({ page }) => {
 test('without graphics the words are all there', async ({ page }) => {
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); await page.goto('/summit-night.html'); await expect(page.locator('.sn-still')).toHaveCount(1);
   for (const t of ['Pole pole.', 'He asks how you are.', 'Uhuru Peak']) await expect(page.getByRole('heading', { name: t })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test('the Kilimanjaro page leads here with the night already chosen', async ({ page }) => {
