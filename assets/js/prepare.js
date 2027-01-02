@@ -52,7 +52,7 @@
       b.addEventListener('change',function(){try{localStorage.setItem(key,JSON.stringify(box.filter(function(q){return q.checked;}).map(function(q){return q.value;})));}catch(e){}count();});});count();
     $('ppAsk').setAttribute('data-talk-topic',T('We are {n}, and we are preparing for Kilimanjaro: {r}, reaching the top on {d}. ',{n:c.names,r:r.name,d:said(c.top,{year:'numeric'})}));
   }
-  $('ppPrint').addEventListener('click',function(){document.body.classList.add('pp-paper');print();setTimeout(function(){document.body.classList.remove('pp-paper');},600);});
+  $('ppPrint').addEventListener('click',function(){var f=document.querySelector('footer');document.body.classList.add('pp-paper');if(f)f.style.setProperty('display','none','important');print();setTimeout(function(){document.body.classList.remove('pp-paper');if(f)f.style.removeProperty('display');},600);});
   $('ppCopy').addEventListener('click',function(){var l=link(now),s=$('ppSaid');(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){s.textContent=T('Copied. Paste it wherever they will read it.');},function(){prompt(T('Copy this link'),l);});});
   $('ppWa').addEventListener('click',function(){var w=open('https://wa.me/?text='+encodeURIComponent(T('Your preparation for Kilimanjaro, {n}.',{n:now.names})+' '+link(now)),'_blank');if(w)try{w.opener=null;}catch(e){}});
   $('ppChange').addEventListener('click',function(){door(now);scrollTo({top:0,behavior:'instant'});$('ppNames').focus({preventScroll:true});});
