@@ -19,6 +19,8 @@ EXCLUDED_HTML = {
     "reflections.html",  # moved to barua.html
     "parks.html",  # moved to tanzania.html
     "desk.html",  # the short address of admin.html
+    "guide.html", "booklet.html",  # private pages without the menu: the guide's phone, and paper
+    "night.html", "noche.html", "routes.html", "rutas.html", "august.html", "agosto.html",  # addresses said in the films; they lead on at once
 }
 REQUIRED_META_EXEMPT = {
     # Search-engine verification file, not a public page.

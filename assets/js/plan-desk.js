@@ -80,7 +80,7 @@ export function missing(p) {
   return m;
 }
 
-export function planDesk({ sb, esc, toast, write, audit, when, onChange, letterOf = () => null, tell = null }) {
+export function planDesk({ sb, esc, toast, write, audit, when, onChange, letterOf = () => null, tell = null, guide = null }) {
   const box = document.getElementById('planDesk'), list = document.getElementById('planList');
   let camps = null;
   const nightsOf = async lang => { camps ||= {}; return camps[lang] ||= await fetch('data/kilimanjaro-nights' + (lang === 'es' ? '.es' : '') + '.json').then(r => { if (!r.ok) throw new Error('camps'); return r.json(); }); };
@@ -123,11 +123,11 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange, letterO
     box.innerHTML = `<p><button class="pd-back" data-pd="close">All journeys</button></p>
 <h2 class="pd-h">${esc(B.traveller_name)}</h2>
 ${sent ? `<div class="pd-state"><p><strong>${sent.state === 'accepted' ? `${esc(sent.answered_name)} said yes to version ${sent.version}, ${when(sent.answered_at)}.` : B.booked ? `Their page is open, version ${sent.version}.` : `Version ${sent.version} is with the client, held until ${esc(sent.valid_until)}.`}</strong></p>
-<div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div>${tell && /@/.test(B.contact || '') ? `<div class="field-mb pd-tell"><label class="lbl" for="pdTell">Or write to them on their page. They get an email from Enkiama with the link.</label><textarea class="in log-in" id="pdTell" rows="3" maxlength="4000">${esc(READY[B.lang])}</textarea><p><button class="act go" data-pd="tell">Send it</button></p></div>` : ''}<div id="pdMoney"></div></div>` : ''}
+<div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div>${tell && /@/.test(B.contact || '') ? `<div class="field-mb pd-tell"><label class="lbl" for="pdTell">Or write to them on their page. They get an email from Enkiama with the link.</label><textarea class="in log-in" id="pdTell" rows="3" maxlength="4000">${esc(READY[B.lang])}</textarea><p><button class="act go" data-pd="tell">Send it</button></p></div>` : ''}<div id="pdMoney"></div><div id="pdGuidePage"></div></div>` : ''}
 ${replies.length ? `<div class="pd-replies"><h3>What they answered</h3>${replies.map(r => `<div><p><strong>${esc(r.name)}</strong> ${r.kind === 'yes' ? 'said yes' : 'asks for a change'}, version ${r.version}, ${when(r.created_at)}</p>${r.message ? `<p class="pd-words">${esc(r.message)}</p>` : ''}</div>`).join('')}</div>` : ''}
 ${said()}${D ? form(places) : `<p><button class="act go" data-pd="version">Change it: write version ${sent.version + 1}</button></p><p class="view-sub">They keep seeing version ${sent.version} until you send the new one.</p>`}`;
     if (D) { route(); days(); people(); ready(); }
-    money();
+    money(); if (sent && guide) guide.show($('pdGuidePage'), B, sent);
   }
   /* their own words, in view while you write */
   function said() {
@@ -174,7 +174,7 @@ ${area('pdNote', 'Your letter to them', D.note, 5)}
 <div class="form-row">${f('pdPrice', 'Price for everything', D.price, 'type="number" min="1" step="0.01" inputmode="decimal"')}<div><label class="lbl" for="pdCur">Currency</label><select class="in" id="pdCur">${['EUR', 'USD', 'GBP'].map(c => `<option${c === D.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></div>${f('pdFor', 'The price is for', D.price_for, 'placeholder="the two of you, everything together"')}</div>
 <div class="form-row">${f('pdDep', 'Deposit', D.deposit, 'type="number" min="1" step="0.01" inputmode="decimal"')}${f('pdBal', 'Balance, or second payment, by', D.balance_due, 'type="date"')}<div${B.booked ? ' hidden' : ''}>${f('pdValid', 'You hold this plan until', D.valid_until, `type="date" min="${iso(new Date())}"`).replace(/^<div>|<\/div>$/g, '')}</div></div>
 ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
-<div class="pd-end"><p id="pdReady" aria-live="polite"></p><div class="log-row"><button class="act" data-pd="look">See it as they will</button><button class="act go" data-pd="send" id="pdSend">Send version ${D.version}</button><span id="pdSaved" class="view-sub" aria-live="polite"></span></div></div></div>`;
+<div class="pd-end"><p id="pdReady" aria-live="polite"></p><div class="log-row"><button class="act" data-pd="look">See it as they will</button><button class="act" data-pd="book">See the booklet</button><button class="act go" data-pd="send" id="pdSend">Send version ${D.version}</button><span id="pdSaved" class="view-sub" aria-live="polite"></span></div></div></div>`;
 
   let stops = [];
   function route() { $('pdStops').innerHTML = stops.map(([k, n], i) => `<li><span>${esc(P[k].en)}</span><button class="act" data-stop="${i}" data-by="-1" aria-label="One night less in ${esc(P[k].en)}">−</button><strong>${n} ${n === 1 ? 'night' : 'nights'}</strong><button class="act" data-stop="${i}" data-by="1" aria-label="One night more in ${esc(P[k].en)}">+</button><button class="act no" data-stop="${i}" data-by="0" aria-label="Remove ${esc(P[k].en)}">Remove</button></li>`).join(''); }
@@ -289,7 +289,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
       }
       case 'day': { const l = D.days[D.days.length - 1]; D.days.push({ place: l ? l.place : 'arusha', title: '', words: '', sleep: '', meals: '', fly: false, img: '' }); days(); return later(); }
       case 'copy': try { await navigator.clipboard.writeText(link(B)); toast('Link copied'); } catch (_) { toast('Select the link and copy it by hand'); } return;
-      case 'look': read(); try { localStorage.setItem('enkiama.look', JSON.stringify({ booking: { ...B, token: undefined, contact: undefined }, proposal: { ...asSeen(D, B.lang), booked: !!B.booked, payments: D.prices === 'hidden' ? [] : B.payments || [], state: 'sent', open: !B.booked, lang: B.lang } })); } catch (_) { toast('This browser does not allow the preview'); return; } window.open('journey.html#look', 'enkiama-look'); return;
+      case 'look': case 'book': read(); try { localStorage.setItem('enkiama.look', JSON.stringify({ booking: { ...B, token: undefined, contact: undefined }, proposal: { ...asSeen(D, B.lang), booked: !!B.booked, payments: D.prices === 'hidden' ? [] : B.payments || [], state: 'sent', open: !B.booked, lang: B.lang } })); } catch (_) { toast('This browser does not allow the preview'); return; } window.open((t.dataset.pd === 'book' ? 'booklet' : 'journey') + '.html#look', 'enkiama-look'); return;
       case 'version': { D = await draft(); if (D) open(B.id); return; }
       case 'send': {
         if (!await flush()) return; if (gaps().length) return;

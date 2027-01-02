@@ -205,3 +205,18 @@ test('a journey booked elsewhere: its money counts, its page is closed, and nobo
 test('client: a booked journey with its prices follows the payments', async ({ page }) => {
   await client(page, { ...GROUP, booked: true, open: false, valid_until: null }); await expect(page.locator('#jySaid')).toHaveText('Vuestro viaje está reservado.'); await expect(page.locator('#jyAnswer')).toBeHidden(); await expect(page.locator('#jySteps li').first()).toContainText('El viaje está reservado'); await expect(page.locator('#jySteps')).toContainText('Recibido de 1 de 2.');
 });
+
+test('desk: the page of the guide, opened, read back, closed, with no price in it', async ({ page, context }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('dialog', d => d.accept());
+  const B = { id: 'b1', token: 'a'.repeat(32), traveller_name: 'Ana Gil', contact: 'ana@example.com', party_note: 'two friends', journey_title: 'Elefantes', depart_date: later(2), return_date: later(4), status: 'accepted', lang: 'es', booked: true, payments: [], costs: [], created_at: '2026-12-02T00:00:00Z' };
+  const S = { id: 'p1', booking_id: 'b1', version: 1, state: 'sent', note: 'A private letter', days: PLAN.days, included: [], not_included: [], guide: 'Sadick', who_answers: 'Enkiama.', price: 5000, deposit: 500, currency: 'EUR', prices: 'full', people: [], created_at: '2026-12-02T00:00:00Z' };
+  const fake = FAKE.replace('bookings:[], proposals:[]', `bookings:[${JSON.stringify(B)}], proposals:[${JSON.stringify(S)}], guide_pages:[], guide_notes:[{booking_id:'b1',day:1,body:'All <b>well</b>.',updated_at:'2026-12-05T18:00:00Z'}]`);
+  await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: fake, headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/admin.html'); await expect(page.locator('#todayAhead')).toContainText('The guide, day 1: All <b>well</b>.'); await page.locator('#todayAhead [data-plan]').click();
+  const g = page.locator('.pd-guide'); await expect(g).toContainText('Day 1. All <b>well</b>.'); await page.fill('#gdNote', 'Ana walks slowly.'); await g.locator('.pd-more summary').click(); await page.fill('#gd0', 'Airport at 19:40.');
+  const [look] = await Promise.all([context.waitForEvent('page'), g.locator('[data-gp=look]').click()]); await expect(look.locator('#gToday')).toContainText('Airport at 19:40'); await expect(look.locator('#gNote')).toHaveText('Ana walks slowly.'); expect(await look.evaluate(() => localStorage.getItem('enkiama.look.guide'))).not.toMatch(/5000|500|private letter|example\.com/); await look.close();
+  await g.locator('[data-gp=open]').click(); await expect(g.locator('summary').first()).toHaveText('The guide’s page, open'); let row = await page.evaluate(() => window.__db.guide_pages[0]); expect(row).toMatchObject({ booking_id: 'b1', open: true, note: 'Ana walks slowly.' }); expect(row.days[0]).toBe('Airport at 19:40.');
+  await expect(g.getByLabel('Link for the guide')).toHaveValue(new RegExp('/guide\\.html\\?g=' + row.token + '$')); await g.locator('[data-gp=new]').click(); await expect(g.getByLabel('Link for the guide')).toHaveValue(/g=[0-9a-f]{32}$/); await expect(g.getByLabel('Link for the guide')).not.toHaveValue(new RegExp(row.token));
+  if (process.env.SHOT) await g.screenshot({ path: process.env.SHOT });
+  await g.locator('[data-gp=shut]').click(); await expect(g.locator('summary').first()).toHaveText('The guide’s page, closed'); await expect(g.getByLabel('Link for the guide')).toHaveCount(0); expect(errors).toEqual([]);
+});

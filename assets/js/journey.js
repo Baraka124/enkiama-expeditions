@@ -5,7 +5,7 @@
   function $(i){return document.getElementById(i);}
   var q=new URLSearchParams(location.search),key=q.get('k')||q.get('t')||(location.hash.match(/k=([a-f0-9]+)/)||[])[1],PL=window.EnkiamaPlaces||{};
   var ES={letter:'Una carta de Baraka.',care:'Quién cuida de vosotros.',guide:'Vuestro guía',who:'De día y de noche',cost:'Lo que cuesta.',choose:'Elige un nombre para ver lo que paga cada uno.',yes:'Incluido',no:'No incluido',deposit:'La señal',balance:'El resto','if':'Si cambian los planes',
-    answer:'¿Qué os parece?',dear:'Querido Baraka:',sayyes:'Sí. Este es nuestro viaje.',saychange:'Casi. Cambiaríamos algo.',name:'Tu nombre',path:'Por dónde vamos.',know:'Conviene saber.',papers:'Vuestros documentos.',ask:'¿Alguna pregunta?',print:'Imprimirlo o guardarlo en PDF',ready:'Antes de salir.',talk:'Entre nosotros.',towrite:'Escribid a Enkiama',send:'Enviar'};
+    answer:'¿Qué os parece?',dear:'Querido Baraka:',sayyes:'Sí. Este es nuestro viaje.',saychange:'Casi. Cambiaríamos algo.',name:'Tu nombre',path:'Por dónde vamos.',know:'Conviene saber.',papers:'Vuestros documentos.',ask:'¿Alguna pregunta?',book:'Este viaje, en un cuaderno.',bookwords:'La carta, el mapa y cada día, con páginas para vuestras notas. Para imprimirlo, o para llevarlo en el móvil donde no hay cobertura.',bookopen:'Abrir el cuaderno',ready:'Antes de salir.',talk:'Entre nosotros.',towrite:'Escribid a Enkiama',send:'Enviar'};
   var es=false,L=function(en,sp){return es?sp:en;};
   function make(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function safe(u){try{var a=new URL(u,location.href);return /^https?:$/.test(a.protocol)?a.href:'';}catch(e){return '';}}
@@ -229,6 +229,11 @@
     if(!(p&&p.lang==='es')||window.EnkT)return Promise.resolve(draw(b,p,pretend));
     return script('es').catch(function(){}).then(function(){draw(b,p,pretend);return edges().catch(function(){});});
   }
+  /* the same plan as a small book. An example or a preview has no key, so the plan waits for the booklet on this device */
+  function book(b,p,pretend,pic){
+    var u=key&&!pretend?'booklet.html?k='+encodeURIComponent(key):'booklet.html#look',keep=function(){if(pretend)try{localStorage.setItem('enkiama.look',JSON.stringify({booking:b,proposal:p}));}catch(e){}};
+    ['jyCover','jyBookOpen'].forEach(function(i){$(i).href=u;$(i).addEventListener('click',keep);});if(!$('jyCover').querySelector('img')){var m=make('img');m.alt='';m.src=img(pic)||img('lengai-plain');$('jyCover').insertBefore(m,$('jyCover').firstChild);}$('jyBookName').textContent=b.journey_title||L('Your journey','Vuestro viaje');$('jyBook').hidden=false;
+  }
   function draw(b,p,pretend){
     es=!!(p&&p.lang==='es');
     if(es){document.documentElement.lang='es';[].forEach.call(document.querySelectorAll('.jy [data-t]'),function(e){e.textContent=ES[e.getAttribute('data-t')]||e.textContent;});$('jyAsk').firstChild.textContent='Escribe a Baraka';$('jyAsk').setAttribute('data-talk-topic','Sobre nuestro viaje:');}
@@ -239,6 +244,7 @@
     var dates=b.depart_date&&b.return_date?day(b.depart_date,{day:'numeric',month:'long'})+L(' to ',' a ')+day(b.return_date):'';
     $('jyFor').textContent=(b.example?b.traveller_name+', ':L('For ','Para ')+b.traveller_name+(b.party_note?', ':''))+dot(b.party_note||'')+(dates?' '+dates.charAt(0).toUpperCase()+dates.slice(1)+'.':'');
     $('jyDays').textContent=p&&p.state==='sent'&&!p.booked?L('A plan for you to read. Nothing is booked yet.','Un plan para leer. Todavía no hay nada reservado.'):count(b);
+    if(D.length)book(b,p,pretend,pic);
     var note=p&&p.note||b.welcome_note;if(note){$('jyNote').textContent=note;$('jyLetter').hidden=false;}
     $('loading').hidden=$('notfound').hidden=$('offline').hidden=true;$('content').hidden=false;
     if(p){climb(D,b).then(nav);road(D,b);cost(p,b);if(p.booked){$('jySaid').textContent=L('Your journey is booked.','Vuestro viaje está reservado.');$('jySaidNext').textContent=L('This page stays with you until you are home. If something changes, you will see it here.','Esta página os acompaña hasta que volváis a casa. Si algo cambia, lo veréis aquí.');$('jyYesSaid').hidden=false;}else if(p.state==='sent')answer(b,p,pretend);else said(b,p);}
@@ -265,7 +271,6 @@
     Promise.all([ask('get_booking',{p_token:key}),ask('get_proposal',{p_token:key})]).then(function(r){var b=Array.isArray(r[0])?r[0][0]:r[0];if(b&&b.traveller_name&&b.status!=='archived')return open(b,r[1]);else show('notfound');}).catch(function(e){if(window.console)console.warn('journey',e);show('offline');});
   }
   $('jyAgain').addEventListener('click',start);
-  $('jyPrint').addEventListener('click',function(){print();});
   addEventListener('hashchange',function(){if(/^#(example|climb)$/.test(location.hash)&&$('content').hidden)start();});
   start();
 })();

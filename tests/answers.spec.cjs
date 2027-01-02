@@ -45,3 +45,9 @@ test.describe('The questions people search', () => {
     for (const p of PAGES) { await page.goto(`/es/${p}.html`); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); }
   });
 });
+
+test('films: each address said at the end of a film leads to its page', async ({ page }) => {
+  for (const [from, to] of [['night', '/summit-night.html'], ['noche', '/es/summit-night.html'], ['routes', '/machame-or-lemosho.html'], ['rutas', '/es/machame-or-lemosho.html'], ['august', '/february-or-august.html'], ['agosto', '/es/february-or-august.html']]) {
+    await page.goto('/' + from + '.html', { waitUntil: 'commit' }); await page.waitForURL(u => u.pathname === to);
+  }
+});

@@ -17,7 +17,7 @@ SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
          "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania",
          "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown", "album", "animals", "messages", "confirm", "climb", "society-and-culture", "companions", "experience-view", "compose", "notes", "photographs", "your-journey",
-         "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route", "summit-night", "prepare", "machame-or-lemosho", "february-or-august", "tanzania-with-children"]
+         "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route", "summit-night", "crater-morning", "the-herd", "prepare", "machame-or-lemosho", "february-or-august", "tanzania-with-children"]
 # Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
 PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown",
           "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route"}

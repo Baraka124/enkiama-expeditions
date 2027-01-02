@@ -38,6 +38,8 @@ const allPages = [
   'compose.html',
   'your-journey.html',
   'journey.html',
+  'booklet.html',
+  'guide.html',
   'experience-view.html',
   'trip.html',
   'kilimanjaro-route.html',

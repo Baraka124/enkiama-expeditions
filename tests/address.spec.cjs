@@ -13,7 +13,7 @@ async function live(page) {
   });
   return { lost, counted };
 }
-const PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !/^(google|admin|desk|parks|reflections|404)/.test(f)).map(f => f.slice(0, -5));
+const PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !/^(google|admin|desk|parks|reflections|404|(night|noche|routes|rutas|august|agosto)\.)/.test(f)).map(f => f.slice(0, -5));
 
 test('every page opens without .html, in both languages, and leads only to pages that exist', async ({ page }) => {
   test.setTimeout(240000); const L = await live(page), wrong = [], known = new Set(PAGES.map(p => '/' + p)); known.add('/').add('/es/').add('/404');

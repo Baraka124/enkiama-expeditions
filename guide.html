@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The guide's page: Enkiama Expeditions</title>
+<script src="assets/js/address.js"></script>
+<meta name="description" content="The days of one journey, for the guide who walks it.">
+<meta name="theme-color" content="#12211a">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-32.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/guide.css">
+</head>
+<body>
+<header class="g-top"><img src="assets/logo-footer.png" alt="Enkiama Tanzania" width="120" height="35"><p id="gState" role="status"></p></header>
+<main id="main" tabindex="-1">
+<section class="g-say" id="gSay"><h1>Opening the journey.</h1><p></p></section>
+<div id="gPage" hidden>
+<section class="g-day" id="gToday"></section>
+<section class="g-tonight" id="gTonight" hidden><h2>One line tonight.</h2><p>How they are, and anything that changed. Only Enkiama reads it.</p><label for="gDayOf">Which day</label><select id="gDayOf"></select><label for="gLine">Your line</label><textarea id="gLine" rows="3" maxlength="2000"></textarea><button type="button" id="gKeep">Send it</button><p id="gLineSay" role="status"></p></section>
+<section class="g-sand" id="gKnow" hidden><h2>Good to know.</h2><p id="gNote"></p></section>
+<section id="gWho"><h2>The travellers.</h2><p id="gParty"></p><ul id="gPeople"></ul></section>
+<section class="g-dark" id="gWords" hidden><h2>A few words in Spanish.</h2><dl id="gPhrases"></dl></section>
+<section><h2>Every day.</h2><div id="gDays"></div></section>
+<section class="g-dark"><h2>Who answers.</h2><p id="gAnswers"></p><p class="g-small" id="gSaved"></p></section>
+</div></main>
+<script src="assets/js/enkiama.js"></script>
+<script src="assets/js/plan-places.js"></script>
+<script src="assets/js/guide.js"></script>
+</body>
+</html>

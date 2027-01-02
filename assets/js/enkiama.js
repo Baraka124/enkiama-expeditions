@@ -17,7 +17,8 @@
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
-      body: body ? JSON.stringify(body) : undefined
+      body: body ? JSON.stringify(body) : undefined,
+      keepalive: !!body && JSON.stringify(body).length < 30000   /* a word sent while the page closes still arrives */
     });
   }
 
@@ -148,7 +149,7 @@
 
     /* fire and forget — never block the page */
     var send = function () {
-      api('page_views', 'POST', {
+      return api('page_views', 'POST', {
         path: path,
         referrer_host: ref,
         device: device,
@@ -160,7 +161,8 @@
         if (window.console && console.warn) console.warn('Enkiama analytics: page view not recorded', e);
       });
     };
-    if ('requestIdleCallback' in window) requestIdleCallback(send, { timeout: 2500 });
+    if (document.documentElement.hasAttribute('data-door')) window.EnkCounted = send();   /* an address said in a film: counted before it leads on */
+    else if ('requestIdleCallback' in window) requestIdleCallback(send, { timeout: 2500 });
     else setTimeout(send, 1200);
   } catch (e) {}
 })();

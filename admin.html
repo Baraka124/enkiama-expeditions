@@ -201,6 +201,7 @@
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { planDesk } from './assets/js/plan-desk.js';
+import { guideDesk } from './assets/js/guide-desk.js';
 import { posters } from './assets/js/posters.js';
 import { moneyDesk } from './assets/js/money.js';
 import { peopleDesk, real } from './assets/js/desk-people.js';
@@ -297,7 +298,7 @@ async function audit(action, table, id, detail){
   catch(e){ if(window.console) console.warn('audit failed', e); }
 }
 
-let ENQ=[], LET=[], COM=[], JOU=[], INT=[], MSG=[], jEditing=null, LOGS=[], AUDIT=[], MEMO=[], BOOK=[], PROP=[], REPL=[], NIGHTS=null;
+let ENQ=[], LET=[], COM=[], JOU=[], INT=[], MSG=[], jEditing=null, LOGS=[], AUDIT=[], MEMO=[], BOOK=[], PROP=[], REPL=[], GNOTE=[], NIGHTS=null;
 const DATA = () => ({ ENQ, COM, INT, MSG, LOGS, BOOK, PROP, JOU });
 const folk = peopleDesk({ sb, esc, toast, write, audit, when, me:()=>window.__enkOperator, data:DATA, reload:async()=>{ await loadPeople(); folk.paint(); renderToday(); },
   exportAll: P => download('enkiama-people.csv', toCSV(P.flatMap(p => p.letters.map(l => ({ name:l.d.name, contact:l.d.contact, phone:l.d.phone, written:l.d.created_at, kind:{enquiries:'letter',companions:'looks for company',journey_interest:'asks to join'}[l.t], words:l.d.message||l.d.journey||l.d.words, drawn:l.d.composed_journey, status:l.d.status, note:l.d.notes }))))) });
@@ -318,7 +319,7 @@ function renderToday(){
   $('todayList').hidden = !L.length;
   $('todayList').innerHTML = memory.rows(L);
   const A = ahead({ BOOK, PROP }); $('todayAhead').hidden = !A.length;
-  $('todayAhead').innerHTML = A.length ? `<h2>Journeys ahead</h2><ol>${A.map(x=>`<li><b>${x.there?'In Tanzania':x.days+` <small>${x.days===1?'day':'days'}</small>`}</b><strong>${esc(x.b.traveller_name)}</strong><p>${esc([x.b.journey_title, 'from '+x.from].filter(Boolean).join(', '))}.${x.money?' '+esc(x.money)+'.':''}</p>${nextMoment(x.b,x.p)?`<p>${esc(nextMoment(x.b,x.p))}</p>`:''}<div class="card-acts"><button class="act" data-plan="${x.b.id}">Open the plan</button></div></li>`).join('')}</ol>` : '';
+  $('todayAhead').innerHTML = A.length ? `<h2>Journeys ahead</h2><ol>${A.map(x=>`<li><b>${x.there?'In Tanzania':x.days+` <small>${x.days===1?'day':'days'}</small>`}</b><strong>${esc(x.b.traveller_name)}</strong><p>${esc([x.b.journey_title, 'from '+x.from].filter(Boolean).join(', '))}.${x.money?' '+esc(x.money)+'.':''}</p>${nextMoment(x.b,x.p)?`<p>${esc(nextMoment(x.b,x.p))}</p>`:''}${(n=>n?`<p>The guide, day ${n.day}: ${esc(n.body)}</p>`:'')(GNOTE.find(n=>n.booking_id===x.b.id))}<div class="card-acts"><button class="act" data-plan="${x.b.id}">Open the plan</button></div></li>`).join('')}</ol>` : '';
   const DONE = AUDIT.filter(a=>!a.action?.startsWith('morning')); $('todayDone').hidden = !DONE.length;
   $('todayDone').querySelector('ul').innerHTML = DONE.slice(0,20).map(a=>`<li><span>${a.action?.startsWith(ACTION)?esc(recordOf(a,BOOK.find(b=>b.id===a.subject_id)?.traveller_name)):esc((a.action||'').replace('→',': ').replace(/^./,c=>c.toUpperCase()))}${a.detail&&!a.action?.startsWith(ACTION)?', '+esc(a.detail):''}</span><time>${when(a.created_at)}</time></li>`).join('');
 }
@@ -396,13 +397,15 @@ function jFill(d){
 const letterOf = b => { const d = ENQ.find(x=>x.id===b.enquiry_id); return d ? { text:d.message, at:d.created_at, drawn:drawn([d.composed_journey,d.message].filter(Boolean).join('\n')) } : null; };
 const tell = async (b, body) => { const room = ENQ.find(x=>x.id===b.enquiry_id && real(x))?.room || b.token; if(!await write(sb.from('messages').insert({ room, author:'enkiama', body }))) return false; audit('told them on their page','bookings',b.id,b.traveller_name); toast('Sent'); await loadPeople(); folk.paint(); renderToday(); return true; };
 const memory = rememberDesk({ sb, esc, toast, write, tell, actor:OPERATOR, repaint:renderToday, reload:async()=>{ await loadPeople(); folk.paint(); renderToday(); } });
-const plans = planDesk({ sb, esc, toast, write, audit, when, letterOf, tell, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
+const plans = planDesk({ guide: guideDesk({ sb, esc, toast, write, audit, when }), sb, esc, toast, write, audit, when, letterOf, tell, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
 async function loadBookings(){
   const el = $('bkList');
-  const [b,p,r] = await Promise.all([
+  const [b,p,r,g] = await Promise.all([
     sb.from('bookings').select('*').order('created_at',{ascending:false}),
     sb.from('proposals').select('*').order('version',{ascending:false}),
-    sb.from('proposal_replies').select('*').order('created_at',{ascending:false})]);
+    sb.from('proposal_replies').select('*').order('created_at',{ascending:false}),
+    sb.from('guide_notes').select('*').order('updated_at',{ascending:false}).limit(200)]);
+  GNOTE=g.data||[];
   const error = b.error||p.error||r.error;
   if(error){ el.innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
   BOOK=b.data; PROP=p.data; REPL=r.data;
@@ -550,11 +553,11 @@ if(backupBtn) backupBtn.addEventListener('click', async () => {
   const original = backupBtn.textContent;
   backupBtn.textContent = 'Gathering everything…';
   try {
-    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','proposals','proposal_replies','messages','contact_log','admin_audit','page_views','visit_steps'];
+    const tables = ['enquiries','letters','companions','open_journeys','journey_interest','bookings','proposals','proposal_replies','guide_pages','guide_notes','messages','contact_log','admin_audit','page_views','visit_steps'];
     const failed = [];
     const dump = { exported_at: new Date().toISOString(), by: OPERATOR(), data: {} };
     for (const t of tables) {
-      const { data, error } = await allRows(() => sb.from(t).select('*').order(t==='page_views'?'viewed_at':t==='visit_steps'?'at':'created_at'));
+      const { data, error } = await allRows(() => sb.from(t).select('*').order(t==='page_views'?'viewed_at':t==='visit_steps'?'at':/^guide_/.test(t)?'updated_at':'created_at'));
       dump.data[t] = error ? { error: error.message } : data;
       if(error) failed.push(t);
     }
@@ -652,7 +655,9 @@ async function loadAnalytics(){
         <span class="bar-val">${n}</span>
       </div>`).join('');
   };
-  $('barPages').innerHTML = bars(tally(data,'path'));
+  /* who came from a film: each one says its own address at the end */
+  const FILM = {night:'Film, the summit night',noche:'Film, la noche de cumbre',routes:'Film, Machame or Lemosho',rutas:'Film, Machame o Lemosho',august:'Film, February or August',agosto:'Film, febrero o agosto'}, film = d => FILM[d.path.replace(/^\/|\.html$/g,'')];
+  $('barPages').innerHTML = bars([...tally(data.filter(film).map(d=>({path:film(d)})),'path'), ...tally(data.filter(d=>!film(d)),'path')]);
   $('barRefs').innerHTML  = bars(tally(data,'referrer_host'));
   const langEl = $('barLang');
   if(langEl) langEl.innerHTML = bars(tally(data.filter(d=>d.lang),'lang'));

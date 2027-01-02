@@ -1,0 +1,2 @@
+/* The short address said at the end of a film: it is counted on its own, and leads to the page at once, or after half a second where the signal is poor. */
+(function(){'use strict';var to=document.currentScript.getAttribute('data-to'),gone=false;function go(){if(gone)return;gone=true;location.replace(to+location.hash);}if(window.EnkCounted)window.EnkCounted.then(go,go);setTimeout(go,window.EnkCounted?600:0);})();
