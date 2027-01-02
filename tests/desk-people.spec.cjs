@@ -36,14 +36,14 @@ const ids = (page, t) => page.evaluate(t => window.__db[t].map(r => r.id), t);
 
 test('today says what to do, the most important first, and only what is true', async ({ page }) => {
   const bad = await desk(page), li = page.locator('#todayList li');
-  await expect(li.locator('strong')).toHaveText(['Tom', 'Marta', 'A guide', 'Still thinking', 'Ana y Luis', 'Ruth']);
+  await expect(li.locator('strong')).toHaveText(['Tom', 'Marta', 'A guide', 'Still thinking', 'Ana y Luis', 'Already home', 'Ruth']);
   await expect(li.nth(0)).toContainText('Waiting 4 days'); await expect(li.nth(4)).toContainText('€200 to confirm the journey'); await expect(li.nth(2)).toContainText('To pay €800 since'); await expect(li.nth(3)).toContainText('they have not answered');
-  await expect(page.locator('#todayLede')).toHaveText('Six things need you. One letter waits for the writer to confirm the email.');
+  await expect(page.locator('#todayLede')).toHaveText('Seven things need you. One letter waits for the writer to confirm the email.');
   await expect(page.locator('#todayAhead li')).toHaveCount(1); await expect(page.locator('#todayAhead')).toContainText('40 days'); await expect(page.locator('#todayAhead')).toContainText('€1,000 still to come');
   const group = await page.evaluate(async () => { const { toDo } = await import('/assets/js/desk-today.js'); const head = who => ({ name: who, lines: [{ what: 'x', amount: 1000 }], pay: [100, 600, 300] });
     return toDo({ people: [], REPL: [], LET: [], BOOK: [{ id: 'g', traveller_name: 'Three friends', booked: true, status: 'confirmed', payments: [{ who: 'B', amount: 100 }] }], PROP: [{ booking_id: 'g', state: 'draft', currency: 'EUR', people: ['A', 'B', 'C'].map(head) }] }).map(x => x.who + ': ' + x.why); });
   expect(group).toEqual(['Three friends: €200 to confirm the journey, from A and C']);
-  await li.nth(3).locator('button').click(); await expect(page.locator('.pd-h')).toHaveText('Still thinking'); expect(bad).toEqual([]);
+  await li.nth(3).locator('[data-plan]').click(); await expect(page.locator('.pd-h')).toHaveText('Still thinking'); expect(bad).toEqual([]);
 });
 
 test('one person is one place, and an address nobody confirmed never joins its owner', async ({ page }) => {

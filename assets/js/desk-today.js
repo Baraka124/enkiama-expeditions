@@ -3,7 +3,7 @@ import { reckon } from './money.js';
 const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10), noon = d => new Date(d + 'T12:00:00').getTime();
 const long = d => new Date(noon(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 export const euros = (n, c) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: c, minimumFractionDigits: 0, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
-const planOf = (b, PROP) => { const L = PROP.filter(x => x.booking_id === b.id); return L.find(x => x.state === 'accepted' || x.state === 'sent') || L.find(x => x.state === 'draft'); };
+export const planOf = (b, PROP) => { const L = PROP.filter(x => x.booking_id === b.id); return L.find(x => x.state === 'accepted' || x.state === 'sent') || L.find(x => x.state === 'draft'); };
 const since = (t, now) => { const n = Math.floor((now - t) / DAY); return n ? `Waiting ${n} ${n === 1 ? 'day' : 'days'}` : 'Since today'; };
 
 export function toDo({ people, BOOK, PROP, REPL, LET, now = Date.now() }) {
@@ -19,9 +19,9 @@ export function toDo({ people, BOOK, PROP, REPL, LET, now = Date.now() }) {
       for (const step of new Set(next.map(c => c.step))) {
         const C = next.filter(c => c.step === step), by = C[0].by, first = step === 0, over = by && by < today; if (!first && !(by && by <= iso(now + 10 * DAY))) continue;
         const sum = C.reduce((n, c) => n + c.amount, 0), from = C.length > 1 ? `, from ${C.slice(0, -1).map(c => c.who).join(', ')} and ${C.at(-1).who}` : '';
-        out.push({ kind: 'money', who: C.length > 1 ? name : C[0].who, why: `${euros(sum, r.cur)} ${first ? 'to confirm the journey' : over ? 'should have arrived on ' + long(by) : 'arrives by ' + long(by)}${from}`, late: !!over, go: 'Open Money', set: ['goto', 'money'], w: over ? 3 : 5 }); }
+        out.push({ kind: 'money', id: b.id, step, from: C.map(c => c.who), who: C.length > 1 ? name : C[0].who, why: `${euros(sum, r.cur)} ${first ? 'to confirm the journey' : over ? 'should have arrived on ' + long(by) : 'arrives by ' + long(by)}${from}`, late: !!over, go: 'Open Money', set: ['goto', 'money'], w: over ? 3 : 5 }); }
     }
-    if (p.state === 'sent' && !b.booked && p.valid_until && p.valid_until <= iso(now + 4 * DAY) && !out.some(o => o.set[1] === b.id)) out.push({ kind: 'plan', who: name, why: p.valid_until < today ? `The date of their plan passed on ${long(p.valid_until)}` : `Their plan is held until ${long(p.valid_until)}, and they have not answered`, late: p.valid_until < today, go: 'Open the plan', set: ['plan', b.id], w: 4 });
+    if (p.state === 'sent' && !b.booked && p.valid_until && p.valid_until <= iso(now + 4 * DAY) && !out.some(o => o.set[1] === b.id)) out.push({ kind: 'plan', id: b.id, who: name, why: p.valid_until < today ? `The date of their plan passed on ${long(p.valid_until)}` : `Their plan is held until ${long(p.valid_until)}, and they have not answered`, late: p.valid_until < today, go: 'Open the plan', set: ['plan', b.id], w: 4 });
   }
   for (const b of live) for (const c of (b.costs || []).filter(c => !c.paid && c.by && c.by <= iso(now + 5 * DAY))) out.push({ kind: 'pay', who: c.who, why: `To pay ${euros(+c.amount, c.currency || planOf(b, PROP)?.currency || 'EUR')} ${c.by < today ? 'since' : 'by'} ${long(c.by)}, ${c.what}`, late: c.by < today, go: 'Open Money', set: ['goto', 'money'], w: c.by < today ? 3.5 : 5.5 });
   for (const l of LET.filter(l => l.status === 'private' && l.consent_to_publish)) out.push({ kind: 'letter', who: l.name || 'A traveller', why: 'lets you publish this letter', words: l.letter, go: 'Read it', set: ['goto', 'letters'], w: 6 });

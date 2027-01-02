@@ -8,7 +8,7 @@ let n=0;
 function from(t){
   const rows = T[t] = T[t] || []; let op='select', val, f=()=>true;
   const q = { select(){return q}, order(){return q}, limit(){return q}, range(){return q}, gte(){return q},
-    eq(k,v){ const g=f; f=r=>g(r)&&r[k]===v; return q }, insert(v){op='insert';val=v;return q}, update(v){op='update';val=v;return q}, delete(){op='delete';return q},
+    eq(k,v){ const g=f; f=r=>g(r)&&r[k]===v; return q },in(k,v){const g=f;f=r=>g(r)&&v.includes(r[k]);return q}, insert(v){op='insert';val=v;return q}, update(v){op='update';val=v;return q}, delete(){op='delete';return q},
     then(ok,no){ let data; if(window.__down) return Promise.resolve({data:null,error:{message:'no connection'}}).then(ok,no);
       if(op==='insert'){ data=[{id:'n'+(++n),token:'a'.repeat(32),status:'planning',created_at:'2026-12-02T00:00:00Z',...val}]; rows.push(...data); }
       else { data=rows.filter(f); if(op==='update') data.forEach(r=>Object.assign(r,JSON.parse(JSON.stringify(val)))); if(op==='delete') T[t]=rows.filter(r=>!f(r)); }

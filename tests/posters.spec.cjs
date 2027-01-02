@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const FAKE = `const rows={proposals:[{booking_id:'b',price:29560,days:[{place:'moshi',title:'Ana lands',sleep:'Secret Lodge'},{place:'selela',title:'x'},{place:'serengeti',title:'x'},{place:'serengeti',title:'Home',home:true}]}]};
-const from=t=>{const q={then:(a,b)=>Promise.resolve({data:rows[t]||[],error:null}).then(a,b)};for(const k of ['select','order','limit','range','gte','eq','insert','update','delete'])q[k]=()=>q;return q};
+const from=t=>{const q={then:(a,b)=>Promise.resolve({data:rows[t]||[],error:null}).then(a,b)};for(const k of ['select','order','limit','range','gte','eq','in','insert','update','delete'])q[k]=()=>q;return q};
 const session={user:{email:'desk@example.com'}};export const createClient=()=>({from,rpc:async()=>({data:[]}),auth:{getSession:async()=>({data:{session}}),onAuthStateChange(f){setTimeout(()=>f('SIGNED_IN',session));},signOut:async()=>({}),signInWithOtp:async()=>({})}});`;
 const lit = page => page.evaluate(() => { const c = document.getElementById('poCanvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 40004) s.add((d[i] >> 4) + ',' + (d[i + 1] >> 4) + ',' + (d[i + 2] >> 4)); return [c.width, c.height, s.size]; });
 for (const width of [360, 1280]) test(`desk: a poster is drawn, changed and saved ${width}`, async ({ page }) => {

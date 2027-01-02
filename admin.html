@@ -205,6 +205,7 @@ import { posters } from './assets/js/posters.js';
 import { moneyDesk } from './assets/js/money.js';
 import { peopleDesk, real } from './assets/js/desk-people.js';
 import { toDo, ahead, prepareLink } from './assets/js/desk-today.js';
+import { remember, rememberDesk, nextMoment, recordOf, ACTION } from './assets/js/desk-remember.js';
 import { drawn } from './assets/js/desk-drawn.js';
 
 const SUPABASE_URL = 'https://trhwjbavwiiqujcsjppo.supabase.co';
@@ -296,7 +297,7 @@ async function audit(action, table, id, detail){
   catch(e){ if(window.console) console.warn('audit failed', e); }
 }
 
-let ENQ=[], LET=[], COM=[], JOU=[], INT=[], MSG=[], jEditing=null, LOGS=[], AUDIT=[], BOOK=[], PROP=[], REPL=[], NIGHTS=null;
+let ENQ=[], LET=[], COM=[], JOU=[], INT=[], MSG=[], jEditing=null, LOGS=[], AUDIT=[], MEMO=[], BOOK=[], PROP=[], REPL=[], NIGHTS=null;
 const DATA = () => ({ ENQ, COM, INT, MSG, LOGS, BOOK, PROP, JOU });
 const folk = peopleDesk({ sb, esc, toast, write, audit, when, me:()=>window.__enkOperator, data:DATA, reload:async()=>{ await loadPeople(); folk.paint(); renderToday(); },
   exportAll: P => download('enkiama-people.csv', toCSV(P.flatMap(p => p.letters.map(l => ({ name:l.d.name, contact:l.d.contact, phone:l.d.phone, written:l.d.created_at, kind:{enquiries:'letter',companions:'looks for company',journey_interest:'asks to join'}[l.t], words:l.d.message||l.d.journey||l.d.words, drawn:l.d.composed_journey, status:l.d.status, note:l.d.notes }))))) });
@@ -304,22 +305,22 @@ const folk = peopleDesk({ sb, esc, toast, write, audit, when, me:()=>window.__en
 /* everybody who wrote, whichever page they wrote from */
 async function loadPeople(){
   const ask = (t,up) => sb.from(t).select('*').order('created_at',{ascending:!!up});
-  const [e,c,i,m,l,a] = await Promise.all([ask('enquiries'), ask('companions'), ask('journey_interest'), ask('messages',1), ask('contact_log'), sb.from('admin_audit').select('*').order('created_at',{ascending:false}).limit(40)]);
+  const [e,c,i,m,l,a,r] = await Promise.all([ask('enquiries'), ask('companions'), ask('journey_interest'), ask('messages',1), ask('contact_log'), sb.from('admin_audit').select('*').order('created_at',{ascending:false}).limit(40), sb.from('admin_audit').select('*').in('action',['sent','later','none'].map(x=>ACTION+x)).order('created_at',{ascending:false}).limit(1000)]);
   const error = e.error||c.error||i.error||m.error;
   if(error){ toast('The people did not load: '+error.message); return; }
-  ENQ=e.data; COM=c.data; INT=i.data; MSG=m.data; LOGS=l.data||[]; AUDIT=a.data||[];
+  ENQ=e.data; COM=c.data; INT=i.data; MSG=m.data; LOGS=l.data||[]; AUDIT=a.data||[]; if(r.error) toast('What you already sent did not load: '+r.error.message); else MEMO=r.data;
 }
 
 function renderToday(){
   $('todayDate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const L = toDo({ people:folk.all(), BOOK, PROP, REPL, LET }), held = folk.all().filter(p=>p.state==='held').length, NUM=['','One thing needs','Two things need','Three things need','Four things need','Five things need','Six things need','Seven things need','Eight things need','Nine things need'];
+  const L = remember({ todo:toDo({ people:folk.all(), BOOK, PROP, REPL, LET }), people:folk.all(), BOOK, PROP, REPL, MEMO, prepare:(b,p)=>NIGHTS?prepareLink(b,p,NIGHTS,'https://enkiama.com'):'', link:b=>'https://enkiama.com/journey?k='+b.token }), held = folk.all().filter(p=>p.state==='held').length, NUM=['','One thing needs','Two things need','Three things need','Four things need','Five things need','Six things need','Seven things need','Eight things need','Nine things need'];
   $('todayLede').textContent = (L.length ? (NUM[L.length]||L.length+' things need')+' you.' : 'Nothing needs you today.') + (held ? ` ${held===1?'One letter waits':held+' letters wait'} for the writer to confirm the email.` : '');
   $('todayList').hidden = !L.length;
-  $('todayList').innerHTML = L.map(x=>`<li><div><strong>${esc(x.who)}</strong><p class="td-why${x.late?' td-late':''}">${esc(x.why[0].toUpperCase()+x.why.slice(1))}.</p>${x.words?`<p class="td-words">${esc(x.words)}</p>`:''}</div><button class="act${x.w<3?' go':''}" data-${x.set[0]}="${esc(x.set[1])}">${x.go}</button></li>`).join('');
+  $('todayList').innerHTML = memory.rows(L);
   const A = ahead({ BOOK, PROP }); $('todayAhead').hidden = !A.length;
-  $('todayAhead').innerHTML = A.length ? `<h2>Journeys ahead</h2><ol>${A.map(x=>`<li><b>${x.there?'In Tanzania':x.days+` <small>${x.days===1?'day':'days'}</small>`}</b><strong>${esc(x.b.traveller_name)}</strong><p>${esc([x.b.journey_title, 'from '+x.from].filter(Boolean).join(', '))}.${x.money?' '+esc(x.money)+'.':''}</p><div class="card-acts"><button class="act" data-plan="${x.b.id}">Open the plan</button></div></li>`).join('')}</ol>` : '';
+  $('todayAhead').innerHTML = A.length ? `<h2>Journeys ahead</h2><ol>${A.map(x=>`<li><b>${x.there?'In Tanzania':x.days+` <small>${x.days===1?'day':'days'}</small>`}</b><strong>${esc(x.b.traveller_name)}</strong><p>${esc([x.b.journey_title, 'from '+x.from].filter(Boolean).join(', '))}.${x.money?' '+esc(x.money)+'.':''}</p>${nextMoment(x.b,x.p)?`<p>${esc(nextMoment(x.b,x.p))}</p>`:''}<div class="card-acts"><button class="act" data-plan="${x.b.id}">Open the plan</button></div></li>`).join('')}</ol>` : '';
   $('todayDone').hidden = !AUDIT.length;
-  $('todayDone').querySelector('ul').innerHTML = AUDIT.slice(0,20).map(a=>`<li><span>${esc((a.action||'').replace('→',': ').replace(/^./,c=>c.toUpperCase()))}${a.detail?', '+esc(a.detail):''}</span><time>${when(a.created_at)}</time></li>`).join('');
+  $('todayDone').querySelector('ul').innerHTML = AUDIT.slice(0,20).map(a=>`<li><span>${a.action?.startsWith(ACTION)?esc(recordOf(a,BOOK.find(b=>b.id===a.subject_id)?.traveller_name)):esc((a.action||'').replace('→',': ').replace(/^./,c=>c.toUpperCase()))}${a.detail&&!a.action?.startsWith(ACTION)?', '+esc(a.detail):''}</span><time>${when(a.created_at)}</time></li>`).join('');
 }
 
 async function loadLetters(){
@@ -394,6 +395,7 @@ function jFill(d){
 /* the letter a plan answers, and the journey drawn with it */
 const letterOf = b => { const d = ENQ.find(x=>x.id===b.enquiry_id); return d ? { text:d.message, at:d.created_at, drawn:drawn([d.composed_journey,d.message].filter(Boolean).join('\n')) } : null; };
 const tell = async (b, body) => { const room = ENQ.find(x=>x.id===b.enquiry_id && real(x))?.room || b.token; if(!await write(sb.from('messages').insert({ room, author:'enkiama', body }))) return false; audit('told them on their page','bookings',b.id,b.traveller_name); toast('Sent'); await loadPeople(); folk.paint(); renderToday(); return true; };
+const memory = rememberDesk({ sb, esc, toast, write, tell, actor:OPERATOR, repaint:renderToday, reload:async()=>{ await loadPeople(); folk.paint(); renderToday(); } });
 const plans = planDesk({ sb, esc, toast, write, audit, when, letterOf, tell, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
 async function loadBookings(){
   const el = $('bkList');

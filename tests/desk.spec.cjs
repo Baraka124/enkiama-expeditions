@@ -11,7 +11,7 @@ function from(t){
   let op='select', val, f=()=>true;
   const q = {
     select(){return q}, order(){return q}, limit(){return q}, range(){return q}, gte(){return q},
-    eq(k,v){ const g=f; f=r=>g(r)&&r[k]===v; return q },
+    eq(k,v){ const g=f; f=r=>g(r)&&r[k]===v; return q },in(k,v){const g=f;f=r=>g(r)&&v.includes(r[k]);return q},
     insert(v){op='insert';val=v;return q}, update(v){op='update';val=v;return q}, delete(){op='delete';return q},
     then(ok,no){
       let data;
