@@ -205,7 +205,7 @@ import { posters } from './assets/js/posters.js';
 import { moneyDesk } from './assets/js/money.js';
 import { peopleDesk, real } from './assets/js/desk-people.js';
 import { toDo, ahead, prepareLink } from './assets/js/desk-today.js';
-import { remember, rememberDesk, nextMoment, recordOf, ACTION } from './assets/js/desk-remember.js';
+import { remember, WORDS, rememberDesk, nextMoment, recordOf, ACTION } from './assets/js/desk-remember.js';
 import { drawn } from './assets/js/desk-drawn.js';
 
 const SUPABASE_URL = 'https://trhwjbavwiiqujcsjppo.supabase.co';
@@ -313,14 +313,14 @@ async function loadPeople(){
 
 function renderToday(){
   $('todayDate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const L = remember({ todo:toDo({ people:folk.all(), BOOK, PROP, REPL, LET }), people:folk.all(), BOOK, PROP, REPL, MEMO, prepare:(b,p)=>NIGHTS?prepareLink(b,p,NIGHTS,'https://enkiama.com'):'', link:b=>'https://enkiama.com/journey?k='+b.token }), held = folk.all().filter(p=>p.state==='held').length, NUM=['','One thing needs','Two things need','Three things need','Four things need','Five things need','Six things need','Seven things need','Eight things need','Nine things need'];
+  const L = remember({ todo:toDo({ people:folk.all(), BOOK, PROP, REPL, LET }), people:folk.all(), BOOK, PROP, REPL, MEMO, prepare:(b,p)=>NIGHTS?prepareLink(b,p,NIGHTS,'https://enkiama.com'):'', link:b=>'https://enkiama.com/journey?k='+b.token, WORDS }), held = folk.all().filter(p=>p.state==='held').length, NUM=['','One thing needs','Two things need','Three things need','Four things need','Five things need','Six things need','Seven things need','Eight things need','Nine things need'];
   $('todayLede').textContent = (L.length ? (NUM[L.length]||L.length+' things need')+' you.' : 'Nothing needs you today.') + (held ? ` ${held===1?'One letter waits':held+' letters wait'} for the writer to confirm the email.` : '');
   $('todayList').hidden = !L.length;
   $('todayList').innerHTML = memory.rows(L);
   const A = ahead({ BOOK, PROP }); $('todayAhead').hidden = !A.length;
   $('todayAhead').innerHTML = A.length ? `<h2>Journeys ahead</h2><ol>${A.map(x=>`<li><b>${x.there?'In Tanzania':x.days+` <small>${x.days===1?'day':'days'}</small>`}</b><strong>${esc(x.b.traveller_name)}</strong><p>${esc([x.b.journey_title, 'from '+x.from].filter(Boolean).join(', '))}.${x.money?' '+esc(x.money)+'.':''}</p>${nextMoment(x.b,x.p)?`<p>${esc(nextMoment(x.b,x.p))}</p>`:''}<div class="card-acts"><button class="act" data-plan="${x.b.id}">Open the plan</button></div></li>`).join('')}</ol>` : '';
-  $('todayDone').hidden = !AUDIT.length;
-  $('todayDone').querySelector('ul').innerHTML = AUDIT.slice(0,20).map(a=>`<li><span>${a.action?.startsWith(ACTION)?esc(recordOf(a,BOOK.find(b=>b.id===a.subject_id)?.traveller_name)):esc((a.action||'').replace('→',': ').replace(/^./,c=>c.toUpperCase()))}${a.detail&&!a.action?.startsWith(ACTION)?', '+esc(a.detail):''}</span><time>${when(a.created_at)}</time></li>`).join('');
+  const DONE = AUDIT.filter(a=>!a.action?.startsWith('morning')); $('todayDone').hidden = !DONE.length;
+  $('todayDone').querySelector('ul').innerHTML = DONE.slice(0,20).map(a=>`<li><span>${a.action?.startsWith(ACTION)?esc(recordOf(a,BOOK.find(b=>b.id===a.subject_id)?.traveller_name)):esc((a.action||'').replace('→',': ').replace(/^./,c=>c.toUpperCase()))}${a.detail&&!a.action?.startsWith(ACTION)?', '+esc(a.detail):''}</span><time>${when(a.created_at)}</time></li>`).join('');
 }
 
 async function loadLetters(){

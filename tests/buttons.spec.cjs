@@ -24,7 +24,7 @@ test('every place is drawn once, explained in four parts, and says who is with y
   test.setTimeout(120000); await page.setViewportSize({ width: 390, height: 844 });
   const read = i => page.evaluate(i => { const l = document.querySelectorAll('.cp-four li')[i]; scrollTo({ top: l.getBoundingClientRect().top + scrollY - 380, behavior: 'instant' }); }, i);
   const edge = k => page.evaluate(k => Math.round(document.querySelector('.cp-cut svg').getBoundingClientRect()[k]), k);
-  for (const p of DRAWN) { await page.goto(`/${p}.html`); await read(0); await expect.poll(() => edge('left'), p).toBe(0); await read(3); await expect.poll(async () => Math.abs(await edge('right') - 390), { message: p, timeout: 15000 }).toBeLessThan(3); }
+  for (const p of DRAWN) { await page.goto(`/${p}.html`); await read(0); await expect.poll(() => edge('left'), p).toBe(0); await expect.poll(async () => (await read(3), await page.waitForTimeout(700), Math.abs(await edge('right') - 390)), { message: p, timeout: 15000 }).toBeLessThan(3); }
 });
 
 test('an answer from the mountain can be sent as it stands', async ({ page }) => {

@@ -12,7 +12,7 @@ for (const [w, h] of [[1440, 800], [390, 760]]) test(`the land follows the sente
   while (await page.locator('#ldPrev').isEnabled()) await page.click('#ldPrev'); await expect(page.locator('#ldMove')).toHaveText('The journey begins here.');
   const seen = [await page.locator('#ldName').innerText()]; while (await page.locator('#ldNext').isEnabled()) { await page.click('#ldNext'); seen.push(await page.locator('#ldName').innerText()); }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  await page.click('#ldOpen'); await expect(page).toHaveURL(/your-journey\.html#1228100$/); expect((await page.locator('#yjLine button').allInnerTexts())).toEqual(seen); expect(bad).toEqual([]);
+  await page.click('#ldOpen'); await expect(page).toHaveURL(/your-journey\.html#1228100$/); await expect.poll(() => page.locator('#yjLine button').allInnerTexts()).toEqual(seen); expect(bad).toEqual([]);
 });
 test('every photograph fills its piece of land, and every name has room', async ({ page }) => {
   await offline(page); await page.goto('/index.html');

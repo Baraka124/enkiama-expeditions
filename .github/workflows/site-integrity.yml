@@ -47,6 +47,8 @@ jobs:
           python3 scripts/build_credits.py --check
           python3 scripts/build_album.py --check
           python3 scripts/build_animals.py --check
+          node scripts/build_morning.mjs --check
+          node --experimental-strip-types --no-warnings tests/db/morning.mjs
 
       - name: Report generated CSS drift
         shell: bash

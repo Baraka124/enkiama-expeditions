@@ -1,5 +1,7 @@
 /* The desk where a plan is written: choose the places and nights, let the days be drafted, change every word, then send.
    The database (supabase/006_proposals.sql) decides what may be sent; this page only helps to get there. */
+import { owes } from './reckon.js';
+export { owes };
 const P = window.EnkiamaPlaces;
 export const ROUTES = {
   'The north, 8 days': 'arusha 1, tarangire 2, ngorongoro 1, serengeti 3',
@@ -49,7 +51,6 @@ export function campDays(route, nights, lang, before = []) {
 }
 /* a traveller's own price: the lines, the total, and three payments (10, 60 and 30 per cent, the first two rounded up to tens) */
 const cents = n => Math.round(n * 100) / 100;
-export const owes = h => cents((h.lines || []).reduce((n, l) => n + (+l.amount || 0), 0));
 export const split = total => { const a = Math.min(total, Math.ceil(cents(total * .1) / 10) * 10), b = Math.min(cents(total - a), Math.ceil(cents(total * .6) / 10) * 10); return [a, b, cents(total - a - b)]; };
 export const linesOf = text => text.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20).map(s => { const x = s.split('|').map(t => t.trim()), last = x.length > 1 ? x.pop() : '', n = last.replace(/[€$£\s]/g, '').replace('−', '-'), v = n === '' || !/^[+-]?\d+([.,]\d{1,2})?$/.test(n) ? NaN : +n.replace(',', '.'); return { what: x[0] || '', ...(x[1] ? { note: x.slice(1).join(' | ') } : {}), amount: v }; });
 const adds = h => String(h.name || '').trim() && h.lines?.length && h.lines.every(l => l.what && Number.isFinite(l.amount)) && owes(h) > 0 && h.pay?.length === 3 && h.pay.every(v => Number.isFinite(v) && v >= 0) && cents(h.pay[0] + h.pay[1] + h.pay[2]) === owes(h);

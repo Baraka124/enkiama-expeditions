@@ -1,5 +1,5 @@
 /* What needs you today, the most important first. Pure: rows in, a list of things to do out. */
-import { reckon } from './money.js';
+import { reckon } from './reckon.js';
 const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10), noon = d => new Date(d + 'T12:00:00').getTime();
 const long = d => new Date(noon(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 export const euros = (n, c) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: c, minimumFractionDigits: 0, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);

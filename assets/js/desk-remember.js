@@ -1,7 +1,7 @@
 /* What the desk remembers for you: a plan gone quiet, an answer nobody opened, a payment near, the month before, the days after they are home.
    Each one brings a message already written, in their language. Nothing leaves until you press the button.
    What you did with each moment is a line in admin_audit: "remembered sent|later|none", with the key of the moment. */
-import { reckon } from './money.js';
+import { reckon } from './reckon.js';
 import { euros, planOf } from './desk-today.js';
 const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10), noon = d => new Date(d + 'T12:00:00').getTime(), at = x => new Date(x).getTime() || 0;
 const on = (d, es) => new Date(noon(d)).toLocaleDateString(es ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long' });
@@ -11,7 +11,7 @@ const site = es => 'https://enkiama.com/' + (es ? 'es/' : '');
 export const ACTION = 'remembered ';
 
 /* the words. Short, one thing each, and always an easy way to say no */
-const WORDS = {
+export const WORDS = {
   quiet: es => es ? 'Quería saber cómo os ha caído el plan. ¿Hay algo que cambiaríais, o algo que no se entiende bien? Si ahora no es el momento, decídmelo sin problema y no insisto.'
     : 'I wanted to ask how the plan feels. Is there something you would change, or something that is not clear? If this is not the moment, just tell me, and I will not insist.',
   soon: (es, d) => es ? `Puedo mantener vuestro plan hasta el ${on(d, 1)}. Si necesitáis unos días más para pensarlo, decídmelo y vuelvo a preguntar por las camas.`
@@ -31,7 +31,7 @@ const WORDS = {
 };
 
 /* pure: what toDo() found, and the moments it cannot see, each with its message. What you already dealt with stays away */
-export function remember({ todo, people, BOOK, PROP, REPL = [], MEMO = [], now = Date.now(), prepare = () => '', link = () => '' }) {
+export function remember({ todo, people, BOOK, PROP, REPL = [], MEMO = [], now = Date.now(), prepare = () => '', link = () => '', WORDS }) {
   const today = iso(now), out = [], done = new Map();
   for (const m of [...MEMO].sort((a, b) => at(a.created_at) - at(b.created_at))) done.set(m.detail, { what: m.action.slice(ACTION.length), at: at(m.created_at) });
   const rest = key => { const d = done.get(key); if (!d) return false; const days = (now - d.at) / DAY; return d.what === 'later' ? days < 3 : key.startsWith('money:') ? days < 5 : true; };
