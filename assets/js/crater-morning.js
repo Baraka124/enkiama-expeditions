@@ -69,7 +69,7 @@
   }
   dateI.min=iso(first);dateI.max=iso(end);dateI.addEventListener('change',function(){var t=read(dateI.value);if(t)choose(t,true);else dateI.value=iso(day);});
   root.querySelector('.cr-cloud').addEventListener('click',function(){sky=true;press();me.redraw();});root.querySelector('.cr-clear').addEventListener('click',function(){sky=false;press();me.redraw();});
-  root.querySelector('.sn-pic').addEventListener('click',function(){me.keep(T('A morning in the crater','Una mañana en el cráter'),new Date(day).toLocaleDateString(es?'es-ES':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+T(', Ngorongoro, Tanzania',', Ngorongoro, Tanzania'),'crater-enkiama.jpg');});
+  root.querySelector('.sn-pic').addEventListener('click',function(){me.keep(T('A morning in the crater','Una mañana en el cráter'),new Date(day).toLocaleDateString(es?'es-ES':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+T(', Ngorongoro, Tanzania',', Ngorongoro, Tanzania'),'crater-enkiama.jpg',4,.5);});
   var base=es?'../':'',ready=Promise.all(['data/crater-weather.json','assets/crater/lines.json'].map(function(u){return fetch(base+u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});})).then(function(r){
     WEA=r[0];L=r[1];way=L.way.map(function(p){return [p[0]*1000,p[1]*1000];});len=[0];for(var i=1;i<way.length;i++)len.push(len[i-1]+Math.hypot(way[i][0]-way[i-1][0],way[i][1]-way[i-1][1]));
     var q=new URLSearchParams(location.search).get('day'),kept=null;try{kept=sessionStorage.getItem(KEY);}catch(e){}choose(read(q)||read(kept)||first+30*DAY,false);});

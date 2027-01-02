@@ -41,6 +41,6 @@
         return {view:{x:0,z:0,y:y+O.mix(a.up,b.up,m),yaw:a.yaw+turn*m,pitch:O.mix(a.p,b.p,m),fov:O.mix(a.f,b.f,m)},world:{sun:sun,cover:rain*.86,base:640,green:.52,haze:O.mix(15000,27000,O.step(6.5,9,h)),time:o.calm?0:now,wind:.5+rain*.5,dust:O.mix(a.dust,b.dust,m),rain:rain,rainAt:252,lush:.62,dry:[.33,.25,.12]},
           hud:[clock(h),me.num(Math.max(0,Math.min(ALL,Math.round((h-M[0].h)*3600)))),T('of 1,300,000','de 1.300.000')],sound:{wind:.35+rain*.4,dove:i===0?.4:0,gnu:O.clamp(O.mix(a.n,b.n,m)/70,0,1)}};
       }};});}});
-  root.querySelector('.sn-pic').addEventListener('click',function(){me.keep(T('I stood in the herd','He estado dentro de la manada'),T('February, the southern Serengeti','Febrero, sur del Serengeti'),'herd-enkiama.jpg');});
+  root.querySelector('.sn-pic').addEventListener('click',function(){me.keep(T('I stood in the herd','He estado dentro de la manada'),T('February, the southern Serengeti','Febrero, sur del Serengeti'),'herd-enkiama.jpg',3,.4);});
   window.EnkHerd={M:M};
 })();

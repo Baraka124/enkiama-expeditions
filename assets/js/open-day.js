@@ -55,11 +55,12 @@
     if(!(window.AudioContext||window.webkitAudioContext))ear.hidden=true;ear.addEventListener('click',function(){hear.on(!hear.is());});
 
     /* the picture to keep is made on this device, and goes nowhere */
-    D.keep=function(title,line,file){var w=where(),F=scene&&scene.frame(Math.min(o.long.length-1,Math.floor(cur)),cur-Math.floor(cur),cur,performance.now()/1000,{tall:true,small:small,dt:0,calm:calm});
+    /* of the best moment, not of the last one */
+    D.keep=function(title,line,file,i,k){var F=scene&&scene.frame(i,k,i+k,performance.now()/1000,{tall:true,small:small,dt:0,calm:calm});
       function card(im,sx,sy,sw,sh){var c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;x.fillStyle='#f4eddf';x.fillRect(0,0,1080,1350);x.drawImage(im,sx,sy,sw,sh,0,0,1080,1040);x.fillStyle='#0f1712';var z=84;do{x.font='400 '+z+'px Fraunces, serif';z-=2;}while(x.measureText(title).width>950);x.fillText(title,64,1154);x.font='400 34px "Instrument Sans", sans-serif';x.fillText(line,66,1216);x.fillText('Enkiama Expeditions, enkiama.com',66,1290);
         c.toBlob(function(b){if(!b)return;var f=new File([b],file,{type:'image/jpeg'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},9000);},'image/jpeg',.92);}
-      void w;if(!scene){var im=new Image();im.onload=function(){var s=Math.min(im.width,im.height*1080/1040);card(im,(im.width-s)/2,0,s,s*1040/1080);};im.src=base+'assets/images/'+o.stills[o.stills.length-1];return;}
-      var ow=cv.width,oh=cv.height;cv.width=1080;cv.height=1040;F.view.yaw+=yaw;F.view.fov=58;scene.ground.draw(F.view,F.world);card(cv,0,0,1080,1040);cv.width=ow;cv.height=oh;dirty=true;wake();};
+      if(!scene){var im=new Image();im.onload=function(){var s=Math.min(im.width,im.height*1080/1040);card(im,(im.width-s)/2,0,s,s*1040/1080);};im.src=base+'assets/images/'+o.stills[i];return;}
+      var ow=cv.width,oh=cv.height;cv.width=1080;cv.height=1040;F.view.fov=Math.max(F.view.fov,44);scene.ground.draw(F.view,F.world);card(cv,0,0,1080,1040);cv.width=ow;cv.height=oh;dirty=true;wake();};
     D.redraw=function(){touched=performance.now();wake();};
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();still();});
     size();root.classList.add('sn-real');
