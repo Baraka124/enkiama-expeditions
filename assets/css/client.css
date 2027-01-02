@@ -3,7 +3,7 @@
 .jy-nav a{display:flex;align-items:center;min-height:50px;color:inherit;font:400 18px/1.2 'Instrument Sans',sans-serif;text-decoration:none}.jy-nav a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}.jy-nav a:focus-visible{outline:2px solid #ffd275;outline-offset:2px}
 .jy :is(section,div)[tabindex="-1"]:focus{outline:0}.jy :is(#jyRoad,section){scroll-margin-top:64px}
 .hs section.jy-talk{min-height:0;padding-block:clamp(3.4rem,9svh,7rem)}.hs section.jy-talk[hidden]{display:none}.jy-talk .rm-top h2{margin:0}.jy-talk ol:empty+form{margin-top:0}
-.jy-links{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin-top:.5rem}.jy-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.jy-links{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin-top:.5rem}.jy-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 @media(max-width:860px){.jy-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 1.5rem}.jy-nav::-webkit-scrollbar{display:none}.jy-nav a{white-space:nowrap}}
 @media print{.jy-nav,.jy-talk,#jyReady .jy-links{display:none!important}}
 @layer enk-premium{.hs.jy #content>.hs-hero.hs-pic{min-height:calc(100svh - 62px)!important}}.hs.jy #content>.hs-hero.hs-pic{min-height:calc(100svh - 62px)}
