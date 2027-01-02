@@ -14,3 +14,9 @@
 }
 @media(max-width:860px){.fm-gate{grid-template-columns:minmax(0,1fr)}.fm-gate video{aspect-ratio:4/5}.fm-wide video{aspect-ratio:4/3}.fm-head{grid-template-columns:1fr;justify-items:start}
   .fm-row ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;padding:0 1.35rem;scroll-padding:0 1.35rem}.fm-row li{flex:0 0 74%;scroll-snap-align:start}}
+/* a tall film, whole, with its words beside it */
+.hs section.fm-tall{grid-template-columns:auto minmax(0,1fr)}.fm-tall video{aspect-ratio:9/16!important;width:min(26rem,34vw,calc(82svh*.5625))!important;max-height:none!important}.fm-tall .fm-do{display:flex;flex-wrap:wrap;margin:1.2rem 0 .6rem!important}.fm-tall .fm-do a:not(.hs-btn){display:inline-flex;align-items:center;min-height:46px;color:inherit;font-size:20px;text-underline-offset:.3em}
+.fm.hs-sand{background:#e6cf9f;color:#0f1712}.fm.hs-sand video{background:#12211a}.fm.hs-sand :is(a,button):focus-visible{outline-color:#12211a}
+@layer enk-premium{.fm.hs-sand :is(h2,p){color:#0f1712!important}.fm-tall p:not(.fm-big):not(.fm-do){margin-top:1.4rem!important}}
+@media(max-width:860px){.hs section.fm-tall{grid-template-columns:minmax(0,1fr)}.fm-tall video{width:min(100%,24rem)!important}}
+@layer enk-premium{.fm.fm-tall .fm-do:has(.hs-btn){margin-top:1.6rem!important}}

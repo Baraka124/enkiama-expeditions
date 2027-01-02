@@ -94,6 +94,7 @@ def spanish(page, text, words, missing):
 
     for a, b in RAW:
         text = text.replace(a, b)
+    text = re.sub(r'(assets/(?:video|images)/film-[a-z]+)-en\.', r'\1-es.', text)          # films with words in them are made in both languages
     head, body = text.split("</head>", 1)
     head = re.sub(r"(<title>)(.*?)(</title>)", lambda m: m[1] + say(m[2]) + m[3], head, flags=re.S)
     head = re.sub(r'(<meta (?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content=")([^"]*)"',
