@@ -31,6 +31,9 @@
   <url><loc>https://enkiama.com/partners</loc><lastmod>2026-07-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://enkiama.com/great-rift</loc><lastmod>2026-07-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://enkiama.com/kilimanjaro-nights</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enkiama.com/machame-or-lemosho</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enkiama.com/february-or-august</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enkiama.com/tanzania-with-children</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://enkiama.com/prepare</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://enkiama.com/summit-night</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://enkiama.com/kilimanjaro-ready</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -91,4 +94,7 @@
   <url><loc>https://enkiama.com/es/kilimanjaro-route</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://enkiama.com/es/summit-night</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://enkiama.com/es/prepare</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://enkiama.com/es/machame-or-lemosho</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://enkiama.com/es/february-or-august</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://enkiama.com/es/tanzania-with-children</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

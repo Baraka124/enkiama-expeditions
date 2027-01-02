@@ -1147,7 +1147,7 @@ We would like to meet
 = Nos gustaría conocer a
 
 Where you sleep: how Enkiama chooses lodges and camps
-= Dónde dormís: cómo elegid Enkiama los lodges y campamentos
+= Dónde dormís: cómo elige Enkiama los lodges y campamentos
 
 Enkiama owns no lodges, so nothing needs filling. How we choose where you sleep in Tanzania, and what you see before you say yes.
 = Enkiama no tiene lodges, así que no hay camas que llenar. Cómo elegimos dónde dormís en Tanzania y qué veis antes de decir que sí.
@@ -15988,3 +15988,536 @@ Keep a copy
 
 Open a copy on this device
 = Abrir una copia en este dispositivo
+
+Arusha and Mount Meru: a first or last day in Tanzania | Enkiama
+= Arusha y el monte Meru: el primer o el último día en Tanzania | Enkiama
+
+Mahale: walking to the chimpanzees on Lake Tanganyika | Enkiama
+= Mahale: andar hasta los chimpancés en el lago Tanganica | Enkiama
+
+Lake Manyara: half a day of forest, birds and lions | Enkiama
+= Lago Manyara: medio día de bosque, aves y leones | Enkiama
+
+Nyerere National Park (Selous): a safari by boat | Enkiama
+= Parque Nacional de Nyerere (Selous): un safari en barco | Enkiama
+
+Ruaha National Park: lions, elephants and few cars | Enkiama
+= Parque Nacional de Ruaha: leones, elefantes y pocos coches | Enkiama
+
+Stone Town, Zanzibar: what to see in a day or two | Enkiama
+= Stone Town, Zanzíbar: qué ver en uno o dos días | Enkiama
+
+Tarangire National Park: elephants, baobabs and when to go | Enkiama
+= Parque Nacional de Tarangire: elefantes, baobabs y cuándo ir | Enkiama
+
+# --- answers ---
+
+Both
+= Las dos
+
+Six days before the top
+= Seis días antes de la cumbre
+
+You sleep at 2,895 m, in the forest. 540 m up on foot.
+= Dormís a 2.895 m, en el bosque. 540 m de subida a pie.
+
+A bed in Moshi
+= Una cama en Moshi
+
+You have not started yet.
+= Todavía no habéis empezado.
+
+Five days before
+= Cinco días antes
+
+You sleep at 3,505 m, 610 m higher. 630 m up on foot.
+= Dormís a 3.505 m, 610 m más arriba. 630 m de subida a pie.
+
+Machame camp
+= Campamento Machame
+
+You sleep at 2,850 m, in the forest. 1,210 m up on foot, the longest climb of the first days on either route.
+= Dormís a 2.850 m, en el bosque. 1.210 m de subida a pie, la más larga de los primeros días en las dos rutas.
+
+Four days before
+= Cuatro días antes
+
+You sleep at 3,810 m, 305 m higher. A short day.
+= Dormís a 3.810 m, 305 m más arriba. Un día corto.
+
+The same camp, but you slept 960 m lower last night. This is the day that separates the two routes.
+= El mismo campamento, pero anoche dormisteis 960 m más abajo. Este es el día que separa las dos rutas.
+
+Three days before
+= Tres días antes
+
+Up to 4,630 m at Lava Tower, and down to sleep at 3,976 m. From here to the gate the days are the same.
+= Hasta los 4.630 m de Lava Tower, y abajo a dormir a 3.976 m. Desde aquí hasta la puerta de salida, los días son los mismos.
+
+Two days before
+= Dos días antes
+
+The great wall in the morning, and a bed at 3,995 m. Almost the same height as last night, on purpose.
+= Por la mañana, la gran pared. Dormís a 3.995 m, casi a la misma altura que anoche, a propósito.
+
+The day before
+= El día antes
+
+You lie down at 4,672 m, 677 m higher. Every climber on both routes takes this large step, and nobody sleeps much.
+= Os acostáis a 4.672 m, 677 m más arriba. En las dos rutas todo el mundo da este paso grande, y nadie duerme mucho.
+
+The summit
+= La cumbre
+
+5,895 m in the morning, and 3,068 m by night. The next day you walk out through Mweka Gate.
+= 5.895 m por la mañana y 3.068 m por la noche. Al día siguiente salís andando por Mweka Gate.
+
+You start walking at
+= Empezáis a andar a
+
+Climbed on foot, first two days
+= Subida a pie, los dos primeros días
+
+Climbed on foot, the whole route
+= Subida a pie, toda la ruta
+
+Nights with a larger step than advised
+= Noches con un salto mayor que el aconsejado
+
+People on the first days
+= Gente en los primeros días
+
+People on the last days
+= Gente en los últimos días
+
+Giant groundsels in the Barranco valley, which both routes cross
+= Senecios gigantes en el valle de Barranco, por donde pasan las dos rutas
+
+Machame or Lemosho?
+= ¿Machame o Lemosho?
+
+If you can give the mountain eight days, Lemosho. If you have seven, Machame. They become the same path halfway, so you are choosing how it begins.
+= Si podéis darle ocho días a la montaña, Lemosho. Si tenéis siete, Machame. A mitad de camino se convierten en el mismo sendero, así que lo que elegís es cómo empieza.
+
+Two ways in, one way up.
+= Dos entradas, una sola subida.
+
+Day of the climb
+= Día de la subida
+
+Side by side.
+= Una al lado de la otra.
+
+The metres climbed on foot are ours: we measured each day along the mapped path over satellite height data, and rounded them. Camp heights come from published itineraries and can differ by up to about 150 metres between sources. A step counts as larger than advised when you sleep more than about 500 metres higher than the night before, above 3,000 metres. That advice is from the CDC Yellow Book. It compares plans, not people, and it is not medical advice.
+= Los metros de subida a pie son nuestros: medimos cada día sobre el sendero cartografiado, con datos de altura por satélite, y los redondeamos. La altura de los campamentos sale de itinerarios publicados y puede variar hasta unos 150 metros según la fuente. Un salto cuenta como mayor que el aconsejado cuando se duerme más de unos 500 metros por encima de la noche anterior, a partir de 3.000 metros. Ese consejo es del CDC Yellow Book. Esto compara planes, no personas, y no es un consejo médico.
+
+Which one is yours?
+= ¿Cuál es la vuestra?
+
+Lemosho, if you can find one more day.
+= Lemosho, si encontráis un día más.
+
+You start in the west, in a quiet forest, and cross the whole Shira plateau with the mountain in front of you. Your body gets one more night to understand what is happening. It is the one we would start with.
+= Se empieza por el oeste, en un bosque tranquilo, y se cruza toda la meseta de Shira con la montaña delante. El cuerpo tiene una noche más para entender lo que está pasando. Es por la que empezaríamos nosotros.
+
+Machame, if seven days is what there is.
+= Machame, si siete días es lo que hay.
+
+Forest, lava and the great wall at Barranco, all in one week. You will have company, and the first two days are steep. Do not take it in six: the day you would save is the one at Karanga, and your body was counting on it.
+= Bosque, lava y la gran pared de Barranco en una semana. Tendréis compañía, y los dos primeros días son empinados. No la hagáis en seis: el día que se ahorra es el de Karanga, y el cuerpo contaba con él.
+
+Neither, if you want silence.
+= Ninguna, si buscáis silencio.
+
+Both end on the busiest side of the mountain. The Northern Circuit takes nine days and goes round the back, where some mornings you meet nobody.
+= Las dos acaban en el lado más concurrido de la montaña. El Northern Circuit dura nueve días y da la vuelta por detrás, donde hay mañanas en que no os cruzáis con nadie.
+
+All seven routes, night by night
+= Las siete rutas, noche a noche
+
+What people ask next.
+= Lo que se pregunta después.
+
+Which one is easier?
+= ¿Cuál es más fácil?
+
+Neither needs ropes or climbing. Lemosho asks for less on any one of its first days. Machame asks for the same mountain with one day less. The last night is identical, and it is the hard part.
+= Ninguna necesita cuerdas ni saber escalar. Lemosho pide menos en cada uno de sus primeros días. Machame pide la misma montaña con un día menos. La última noche es idéntica, y es la parte difícil.
+
+Which one gets more people to the top?
+= ¿Con cuál llega más gente a la cumbre?
+
+You will see percentages for each route. We do not print one, because we could not show you where it comes from. What can be counted is time, and Lemosho gives you one more night above 3,000 metres.
+= Veréis porcentajes para cada ruta. Nosotros no damos ninguno, porque no podríamos enseñaros de dónde sale. Lo que sí se puede contar es el tiempo, y Lemosho os da una noche más por encima de los 3.000 metros.
+
+Can I do Lemosho in seven days?
+= ¿Se puede hacer Lemosho en siete días?
+
+It is offered. Then it loses a night, and that night was the reason to choose it. With seven days, we would look at Machame first.
+= Se ofrece. Pero entonces pierde una noche, y esa noche era la razón para elegirla. Con siete días, miraríamos antes Machame.
+
+When should we go?
+= ¿Cuándo ir?
+
+January and February, or July to September, are usually the driest. In April and May it rains a great deal, and we would choose another month.
+= Enero y febrero, o de julio a septiembre, suelen ser los meses más secos. En abril y mayo llueve mucho, y elegiríamos otro mes.
+
+How many days do we need in Tanzania?
+= ¿Cuántos días hacen falta en Tanzania?
+
+The days on the mountain, one night before and one after. With two weeks, four or five days with the animals still fit, and after the mountain they are very welcome, because you see them sitting down.
+= Los días de montaña, una noche antes y otra después. Con dos semanas todavía caben cuatro o cinco días con los animales, y después de la montaña se agradecen mucho, porque se ven sentados.
+
+How many days can you give it?
+= ¿Cuántos días podéis darle?
+
+We are choosing between Machame and Lemosho. We have this many days:
+= Dudamos entre Machame y Lemosho. Tenemos estos días:
+
+Machame or Lemosho: which Kilimanjaro route to choose | Enkiama
+= Machame o Lemosho: qué ruta al Kilimanjaro elegir | Enkiama
+
+The two best-known routes up Kilimanjaro, compared day by day: where you sleep, how many metres you climb on foot, and why one more day matters.
+= Las dos rutas más conocidas del Kilimanjaro, comparadas día a día: dónde se duerme, cuántos metros se suben a pie y por qué importa un día más.
+
+Not our choice
+= No lo elegiríamos
+
+Quieter
+= Tranquilo
+
+Best
+= El mejor
+
+Six places, month by month
+= Seis lugares, mes a mes
+
+Green country, warm days and clear mornings on Kilimanjaro. The herds are usually in the south of the Serengeti, and the first calves arrive towards the end.
+= Campo verde, días de calor y mañanas claras en el Kilimanjaro. Las manadas suelen estar en el sur del Serengeti, y los primeros terneros llegan hacia el final.
+
+The calves are born, many of them in the same few weeks, and the cats know it. Dry on the mountain, hot and calm by the sea.
+= Nacen los terneros, muchos en las mismas semanas, y los felinos lo saben. Seco en la montaña, calor y calma junto al mar.
+
+Still good at the start, with the herds in the south. Then the long rain comes, some years early and some years late.
+= El principio todavía es bueno, con las manadas en el sur. Después llegan las lluvias largas, unos años antes y otros después.
+
+The long rain. Very green, very quiet, muddy roads, and some camps closed. Easter often falls here.
+= Las lluvias largas. Muy verde, muy tranquilo, caminos con barro y algunos campamentos cerrados. Semana Santa suele caer aquí.
+
+The rain slowly ends. Few people, tall grass, and animals that are harder to find in it.
+= La lluvia se va poco a poco. Poca gente, hierba alta y animales más difíciles de encontrar en ella.
+
+The dry months begin. Cool mornings, and the herds are usually in the west of the Serengeti. One of our favourites for a first journey.
+= Empiezan los meses secos. Mañanas frescas, y las manadas suelen estar en el oeste del Serengeti. Uno de nuestros favoritos para un primer viaje.
+
+Dry and clear, with the grass getting shorter. The herds move north. The busy weeks start.
+= Seco y despejado, con la hierba cada vez más corta. Las manadas van hacia el norte. Empiezan las semanas con más gente.
+
+Short grass, little water, and everything that drinks is near the rivers. The herds are usually in the north, and some days they cross. It is the busiest month.
+= Hierba corta, poca agua, y todo lo que bebe está cerca de los ríos. Las manadas suelen estar en el norte, y algunos días cruzan. Es el mes con más gente.
+
+The same animals as August and fewer cars. If you can choose, look here.
+= Los mismos animales que en agosto y menos coches. Si podéis elegir, mirad aquí.
+
+Hot and very dry. Tarangire and the south are at their best, with the elephants at the last water.
+= Calor y mucha sequedad. Tarangire y el sur están en su mejor momento, con los elefantes en la última agua.
+
+The short rain, usually an hour or two in the afternoon. Few people, and the country turns green in days.
+= Las lluvias cortas, normalmente una o dos horas por la tarde. Poca gente, y el campo se pone verde en unos días.
+
+Showers early in the month, then more sun. The herds come back to the south. Christmas and New Year fill early.
+= Chubascos a principios de mes y luego más sol. Las manadas vuelven al sur. Navidad y Año Nuevo se llenan pronto.
+
+Wildebeest grazing on green grass, with a blue wall of hills behind
+= Ñus pastando en hierba verde, con una pared de colinas detrás
+
+Green, warm, and full of calves.
+= Verde, calor y terneros por todas partes.
+
+Wildebeest climbing out of a river onto a rocky bank
+= Ñus saliendo de un río por una orilla de rocas
+
+Dry, golden, and everyone at the river.
+= Seco, dorado y todos en el río.
+
+February or August?
+= ¿Febrero o agosto?
+
+Both are good, and they are two different countries. February has the calves, the green and more room. August has the river, the dry light and more cars. Choose by what you would like to see, and then by your holidays.
+= Los dos son buenos, y son dos países distintos. Febrero tiene los terneros, el verde y más sitio. Agosto tiene el río, la luz seca y más coches. Elegid por lo que os gustaría ver, y después por las vacaciones.
+
+The whole year at once.
+= El año entero de una vez.
+
+This is our planning guide for an ordinary year, not a forecast. Rain comes early some years and late in others.
+= Esta es nuestra guía para un año normal, no un pronóstico. Unos años la lluvia llega pronto y otros tarde.
+
+Month by month.
+= Mes a mes.
+
+If your dates are already fixed.
+= Si ya tenéis las fechas.
+
+Only August.
+= Solo agosto.
+
+Go to the north of the Serengeti and give it three nights, because a crossing has no timetable. Put Tarangire before it, for the elephants. Or go south, to Ruaha, where August is just as dry and you share it with far fewer people. Write early: it is the month that fills first.
+= Id al norte del Serengeti y dadle tres noches, porque un cruce no tiene horario. Antes, Tarangire, por los elefantes. O id al sur, a Ruaha, donde agosto es igual de seco y se comparte con mucha menos gente. Escribid pronto: es el mes que antes se llena.
+
+Christmas and New Year.
+= Navidad y Año Nuevo.
+
+The short rain is usually ending and the herds are coming back to the southern plains. Good for the crater, the Serengeti and the sea, with a shower now and then.
+= Las lluvias cortas suelen estar acabando y las manadas vuelven a las llanuras del sur. Bueno para el cráter, el Serengeti y el mar, con algún chubasco.
+
+Easter.
+= Semana Santa.
+
+Look at the date first. In March you may still arrive in time. In April you will probably meet the long rain, and we would tell you so before you pay for a flight.
+= Mirad primero la fecha. Si cae en marzo, quizá lleguéis a tiempo. En abril lo más probable es encontrarse las lluvias largas, y os lo diríamos antes de que pagarais un vuelo.
+
+You are free to choose.
+= Podéis elegir.
+
+June or September. Dry days, good light, and fewer cars than in August. If the calves matter most, the second half of February.
+= Junio o septiembre. Días secos, buena luz y menos coches que en agosto. Si lo que más os importa son los terneros, la segunda mitad de febrero.
+
+Is it cold in August?
+= ¿Hace frío en agosto?
+
+In the early morning, yes. The car is open and the crater rim is at about 2,300 metres, so take a real jacket. By midday you will be in a shirt.
+= A primera hora, sí. El coche va abierto y el borde del cráter está a unos 2.300 metros, así que llevad una chaqueta de verdad. A mediodía iréis en camisa.
+
+Can we be sure of seeing a river crossing?
+= ¿Es seguro ver un cruce del río?
+
+No, and nobody can sell you one. They depend on the rain and on the herds. In August and September you have the best chance in the far north, and more nights are worth more than more parks.
+= No, y nadie puede venderos uno. Dependen de la lluvia y de las manadas. En agosto y septiembre es cuando hay más posibilidades, en el extremo norte, y valen más las noches que los parques.
+
+Does the rain ruin a safari?
+= ¿La lluvia estropea un safari?
+
+The short rain in November and December rarely does. The long rain in April and May can close roads and camps, and then we prefer to say no.
+= Las lluvias cortas de noviembre y diciembre, pocas veces. Las largas de abril y mayo pueden cerrar caminos y campamentos, y entonces preferimos decir que no.
+
+Where are the animals when the herds are somewhere else?
+= ¿Dónde están los animales cuando las manadas están en otro sitio?
+
+In the same place as always. Lions, elephants, giraffes and hippos do not follow the wildebeest. The crater is good all year.
+= Donde siempre. Los leones, los elefantes, las jirafas y los hipopótamos no siguen a los ñus. El cráter es bueno todo el año.
+
+Move the month yourselves.
+= Moved vosotros el mes.
+
+On the map of Tanzania you can slide through the year, say what would make you happiest, and see which places light up.
+= En el mapa de Tanzania podéis recorrer el año, decir qué os haría más felices y ver qué lugares se encienden.
+
+Open the map
+= Abrir el mapa
+
+Which dates do you have?
+= ¿Qué fechas tenéis?
+
+We could travel around these dates:
+= Podríamos viajar en estas fechas:
+
+Ask Enkiama about your dates
+= Preguntar a Enkiama por vuestras fechas
+
+February or August in Tanzania: the year, month by month | Enkiama
+= Cuándo viajar a Tanzania: ¿febrero o agosto? El año, mes a mes | Enkiama
+
+The best time to go to Tanzania, month by month: where the migration usually is, when it rains, and what to do if you can only travel in August, at Christmas or at Easter.
+= La mejor época para viajar a Tanzania, mes a mes: dónde suele estar la gran migración, cuándo llueve y qué hacer si solo podéis en agosto, en Navidad o en Semana Santa.
+
+Not yet
+= Todavía no
+
+Ask us first
+= Preguntadnos antes
+
+The animals, from your own car
+= Los animales, desde vuestro coche
+
+The car is only yours, so it stops, turns round or goes home for a nap when you say so. Under six, we would keep the mornings short and ask each camp if it takes children that small.
+= El coche es solo vuestro, así que para, da la vuelta o vuelve a la siesta cuando digáis. Con menos de seis años haríamos mañanas cortas y preguntaríamos a cada campamento si acepta niños tan pequeños.
+
+The sea at Zanzibar
+= El mar en Zanzíbar
+
+At any age. On some coasts the water leaves for half the day, so we choose the coast by the tide and not by the photograph.
+= A cualquier edad. En algunas costas el agua se va medio día, así que elegimos la costa por la marea y no por la foto.
+
+The forest on Kilimanjaro, for a day
+= El bosque del Kilimanjaro, un día
+
+Monkeys, moss and a waterfall. The whole walk is sixteen kilometres, so small legs do the waterfall and come back.
+= Monos, musgo y una cascada. El paseo entero son dieciséis kilómetros, así que las piernas cortas llegan a la cascada y vuelven.
+
+The top of Kilimanjaro
+= La cumbre del Kilimanjaro
+
+The park sets the age at ten. That is when it is allowed, not when it is a good idea. We would want their doctor’s opinion, and a child who asked for it.
+= El parque pone la edad en diez años. Es cuando se permite, no cuando es buena idea. Querríamos la opinión de su pediatra, y que la idea fuera suya.
+
+A walk among the animals, with a ranger
+= Un paseo entre los animales, con un guarda
+
+Usually from twelve. Each park and camp decides, and some say sixteen.
+= Normalmente desde los doce. Cada parque y cada campamento decide, y algunos dicen dieciséis.
+
+The chimpanzees at Mahale
+= Los chimpancés de Mahale
+
+From twelve. Chimpanzees catch our colds, and small children carry plenty of them. The climb can be long too.
+= Desde los doce. A los chimpancés se les pegan nuestros resfriados, y los niños pequeños llevan muchos. Además, la subida puede ser larga.
+
+A giraffe looking straight at you
+= Una jirafa que os mira de frente
+
+Tanzania with children.
+= Tanzania con niños.
+
+Yes, and from about six it becomes easy. They will remember the dung beetle as well as the lion. What changes is the pace, the beds and two conversations you should have before you book.
+= Sí, y a partir de unos seis años se vuelve fácil. Se acordarán del escarabajo tanto como del león. Lo que cambia es el ritmo, las camas y dos conversaciones que conviene tener antes de reservar.
+
+How old is the youngest?
+= ¿Cuántos años tiene el más pequeño?
+
+Ages are set by the parks and by each camp, and they change. We confirm every one of them in writing before you pay anything.
+= Las edades las ponen los parques y cada campamento, y cambian. Os las confirmamos todas por escrito antes de que paguéis nada.
+
+First, the paediatrician.
+= Primero, el pediatra.
+
+There is malaria in most of the country, and it is more dangerous for a small child than for you. The medicine depends on a child’s weight and age, so this is the first conversation, before the flights. Go to your doctor or to an international vaccination centre with the places, the month and how high you will sleep. We write that page for you.
+= Hay malaria en la mayor parte del país, y para un niño pequeño es más peligrosa que para vosotros. La medicación depende del peso y de la edad, así que esta es la primera conversación, antes que los vuelos. Id a vuestro pediatra o a un centro de vacunación internacional con los lugares, el mes y la altura a la que dormiréis. Esa hoja os la escribimos nosotros.
+
+If the answer is not this year, we will still be here. So will the elephants.
+= Si la respuesta es que este año no, aquí seguiremos. Los elefantes también.
+
+What the CDC tells doctors about children and malaria, in English
+= Lo que el CDC dice a los médicos sobre niños y malaria, en inglés
+
+A journey at their height.
+= Un viaje a su altura.
+
+Three places, not six.
+= Tres lugares, no seis.
+
+Every move costs half a day, and children pay for it first. Tarangire, the crater and one part of the Serengeti are enough. Then the sea, where nobody has to get up.
+= Cada cambio de sitio cuesta medio día, y los niños son los primeros en pagarlo. Con Tarangire, el cráter y una parte del Serengeti basta. Después el mar, donde nadie tiene que madrugar.
+
+Elephants first.
+= Primero los elefantes.
+
+We like to begin in Tarangire, because in the dry months the elephants are easy to find and they do things. A lion asleep is a lion asleep, and a child notices.
+= Nos gusta empezar en Tarangire, porque en los meses secos los elefantes se encuentran fácilmente y hacen cosas. Un león dormido es un león dormido, y un niño se da cuenta.
+
+Out early, back for lunch.
+= Salir pronto y volver a comer.
+
+The animals are awake in the first hours and so are they. The middle of the day is for shade, a swim if there is water, and doing nothing.
+= A primera hora los animales están despiertos, y ellos también. El centro del día es para la sombra, un baño si hay agua y no hacer nada.
+
+One bed where a door opens to yours.
+= Una cama con una puerta que da a la vuestra.
+
+At night, animals can walk through a camp. We ask for family rooms or for tents side by side, and at camp nobody walks alone after dark. That is the rule for adults too.
+= Por la noche los animales pueden pasar por el campamento. Pedimos habitaciones familiares o tiendas contiguas, y de noche nadie camina solo por el campamento. Para los adultos vale la misma regla.
+
+Something to do with their hands.
+= Algo que hacer con las manos.
+
+Ask the guide to teach them one footprint a day. By the end they will be correcting you.
+= Pedidle al guía que les enseñe una huella al día. Al final os corregirán ellos.
+
+Their papers.
+= Sus papeles.
+
+A visa of their own.
+= Su propio visado.
+
+Every child needs a passport and a visa, babies too. Spain’s foreign ministry asks for six months left on the passport and three empty pages.
+= Cada niño necesita pasaporte y visado, también los bebés. El Ministerio de Asuntos Exteriores indica seis meses de validez en el pasaporte y tres páginas libres.
+
+If only one parent travels.
+= Si solo viaja uno de los padres.
+
+Take the written permission your country asks for. In Spain, ask the police or the Guardia Civil how to sign it, and carry the family book or a birth certificate.
+= Llevad la autorización escrita que pida vuestro país. En España, preguntad a la Policía Nacional o a la Guardia Civil cómo firmarla, y llevad el libro de familia o un certificado de nacimiento.
+
+Yellow fever.
+= Fiebre amarilla.
+
+Coming straight from Spain, the certificate is not asked for. If you come from a country with yellow fever, or wait there more than twelve hours between flights, it is. Show us your flights before you buy them.
+= Si venís directamente de España, no se pide el certificado. Si venís de un país con fiebre amarilla, o esperáis allí más de doce horas entre vuelos, sí. Enseñadnos los vuelos antes de comprarlos.
+
+The official page.
+= La página oficial.
+
+Rules change. Read them on the day you apply.
+= Las normas cambian. Leedlas el día que hagáis la solicitud.
+
+Travel advice for Tanzania, from Spain’s foreign ministry, in Spanish
+= Recomendaciones de viaje para Tanzania, del Ministerio de Asuntos Exteriores
+
+Everything before you leave
+= Todo lo de antes de salir
+
+Is it safe with children?
+= ¿Es seguro con niños?
+
+In the car you are with a guide who does this every day, and the animals are used to cars. The rules are few and not negotiable: inside the car near animals, seat belts on the road, and never alone at night. Check your government’s advice too.
+= En el coche vais con un guía que hace esto todos los días, y los animales están acostumbrados a los coches. Las normas son pocas y no se negocian: dentro del coche cerca de los animales, cinturón en la carretera y nunca solos de noche. Consultad también las recomendaciones de vuestro gobierno.
+
+How long are the drives?
+= ¿Cuánto se va en coche?
+
+Between places, usually two to five hours. We cut the long one in two or change it for a small plane, and we tell you which is which before you decide.
+= Entre un lugar y otro, normalmente de dos a cinco horas. El trayecto largo lo partimos en dos o lo cambiamos por una avioneta, y os decimos cuál es cuál antes de que decidáis.
+
+When should a family go?
+= ¿Cuándo ir en familia?
+
+June to September is dry, the grass is short and the animals are easier for children to see. Christmas works too, with some showers.
+= De junio a septiembre está seco, la hierba es corta y a los niños les cuesta menos ver los animales. Navidad también funciona, con algún chubasco.
+
+Can grandparents come?
+= ¿Pueden venir los abuelos?
+
+Please. A car with room for everyone, short walks, and two speeds on the same day. Tell us who cannot manage stairs and we will choose the beds with that in mind.
+= Por favor. Un coche donde quepáis todos, paseos cortos y dos ritmos en el mismo día. Decidnos quién lleva mal las escaleras y elegiremos las camas pensando en eso.
+
+Who is coming, and how old are they?
+= ¿Quién viene, y qué edad tiene?
+
+We would like to come with our children. Their ages are:
+= Nos gustaría ir con nuestros hijos. Tienen estas edades:
+
+Tanzania with children: from what age, when and how | Enkiama
+= Tanzania con niños: a partir de qué edad, cuándo y cómo | Enkiama
+
+A safari with children in Tanzania: what they can do at each age, malaria and the paediatrician, their visas and papers, and a pace that works for everyone.
+= Safari con niños en Tanzania: qué pueden hacer a cada edad, la malaria y el pediatra, sus visados y papeles, y un ritmo que funcione para todos.
+
+Tanzania with children
+= Tanzania con niños
+
+Machame or Lemosho
+= Machame o Lemosho
+
+February or August
+= Febrero o agosto
+
+The year, month by month
+= El año, mes a mes
+
+What they can do at each age
+= Qué pueden hacer a cada edad
+
+The two compared, day by day
+= Las dos comparadas, día a día
+
+Most people end up between two of them.
+= Casi todo el mundo acaba dudando entre dos.
