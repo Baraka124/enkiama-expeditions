@@ -20,10 +20,11 @@ test('every place is drawn once, explained in four parts, and says who is with y
     // no quiz, no tabs, no boxes: what there is to know is written
     expect(await page.locator('main [data-k], main [id$="Result"], main .pr').count(), p).toBe(0);
   }
-  // on a phone the whole drawing goes by while you read down
-  await page.setViewportSize({ width: 390, height: 844 });
-  const x = async f => { await page.evaluate(f => { const r = document.querySelector('.cp-cut').getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight * f, behavior: 'instant' }); }, f); await page.waitForTimeout(150); return page.evaluate(() => { const r = document.querySelector('.cp-cut svg').getBoundingClientRect(); return [r.left, r.right].map(Math.round); }); };
-  for (const p of DRAWN) { await page.goto(`/${p}.html`); expect((await x(.95))[0], p).toBe(0); expect(Math.abs((await x(-.2))[1] - 390), p).toBeLessThan(3); }
+  // on a phone the whole drawing goes by, from its first edge to its last, turning to the text that is being read
+  test.setTimeout(120000); await page.setViewportSize({ width: 390, height: 844 });
+  const read = i => page.evaluate(i => { const l = document.querySelectorAll('.cp-four li')[i]; scrollTo({ top: l.getBoundingClientRect().top + scrollY - 380, behavior: 'instant' }); }, i);
+  const edge = k => page.evaluate(k => Math.round(document.querySelector('.cp-cut svg').getBoundingClientRect()[k]), k);
+  for (const p of DRAWN) { await page.goto(`/${p}.html`); await read(0); await expect.poll(() => edge('left'), p).toBe(0); await read(3); await expect.poll(async () => Math.abs(await edge('right') - 390), { message: p, timeout: 15000 }).toBeLessThan(3); }
 });
 
 test('an answer from the mountain can be sent as it stands', async ({ page }) => {
