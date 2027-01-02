@@ -86,6 +86,7 @@ for (const viewport of viewports) {
 
     for (const path of pages) {
       test(path, async ({ page }) => {
+        if (/kilimanjaro\.html/.test(test.info().title)) test.setTimeout(120000); // the whole mountain in 3D, drawn without a graphics card here: half a minute on a quiet machine
         const runtimeErrors = [];
         const badLocalResponses = [];
         const failedLocalRequests = [];
