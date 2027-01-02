@@ -4,435 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Enkiama — The Ledger</title>
+<title>Enkiama, the desk</title>
 <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<style>
-:root{
-  --ink:#0F1712; --ink-deep:#0A0F0B; --ink2:#131C16; --ink3:#18231B; --ink4:#1F2C23;
-  --forest:#1C3325; --forest-lo:#152619;
-  --leaf:#F1E9D8; --leaf-lo:#E7DcC5; --leaf-edge:#DcCFB2;
-  --ink-hand:#3A3428; --ink-hand-lo:#6B6350;
-  --bone:#EDE6D6; --bone2:#E4DBC7; --bone3:#D6CCB6;
-  --olive:#556B44; --olive-hi:#6E8659; --olive-lt:rgba(85,107,68,0.14);
-  --brass:#BE9E68; --brass-hi:#D8BE8E; --brass-dim:rgba(190,158,104,0.42); --brass-lo:rgba(190,158,104,0.16);
-  --muted:#ADA791; --muted2:#6F6B5F;
-  --rule:rgba(190,158,104,0.10); --rule-md:rgba(190,158,104,0.24); --rule-strong:rgba(190,158,104,0.85);
-  --danger:#A65D4E;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-html{-webkit-text-size-adjust:100%;}
-body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--ink-deep);color:var(--bone);
-  font-size:15px;line-height:1.6;letter-spacing:0.01em;-webkit-font-smoothing:antialiased;min-height:100vh;}
-.fr{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;}
-::selection{background:rgba(85,107,68,0.85);color:var(--bone);}
-button,input,select,textarea{font-family:inherit;color:inherit;}
-a{color:inherit;text-decoration:none;}
-
-.bg{position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(140% 90% at 50% -20%, rgba(28,51,37,0.6), transparent 55%),
-    radial-gradient(120% 120% at 100% 120%, rgba(21,38,25,0.5), transparent 60%),
-    var(--ink-deep);}
-.bg::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(0,0,0,0.55));pointer-events:none;}
-
-/* ══ LOGIN — the threshold ══ */
-.login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2rem;z-index:50;}
-.dawn{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);
-  width:min(680px,86vw);height:min(680px,86vw);border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle, rgba(190,158,104,0.16), rgba(190,158,104,0.05) 40%, transparent 66%);
-  filter:blur(8px);animation:breathe 8s ease-in-out infinite;}
-@keyframes breathe{0%,100%{opacity:0.7;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05);}}
-.login-card{position:relative;width:100%;max-width:400px;text-align:center;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;}
-@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-.login-eye{font-variant-caps:all-small-caps;letter-spacing:0.4em;text-transform:uppercase;font-size:11px;
-  color:var(--brass);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .3s ease both;}
-.login-mark{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144;font-weight:300;
-  font-size:clamp(52px,11vw,72px);letter-spacing:0.005em;color:var(--bone);line-height:0.95;
-  opacity:0;animation:fadeUp 1s .15s ease both;}
-.login-rule{width:0;height:1px;background:var(--rule-strong);margin:1.6rem auto 1.3rem;
-  animation:ruleGrow 1.1s .7s cubic-bezier(.2,.7,.2,1) both;}
-@keyframes ruleGrow{to{width:44px;}}
-.login-sub{font-family:'Fraunces',serif;font-variation-settings:'opsz' 28;font-style:italic;font-weight:300;
-  font-size:15px;color:var(--muted);margin-bottom:2.8rem;opacity:0;animation:fadeUp .9s .55s ease both;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-.login-fieldset{opacity:0;animation:fadeUp .9s .85s ease both;}
-.login-in{width:100%;background:rgba(10,15,11,0.4);border:none;border-bottom:1px solid var(--rule-md);
-  padding:0.8rem 0.2rem;font-size:16px;text-align:center;color:var(--bone);transition:border-color .4s;letter-spacing:0.03em;}
-.login-in::placeholder{color:var(--muted2);}
-.login-in:focus{outline:none;border-color:var(--brass);}
-.login-btn{margin-top:1.9rem;width:100%;background:var(--olive);border:none;color:var(--bone);
-  padding:1rem;font-size:11.5px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;cursor:pointer;
-  transition:background .35s,transform .15s,box-shadow .35s;border-radius:1px;box-shadow:0 10px 30px -14px rgba(85,107,68,0.7);}
-.login-btn:hover{background:var(--olive-hi);box-shadow:0 14px 36px -14px rgba(85,107,68,0.9);}
-.login-btn:active{transform:translateY(1px);}
-.login-msg{margin-top:1.5rem;font-size:13px;color:var(--muted);min-height:1.2em;font-style:italic;
-  font-family:'Fraunces',serif;font-variation-settings:'opsz' 24;}
-
-/* ══ SHELL ══ */
-.shell{display:none;min-height:100vh;flex-direction:column;}
-.shell.on{display:flex;animation:fade .8s ease both;}
-@keyframes fade{from{opacity:0;}to{opacity:1;}}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  padding:1.05rem clamp(1.1rem,4vw,2.8rem);
-  background:linear-gradient(180deg,rgba(10,15,11,0.92),rgba(10,15,11,0.7));
-  backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--rule);}
-.topbar-l{font-family:'Fraunces',serif;font-variation-settings:'opsz' 48;font-size:22px;font-weight:400;
-  letter-spacing:0.02em;display:flex;align-items:baseline;gap:0.75rem;}
-.topbar-l .sep{width:1px;height:14px;background:var(--brass-dim);display:inline-block;}
-.topbar-l .ldg{font-family:'Instrument Sans',sans-serif;font-size:10.5px;font-variant-caps:all-small-caps;
-  letter-spacing:0.24em;color:var(--brass);text-transform:uppercase;}
-.topbar-l #whoami{font-family:'Instrument Sans',sans-serif;font-size:11px;font-variant-caps:all-small-caps;
-  letter-spacing:0.12em;color:var(--muted);text-transform:lowercase;}
-.signout{background:transparent;border:1px solid var(--rule-md);color:var(--bone3);padding:0.5rem 1.15rem;
-  font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all .25s;border-radius:1px;}
-.signout:hover{border-color:var(--brass-dim);color:var(--bone);}
-.tabs{display:flex;gap:0.1rem;padding:0 clamp(1.1rem,4vw,2.8rem);border-bottom:1px solid var(--rule);
-  overflow-x:auto;scrollbar-width:none;position:sticky;top:57px;z-index:19;
-  background:linear-gradient(180deg,rgba(15,23,18,0.94),rgba(15,23,18,0.8));backdrop-filter:blur(12px);}
-.tabs::-webkit-scrollbar{display:none;}
-.tab{background:transparent;border:none;color:var(--muted);cursor:pointer;padding:1.1rem 1.15rem 1rem;
-  font-size:12px;font-weight:500;letter-spacing:0.13em;text-transform:uppercase;white-space:nowrap;
-  position:relative;transition:color .25s;display:flex;align-items:center;gap:0.5rem;}
-.tab::after{content:'';position:absolute;left:1.15rem;right:1.15rem;bottom:-1px;height:2px;background:var(--brass);
-  transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1);}
-.tab:hover{color:var(--bone3);}
-.tab.on{color:var(--bone);}
-.tab.on::after{transform:scaleX(1);}
-.count{background:var(--olive);color:var(--bone);font-size:10px;font-weight:600;min-width:17px;height:17px;
-  padding:0 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;letter-spacing:0;}
-.wrap{max-width:900px;margin:0 auto;width:100%;padding:clamp(1.8rem,5vw,3.6rem) clamp(1.1rem,4vw,2.8rem) 6rem;}
-.view{display:none;}
-.view.on{display:block;}
-.view.on .card,.view.on .a-card,.view.on .form{animation:leafIn .55s cubic-bezier(.2,.7,.2,1) both;}
-.view.on .card:nth-child(2){animation-delay:.05s;}
-.view.on .card:nth-child(3){animation-delay:.1s;}
-.view.on .card:nth-child(4){animation-delay:.14s;}
-@keyframes leafIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
-.view-head{margin-bottom:2.2rem;}
-.view-eye{font-variant-caps:all-small-caps;letter-spacing:0.28em;text-transform:uppercase;font-size:11px;
-  color:var(--brass);margin-bottom:0.7rem;display:block;}
-.view-h{font-family:'Fraunces',serif;font-variation-settings:'opsz' 110;font-weight:300;
-  font-size:clamp(32px,5.5vw,46px);line-height:1.02;letter-spacing:-0.015em;color:var(--bone);}
-.view-sub{margin-top:0.8rem;font-family:'Fraunces',serif;font-variation-settings:'opsz' 22;font-style:italic;
-  font-weight:300;font-size:15.5px;color:var(--muted);max-width:54ch;line-height:1.6;}
-.view-sub em{color:var(--bone3);}
-.view-sub strong{color:var(--brass);font-weight:400;font-style:normal;}
-.toolbar{display:flex;gap:0.7rem;flex-wrap:wrap;align-items:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule);}
-.search{flex:1;min-width:200px;background:rgba(10,15,11,0.5);border:1px solid var(--rule-md);padding:0.72rem 0.95rem;
-  font-size:14px;color:var(--bone);border-radius:2px;transition:border-color .25s;}
-.search::placeholder{color:var(--muted2);}
-.search:focus{outline:none;border-color:var(--brass-dim);box-shadow:0 0 0 3px rgba(190,158,104,0.08);background:rgba(10,15,11,0.65);}
-.filter{background:rgba(10,15,11,0.5);border:1px solid var(--rule-md);padding:0.72rem 2.2rem 0.72rem 0.95rem;
-  font-size:12.5px;color:var(--bone3);cursor:pointer;border-radius:2px;letter-spacing:0.04em;
-  appearance:none;-webkit-appearance:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'><path d='M1 1l4 4 4-4' stroke='%23BE9E68' fill='none' stroke-width='1.3'/></svg>");
-  background-repeat:no-repeat;background-position:right 0.85rem center;}
-.filter:focus{outline:none;border-color:var(--brass-dim);}
-
-/* ══ THE LEAF ══ */
-.card{position:relative;margin-bottom:1.4rem;
-  background:linear-gradient(105deg, var(--leaf) 0%, var(--leaf-lo) 62%, var(--leaf-edge) 100%);
-  color:var(--ink-hand);border-radius:2px 4px 4px 2px;padding:1.6rem 1.7rem 1.4rem 2.1rem;
-  box-shadow:0 1px 0 rgba(255,255,255,0.5) inset, 0 22px 44px -30px rgba(0,0,0,0.85), 0 4px 12px -8px rgba(0,0,0,0.5);
-  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;}
-.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;
-  background:linear-gradient(180deg,var(--olive),var(--forest));border-radius:2px 0 0 2px;
-  box-shadow:1px 0 0 rgba(0,0,0,0.15), 4px 0 8px -4px rgba(0,0,0,0.3) inset;}
-.card::after{content:'';position:absolute;left:11px;top:14px;bottom:14px;width:1px;
-  background:repeating-linear-gradient(180deg, var(--brass-dim) 0 5px, transparent 5px 11px);opacity:0.5;}
-.card:hover{transform:translateY(-3px) rotate(-0.15deg);
-  box-shadow:0 1px 0 rgba(255,255,255,0.5) inset, 0 30px 56px -30px rgba(0,0,0,0.9), 0 6px 16px -8px rgba(0,0,0,0.55);}
-.card-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:0.7rem;}
-.card-name{font-family:'Fraunces',serif;font-variation-settings:'opsz' 40;font-style:italic;font-weight:400;
-  font-size:23px;letter-spacing:0.005em;color:var(--ink-hand);line-height:1.1;}
-.card-meta{font-size:11px;color:var(--ink-hand-lo);letter-spacing:0.05em;display:flex;align-items:center;
-  gap:0.5rem;flex-wrap:wrap;text-align:right;font-variant-caps:all-small-caps;}
-.dateline{font-variant-caps:all-small-caps;letter-spacing:0.1em;}
-.card-contact{font-size:12.5px;color:#7A5A34;letter-spacing:0.03em;margin-bottom:0.9rem;
-  font-variant-numeric:tabular-nums;font-weight:500;}
-.card-body{font-family:'Fraunces',serif;font-variation-settings:'opsz' 24;font-weight:400;font-size:16px;
-  line-height:1.8;color:var(--ink-hand);white-space:pre-wrap;padding-top:0.9rem;margin-top:0.2rem;
-  border-top:1px solid rgba(58,52,40,0.12);}
-.card-extra{margin-top:1rem;font-size:12.5px;color:var(--ink-hand-lo);font-style:italic;
-  font-family:'Fraunces',serif;font-variation-settings:'opsz' 20;letter-spacing:0.01em;}
-.pill{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;
-  padding:0.28rem 0.6rem;border-radius:20px;border:1px solid rgba(58,52,40,0.25);color:var(--ink-hand-lo);
-  font-variant-caps:all-small-caps;line-height:1;background:rgba(255,255,255,0.25);}
-.pill.new{border-color:var(--olive);color:#3E5230;background:rgba(85,107,68,0.14);}
-.pill.ok{border-color:#9A7B3E;color:#7A5A2E;background:rgba(190,158,104,0.18);}
-.card-acts{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid rgba(58,52,40,0.14);}
-.act{background:transparent;border:1px solid rgba(58,52,40,0.3);color:var(--ink-hand);padding:0.5rem 0.95rem;
-  font-size:10.5px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;cursor:pointer;
-  transition:all .25s;border-radius:2px;white-space:nowrap;}
-.act:hover{border-color:var(--ink-hand);background:rgba(58,52,40,0.06);}
-.act.go{border-color:var(--olive);color:#3E5230;}
-.act.go:hover{background:var(--olive);color:var(--leaf);border-color:var(--olive);}
-.act.no{border-color:rgba(166,93,78,0.5);color:#8F4638;}
-.act.no:hover{background:var(--danger);border-color:var(--danger);color:var(--leaf);}
-.note-wrap{margin-top:1.2rem;}
-.note-lbl{display:flex;align-items:center;gap:0.6rem;font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;
-  color:var(--ink-hand-lo);margin-bottom:0.45rem;font-weight:600;}
-.saved{opacity:0;font-size:9px;color:#3E5230;letter-spacing:0.12em;transition:opacity .3s;font-variant-caps:all-small-caps;}
-.saved.on{opacity:1;}
-.note-in{width:100%;background:rgba(255,255,255,0.35);border:1px solid rgba(58,52,40,0.2);border-radius:2px;
-  padding:0.65rem 0.8rem;font-size:13.5px;color:var(--ink-hand);resize:vertical;min-height:2.5rem;line-height:1.65;
-  transition:border-color .25s;font-family:'Fraunces',serif;font-variation-settings:'opsz' 18;font-weight:400;}
-.note-in:focus{outline:none;border-color:#9A7B3E;background:rgba(255,255,255,0.5);}
-.note-in::placeholder{color:var(--ink-hand-lo);opacity:0.7;font-style:italic;}
-.empty{text-align:center;padding:4rem 1rem;color:var(--muted);font-family:'Fraunces',serif;
-  font-variation-settings:'opsz' 30;font-style:italic;font-size:17px;line-height:1.6;max-width:46ch;margin:0 auto;}
-.skel{background:linear-gradient(180deg,var(--ink2),rgba(19,28,22,0.6));border:1px solid var(--rule);
-  border-left:2px solid var(--brass-dim);border-radius:2px;padding:1.6rem 1.7rem;margin-bottom:1.15rem;}
-.skel-line{height:12px;border-radius:3px;margin-bottom:.8rem;
-  background:linear-gradient(90deg,rgba(190,158,104,0.06) 25%,rgba(190,158,104,0.14) 50%,rgba(190,158,104,0.06) 75%);
-  background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;}
-.skel-line.w1{width:38%;height:16px;} .skel-line.w2{width:82%;} .skel-line.w3{width:64%;margin-bottom:0;}
-@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
-@media(prefers-reduced-motion:reduce){.skel-line{animation:none;}}
-
-/* compose form */
-.form{background:linear-gradient(180deg,var(--ink2),var(--forest-lo));border:1px solid var(--rule);
-  border-left:3px solid var(--brass-dim);border-radius:2px;padding:1.9rem 1.8rem;margin-bottom:2.4rem;
-  box-shadow:0 20px 44px -32px rgba(0,0,0,0.8);}
-.form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.15rem;}
-.lbl{display:block;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:0.45rem;font-weight:500;}
-.in{width:100%;background:rgba(10,15,11,0.5);border:1px solid var(--rule-md);padding:0.68rem 0.8rem;
-  font-size:14px;color:var(--bone);border-radius:2px;transition:border-color .25s;}
-.in:focus{outline:none;border-color:var(--brass-dim);}
-textarea.in{resize:vertical;min-height:4.5rem;line-height:1.6;}
-select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2.2rem;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'><path d='M1 1l4 4 4-4' stroke='%23BE9E68' fill='none' stroke-width='1.3'/></svg>");
-  background-repeat:no-repeat;background-position:right 0.85rem center;}
-.field-mb{margin-bottom:1.15rem;}
-
-/* the plan desk */
-#planDesk{color-scheme:dark}#planDesk h3{margin:2.6rem 0 1.1rem;font:400 25px/1.2 'Fraunces',serif;color:var(--bone)}#planDesk .pd-form>h3:first-child{margin-top:0}.pd-h{margin:1rem 0 1.4rem;font:400 clamp(34px,5vw,56px)/1 'Fraunces',serif}
-.pd-back{border:0;background:none;padding:.6rem 0;font-size:16px;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
-#planDesk .lbl{font-size:14px;letter-spacing:0;text-transform:none;color:var(--bone2)}#planDesk .in{font-size:16px;min-height:46px}#planDesk .act,#bkList .act{font-size:14px;letter-spacing:0;text-transform:none;min-height:42px}#planDesk .act{color:#e6cf9f;border-color:rgba(230,207,159,.55)}#planDesk .act:hover{background:rgba(230,207,159,.12)}#planDesk .act.no{color:#e0a596;border-color:rgba(224,165,150,.5)}#planDesk .act:disabled{opacity:.4;cursor:default}#planDesk .act.go{background:#e6cf9f;color:#12211a}
-.pd-half{grid-template-columns:1fr 1fr}.pd-wide{grid-column:span 2}.pd-add{align-self:end}.pd-route{list-style:none;margin:0 0 1.2rem;padding:0}.pd-route li{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule-md)}.pd-route li span{flex:1 1 9rem;font:400 20px/1.2 'Fraunces',serif}.pd-route strong{min-width:5.2em;text-align:center;font-weight:500}
-.pd-day{margin:0 0 1.4rem;padding:1.1rem 0 1.3rem;border:0;border-top:1px solid var(--rule-md)}.pd-day legend{float:left;width:100%;margin-bottom:.9rem;font:400 21px/1.2 'Fraunces',serif;color:#e6cf9f}.pd-day legend+*{clear:both}.pd-tight{margin:1rem 0}.pd-check{display:flex;gap:.6rem;align-items:center;align-self:end;min-height:46px;cursor:pointer}.pd-check input{width:20px;height:20px;accent-color:#e6cf9f}
-.po{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);align-items:start;color-scheme:dark}.po-see{position:sticky;top:130px}.po canvas{display:block;width:100%;max-height:calc(100vh - 170px);object-fit:contain;object-position:left top;height:auto}.po-do{display:grid;gap:1.2rem}#posterDesk [hidden]{display:none}#posterDesk .lbl{font-size:16px;letter-spacing:0;text-transform:none;color:var(--bone2)}#posterDesk .in{font-size:17px;min-height:48px;width:100%}
-.po-pick{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}.po-pick button{min-height:46px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--bone);font:400 23px/1.2 'Fraunces',serif;cursor:pointer;opacity:.72}.po-pick button[aria-pressed=true]{opacity:1;border-color:#e6cf9f}.po-end{display:flex;flex-wrap:wrap;gap:.7rem}#posterDesk .act{color:var(--bone);border:1px solid #e6cf9f;background:none;opacity:1;font-size:16px;min-height:48px;letter-spacing:0;text-transform:none;padding:.6rem 1.2rem}
-.po-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:2.4rem}.po-photos button{padding:0;border:0;background:none;cursor:pointer;outline-offset:2px}.po-photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.po-photos button[aria-pressed=true]{outline:3px solid #e6cf9f}#posterDesk .act.go{background:#e6cf9f;color:#0f1712}#posterDesk button:focus-visible{outline:3px solid #fff}@media(max-width:760px){.po{grid-template-columns:1fr}.po-see{position:static}.po canvas{max-height:none}}
-#moneyDesk{color-scheme:dark}#moneyDesk section{margin-top:clamp(2.8rem,6vw,4.6rem)}#moneyDesk h2{margin:0 0 1rem;font:400 clamp(28px,3.4vw,40px)/1.1 'Fraunces',serif;letter-spacing:-.02em}#moneyDesk h3{margin:0 0 1rem;font:400 24px/1.2 'Fraunces',serif}.mo-top{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem 2.4rem;margin:0}.mo-top>div{border-top:2px solid #e6cf9f;padding-top:.9rem}#moneyDesk dt{font-size:17px;color:var(--bone2)}.mo-top dd{margin:.3rem 0 0;font:400 clamp(34px,5vw,60px)/1.05 'Fraunces',serif;letter-spacing:-.03em;color:var(--bone)}
-.mo-list{list-style:none;margin:0;padding:0}.mo-list>li{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;align-items:center;padding:1.1rem 0;border-top:1px solid var(--rule-md)}.mo-list>li>div{flex:1 1 15rem}.mo-list strong{display:block;font:400 23px/1.2 'Fraunces',serif;color:var(--bone)}.mo-list span{display:block;margin-top:.2rem;font-size:17px;line-height:1.4;color:var(--bone2)}.mo-list b{font:400 27px/1 'Fraunces',serif;color:#e6cf9f}#moneyDesk .act{min-height:46px;padding:.5rem 1.1rem;font-size:16px;letter-spacing:0;text-transform:none;color:var(--bone);border:1px solid var(--rule-md);background:none}#moneyDesk .act.go{background:#e6cf9f;color:#0f1712;border-color:#e6cf9f}
-.mo-trips dl{flex:1 1 24rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem 1rem;margin:0}.mo-trips dd{margin:.15rem 0 0;font:400 21px/1.2 'Fraunces',serif;color:var(--bone)}.mo-form{margin-top:2rem;padding:1.6rem;background:#1c3325}.mo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-bottom:1.3rem}#moneyDesk .lbl{font-size:16px;letter-spacing:0;text-transform:none;color:var(--bone2)}#moneyDesk .in{width:100%;min-height:48px;font-size:17px}.mo-state{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:0}.mo-state .in{flex:0 1 18rem}@media(max-width:760px){.mo-top,.mo-grid{grid-template-columns:1fr}.mo-trips dl{grid-template-columns:1fr 1fr;flex-basis:100%}}
-/* the desk is read on a phone, often outside: nothing here is smaller than it needs to be */
-.tab{font-size:17px!important;letter-spacing:0!important;text-transform:none!important}.signout{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;min-height:44px}.topbar-l .ldg,.topbar-l .sep{display:none!important}.topbar-l #whoami{font-size:15px!important;font-variant-caps:normal!important;letter-spacing:0!important}.view-eye{font-size:16px!important;letter-spacing:0!important;text-transform:none!important;font-variant-caps:normal!important}.view-sub{font-size:18px!important;line-height:1.5!important;font-style:normal!important}@media(max-width:760px){.topbar-l #whoami{display:none!important}.signout{padding:.4rem .8rem!important}}
-.pd-more{margin:.6rem 0 0}.pd-more summary{min-height:44px;display:flex;align-items:center;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:.3em}.pd-owes{list-style:none;margin:.8rem 0 1.2rem;padding:0}.pd-owes li{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:space-between;align-items:center;padding:.6rem 0;border-top:1px solid rgba(58,46,24,.3)}#planDesk #pdMoney h3{margin:1.8rem 0 .4rem;color:var(--ink-hand)}#pdMoney :is(.lbl,.view-sub){color:var(--ink-hand)}.pd-climb{margin:1.6rem 0 1.4rem;padding:1.3rem 1.5rem 1.2rem;border:1px solid #e6cf9f}.pd-climb .form-row{margin-bottom:.5rem}.pd-word{margin-top:.9rem}
-.pd-state,.pd-replies{padding:1.3rem 1.5rem;margin-bottom:1.6rem;background:var(--leaf);color:var(--ink-hand)}#planDesk .pd-replies h3{margin:0 0 .8rem;color:var(--ink-hand)}.pd-replies div+div{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(58,52,40,.2)}.pd-words{white-space:pre-wrap;font:400 18px/1.5 'Fraunces',serif}#planDesk .pd-state .act{color:var(--ink-hand);border-color:var(--ink-hand)}#planDesk .pd-state .act.go{background:#1c3325;color:#fbf3e2}
-#planDesk .log-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}#planDesk .log-in{flex:1 1 16rem;min-height:42px;font-size:15px}.pd-end{position:sticky;bottom:0;margin:2rem -1.8rem -1.9rem;padding:1.1rem 1.8rem;background:#1c3325;border-top:1px solid var(--rule-md)}
-@media(max-width:760px){.pd-half,.pd-day .form-row{grid-template-columns:1fr}.pd-wide{grid-column:auto}.pd-end{position:static}}
-
-/* analytics */
-.ours-btn{margin-left:.3rem;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.2rem;}
-.stat{background:linear-gradient(180deg,var(--ink2),var(--forest-lo));border:1px solid var(--rule);
-  border-radius:2px;padding:1.5rem 1.3rem;text-align:left;position:relative;overflow:hidden;
-  transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s;}
-.stat:hover{transform:translateY(-3px);border-color:var(--rule-md);}
-.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--brass-dim);}
-.stat-n{font-family:'Fraunces',serif;font-variation-settings:'opsz' 80;font-weight:300;font-size:40px;line-height:1;
-  color:var(--bone);font-variant-numeric:tabular-nums;}
-.stat-l{margin-top:0.6rem;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
-.a-card{background:linear-gradient(180deg,var(--ink2),var(--forest-lo));border:1px solid var(--rule);
-  border-radius:2px;padding:1.6rem 1.7rem;margin-bottom:1.3rem;box-shadow:0 18px 40px -32px rgba(0,0,0,0.7);}
-.a-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.4rem;}
-.a-name{font-family:'Fraunces',serif;font-variation-settings:'opsz' 32;font-size:18px;color:var(--bone);}
-.a-meta{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted2);}
-.chart{display:flex;align-items:flex-end;gap:2px;height:120px;}
-.chart-col{flex:1;background:linear-gradient(180deg,var(--brass-hi),var(--olive));border-radius:1px 1px 0 0;min-height:2px;transition:opacity .2s;}
-.chart-col:hover{opacity:0.65;}
-.chart-x{display:flex;justify-content:space-between;margin-top:0.6rem;font-size:10px;color:var(--muted2);letter-spacing:0.05em;}
-.bars{display:flex;flex-direction:column;gap:0.7rem;}
-.bar-row{display:grid;grid-template-columns:1fr 2.2fr auto;align-items:center;gap:0.8rem;}
-.bar-lbl{font-size:12.5px;color:var(--bone3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.bar-track{height:7px;background:rgba(10,15,11,0.6);border-radius:4px;overflow:hidden;}
-.bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--brass));border-radius:4px;
-  animation:grow .9s cubic-bezier(.2,.7,.2,1) both;}
-@keyframes grow{from{width:0!important;}}
-.bar-val{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right;}
-/* ── Today dashboard (#2) ── */
-.today-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2.4rem;}
-.today-card{background:linear-gradient(180deg,var(--ink2),var(--forest-lo));border:1px solid var(--rule);
-  border-left:2px solid var(--brass-dim);border-radius:2px;padding:1.5rem 1.4rem;cursor:pointer;
-  transition:transform .3s,border-color .3s,box-shadow .3s;}
-.today-card:hover{transform:translateY(-3px);border-left-color:var(--brass);box-shadow:0 20px 44px -30px rgba(0,0,0,0.8);}
-.today-n{font-family:'Fraunces',serif;font-variation-settings:'opsz' 80;font-weight:300;font-size:44px;line-height:1;
-  color:var(--bone);font-variant-numeric:tabular-nums;}
-.today-n.zero{color:var(--muted2);}
-.today-l{margin-top:.6rem;font-family:'Fraunces',serif;font-variation-settings:'opsz' 20;font-style:italic;
-  font-size:15px;color:var(--bone3);line-height:1.4;}
-.today-hint{margin-top:.35rem;font-size:11px;letter-spacing:.08em;color:var(--muted2);text-transform:uppercase;}
-.today-section-h{font-family:'Fraunces',serif;font-variation-settings:'opsz' 40;font-size:20px;color:var(--bone);
-  margin:0 0 1rem;display:flex;align-items:baseline;gap:.6rem;}
-.today-section-h .eyebrow{font-family:'Instrument Sans',sans-serif;font-size:10px;font-variant-caps:all-small-caps;
-  letter-spacing:.2em;color:var(--brass);text-transform:uppercase;}
-
-/* ── aging mark (#4) ── */
-.age-mark{display:inline-flex;align-items:center;gap:.35rem;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
-  color:#B0784E;font-variant-caps:all-small-caps;font-weight:600;}
-.age-mark::before{content:'';width:5px;height:5px;border-radius:50%;background:#C77A44;
-  box-shadow:0 0 0 3px rgba(199,122,68,0.18);}
-.age-mark.warm::before{background:#556B44;box-shadow:0 0 0 3px rgba(85,107,68,0.18);}
-
-/* ── traveller timeline (#1) ── */
-.thread{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(58,52,40,0.14);}
-.thread-h{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-hand-lo);font-weight:600;margin-bottom:.6rem;}
-.thread-item{display:flex;gap:.7rem;font-size:12.5px;color:var(--ink-hand);padding:.3rem 0;align-items:baseline;}
-.thread-item .dot{width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0;margin-top:.4rem;}
-.thread-item .when{color:var(--ink-hand-lo);font-size:11px;font-variant-caps:all-small-caps;letter-spacing:.05em;margin-left:auto;white-space:nowrap;}
-.thread-del{background:none;border:none;color:var(--ink-hand-lo);cursor:pointer;font-size:15px;line-height:1;
-  padding:0 .3rem;margin-left:.5rem;opacity:.4;transition:opacity .2s,color .2s;}
-.thread-del:hover{opacity:1;color:var(--danger);}
-.activity{background:linear-gradient(180deg,var(--ink2),var(--forest-lo));border:1px solid var(--rule);border-radius:2px;padding:1.2rem 1.5rem;}
-.activity-row{display:flex;align-items:baseline;gap:.7rem;padding:.45rem 0;font-size:13px;color:var(--bone3);border-bottom:1px solid var(--rule);}
-.activity-row:last-child{border-bottom:none;}
-.activity-dot{width:5px;height:5px;border-radius:50%;background:var(--brass-dim);flex-shrink:0;}
-.activity-what{flex:1;}
-.activity-when{color:var(--muted2);font-size:11px;font-variant-caps:all-small-caps;letter-spacing:.06em;white-space:nowrap;}
-
-/* ── reply-log form (#5) ── */
-.log-row{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap;}
-.thread{margin:1.1rem 0;padding:1rem 0 0;border-top:1px solid rgba(58,52,40,0.25)}.thread-h{margin:0 0 .7rem;font-weight:600}.thread-h a{margin-left:.8rem;font-weight:400;color:inherit}.thread-m{margin:0 0 .9rem;padding-left:1rem;border-left:3px solid #9A7B3E;white-space:pre-line;overflow-wrap:anywhere}.thread-m.enkiama{border-color:#1c3325}.thread-in{min-height:84px;margin-bottom:.6rem}
-.log-in{flex:1;min-width:160px;background:rgba(255,255,255,0.35);border:1px solid rgba(58,52,40,0.2);border-radius:2px;
-  padding:.5rem .7rem;font-size:12.5px;color:var(--ink-hand);font-family:'Instrument Sans',sans-serif;}
-.log-in:focus{outline:none;border-color:#9A7B3E;background:rgba(255,255,255,0.5);}
-.log-sel{background:rgba(255,255,255,0.35);border:1px solid rgba(58,52,40,0.2);border-radius:2px;padding:.5rem .7rem;
-  font-size:11.5px;color:var(--ink-hand);cursor:pointer;}
-
-  border:1px solid #9A7B3E;color:var(--ink-hand);padding:0.85rem 1.6rem;font-size:12.5px;letter-spacing:0.05em;
-  border-radius:3px;box-shadow:0 24px 50px -24px rgba(0,0,0,0.8);z-index:40;
-  transition:transform .45s cubic-bezier(.2,.7,.2,1);font-variant-caps:all-small-caps;font-weight:500;}
-.toast.on{transform:translate(-50%,0);}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
-@media(max-width:640px){
-  .form-row{grid-template-columns:1fr;}
-  .stats{grid-template-columns:1fr 1fr;}
-  .bar-row{grid-template-columns:1fr 1.5fr auto;}
-  .card-meta{text-align:left;}
-  .card{padding:1.4rem 1.3rem 1.2rem 1.8rem;}
-}
-.form .act{color:#e6cf9f;border-color:#e6cf9f}
-</style>
+<link rel="stylesheet" href="assets/css/desk.css">
 </head>
 <body>
-<div class="bg"></div>
-
 <div class="login" id="login">
-  <div class="dawn"></div>
   <div class="login-card">
-    <div class="login-eye">Enkiama Expeditions</div>
-    <div class="login-mark fr">The Ledger</div>
-    <div class="login-rule"></div>
-    <div class="login-sub">Where every journey is kept.</div>
-    <div class="login-fieldset">
-      <input class="login-in" id="email" type="email" placeholder="your email" autocomplete="email">
-      <button class="login-btn" id="sendLink">Send me a sign-in link</button>
-      <p class="login-msg" id="loginMsg"></p>
-    </div>
+    <h1 class="login-mark">Enkiama</h1>
+    <p class="login-sub">The desk. Only for us.</p>
+    <label for="email">Your email</label>
+    <input class="login-in" id="email" type="email" autocomplete="email">
+    <button class="login-btn" id="sendLink">Send me a sign-in link</button>
+    <p class="login-msg" id="loginMsg" role="status"></p>
   </div>
 </div>
 
 <div class="shell" id="shell">
-  <div class="topbar">
-    <div class="topbar-l"><span class="fr">Enkiama</span><span class="sep"></span><span class="ldg">The Ledger</span><span id="whoami"></span></div>
-    <a class="signout" href="index.html" style="margin-left:auto;margin-right:.6rem;text-decoration:none">The website</a><button class="signout" id="signout">Sign out</button>
-  </div>
+  <div class="topbar"><span class="fr">Enkiama</span><a href="index.html">The website</a><button id="signout">Sign out</button></div>
 
-  <div class="tabs">
+  <nav class="tabs" id="tabs" aria-label="The desk">
     <button class="tab on" data-view="today">Today</button>
-    <button class="tab" data-view="enquiries">Enquiries <span class="count" id="cEnq" style="display:none"></span></button>
-    <button class="tab" data-view="letters">Letters <span class="count" id="cLet" style="display:none"></span></button>
-    <button class="tab" data-view="companions">Companions <span class="count" id="cCom" style="display:none"></span></button>
-    <button class="tab" data-view="journeys">Open journeys <span class="count" id="cInt" style="display:none"></span></button>
+    <button class="tab" data-view="people">People <span class="count" id="cPeople" style="display:none"></span></button>
     <button class="tab" data-view="bookings">Plans <span class="count" id="cPlan" style="display:none"></span></button>
     <button class="tab" data-view="money">Money</button>
-    <button class="tab" data-view="posters">Posters</button>
-    <button class="tab" data-view="analytics">Visitors</button>
-  </div>
+    <div class="tabs-more">
+      <button class="tab" data-view="journeys">Open journeys</button>
+      <button class="tab" data-view="letters">Letters <span class="count" id="cLet" style="display:none"></span></button>
+      <button class="tab" data-view="posters">Posters</button>
+      <button class="tab" data-view="analytics">Visitors</button>
+    </div>
+    <button class="tab-more" id="tabMore" aria-expanded="false">More</button>
+  </nav>
 
   <div class="wrap">
-    <!-- TODAY — the dashboard home (#2) -->
     <div class="view on" id="v-today">
       <div class="view-head">
-        <span class="view-eye" id="todayDate"></span>
-        <h1 class="view-h">Good day, Baraka.</h1>
-        <p class="view-sub" id="todayLede">A quiet look at where things stand.</p>
+        <h1 class="view-h" id="todayDate"></h1>
+        <p class="view-sub" id="todayLede">Opening the desk.</p>
       </div>
-      <div id="todayCards" class="today-grid"></div>
-      <div id="todayAging"></div>
-      <div id="todayActivity"></div>
-      <div style="margin-top:2.4rem;padding-top:1.8rem;border-top:1px solid var(--rule);">
-        <h2 class="today-section-h"><span class="eyebrow">Keep it safe</span></h2>
-        <p class="view-sub" style="margin-top:-.4rem;margin-bottom:1.1rem">A living system survives a bad day. Download a copy of everything &mdash; letters, enquiries, companions, journeys &mdash; whenever you like.</p>
-        <button class="act go" id="backupBtn">Download a copy of everything</button>
+      <ol class="td-list" id="todayList" hidden></ol>
+      <section class="td-ahead" id="todayAhead" hidden></section>
+      <div class="td-foot">
+        <details id="todayDone"><summary>What was done lately</summary><ul></ul></details>
+        <button class="act" id="backupBtn">Download a copy of everything</button>
       </div>
     </div>
 
-    <div class="view" id="v-enquiries">
-      <div class="view-head">
-        <span class="view-eye">The desk</span>
-        <h1 class="view-h">Enquiries</h1>
-        <p class="view-sub">People who have written to us.</p>
-      </div>
+    <div class="view" id="v-people">
+      <div class="view-head"><h1 class="view-h">People</h1></div>
       <div class="toolbar">
-        <input class="search" id="enqSearch" placeholder="Search name, message…">
-        <select class="filter" id="enqFilter">
-          <option value="">All</option><option value="new">New</option>
-          <option value="read">Read</option><option value="replied">Replied</option>
-          <option value="archived">Archived</option><option value="held">Not confirmed</option>
-        </select>
-        <button class="act" id="enqExport">Export CSV</button>
-        <a class="act" href="climb.html" target="_blank" rel="noopener">Make a climb link</a>
+        <input class="search" id="peSearch" type="search" placeholder="A name, an address, a word" aria-label="Search the people">
+        <button class="act" id="peTidy">Tidy up</button>
+        <button class="act" id="peExport">Save as a table</button>
       </div>
-      <div id="enqList"></div>
+      <div class="pe-show" id="peShow" role="group" aria-label="Which people"></div>
+      <div class="pe-bar" id="peBar" hidden>
+        <p id="peBarSay" role="status"></p>
+        <button class="act" data-bar="shown">Choose all shown</button><button class="act" data-bar="tests">Choose the tests</button><button class="act" data-bar="away">Put away</button><button class="act no" data-bar="delete">Delete</button>
+      </div>
+      <div class="pe"><ul class="pe-list" id="peList"></ul><article class="pe-one" id="peOne" aria-live="off"></article></div>
+      <dialog id="peGone" aria-labelledby="peGoneTitle"><h2 id="peGoneTitle"></h2><p id="peGoneSay"></p><div class="pe-acts"><button class="act no" id="peGoneYes">Delete for good</button><button class="act" id="peGoneNo" autofocus>Keep them</button></div></dialog>
     </div>
 
     <div class="view" id="v-letters">
       <div class="view-head">
-        <span class="view-eye">Held in confidence</span>
         <h1 class="view-h">Letters</h1>
-        <p class="view-sub">Private until you approve them. A letter is only ever published if the writer consented <em>and</em> you approve.</p>
+        <p class="view-sub">Written by travellers when they were back. One is published only if the writer said yes and you approve it.</p>
       </div>
       <div class="toolbar">
-        <input class="search" id="letSearch" placeholder="Search letters…">
-        <select class="filter" id="letFilter">
-          <option value="">All</option><option value="private">Awaiting you</option>
-          <option value="approved">Published</option><option value="declined">Declined</option>
-        </select>
-        <button class="act" id="letExport">Export CSV</button>
+        <input class="search" id="letSearch" type="search" placeholder="A name, a word" aria-label="Search the letters">
+        <select class="filter" id="letFilter" aria-label="Which letters"><option value="">All</option><option value="private">Private</option><option value="approved">Published</option><option value="declined">Declined</option></select>
+        <button class="act" id="letExport">Save as a table</button>
       </div>
       <div id="letList"></div>
     </div>
 
-    <div class="view" id="v-companions">
-      <div class="view-head">
-        <span class="view-eye">Kindred travellers</span>
-        <h1 class="view-h">Journeys seeking companions</h1>
-        <p class="view-sub">Travellers open to the right company.</p>
-      </div>
-      <div class="toolbar">
-        <input class="search" id="comSearch" placeholder="Search…">
-        <select class="filter" id="comFilter">
-          <option value="">All</option><option value="pending">Pending</option>
-          <option value="reviewing">Reviewing</option><option value="matched">Matched</option>
-          <option value="closed">Closed</option>
-        </select>
-        <button class="act" id="comExport">Export CSV</button>
-      </div>
-      <div id="comList"></div>
-    </div>
-
     <div class="view" id="v-journeys">
       <div class="view-head">
-        <span class="view-eye">On the companions page</span>
         <h1 class="view-h">Open journeys</h1>
-        <p class="view-sub">What appears on the Companions page. Only journeys marked <strong>open</strong> are visible to the public.</p>
+        <p class="view-sub">Journeys with a free place, as they appear on the site. Only those marked open can be seen. Whoever asks to join arrives in People. Speak to both sides before you introduce anyone.</p>
       </div>
-
+      <details class="desk-more" id="jMore"><summary>Write a journey</summary>
       <div class="form">
         <div class="form-row">
           <div><label class="lbl" for="jSeason">Season</label><input class="in" id="jSeason" placeholder="October"></div>
@@ -457,11 +111,9 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
         <div class="field-mb"><label><input type="checkbox" id="jConsent"> Everyone already booked has agreed to share this journey, or nobody has booked yet</label></div>
         <button class="act go" id="jSave">Save journey</button> <button class="act" id="jCancel" hidden>Stop editing</button>
       </div>
+      </details>
 
       <div id="jList"></div>
-      <h2 class="today-section-h" style="margin-top:2.4rem"><span class="eyebrow">Who asked to join</span></h2>
-      <p class="view-sub" style="margin-bottom:1.1rem">Only you can read this list. Speak to both sides before you introduce anyone.</p>
-      <div id="intList"></div>
     </div>
 
     <!-- PLANS: written here, read and answered on the client's private page -->
@@ -469,7 +121,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
       <div id="planList">
         <div class="view-head">
           <h1 class="view-h">Plans</h1>
-          <p class="view-sub">Write a plan day by day, see it as the client will, and send the link. They answer on the same page. You can also begin from an enquiry.</p>
+          <p class="view-sub">Write a plan day by day, see it as the client will, and send the link. They answer on the same page. To begin from a letter, open the person in People.</p>
         </div>
         <div class="form">
           <div class="form-row">
@@ -480,6 +132,7 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
           <button class="act go" id="bkSave">Begin the plan</button>
         </div>
         <div id="bkList"></div>
+        <p class="view-sub">Without a plan, you can still make <a href="climb.html" target="_blank" rel="noopener">a link to their climb</a> or <a href="prepare.html" target="_blank" rel="noopener">a link to prepare for the mountain</a>.</p>
       </div>
       <div id="planDesk" hidden></div>
     </div>
@@ -502,7 +155,6 @@ select.in{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2
 
     <div class="view" id="v-analytics">
       <div class="view-head">
-        <span class="view-eye">Your own data</span>
         <h1 class="view-h">Visitors</h1>
         <p class="view-sub">People, not robots: a visit counts when somebody touched or scrolled the page, came from another site, or opened a second page. No names, no cookies.</p>
         <p class="view-sub" id="oursLine"></p>
@@ -550,6 +202,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { planDesk } from './assets/js/plan-desk.js';
 import { posters } from './assets/js/posters.js';
 import { moneyDesk } from './assets/js/money.js';
+import { peopleDesk } from './assets/js/desk-people.js';
+import { toDo, ahead, prepareLink } from './assets/js/desk-today.js';
 
 const SUPABASE_URL = 'https://trhwjbavwiiqujcsjppo.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyaHdqYmF2d2lpcXVqY3NqcHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4NzcyMDgsImV4cCI6MjEwMDQ1MzIwOH0.mUudEPwBTBR8paCM2Zd0NH5eX61YJ10DP6k9SXejwPQ';
@@ -558,21 +212,6 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
 const $ = id => document.getElementById(id);
 const esc = s => (s==null?'':String(s)).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* #2 considered empty states + loading skeleton */
-function emptyState(kind, filtered){
-  const lines = {
-    enquiries: filtered ? 'No enquiries match that search.' : 'The desk is quiet — no enquiries yet. When someone writes, they will arrive here.',
-    letters:   filtered ? 'No letters match that search.'   : 'No letters yet. When a traveller writes home, it will rest here until you bless it.',
-    companions:filtered ? 'No journeys match that search.'  : 'No companion journeys yet. When someone seeks company, they will appear here.',
-    journeys:  'No open journeys yet. Compose one above, and it will appear on the companions page.'
-  };
-  return `<div class="empty">${lines[kind]||'Nothing here yet.'}</div>`;
-}
-function skeleton(n){
-  let s='';
-  for(let i=0;i<(n||3);i++) s+=`<div class="skel"><div class="skel-line w1"></div><div class="skel-line w2"></div><div class="skel-line w3"></div></div>`;
-  return s;
-}
 const when = ts => { const d=new Date(ts), n=new Date(), h=(n-d)/36e5;
   if(h<1) return Math.max(1,Math.round(h*60))+' min ago';
   if(h<24) return Math.round(h)+' h ago';
@@ -601,28 +240,35 @@ sb.auth.onAuthStateChange((_e, session) => { session ? enter(session) : leave();
 sb.auth.getSession().then(({data}) => { if(data.session) enter(data.session); });
 
 function leave(){ $('login').style.display='flex'; $('shell').classList.remove('on'); }
+let inside = false;
 function enter(session){
   $('login').style.display='none';
   $('shell').classList.add('on');
-  $('whoami').textContent = session.user.email;
   window.__enkOperator = session.user.email;
   try{ if(localStorage.getItem('enkiama.ours')===null) localStorage.setItem('enkiama.ours','1'); }catch(e){}   /* this device is never counted as a visitor, signed in or not */
-  loadAll();
+  if(inside) return; inside = true; loadAll();
 }
+/* a desk left open on the phone is fresh again when you come back to it */
+let loadedAt = 0;
+document.addEventListener('visibilitychange', () => { if(!document.hidden && inside && Date.now()-loadedAt > 60000 && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')) loadAll(); });
 
 function showView(name){
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
   const tab = document.querySelector('.tab[data-view="'+name+'"]');
   if(tab) tab.classList.add('on');
-  $('v-'+name).classList.add('on');
+  $('v-'+name).classList.add('on'); scrollTo(0,0);
+  $('tabs').classList.remove('open'); $('tabMore').setAttribute('aria-expanded','false');
   if(name==='analytics') loadAnalytics();
   if(name==='today') renderToday();
+  if(name==='people') folk.paint();
   if(name==='bookings') loadBookings();
   if(name==='money') (window.__money ||= moneyDesk({ sb, esc, toast, write, audit })).open();
   if(name==='posters') (window.__posters ||= posters({ sb, esc, toast })).open();
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showView(t.dataset.view)));
+
+$('tabMore').addEventListener('click', () => $('tabMore').setAttribute('aria-expanded', $('tabs').classList.toggle('open')));
 
 /* Today dashboard cards navigate to their view (#2) */
 document.addEventListener('click', e => {
@@ -630,19 +276,9 @@ document.addEventListener('click', e => {
   if(c) showView(c.dataset.goto);
 });
 
-/* Enkiama's own messages: the conversation stays under the letter it began with */
-let MSG = [];
-async function loadMessages(){ const { data } = await sb.from('messages').select('*').order('created_at',{ascending:true}); MSG = data||[]; }
-const unread = d => d.room ? MSG.filter(m=>m.room===d.room && m.author==='guest' && !m.seen_at).length : 0;
-function threadOf(d, table){
-  if(!d.room) return '';
-  const L = MSG.filter(m=>m.room===d.room), n = unread(d);
-  return `<div class="thread"><p class="thread-h">Enkiama messages${n?` <span class="pill new">${n} new</span>`:''}</p>
-    ${L.map(m=>`<div class="thread-m ${m.author}"><span class="dateline">${m.author==='guest'?(esc(d.name)||'Guest'):'You'}, ${when(m.created_at)}${m.author==='enkiama'?(m.seen_at?', read':', not read yet'):''}</span><div>${esc(m.body)}</div></div>`).join('')}
-    <textarea class="note-in thread-in" maxlength="4000" placeholder="Your answer. They read it on their page, and get an email that it is there."></textarea>
-    <button class="act go" data-room="${esc(d.room)}" data-roomof="${d.id}" data-roomtable="${table}">Send on Enkiama</button></div>`;
+async function loadAll(){
+  loadedAt = Date.now(); await Promise.all([loadPeople(), loadLetters(), loadJourneys(), loadBookings()]); folk.paint(); renderToday();
 }
-async function loadAll(){ await loadLogs(); await loadMessages(); await Promise.all([loadEnquiries(), loadLetters(), loadCompanions(), loadJourneys().then(loadInterest), loadBookings()]); renderToday(); }
 
 const OPERATOR = () => (window.__enkOperator || 'operator');
 /* Run a write and only report success if a row really changed.
@@ -652,176 +288,39 @@ async function write(q){
   if(error || !data || !data.length){ toast('Not saved: ' + (error ? error.message : 'no permission, or already gone')); return false; }
   return true;
 }
-/* Reply where the traveller asked to be reached: email or WhatsApp */
-function replyBtn(contact, subject, d={}){
-  const c=(contact||'').trim(), num=(d.phone||'').replace(/\D/g,'');
-  /* the way they asked for comes first; the email is always there */
-  const first=num&&d.answer_by==='whatsapp'?`<a class="act go" href="https://wa.me/${num}" target="_blank" rel="noopener">Reply on WhatsApp, ${esc(d.phone)}</a>`:'';
-  if(c.includes('@')) return first+`<a class="act go" href="mailto:${esc(c)}?subject=${encodeURIComponent(subject)}">Reply by email</a>`;
-  const n=c.replace(/\D/g,'').replace(/^00/,'');
-  const intl=/^\s*(\+|00)/.test(c);
-  if(n.length<8) return '';
-  return intl ? `<a class="act go" href="https://wa.me/${n}" target="_blank" rel="noopener">Reply on WhatsApp</a>`
-              : `<span class="card-meta">No country code: check the number before replying</span>`;
-}
-/* a letter counts when the owner of the address has confirmed it; the others wait, seen but silent */
-const real = d => !d.confirm_key || !!d.confirmed_at;
-const realFirst = L => [...L.filter(real), ...L.filter(d=>!real(d))];
-const proof = d => !real(d) ? '<span class="pill">not confirmed</span> ' : d.confirmed_by==='guest' ? '<span class="pill ok">email confirmed</span> ' : d.confirmed_by==='desk' ? '<span class="pill">accepted by you</span> ' : '';
-const acceptBtn = (d,table) => real(d) ? '' : `<p class="card-extra">They have not pressed the button in our email yet. It may be a mistake in the address, or somebody else's.</p><div class="card-acts"><button class="act go" data-accept="${d.id}" data-accepttable="${table}">I know this person, accept it</button></div>`;
-const daysSince = ts => (Date.now() - new Date(ts)) / 864e5;
-
 /* audit every consequential admin action (#10) */
 async function audit(action, table, id, detail){
   try { await sb.from('admin_audit').insert({ actor: OPERATOR(), action, subject_table: table, subject_id: id, detail: detail||null }); }
   catch(e){ if(window.console) console.warn('audit failed', e); }
 }
 
-/* Today dashboard (#2) + aging (#4) */
+let ENQ=[], LET=[], COM=[], JOU=[], INT=[], MSG=[], jEditing=null, LOGS=[], AUDIT=[], BOOK=[], PROP=[], REPL=[], NIGHTS=null;
+const DATA = () => ({ ENQ, COM, INT, MSG, LOGS, BOOK, PROP, JOU });
+const folk = peopleDesk({ sb, esc, toast, write, audit, when, me:()=>window.__enkOperator, data:DATA, reload:async()=>{ await loadPeople(); folk.paint(); renderToday(); },
+  exportAll: P => download('enkiama-people.csv', toCSV(P.flatMap(p => p.letters.map(l => ({ name:l.d.name, contact:l.d.contact, phone:l.d.phone, written:l.d.created_at, kind:{enquiries:'letter',companions:'looks for company',journey_interest:'asks to join'}[l.t], words:l.d.message||l.d.journey||l.d.words, drawn:l.d.composed_journey, status:l.d.status, note:l.d.notes }))))) });
+
+/* everybody who wrote, whichever page they wrote from */
+async function loadPeople(){
+  const ask = (t,up) => sb.from(t).select('*').order('created_at',{ascending:!!up});
+  const [e,c,i,m,l,a] = await Promise.all([ask('enquiries'), ask('companions'), ask('journey_interest'), ask('messages',1), ask('contact_log'), sb.from('admin_audit').select('*').order('created_at',{ascending:false}).limit(40)]);
+  const error = e.error||c.error||i.error||m.error;
+  if(error){ toast('The people did not load: '+error.message); return; }
+  ENQ=e.data; COM=c.data; INT=i.data; MSG=m.data; LOGS=l.data||[]; AUDIT=a.data||[];
+}
+
 function renderToday(){
-  const d = new Date();
-  $('todayDate').textContent = d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-
-  const newEnq   = ENQ.filter(x=>x.status==='new' && real(x));
-  const waiting  = LET.filter(x=>x.status==='private' && x.consent_to_publish);
-  const pendCom  = COM.filter(x=>x.status==='pending' && real(x));
-  const stale    = ENQ.filter(x=>real(x) && x.status!=='replied' && x.status!=='archived' && daysSince(x.created_at) >= 3);
-
-  const askJoin  = INT.filter(x=>x.status==='new' && real(x));
-  const bits = [];
-  const answers  = REPL.filter(x=>x.status==='new');
-  const written  = [...ENQ,...COM,...INT].reduce((n,x)=>n+unread(x),0);
-  if(written) bits.push(`${written} new ${written===1?'message':'messages'} on Enkiama`);
-  const bits0 = answers.length ? [`${answers.length} ${answers.length===1?'answer':'answers'} to a plan`] : [];
-  if(askJoin.length) bits.push(`${askJoin.length} ${askJoin.length===1?'person asks':'people ask'} to join a journey`);
-  if(newEnq.length)  bits.push(`${newEnq.length} new ${newEnq.length===1?'enquiry':'enquiries'}`);
-  if(waiting.length) bits.push(`${waiting.length} ${waiting.length===1?'letter awaits':'letters await'} your blessing`);
-  const held = [...ENQ,...COM,...INT].filter(x=>!real(x) && !['archived','closed','declined'].includes(x.status)).length;
-  if(pendCom.length) bits.push(`${pendCom.length} companion ${pendCom.length===1?'journey':'journeys'} pending`);
-  $('todayLede').textContent = bits0.concat(bits).length ? ('Today: ' + bits0.concat(bits).join(' · ') + '.') : 'Nothing needs you right now. The plains are quiet.';
-  if(held) $('todayLede').textContent += ` ${held} ${held===1?'letter waits':'letters wait'} for the writer to confirm the email.`;
-
-  const card = (n,label,hint,view) => `
-    <div class="today-card" data-goto="${view}">
-      <div class="today-n ${n===0?'zero':''}">${n}</div>
-      <div class="today-l">${label}</div>
-      <div class="today-hint">${hint}</div>
-    </div>`;
-  $('todayCards').innerHTML =
-    card(answers.length, 'answers to a plan', 'yes, or a change', 'bookings') +
-    card(newEnq.length,  'new enquiries', 'to read', 'enquiries') +
-    card(waiting.length, 'letters awaiting you', 'consented, unpublished', 'letters') +
-    card(pendCom.length, 'companions pending', 'to review', 'companions') +
-    card(askJoin.length, 'asking to join', 'a shared journey', 'journeys') +
-    card(ENQ.filter(x=>x.status==='replied').length, 'replied', 'this ledger', 'enquiries');
-
-  $('todayAging').innerHTML = stale.length ? `
-    <h2 class="today-section-h"><span class="eyebrow">Gently ageing</span></h2>
-    <p class="view-sub" style="margin-top:-.4rem;margin-bottom:1.2rem">Unanswered three days or more — a whisper, not a nag.</p>
-    ${stale.map(d=>`
-      <div class="card">
-        <div class="card-top">
-          <span class="card-name">${esc(d.name)||'Someone'}</span>
-          <span class="card-meta"><span class="age-mark">${Math.floor(daysSince(d.created_at))} days waiting</span> <span class="dateline">${when(d.created_at)}</span></span>
-        </div>
-        ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
-        <div class="card-body">${esc(d.message)}</div>
-        <div class="card-acts">
-          ${replyBtn(d.contact,'A conversation with Enkiama',d)}
-        <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
-          <button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>
-        </div>
-      </div>`).join('')}` : '';
-
-  // #7 recent activity (audit trail)
-  const actEl = $('todayActivity');
-  if(actEl){
-    actEl.innerHTML = AUDIT.length ? `
-      <h2 class="today-section-h"><span class="eyebrow">Recent activity</span></h2>
-      <div class="activity">
-        ${AUDIT.slice(0,20).map(a=>`
-          <div class="activity-row">
-            <span class="activity-dot"></span>
-            <span class="activity-what">${esc(a.action)}${a.detail?` — ${esc(a.detail)}`:''}</span>
-            <span class="activity-when">${when(a.created_at)}</span>
-          </div>`).join('')}
-      </div>` : '';
-  }
-}
-
-let ENQ=[], LET=[], COM=[], JOU=[], INT=[], jEditing=null, LOGS=[], AUDIT=[];
-
-async function loadLogs(){
-  const [{ data: logs }, { data: audit }] = await Promise.all([
-    sb.from('contact_log').select('*').order('created_at',{ascending:false}),
-    sb.from('admin_audit').select('*').order('created_at',{ascending:false}).limit(40)
-  ]);
-  LOGS = logs || [];
-  AUDIT = audit || [];
-}
-function threadFor(table, id){
-  const items = LOGS.filter(l=>l.subject_table===table && l.subject_id===id);
-  if(!items.length) return '';
-  return `<div class="thread"><div class="thread-h">History</div>${
-    items.map(l=>`<div class="thread-item"><span class="dot"></span><span>${esc(l.kind)}${l.gist?' — '+esc(l.gist):''}</span><span class="when">${when(l.created_at)}</span><button class="thread-del" data-logdel="${l.id}" title="Remove this entry" aria-label="Remove this entry">×</button></div>`).join('')
-  }</div>`;
-}
-function logForm(table, id){
-  return `<div class="log-row">
-    <select class="log-sel"><option value="replied">replied</option><option value="called">called</option><option value="met">met</option><option value="note">note</option></select>
-    <input class="log-in" placeholder="a word about the touch…">
-    <button class="act" data-logfor="${id}" data-logtable="${table}">Log it</button>
-  </div>`;
-}
-
-function matches(d, q){
-  if(!q) return true;
-  q=q.toLowerCase();
-  return ['name','contact','message','journey','letter','notes'].some(k =>
-    (d[k]||'').toLowerCase().includes(q));
-}
-
-async function loadEnquiries(){
-  if(!ENQ.length) $('enqList').innerHTML=skeleton(3);
-  const { data, error } = await sb.from('enquiries').select('*').order('created_at',{ascending:false});
-  if(error){ $('enqList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
-  ENQ = data;
-  const fresh = data.filter(d=>d.status==='new' && real(d)).length;
-  const b=$('cEnq'); if(fresh){ b.textContent=fresh; b.style.display='inline-flex'; } else b.style.display='none';
-  paintEnquiries();
-}
-
-function paintEnquiries(){
-  const q=$('enqSearch').value.trim(), f=$('enqFilter').value;
-  const data = realFirst(ENQ).filter(d => (!f || (f==='held' ? !real(d) : d.status===f)) && matches(d,q));
-  $('enqList').innerHTML = data.length ? data.map(d=>`
-    <div class="card">
-      <div class="card-top">
-        <span class="card-name">${esc(d.name)||'Someone'}</span>
-        <span class="card-meta">${proof(d)}<span class="pill ${d.status==='new'&&real(d)?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
-      </div>
-      ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
-      <div class="card-body">${esc(d.message)}</div>
-      ${d.composed_journey?`<div class="card-extra">Composed: ${esc(d.composed_journey)}</div>`:''}
-      ${real(d)?threadOf(d,'enquiries'):acceptBtn(d,'enquiries')}
-      <div class="card-acts">
-        ${replyBtn(d.contact,'A conversation with Enkiama',d)}
-        <button class="act go" data-planfor="${d.id}">${BOOK.some(b=>b.enquiry_id===d.id)?'Open the plan':'Write a plan'}</button>
-        ${d.status!=='replied'?`<button class="act go" data-enq="${d.id}" data-to="replied">Mark replied</button>`:''}
-        ${d.status==='new'?`<button class="act" data-enq="${d.id}" data-to="read">Mark read</button>`:''}
-        <button class="act" data-enq="${d.id}" data-to="archived">Archive</button>
-      </div>
-      <div class="note-wrap">
-        <span class="note-lbl">Private note<span class="saved" id="s-${d.id}">saved</span></span>
-        <textarea class="note-in" data-note="enquiries" data-id="${d.id}" placeholder="A note only you will see…">${esc(d.notes)}</textarea>
-      </div>
-      ${threadFor('enquiries', d.id)}
-      ${logForm('enquiries', d.id)}
-    </div>`).join('') : emptyState('enquiries', !!(q||f));
+  $('todayDate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const L = toDo({ people:folk.all(), BOOK, PROP, REPL, LET }), held = folk.all().filter(p=>p.state==='held').length, NUM=['','One thing needs','Two things need','Three things need','Four things need','Five things need','Six things need','Seven things need','Eight things need','Nine things need'];
+  $('todayLede').textContent = (L.length ? (NUM[L.length]||L.length+' things need')+' you.' : 'Nothing needs you today.') + (held ? ` ${held===1?'One letter waits':held+' letters wait'} for the writer to confirm the email.` : '');
+  $('todayList').hidden = !L.length;
+  $('todayList').innerHTML = L.map(x=>`<li><div><strong>${esc(x.who)}</strong><p class="td-why${x.late?' td-late':''}">${esc(x.why[0].toUpperCase()+x.why.slice(1))}.</p>${x.words?`<p class="td-words">${esc(x.words)}</p>`:''}</div><button class="act${x.w<3?' go':''}" data-${x.set[0]}="${esc(x.set[1])}">${x.go}</button></li>`).join('');
+  const A = ahead({ BOOK, PROP }); $('todayAhead').hidden = !A.length;
+  $('todayAhead').innerHTML = A.length ? `<h2>Journeys ahead</h2><ol>${A.map(x=>`<li><b>${x.there?'In Tanzania':x.days+` <small>${x.days===1?'day':'days'}</small>`}</b><strong>${esc(x.b.traveller_name)}</strong><p>${esc([x.b.journey_title, 'from '+x.from].filter(Boolean).join(', '))}.${x.money?' '+esc(x.money)+'.':''}</p><div class="card-acts"><button class="act" data-plan="${x.b.id}">Open the plan</button></div></li>`).join('')}</ol>` : '';
+  $('todayDone').hidden = !AUDIT.length;
+  $('todayDone').querySelector('ul').innerHTML = AUDIT.slice(0,20).map(a=>`<li><span>${esc((a.action||'').replace('→',': ').replace(/^./,c=>c.toUpperCase()))}${a.detail?', '+esc(a.detail):''}</span><time>${when(a.created_at)}</time></li>`).join('');
 }
 
 async function loadLetters(){
-  if(!LET.length) $('letList').innerHTML=skeleton(3);
   const { data, error } = await sb.from('letters').select('*').order('created_at',{ascending:false});
   if(error){ $('letList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
   LET = data;
@@ -832,14 +331,14 @@ async function loadLetters(){
 
 function paintLetters(){
   const q=$('letSearch').value.trim(), f=$('letFilter').value;
-  const data = LET.filter(d => (!f || d.status===f) && matches(d,q));
+  const data = LET.filter(d => (!f || d.status===f) && (!q || ['name','letter','journey','notes'].some(k=>(d[k]||'').toLowerCase().includes(q.toLowerCase()))));
   $('letList').innerHTML = data.length ? data.map(d=>`
     <div class="card">
       <div class="card-top">
         <span class="card-name">${esc(d.name)||'Anonymous'}</span>
         <span class="card-meta">
-          <span class="pill ${d.status==='approved'?'ok':''}">${esc(d.status)}</span>
-          <span class="pill">${d.consent_to_publish?'consented':'no consent'}</span>
+          <span class="pill">${{private:'private',approved:'published',declined:'declined'}[d.status]}</span>
+          <span class="pill">${d.consent_to_publish?'they said yes to publishing':'they did not agree to publish'}</span>
           <span class="dateline">${when(d.created_at)}</span>
         </span>
       </div>
@@ -847,53 +346,14 @@ function paintLetters(){
       <div class="card-body">${esc(d.letter)}</div>
       <div class="card-acts">
         ${d.consent_to_publish && d.status!=='approved'
-          ? `<button class="act go" data-let="${d.id}" data-to="approved">Approve for publication</button>`
-          : (!d.consent_to_publish ? `<span class="card-meta">Writer did not consent — cannot publish</span>` : '')}
+          ? `<button class="act go" data-let="${d.id}" data-to="approved">Publish</button>`
+          : ''}
         ${d.status==='approved'?`<button class="act no" data-let="${d.id}" data-to="private">Unpublish</button>`:''}
         ${d.status!=='declined'?`<button class="act" data-let="${d.id}" data-to="declined">Decline</button>`:''}
+        <button class="act no" data-letdel="${d.id}">Delete</button>
       </div>
-      <div class="note-wrap">
-        <span class="note-lbl">Private note<span class="saved" id="s-${d.id}">saved</span></span>
-        <textarea class="note-in" data-note="letters" data-id="${d.id}" placeholder="A note only you will see…">${esc(d.notes)}</textarea>
-      </div>
-    </div>`).join('') : emptyState('letters', !!(q||f));
-}
-
-async function loadCompanions(){
-  if(!COM.length) $('comList').innerHTML=skeleton(2);
-  const { data, error } = await sb.from('companions').select('*').order('created_at',{ascending:false});
-  if(error){ $('comList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
-  COM = data;
-  const p = data.filter(d=>d.status==='pending' && real(d)).length;
-  const b=$('cCom'); if(p){ b.textContent=p; b.style.display='inline-flex'; } else b.style.display='none';
-  paintCompanions();
-}
-
-function paintCompanions(){
-  const q=$('comSearch').value.trim(), f=$('comFilter').value;
-  const data = realFirst(COM).filter(d => (!f || d.status===f) && matches(d,q));
-  $('comList').innerHTML = data.length ? data.map(d=>`
-    <div class="card">
-      <div class="card-top">
-        <span class="card-name">${esc(d.name)||'Someone'}</span>
-        <span class="card-meta">${proof(d)}<span class="pill ${d.status==='pending'&&real(d)?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
-      </div>
-      ${d.contact?`<div class="card-contact">${esc(d.contact)}</div>`:''}
-      <div class="card-body">${esc(d.journey)}</div>
-      ${real(d)?threadOf(d,'companions'):acceptBtn(d,'companions')}
-      <div class="card-acts">
-        <button class="act" data-com="${d.id}" data-to="reviewing">Reviewing</button>
-        <button class="act go" data-com="${d.id}" data-to="matched">Matched</button>
-        <button class="act" data-com="${d.id}" data-to="closed">Close</button>
-        ${replyBtn(d.contact,'Travelling with Enkiama',d)}
-      </div>
-      <div class="note-wrap">
-        <span class="note-lbl">Private note<span class="saved" id="s-${d.id}">saved</span></span>
-        <textarea class="note-in" data-note="companions" data-id="${d.id}" placeholder="A note only you will see…">${esc(d.notes)}</textarea>
-      </div>
-      ${threadFor('companions', d.id)}
-      ${logForm('companions', d.id)}
-    </div>`).join('') : emptyState('companions', !!(q||f));
+      <div class="pe-note"><label class="lbl" for="n-${d.id}">A note only you see <span class="saved" id="s-${d.id}">saved</span></label><textarea class="in note-in" id="n-${d.id}" rows="2" data-note="letters" data-id="${d.id}">${esc(d.notes)}</textarea></div>
+    </div>`).join('') : `<p class="empty">${q||f?'No letter matches that.':'No letters yet.'}</p>`;
 }
 
 async function loadJourneys(){
@@ -904,11 +364,11 @@ async function loadJourneys(){
     <div class="card">
       <div class="card-top">
         <span class="card-name">${esc(d.name)}</span>
-        <span class="card-meta"><span class="pill ${d.status==='open'?'ok':''}">${esc(d.status)}</span> <span class="dateline">${esc(d.season)}</span></span>
+        <span class="card-meta"><span class="pill">${esc(d.season)}, ${esc(d.status)}</span></span>
       </div>
       ${d.for_whom?`<div class="card-contact">${esc(d.for_whom)}</div>`:''}
       <div class="card-body">${esc(d.description)}</div>
-      <div class="card-extra">${(d.route||[]).map(esc).join(' · ')} ${d.seats?' — '+esc(d.seats):''}</div>
+      <div class="card-extra">${(d.route||[]).map(esc).join(' · ')} ${d.seats?'. '+esc(d.seats):''}</div>
       <div class="card-extra">${[d.travellers!=null&&d.travellers+' travelling', d.places!=null&&d.places+' free', d.starts_on&&'from '+d.starts_on, d.nights&&d.nights+' nights', (d.languages||[]).join(', '), d.program==='summer'?'':d.consent_at?'agreed '+when(d.consent_at):'agreement not recorded'].filter(Boolean).map(esc).join(' · ')}</div>
       <div class="card-acts">
         <button class="act" data-jedit="${d.id}">Edit</button>
@@ -917,38 +377,7 @@ async function loadJourneys(){
         ${d.status==='open'?`<button class="act no" data-j="${d.id}" data-to="closed">Close</button>`:''}
         <button class="act no" data-jdel="${d.id}">Delete</button>
       </div>
-    </div>`).join('') : emptyState('journeys', false);
-}
-
-async function loadInterest(){
-  const { data, error } = await sb.from('journey_interest').select('*').order('created_at',{ascending:false});
-  if(error){ $('intList').innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
-  INT = realFirst(data);
-  const n = data.filter(d=>d.status==='new' && real(d)).length, b=$('cInt');
-  b.textContent = n||''; b.style.display = n?'inline-flex':'none';
-  const kind = {summer:'Summer with Baraka',climb:'Kilimanjaro climb',group:'A small group',open:'A shared journey'};
-  $('intList').innerHTML = INT.length ? INT.map(d=>{
-    const j = JOU.find(x=>x.id===d.journey_id);
-    return `
-    <div class="card">
-      <div class="card-top">
-        <span class="card-name">${esc(d.name)||'Someone'}</span>
-        <span class="card-meta">${proof(d)}<span class="pill ${d.status==='new'&&real(d)?'new':''}">${esc(d.status)}</span> <span class="dateline">${when(d.created_at)}</span></span>
-      </div>
-      <div class="card-contact">${esc(d.contact)}</div>
-      <div class="card-extra">${esc(j?j.name:kind[d.program])}</div>
-      <div class="card-body">${esc(d.words)}</div>
-      ${real(d)?threadOf(d,'journey_interest'):acceptBtn(d,'journey_interest')}
-      <div class="card-acts">
-        ${replyBtn(d.contact,'Travelling together with Enkiama',d)}
-        ${['called','waiting','joined','declined'].filter(s=>s!==d.status).map(s=>`<button class="act" data-int="${d.id}" data-to="${s}">Mark ${s}</button>`).join('')}
-        <button class="act no" data-intdel="${d.id}">Delete</button>
-      </div>
-      <div class="note-wrap">
-        <span class="note-lbl">Private note<span class="saved" id="s-${d.id}">saved</span></span>
-        <textarea class="note-in" data-note="journey_interest" data-id="${d.id}" placeholder="A note only you will see…">${esc(d.notes)}</textarea>
-      </div>
-    </div>`;}).join('') : '<div class="empty">Nobody has asked yet. Letters from the shared journeys and the group pages arrive here.</div>';
+    </div>`).join('') : '<p class="empty">No open journeys yet.</p>';
 }
 
 const jForm = {season:'jSeason',name:'jName',for_whom:'jFor',description:'jDesc',seats:'jSeats',travellers:'jTravellers',places:'jPlaces',starts_on:'jStarts',nights:'jNights'};
@@ -960,51 +389,52 @@ function jFill(d){
   $('jSave').textContent=jEditing?'Save changes':'Save journey'; $('jCancel').hidden=!jEditing;
 }
 
-let BOOK=[], PROP=[], REPL=[];
-const plans = planDesk({ sb, esc, toast, write, audit, when, onChange: async()=>{ await loadBookings(); renderToday(); } });
+const plans = planDesk({ sb, esc, toast, write, audit, when, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
 async function loadBookings(){
   const el = $('bkList');
   const [b,p,r] = await Promise.all([
     sb.from('bookings').select('*').order('created_at',{ascending:false}),
-    sb.from('proposals').select('id,booking_id,version,state,valid_until,answered_name').order('version',{ascending:false}),
+    sb.from('proposals').select('*').order('version',{ascending:false}),
     sb.from('proposal_replies').select('*').order('created_at',{ascending:false})]);
   const error = b.error||p.error||r.error;
   if(error){ el.innerHTML=`<div class="empty">${esc(error.message)}</div>`; return; }
-  BOOK=b.data; PROP=p.data; REPL=r.data; if(ENQ.length) paintEnquiries();
+  BOOK=b.data; PROP=p.data; REPL=r.data;
+  if(!NIGHTS && PROP.some(x=>(x.days||[]).some(d=>d.place==='kilimanjaro'))) NIGHTS = await fetch('data/kilimanjaro-nights.json').then(r=>r.ok?r.json():null).catch(()=>null);
   const fresh=REPL.filter(x=>x.status==='new').length, c=$('cPlan'); c.textContent=fresh; c.style.display=fresh?'inline-flex':'none';
   el.innerHTML = BOOK.length ? BOOK.map(d=>{
     const mine=PROP.filter(x=>x.booking_id===d.id), cur=mine.find(x=>x.state==='sent'||x.state==='accepted'), draft=mine.find(x=>x.state==='draft');
     const news=REPL.filter(x=>x.status==='new'&&mine.some(m=>m.id===x.proposal_id));
-    const say = cur ? (cur.state==='accepted' ? `${esc(cur.answered_name)} said yes to version ${cur.version}` : d.booked ? `Booked. Their page is open, version ${cur.version}` : `Version ${cur.version} is with the client${cur.valid_until<new Date().toISOString().slice(0,10)?', and its date has passed':', held until '+esc(cur.valid_until)}`) : d.booked ? 'Booked. Their page is closed' : 'Being written';
+    const say = cur ? (cur.state==='accepted' ? `${esc(cur.answered_name)} said yes to version ${cur.version}` : d.booked ? `Booked. Their page is open, version ${cur.version}` : `Version ${cur.version} is with the client${cur.valid_until<new Date().toISOString().slice(0,10)?', and its date has passed':', held until '+new Date(cur.valid_until+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`) : d.booked ? 'Booked. Their page is closed' : 'Being written';
     const dep = d.depart_date ? new Date(d.depart_date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : '';
+    const ready = NIGHTS && (cur||draft) && (cur?.state==='accepted'||d.booked) ? prepareLink(d, cur||draft, NIGHTS, location.origin) : '';
     const next = {accepted:['confirmed','The deposit has arrived'],confirmed:['travelling','They are in Tanzania'],travelling:['complete','They are home']}[d.status];
     return `
     <div class="card">
-      <div class="card-top"><span class="card-name">${esc(d.traveller_name)}</span><span class="card-meta"><span class="pill ${news.length?'new':d.status==='accepted'||d.status==='confirmed'?'ok':''}">${esc(d.status)}</span></span></div>
+      <div class="card-top"><span class="card-name">${esc(d.traveller_name)}</span><span class="card-meta"><span class="pill ${news.length?'new':d.status==='accepted'||d.status==='confirmed'?'ok':''}">${{planning:'being written',proposed:'with the client',accepted:'said yes',confirmed:'confirmed',travelling:'in Tanzania',complete:'home again',archived:'closed'}[d.status]||esc(d.status)}</span></span></div>
       <div class="card-contact">${[d.journey_title,dep].filter(Boolean).map(esc).join(', ')}</div>
       <div class="card-body">${say}${cur&&draft?`. Version ${draft.version} is being written`:''}.${news.map(x=>`\n${esc(x.name)} ${x.kind==='yes'?'said yes':'asks'}: ${esc(x.message)||''}`.replace(/: $/,'.')).join('')}</div>
       <div class="card-acts">
         <button class="act go" data-plan="${d.id}">Open the plan</button>
         ${news.length?`<button class="act" data-planread="${d.id}">I have read it</button>`:''}
         ${next?`<button class="act" data-bk="${d.id}" data-bkto="${next[0]}">${next[1]}</button>`:''}
+        ${ready?`<button class="act" data-bkcopy="${esc(ready)}">Copy their preparation link</button>`:''}
         ${d.status!=='archived'?`<button class="act" data-bk="${d.id}" data-bkto="archived">Close it</button>`:`<button class="act" data-bk="${d.id}" data-bkto="${cur?(cur.state==='accepted'?'accepted':'proposed'):'planning'}">Open it again</button>`}
         <button class="act no" data-bkdel="${d.id}">Delete</button>
       </div>
     </div>`;
-  }).join('') : '<div class="empty">No plans yet. Begin one above, or from an enquiry.</div>';
+  }).join('') : '<div class="empty">No plans yet. Begin one above, or from a person.</div>';
 }
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if(!b) return;
-  if(b.dataset.enq){ if(!await write(sb.from('enquiries').update({status:b.dataset.to}).eq('id',b.dataset.enq))) return; audit('enquiry→'+b.dataset.to,'enquiries',b.dataset.enq); toast('Updated'); await loadEnquiries(); renderToday(); }
+  if(b.dataset.answer){ folk.open(b.dataset.answer); showView('people'); return; }
   if(b.dataset.let){ if(!await write(sb.from('letters').update({status:b.dataset.to}).eq('id',b.dataset.let))) return; audit('letter→'+b.dataset.to,'letters',b.dataset.let); toast(b.dataset.to==='approved'?'Letter approved — now public':'Updated'); await loadLetters(); renderToday(); }
-  if(b.dataset.com){ if(!await write(sb.from('companions').update({status:b.dataset.to}).eq('id',b.dataset.com))) return; audit('companion→'+b.dataset.to,'companions',b.dataset.com); toast('Updated'); await loadCompanions(); renderToday(); }
-  if(b.dataset.int){ if(!await write(sb.from('journey_interest').update({status:b.dataset.to}).eq('id',b.dataset.int))) return; audit('interest→'+b.dataset.to,'journey_interest',b.dataset.int); toast('Updated'); await loadInterest(); renderToday(); }
-  if(b.dataset.intdel){
-    if(!confirm('Delete this request permanently?')) return;
-    if(!await write(sb.from('journey_interest').delete().eq('id',b.dataset.intdel))) return; audit('interest deleted','journey_interest',b.dataset.intdel); toast('Deleted'); await loadInterest(); renderToday();
+  if(b.dataset.bkcopy){ try{ await navigator.clipboard.writeText(b.dataset.bkcopy); toast('Link copied'); }catch(e){ prompt('Copy this link', b.dataset.bkcopy); } return; }
+  if(b.dataset.letdel){
+    if(!confirm('Delete this letter for good? This cannot be undone.')) return;
+    if(!await write(sb.from('letters').delete().eq('id',b.dataset.letdel))) return; audit('letter deleted','letters',b.dataset.letdel); toast('Deleted'); await loadLetters(); renderToday();
   }
-  if(b.dataset.jedit){ jFill(JOU.find(x=>x.id===b.dataset.jedit)); $('jName').focus(); $('jName').scrollIntoView({block:'center'}); }
+  if(b.dataset.jedit){ $('jMore').open=true; jFill(JOU.find(x=>x.id===b.dataset.jedit)); $('jName').focus(); $('jName').scrollIntoView({block:'center'}); }
   if(b.dataset.j)  {
     const j = JOU.find(x=>x.id===b.dataset.j), change = {status:b.dataset.to};
     if(change.status==='open' && j && j.program!=='summer' && !j.consent_at){
@@ -1016,46 +446,11 @@ document.addEventListener('click', async e => {
     if(!confirm('Delete this journey permanently?')) return;
     if(!await write(sb.from('open_journeys').delete().eq('id',b.dataset.jdel))) return; audit('journey deleted','open_journeys',b.dataset.jdel); toast('Deleted'); loadJourneys();
   }
-  if(b.dataset.accept){
-    const t = b.dataset.accepttable;
-    if(!await write(sb.from(t).update({ confirmed_at:new Date().toISOString(), confirmed_by:'desk' }).eq('id',b.dataset.accept))) return;
-    audit('accepted without confirmation', t, b.dataset.accept); toast('Accepted');
-    if(t==='enquiries') await loadEnquiries(); else if(t==='companions') await loadCompanions(); else await loadInterest(); renderToday();
-  }
-  if(b.dataset.room){
-    const box = b.closest('.thread').querySelector('.thread-in'), body = box.value.trim();
-    if(body.length<2){ toast('Write your answer first'); box.focus(); return; }
-    b.disabled = true;
-    if(!await write(sb.from('messages').insert({ room:b.dataset.room, author:'enkiama', body }))){ b.disabled = false; return; }
-    await sb.from('messages').update({ seen_at:new Date().toISOString() }).eq('room',b.dataset.room).eq('author','guest');
-    if(b.dataset.roomtable==='enquiries') await sb.from('enquiries').update({ status:'replied' }).eq('id',b.dataset.roomof);
-    audit('answered on Enkiama', b.dataset.roomtable, b.dataset.roomof); toast('Sent. They get an email that it is there.');
-    await loadMessages(); if(b.dataset.roomtable==='enquiries') await loadEnquiries(); else if(b.dataset.roomtable==='companions') await loadCompanions(); else await loadInterest(); renderToday();
-  }
-  if(b.dataset.logfor){
-    const wrap = b.closest('.card');
-    const gist = wrap.querySelector('.log-in').value.trim();
-    const kind = wrap.querySelector('.log-sel').value;
-    if(!gist){ toast('Add a word about the touch first'); return; }
-    if(!await write(sb.from('contact_log').insert({ subject_table:b.dataset.logtable, subject_id:b.dataset.logfor, kind, gist }))) return;
-    audit('logged '+kind, b.dataset.logtable, b.dataset.logfor, gist);
-    wrap.querySelector('.log-in').value='';
-    toast('Noted in the thread');
-    await loadLogs();
-    if(b.dataset.logtable==='enquiries') loadEnquiries(); else loadCompanions();
-  }
-  if(b.dataset.logdel){
-    if(!confirm('Remove this history entry?')) return;
-    if(!await write(sb.from('contact_log').delete().eq('id',b.dataset.logdel))) return; 
-    audit('log entry removed','contact_log',b.dataset.logdel);
-    await loadLogs(); loadEnquiries(); loadCompanions();
-    toast('Removed');
-  }
-  if(b.dataset.plan) plans.open(b.dataset.plan);
+  if(b.dataset.plan){ if(!$('v-bookings').classList.contains('on')) showView('bookings'); plans.open(b.dataset.plan); }
   if(b.dataset.planfor){
-    const d=ENQ.find(x=>x.id===b.dataset.planfor), old=BOOK.find(x=>x.enquiry_id===d.id); showView('bookings');
-    if(old) plans.open(old.id);
-    else plans.start({ name:d.name, contact:d.contact, enquiry_id:d.id, lang:/\b(que|para|una|somos|queremos|hola|viaje|nos|gracias)\b/i.test(d.message)?'es':'en' });
+    const p=folk.ofLetter(b.dataset.planfor), first=p.letters.find(l=>l.t==='enquiries'), d=(first||p.letters[0]).d; showView('bookings');
+    if(p.plan) plans.open(p.plan.id);
+    else plans.start({ name:p.name, contact:p.contact, enquiry_id:first?d.id:null, lang:/\b(que|para|una|somos|queremos|hola|viaje|nos|gracias)\b/i.test(d.message||d.journey||d.words||'')?'es':'en' });
   }
   if(b.dataset.planread){
     const ids=PROP.filter(x=>x.booking_id===b.dataset.planread).map(x=>x.id);
@@ -1064,10 +459,10 @@ document.addEventListener('click', async e => {
   }
   if(b.dataset.bk){
     if(b.dataset.bkto==='archived' && !confirm('Close this journey? The private page stops opening until you open it again.')) return;
-    if(!await write(sb.from('bookings').update({status:b.dataset.bkto}).eq('id',b.dataset.bk))) return; audit('booking→'+b.dataset.bkto,'bookings',b.dataset.bk); toast('Updated'); loadBookings(); }
+    if(!await write(sb.from('bookings').update({status:b.dataset.bkto}).eq('id',b.dataset.bk))) return; audit('booking→'+b.dataset.bkto,'bookings',b.dataset.bk); toast('Updated'); await loadBookings(); renderToday(); }
   if(b.dataset.bkdel){
     if(!confirm('Delete this journey, every version of its plan and their answers? This cannot be undone.')) return;
-    if(!await write(sb.from('bookings').delete().eq('id',b.dataset.bkdel))) return; audit('booking deleted','bookings',b.dataset.bkdel); toast('Deleted'); loadBookings();
+    if(!await write(sb.from('bookings').delete().eq('id',b.dataset.bkdel))) return; audit('booking deleted','bookings',b.dataset.bkdel); toast('Deleted'); await loadBookings(); folk.paint(); renderToday();
   }
 });
 
@@ -1100,15 +495,14 @@ $('bkSave').addEventListener('click', async () => {
   await plans.start({ name, contact:$('bkContact').value.trim(), lang:$('bkLang').value }); $('bkName').value=$('bkContact').value='';
 });
 
-['enqSearch','enqFilter'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('input',paintEnquiries); });
 ['letSearch','letFilter'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('input',paintLetters); });
-['comSearch','comFilter'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('input',paintCompanions); });
 
 let noteTimers={};
 document.addEventListener('input', e => {
   const t=e.target;
   if(!t.classList || !t.classList.contains('note-in')) return;
   const table=t.dataset.note, id=t.dataset.id;
+  const row=[...ENQ,...COM,...INT,...LET].find(x=>x.id===id); if(row) row.notes=t.value;   /* a redraw never loses what you are writing */
   clearTimeout(noteTimers[id]);
   noteTimers[id]=setTimeout(async ()=>{
     if(!await write(sb.from(table).update({notes:t.value}).eq('id',id))) return;
@@ -1131,9 +525,7 @@ function download(name, text){
   toast('Exported');
 }
 const exp=(id,get,file)=>{ const el=$(id); if(el) el.addEventListener('click',()=>download(file,toCSV(get()))); };
-exp('enqExport',()=>ENQ,'enkiama-enquiries.csv');
 exp('letExport',()=>LET,'enkiama-letters.csv');
-exp('comExport',()=>COM,'enkiama-companions.csv');
 
 /* ── #9 Backups: download a full copy of everything, anytime ── */
 async function allRows(query){

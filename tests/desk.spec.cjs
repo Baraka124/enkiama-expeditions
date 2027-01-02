@@ -30,10 +30,9 @@ test('desk: a shared journey needs agreement, can be edited, and shows who asked
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: FAKE, headers: { 'access-control-allow-origin': '*' } }));
   await page.goto('/admin.html');
-  await expect(page.locator('#todayLede')).toContainText('1 person asks to join a journey');
+  await expect(page.locator('#todayLede')).toHaveText('One thing needs you.');
   await page.locator('.tab[data-view=journeys]').click();
-  await expect(page.locator('#intList')).toContainText('Old one');
-  await expect(page.locator('#intList')).toContainText('<i>hello</i>');
+  await page.locator('#jMore summary').click();
 
   await page.fill('#jSeason', 'February'); await page.fill('#jName', 'Slow north'); await page.fill('#jTravellers', '4'); await page.fill('#jPlaces', '2');
   await page.selectOption('#jStatus', 'open');
@@ -57,8 +56,9 @@ test('desk: a shared journey needs agreement, can be edited, and shows who asked
   await page.locator('[data-j=j1]').click();
   await expect.poll(() => page.evaluate(() => window.__db.open_journeys[0].status + !!window.__db.open_journeys[0].consent_at)).toBe('opentrue');
 
-  await page.locator('[data-int=i1][data-to=called]').click();
-  await expect(page.locator('#cInt')).toBeHidden();
+  await page.locator('.tab[data-view=people]').click();
+  await expect(page.locator('#peOne')).toContainText('Asks to join Better name'); await expect(page.locator('#peOne')).toContainText('<i>hello</i>');
+  await page.locator('[data-pe=answered]').click(); await expect(page.locator('#cPeople')).toBeHidden();
   expect(errors).toEqual([]);
   if (process.env.SHOT) await page.locator('#v-journeys').screenshot({ path: process.env.SHOT });
 });

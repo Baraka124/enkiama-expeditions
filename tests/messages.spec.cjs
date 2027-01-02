@@ -48,15 +48,14 @@ function from(t){const rows=T[t]=T[t]||[];let op='select',val,f=()=>true;const q
 const session={user:{email:'desk@example.com'}};export const createClient=()=>({from,rpc:async()=>({data:[],error:null}),auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:session}),onAuthStateChange(f){setTimeout(()=>f('SIGNED_IN',session));return{data:{subscription:{}}}},signOut:async()=>({}),signInWithOtp:async()=>({})}});`;
   const bad = []; page.on('pageerror', e => bad.push(e.message));
   await page.route('https://esm.sh/**', r => r.fulfill({ contentType: 'text/javascript', body: FAKE, headers: { 'access-control-allow-origin': '*' } }));
-  await page.goto('/admin.html'); await expect(page.locator('#todayLede')).toContainText('1 new message on Enkiama'); await expect(page.locator('#todayLede')).toContainText('2 new enquiries'); await expect(page.locator('#todayLede')).toContainText('1 letter waits');
-  await page.locator('.tab[data-view=enquiries]').click(); const c = page.locator('#enqList .card').first();
-  await expect(c.locator('.thread')).toContainText('<i>Is</i> July good?'); await expect(c.locator('.thread')).toContainText('1 new');
-  await expect(page.locator('#enqList .card').nth(1)).toContainText('Reply on WhatsApp, +34 600 111 222'); await expect(page.locator('#enqList .card').nth(1).locator('.thread')).toHaveCount(0);
-  await c.locator('.thread-in').fill('July is very good.'); await c.locator('[data-room]').click();
-  await expect(page.locator('#enqList .card').first().locator('.thread-m.enkiama')).toContainText('July is very good.');
-  expect(await page.evaluate(() => window.__db.messages.map(m => [m.author, !!m.seen_at]))).toEqual([['guest', true], ['enkiama', false]]); 
-  const held = page.locator('#enqList .card').nth(2); await expect(held).toContainText('not confirmed'); await expect(held.locator('.thread-in')).toHaveCount(0);
-  await held.locator('[data-accept]').click(); await expect(page.locator('#enqList')).toContainText('accepted by you'); await expect(page.locator('#todayLede')).not.toContainText('waits');
+  await page.goto('/admin.html'); await expect(page.locator('#todayLede')).toHaveText('Two things need you. One letter waits for the writer to confirm the email.');
+  await page.locator('#todayList li', { hasText: 'Ana' }).locator('[data-answer]').click(); const one = page.locator('#peOne');
+  await expect(one.locator('.pe-said')).toContainText('<i>Is</i> July good?'); await expect(one.locator('.pe-said .fresh')).toHaveCount(1);
+  await page.fill('#peWrite', 'July is very good.'); await page.click('[data-pe=send]'); await expect(one.locator('.pe-said .enkiama')).toContainText('July is very good.');
+  expect(await page.evaluate(() => window.__db.messages.map(m => [m.author, !!m.seen_at]))).toEqual([['guest', true], ['enkiama', false]]);
+  await page.locator('.pe-row', { hasText: 'Eva' }).click(); await expect(one.locator('a[href^="https://wa.me/34600111222"]')).toHaveText('WhatsApp, +34 600 111 222'); await expect(one.locator('#peWrite')).toHaveCount(0);
+  await page.locator('.pe-row', { hasText: 'Unknown' }).click(); await expect(one).toContainText('Email not confirmed'); await expect(one.locator('#peWrite')).toHaveCount(0); await expect(one.locator('[data-planfor]')).toHaveCount(0);
+  await one.locator('[data-pe=accept]').click(); await expect(one.locator('#peWrite')).toBeVisible(); await expect(page.locator('#todayLede')).not.toContainText('waits');
   expect(bad).toEqual([]);
 });
 
