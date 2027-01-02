@@ -4,6 +4,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* render open journeys — live from the database */
+  var lang=document.documentElement.lang==='es'?'es':'en';
   var grid = document.getElementById('ojGrid');
 
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -18,8 +19,9 @@
     var sec=document.getElementById('ojOpen');if(sec)sec.hidden=!open.length;
     if(!open.length)return;
     grid.innerHTML='<ul class="hs-rows">'+open.map(function(j){
-      return '<li id="journey-'+esc(j.slug||j.id)+'"><h3>'+esc(j.name)+'</h3><div><p>'+facts(j).map(esc).join('. ')+'.</p>'
-        +[j.for_whom,j.description,(j.route||[]).join(', ')].filter(Boolean).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')
+      return '<li id="journey-'+esc(j.slug||j.id)+'"><h3>'+esc((j.page&&j.page[lang]&&j.page[lang].name)||j.name)+'</h3><div><p>'+facts(j).map(esc).join('. ')+'.</p>'
+        +(j.page?[(j.page[lang]||{}).line]:[j.for_whom,j.description,(j.route||[]).join(', ')]).filter(Boolean).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')
+        +(j.page&&j.slug?'<p><a style="text-decoration:underline!important;text-underline-offset:.25em!important" href="join.html#'+esc(j.slug)+'">'+T('See its days')+'</a></p>':'')
         +'<p><a style="text-decoration:underline!important;text-underline-offset:.25em!important" href="begin.html" data-talk data-talk-program="'+esc(j.program||'open')+'" data-talk-journey="'+esc(j.id)+'" data-talk-topic="'+esc(T('I would like to join {j}. ',{j:j.name}))+'">'+T('Ask about this journey')+'</a></p></div></li>';
     }).join('')+'</ul>';
     /* a link sent to a friend lands on its own journey */

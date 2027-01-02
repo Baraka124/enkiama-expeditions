@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://enkiama.com/"
 PAGES = ["index", "why", "how", "begin", "family", "partners", "journeys", "stories",
          "faq", "practical", "terms", "privacy", "together", "summer", "climb-together", "your-group", "invite", "foundation", "trip", "barua", "care", "tanzania",
-         "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown", "album", "animals", "messages", "confirm", "climb", "society-and-culture", "companions", "experience-view", "compose", "notes", "photographs", "your-journey",
+         "serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown", "album", "animals", "messages", "confirm", "join", "climb", "society-and-culture", "companions", "experience-view", "compose", "notes", "photographs", "your-journey",
          "kilimanjaro", "kilimanjaro-nights", "kilimanjaro-ready", "kilimanjaro-park", "kilimanjaro-route", "summit-night", "crater-morning", "the-herd", "prepare", "machame-or-lemosho", "february-or-august", "tanzania-with-children"]
 # Pages whose own scripts and data write words: assets/js/es-place.js says them in Spanish.
 PLACES = {"serengeti", "tarangire", "ngorongoro", "zanzibar", "manyara", "arusha", "great-rift", "ruaha", "nyerere", "mahale", "stonetown",
@@ -95,6 +95,7 @@ def spanish(page, text, words, missing):
     for a, b in RAW:
         text = text.replace(a, b)
     text = re.sub(r'(assets/(?:video|images)/film-[a-z]+)-en\.', r'\1-es.', text)          # films with words in them are made in both languages
+    text = text.replace('assets/join-share.jpg', 'assets/join-share-es.jpg')
     head, body = text.split("</head>", 1)
     head = re.sub(r"(<title>)(.*?)(</title>)", lambda m: m[1] + say(m[2]) + m[3], head, flags=re.S)
     head = re.sub(r'(<meta (?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content=")([^"]*)"',
@@ -166,7 +167,7 @@ def place_words(page, text, words, missing):
 
 def sitemap(text):
     text = re.sub(r"  <url><loc>https://enkiama\.com/es/.*?</url>\n", "", text)
-    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p not in ("invite", "trip", "messages", "confirm", "climb"))
+    rows = "".join(f"  <url><loc>{url(p, True)}</loc><changefreq>monthly</changefreq><priority>{'1.0' if p == 'index' else '0.7'}</priority></url>\n" for p in PAGES if p not in ("invite", "trip", "messages", "confirm", "join", "climb"))
     return text.replace("</urlset>", rows + "</urlset>")
 
 

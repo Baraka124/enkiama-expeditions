@@ -80,7 +80,7 @@ export function missing(p) {
   return m;
 }
 
-export function planDesk({ sb, esc, toast, write, audit, when, onChange, letterOf = () => null, tell = null, guide = null }) {
+export function planDesk({ sb, esc, toast, write, audit, when, onChange, letterOf = () => null, tell = null, guide = null, company = null }) {
   const box = document.getElementById('planDesk'), list = document.getElementById('planList');
   let camps = null;
   const nightsOf = async lang => { camps ||= {}; return camps[lang] ||= await fetch('data/kilimanjaro-nights' + (lang === 'es' ? '.es' : '') + '.json').then(r => { if (!r.ok) throw new Error('camps'); return r.json(); }); };
@@ -121,7 +121,7 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange, letterO
   function paint(replies) {
     const places = Object.keys(P).filter(k => k !== 'home').map(k => `<option value="${k}">${esc(P[k].en)}</option>`).join('');
     box.innerHTML = `<p><button class="pd-back" data-pd="close">All journeys</button></p>
-<h2 class="pd-h">${esc(B.traveller_name)}</h2>
+<h2 class="pd-h">${esc(B.traveller_name)}</h2>${company ? '<p class="pd-company"><button class="act" data-pd="company">Look for company</button> <span class="view-sub">A page and pictures to share, with the dates and the free places. No names, no beds, no prices.</span></p>' : ''}
 ${sent ? `<div class="pd-state"><p><strong>${sent.state === 'accepted' ? `${esc(sent.answered_name)} said yes to version ${sent.version}, ${when(sent.answered_at)}.` : B.booked ? `Their page is open, version ${sent.version}.` : `Version ${sent.version} is with the client, held until ${esc(sent.valid_until)}.`}</strong></p>
 <div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div>${tell && /@/.test(B.contact || '') ? `<div class="field-mb pd-tell"><label class="lbl" for="pdTell">Or write to them on their page. They get an email from Enkiama with the link.</label><textarea class="in log-in" id="pdTell" rows="3" maxlength="4000">${esc(READY[B.lang])}</textarea><p><button class="act go" data-pd="tell">Send it</button></p></div>` : ''}<div id="pdMoney"></div><div id="pdGuidePage"></div></div>` : ''}
 ${replies.length ? `<div class="pd-replies"><h3>What they answered</h3>${replies.map(r => `<div><p><strong>${esc(r.name)}</strong> ${r.kind === 'yes' ? 'said yes' : 'asks for a change'}, version ${r.version}, ${when(r.created_at)}</p>${r.message ? `<p class="pd-words">${esc(r.message)}</p>` : ''}</div>`).join('')}</div>` : ''}
@@ -277,6 +277,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
       case 'paid': { const n = +$('pmSum').value, who = $('pmWho').value, on = $('pmOn').value; if (!(n > 0) || !on) { toast('Write the amount and the day'); return; } if (await pay([...(B.payments || []), { who, amount: cents(n), on }])) { audit('payment received: ' + who + ', ' + n, 'bookings', B.id); toast('Written down'); } return; }
       case 'tell': { const w = $('pdTell').value.trim(); if (w.length < 2) { toast('Write something first'); return; } t.disabled = true; if (await tell(B, w)) { t.closest('.pd-tell').innerHTML = '<p>Sent. They get an email with the link of their page.</p>'; } else t.disabled = false; return; }
       case 'close': return close();
+      case 'company': if (!await flush()) return; return company(B, D || sent);
       case 'place': stops.push([$('pdPlace').value, 1]); return route();
       case 'write': if (!stops.length) { toast('Choose a route or add a place first'); return; }
         if (D.days.length && !confirm('Write the days again? What you have written in the days now will be replaced.')) return;

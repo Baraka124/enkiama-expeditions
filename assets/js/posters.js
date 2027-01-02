@@ -25,9 +25,10 @@ export function posters({ sb, esc, toast }) {
     if (album) return;
     box.innerHTML = '<p class="view-sub">Opening the photographs…</p>';
     try {
-      const [a, t, h, ps] = await Promise.all([fetch('data/album.json').then(r => r.json()), fetch('i18n/es.txt').then(r => r.text()).catch(() => ''), fetch('index.html').then(r => r.text()),
+      const [a, t, h, o, ps] = await Promise.all([fetch('data/album.json').then(r => r.json()), fetch('i18n/es.txt').then(r => r.text()).catch(() => ''), fetch('index.html').then(r => r.text()), fetch('data/photos.json').then(r => r.json()),
         sb.from('proposals').select('*').order('created_at', { ascending: false }).then(r => r.data || [], () => []), document.fonts.load('400 90px Fraunces'), document.fonts.load('400 30px "Instrument Sans"')]);
-      album = a.photos.filter(p => Math.min(p.w, p.h) >= 950); border = (h.match(/id="mnBorder" d="([^"]+)"/) || [])[1] || '';
+      album = a.photos.filter(p => Math.min(p.w, p.h) >= 950 && ['permission', 'enkiama'].includes((o.photos[file(p)] || {}).origin));   /* a licensed photograph needs its photographer's name, and a poster has no place for it */
+      border = (h.match(/id="mnBorder" d="([^"]+)"/) || [])[1] || '';
       t.split('\n\n').forEach(x => { const m = x.match(/^([^\n#]+)\n= (.+)$/); if (m) es[m[1]] = m[2]; });
       const seen = new Set(); plans = ps.filter(p => p.days?.length && !seen.has(p.booking_id) && seen.add(p.booking_id)).map((p, i) => ({ id: 'p' + i, days: p.days, label: `A plan of yours, ${p.days.length} days` }));
       logo = await pic('assets/logo-full.png');

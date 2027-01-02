@@ -359,6 +359,7 @@
     'No place is free now':'Ahora no queda ninguna plaza',
     'They speak {l}':'Hablan {l}',
     'I would like to join {j}. ':'Me gustaría sumarme a {j}. ',
+    'See its days':'Mira sus días',
     'Ask about this journey':'Pregunta por este viaje',
     'That does not look quite complete. An email, or a number with its country code.':'Parece que falta algo. Un correo, o un número con el prefijo de su país.',
     'We will need an email or number to reply to you.':'Para contestarte necesitamos un correo o un número.',

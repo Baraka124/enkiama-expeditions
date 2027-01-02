@@ -86,6 +86,9 @@
         <h1 class="view-h">Open journeys</h1>
         <p class="view-sub">Journeys with a free place, as they appear on the site. Only those marked open can be seen. Whoever asks to join arrives in People. Speak to both sides before you introduce anyone.</p>
       </div>
+      <div id="campDesk" hidden></div>
+      <div id="campRest">
+      <div class="form cd-start"><div class="form-row"><div><label class="lbl" for="campWhat">A campaign: its page, its pictures, a short film and the words</label><select class="in" id="campWhat"></select></div><div class="pd-add"><button class="act go" id="campGo">Begin it</button></div></div><p class="view-sub">If the journey is already in Plans, open the plan and press Look for company.</p></div>
       <details class="desk-more" id="jMore"><summary>Write a journey</summary>
       <div class="form">
         <div class="form-row">
@@ -114,6 +117,7 @@
       </details>
 
       <div id="jList"></div>
+      </div>
     </div>
 
     <!-- PLANS: written here, read and answered on the client's private page -->
@@ -198,11 +202,13 @@
 <script src="assets/js/plan-places.js"></script>
 <script src="assets/js/trip-map.js"></script>
 <script src="assets/js/trip-engine.js"></script>
+<script src="assets/js/open-seat.js"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { planDesk } from './assets/js/plan-desk.js';
 import { guideDesk } from './assets/js/guide-desk.js';
 import { posters } from './assets/js/posters.js';
+import { campaignDesk } from './assets/js/campaign-desk.js';
 import { moneyDesk } from './assets/js/money.js';
 import { peopleDesk, real } from './assets/js/desk-people.js';
 import { toDo, ahead, prepareLink } from './assets/js/desk-today.js';
@@ -375,9 +381,9 @@ async function loadJourneys(){
       <div class="card-extra">${(d.route||[]).map(esc).join(' · ')} ${d.seats?'. '+esc(d.seats):''}</div>
       <div class="card-extra">${[d.travellers!=null&&d.travellers+' travelling', d.places!=null&&d.places+' free', d.starts_on&&'from '+d.starts_on, d.nights&&d.nights+' nights', (d.languages||[]).join(', '), d.program==='summer'?'':d.consent_at?'agreed '+when(d.consent_at):'agreement not recorded'].filter(Boolean).map(esc).join(' · ')}</div>
       <div class="card-acts">
-        <button class="act" data-jedit="${d.id}">Edit</button>
-        ${d.status==='open'?`<button class="act" data-bkcopy="${esc(location.origin+(location.hostname==='enkiama.com'?'/companions':'/companions.html')+'#journey-'+(d.slug||d.id))}">Copy its link</button>`:''}
-        ${d.status!=='open'?`<button class="act go" data-j="${d.id}" data-to="open">Publish</button>`:''}
+        ${d.page?`<button class="act go" data-camp="${d.id}">Open the campaign</button>`:`<button class="act" data-jedit="${d.id}">Edit</button>`}
+        ${d.status==='open'?`<button class="act" data-bkcopy="${esc(location.origin+(d.page?'/join':'/companions')+(location.hostname==='enkiama.com'?'':'.html')+(d.page?'#':'#journey-')+(d.slug||d.id))}">Copy its link</button>`:''}
+        ${d.status!=='open'&&!d.page?`<button class="act go" data-j="${d.id}" data-to="open">Publish</button>`:''}
         ${d.status==='open'?`<button class="act no" data-j="${d.id}" data-to="closed">Close</button>`:''}
         <button class="act no" data-jdel="${d.id}">Delete</button>
       </div>
@@ -397,7 +403,9 @@ function jFill(d){
 const letterOf = b => { const d = ENQ.find(x=>x.id===b.enquiry_id); return d ? { text:d.message, at:d.created_at, drawn:drawn([d.composed_journey,d.message].filter(Boolean).join('\n')) } : null; };
 const tell = async (b, body) => { const room = ENQ.find(x=>x.id===b.enquiry_id && real(x))?.room || b.token; if(!await write(sb.from('messages').insert({ room, author:'enkiama', body }))) return false; audit('told them on their page','bookings',b.id,b.traveller_name); toast('Sent'); await loadPeople(); folk.paint(); renderToday(); return true; };
 const memory = rememberDesk({ sb, esc, toast, write, tell, actor:OPERATOR, repaint:renderToday, reload:async()=>{ await loadPeople(); folk.paint(); renderToday(); } });
-const plans = planDesk({ guide: guideDesk({ sb, esc, toast, write, audit, when }), sb, esc, toast, write, audit, when, letterOf, tell, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
+const camp = campaignDesk({ sb, esc, toast, write, audit, books:()=>BOOK, plans:()=>PROP, asked:id=>INT.filter(x=>x.journey_id===id).length, open:()=>showView('journeys'), onChange:loadJourneys });
+$('campWhat').innerHTML = camp.starts(); $('campGo').addEventListener('click', ()=>camp.from($('campWhat').value));
+const plans = planDesk({ company:(b,p)=>camp.ofPlan(b,p), guide: guideDesk({ sb, esc, toast, write, audit, when }), sb, esc, toast, write, audit, when, letterOf, tell, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
 async function loadBookings(){
   const el = $('bkList');
   const [b,p,r,g] = await Promise.all([
@@ -444,6 +452,7 @@ document.addEventListener('click', async e => {
     if(!confirm('Delete this letter for good? This cannot be undone.')) return;
     if(!await write(sb.from('letters').delete().eq('id',b.dataset.letdel))) return; audit('letter deleted','letters',b.dataset.letdel); toast('Deleted'); await loadLetters(); renderToday();
   }
+  if(b.dataset.camp){ camp.open(JOU.find(x=>x.id===b.dataset.camp)); return; }
   if(b.dataset.jedit){ $('jMore').open=true; jFill(JOU.find(x=>x.id===b.dataset.jedit)); $('jName').focus(); $('jName').scrollIntoView({block:'center'}); }
   if(b.dataset.j)  {
     const j = JOU.find(x=>x.id===b.dataset.j), change = {status:b.dataset.to};

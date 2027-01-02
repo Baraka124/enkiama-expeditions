@@ -1,0 +1,11 @@
+/* A free place: one drawing, one question, one button */
+.hs section.jn{position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-height:100svh;padding:calc(6.9rem + 4svh) clamp(1.35rem,4vw,4rem) 0;background:#12211a;color:#fbf3e2;overflow:hidden;isolation:isolate}
+.jn canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.jn-words{max-width:min(46rem,100%)}.jn p{margin:0}
+@layer enk-premium{.hs .jn h1{margin:0!important;max-width:8.6em!important;font:400 clamp(44px,min(6.4vw,12.5svh),116px)/.97 'Fraunces',serif!important;font-variation-settings:'opsz' 144!important;letter-spacing:-.035em!important;color:#fbf3e2!important;text-wrap:balance}
+.hs .jn p{color:#fbf3e2!important}.hs .jn .jn-reply{margin-top:1.4rem!important;font:400 clamp(22px,2vw,34px)/1.3 'Fraunces',serif!important}.hs .jn .jn-who{margin-top:.3rem!important;font:400 clamp(22px,2vw,34px)/1.3 'Fraunces',serif!important;color:#e6cf9f!important}}
+.jn-do{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.8rem;margin-top:1.8rem!important}.jn-do[hidden]{display:none}.jn-do button{min-height:48px;padding:0;border:0;background:none;color:inherit;font:400 18px/1 'Instrument Sans',sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em;cursor:pointer}.jn-do button:focus-visible{outline:2px solid #e6cf9f;outline-offset:4px}
+.jn-facts{margin-top:auto!important;padding:1.2rem 0 1.6rem;display:flex;flex-wrap:wrap;gap:.3rem 2.2rem;font-size:18px}
+.jn-days h3 time,.jn-list time{display:block;margin-bottom:.3rem;font:400 17px/1.3 'Instrument Sans',sans-serif}.jn-days .top h3{color:#8a3f1c}
+#jnCompany p{font:400 clamp(20px,1.6vw,26px)/1.45 'Fraunces',serif}#jnCompany p+p{margin-top:.8rem}
+@media(max-width:860px){.hs section.jn{min-height:100svh;padding-top:7.4rem}.jn-facts{font-size:17px;gap:.2rem 1.4rem;padding-bottom:1.2rem}}

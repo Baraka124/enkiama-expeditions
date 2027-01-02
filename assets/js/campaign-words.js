@@ -1,0 +1,30 @@
+/* The words that go with a journey with a free place: what to paste under a picture, and the short lines Meta and Google ask for.
+   Nothing longer than what they show is ever offered: 125, 40 and 30 characters on Instagram and Facebook; 30, 90 and 15 on Google. */
+export const LIMIT = { meta: [125, 40, 30], google: [30, 90, 15] };
+const short = (list, n) => [...new Set(list.filter(Boolean))].filter(t => [...t].length <= n), first = s => s.charAt(0).toUpperCase() + s.slice(1), low = s => s.charAt(0).toLowerCase() + s.slice(1);
+export function words(K, { url, address }) {
+  const es = K.lang === 'es', T = (a, b) => es ? b : a, climb = K.peak >= 0, month = K.from ? new Date(K.from + 'T12:00:00Z').toLocaleDateString(es ? 'es-ES' : 'en-GB', { month: 'long', timeZone: 'UTC' }) : '', year = K.from ? K.from.slice(0, 4) : '', all = K.n + K.free, full = !K.free;
+  const main = climb ? 'Kilimanjaro' : 'Tanzania', main2 = K.names[K.names.length > 1 ? 1 : 0] || main, E = window.EnkSeat.word, days = T(`${K.len} days`, `${K.len} días`), dates = es ? low(K.dates) : K.dates;
+  const tags = '#' + [main, ...(climb ? ['Tanzania'] : []), T('GroupTravel', 'ViajarEnGrupo'), 'EnkiamaExpeditions'].join(' #');
+  const how = full ? T('It is full now. If a place opens, we tell those who asked, in the order they asked.', 'Ahora está completo. Si queda una plaza, avisamos a quienes la hayan pedido, por orden.') : T('Ask for the details on the page. We answer by email, usually within a day, with the plan and the price. Before you decide, you speak with those who are going.', 'Pide los detalles en la página. Te contestamos por email, normalmente en un día, con el plan y el precio. Antes de decidir, hablas con quienes van.');
+  const paste = [
+    [T('Under the post on Instagram', 'Under the post on Instagram'), `${K.ask}\n${K.reply}\n\n${K.who} ${K.room}\n\n${K.place}\n${K.dates}, ${days}${K.line ? '\n\n' + K.line : ''}\n\n${how}\n\n${address}\n\n${tags}`],
+    ['On the story, beside the link', full ? K.room : `${K.room}\n${K.place}, ${es ? dates : K.dates}`],
+    ['On WhatsApp', `${K.reply.replace(/\.$/, '')} ${T('on', 'el')} ${K.bestDay ? window.EnkSeat.day(K.bestDay, K.lang) : ''}. ${K.who} ${K.room}\n${T('If you would like to come, or know somebody who would, the days are here:', 'Si te apetece venir, o conoces a alguien a quien le apetezca, los días están aquí:')}\n${url('whatsapp')}`],
+    ['On Facebook', `${K.who} ${K.room}\n\n${K.place}. ${K.dates}, ${days}.${K.line ? ' ' + K.line : ''}\n\n${how}\n\n${url('facebook')}`]
+  ];
+  const meta = {
+    text: short([`${K.who} ${K.room} ${K.place}, ${dates}. ${T('See the days and ask for the details.', 'Mira los días y pide los detalles.')}`, `${K.who} ${K.room} ${climb ? 'Kilimanjaro' : 'Tanzania'}, ${dates}.`, `${K.ask} ${K.reply} ${K.room}`, `${days} ${T('in Tanzania', 'en Tanzania')}, ${dates}. ${T('You speak with those who are going before you decide.', 'Hablas con quienes van antes de decidir.')}`, K.line && `${K.line} ${K.room}`], 125),
+    head: short([`${main}, ${dates}`, K.room.replace(/\.$/, ''), `${main}, ${month} ${T('', 'de ')}${year}`, `${K.place}, ${days}`, T('Come with us to ' + main, 'Ven con nosotros a ' + (climb ? 'subirlo' : main)), T('See who is going', 'Mira quién va')], 40),
+    under: short([`${days}, ${T('small group', 'grupo pequeño')}`, T('Ask for the details', 'Pide los detalles'), T('Plan and price by email', 'El plan y el precio, por email')], 30)
+  };
+  const google = {
+    head: short([`${main} ${T('in', 'en')} ${month}`, `${main} ${month} ${year}`, K.room.replace(/\.$/, ''), K.route && `${first(T('the ', 'ruta '))}${K.route}${T(' Route', '')}`, `${days} ${T('in Tanzania', 'en Tanzania')}`, T('Join a Small Group', 'Únete a un grupo pequeño'), climb ? T('Climb With Others', 'Sube acompañado') : T('Travel With Others', 'Viaja acompañado'), T(`${first(E(all, 'en'))} People at Most`, `${first(E(all, 'es'))} personas como mucho`), T('See Every Day of It', 'Mira cada día del viaje'), T('Ask for the Details', 'Pide los detalles'), T('Speak With Them First', 'Habla antes con ellos'), T('Plan and Price by Email', 'Plan y precio por email'), 'Enkiama Expeditions', climb && T('Seven Nights on the Mountain', 'Siete noches en la montaña'), !climb && main2 !== main && `${main2}, ${month}`].filter(Boolean).filter(h => !/Seven|Siete/.test(h) || K.days.filter(d => d.k === 'kilimanjaro' && !d.home).length === 7), 30).slice(0, 15),
+    under: short([T(`${K.who} ${K.room} See the dates and every night.`, `${K.who} ${K.room} Mira las fechas y cada noche.`), T('Ask for the details. We answer by email, usually within a day, with the plan and price.', 'Pide los detalles. Te contestamos por email, normalmente en un día.'), T('Before you decide, you speak with us and with those who are going.', 'Antes de decidir, hablas con nosotros y con quienes van.'), `${K.place}. ${K.dates}.`, `${days} ${T('in Tanzania', 'en Tanzania')}, ${dates}.`], 90).slice(0, 4),
+    path: short([low(main), month.normalize('NFD').replace(/[^a-z]/gi, '')], 15),
+    keys: climb ? T([`kilimanjaro group climb ${month}`, `join a kilimanjaro climb`, `kilimanjaro climb ${year}`, 'kilimanjaro open group', 'climb kilimanjaro alone or with a group', K.route && `${K.route.toLowerCase()} route kilimanjaro`], [`subir al kilimanjaro en grupo`, `kilimanjaro ${month} ${year}`, 'kilimanjaro grupo reducido', 'viaje kilimanjaro', 'subir al kilimanjaro sin grupo', K.route && `ruta ${K.route.toLowerCase()} kilimanjaro`]).filter(Boolean)
+      : T([`tanzania safari ${month}`, 'join a small group safari tanzania', `tanzania safari ${year}`, 'solo traveller safari tanzania', 'tanzania small group tour'], [`safari tanzania ${month}`, 'viaje en grupo a tanzania', `safari tanzania ${year}`, 'viajar solo a tanzania', 'safari tanzania grupo reducido']),
+    not: T(['jobs', 'free', 'volunteer', 'wikipedia', 'film'], ['empleo', 'gratis', 'voluntariado', 'wikipedia', 'película'])
+  };
+  return { paste, meta, google };
+}
