@@ -39,10 +39,16 @@ test('it walks by itself until somebody touches the page', async ({ page }) => {
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(40); await page.mouse.move(600, 300); await page.mouse.wheel(0, 30); await expect(page.locator('.sn-play')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('without graphics the words are all there', async ({ page }) => {
-  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); await page.goto('/summit-night.html'); await expect(page.locator('.sn-still')).toHaveCount(1);
-  for (const t of ['Pole pole.', 'He asks how you are.', 'Uhuru Peak']) await expect(page.getByRole('heading', { name: t })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+for (const [w, h] of [[1366, 800], [390, 844]]) test(`without 3D: a word about it, nine pictures, their date, their names and a picture to keep, at ${w}x${h}`, async ({ page }) => {
+  await page.setViewportSize({ width: w, height: h }); const bad = []; page.on('pageerror', e => bad.push(e.message)); page.on('response', r => { if (r.status() >= 400) bad.push(r.url()); });
+  await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
+  await page.goto('/summit-night.html#marangu/2027-09-15/Ana%20and%20Tom'); await expect(page.locator('.sn-no3d')).toContainText('Your device does not support the 3D view');
+  for (const t of ['Pole pole.', 'He asks how you are.', "Gilman's Point", 'Uhuru Peak']) await expect(page.getByRole('heading', { name: t })).toBeVisible();
+  await expect(page.locator('.sn-pict')).toHaveCount(9); await expect(page.locator('.sn-place').first()).toHaveText('Kibo Hut, 4,703 m'); await expect(page.locator('.sn-date')).toHaveValue('2027-09-15'); await expect(page.locator('.sn-moon')).toContainText('The sun rises at');
+  await page.locator('.sn-pic').scrollIntoViewIfNeeded(); await expect(page.locator('.sn-to')).toHaveText('Ana and Tom, you are on top of Kilimanjaro.');
+  const [pic] = await Promise.all([page.waitForEvent('download'), page.locator('.sn-pic').click()]); expect(pic.suggestedFilename()).toBe('kilimanjaro-enkiama.jpg');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); expect(bad).toEqual([]);
+  await page.goto('/kilimanjaro.html'); await expect(page.locator('.ki-no3d')).toContainText('does not support the 3D view');
 });
 
 test('the Kilimanjaro page leads here with the night already chosen', async ({ page }) => {

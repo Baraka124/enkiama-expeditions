@@ -302,7 +302,7 @@
   var asked=PLAN?PLAN.route:new URLSearchParams(location.search).get('route');if(!asked){try{asked=sessionStorage.getItem('enkiama.kilimanjaro.route');}catch(e){}}
   var words=Promise.all([get('data/kilimanjaro-routes.json'),get('data/kilimanjaro-nights'+(PLAN&&es?'.es':'')+'.json')]).then(function(x){data=x[0];nights=x[1];choose(byslug(asked)?asked:'lemosho');land();document.dispatchEvent(new CustomEvent('kili:routes',{detail:data}));});
   words.catch(function(){pick.innerHTML='';pick.append(el('p','','Route catalogue could not be loaded.'));});
-  function still(){root.classList.add('ki-still-on');function f(){var k=clamp(scrollY/Math.max(1,innerHeight)*1.5,0,1);name.style.opacity=1-k;shade.style.opacity=k;}addEventListener('scroll',f,{passive:true});f();}
+  function still(){if(!root.classList.contains('ki-still-on')){var no=el('p','ki-no3d',es?'Tu dispositivo no admite la vista en 3D. Las rutas, las noches y los campamentos están todos aquí.':'Your device does not support the 3D view. The routes, the nights and the camps are all here.');no.setAttribute('role','note');no.setAttribute('data-raw','');$('.ki-line').after(no);}root.classList.add('ki-still-on');function f(){var k=clamp(scrollY/Math.max(1,innerHeight)*1.5,0,1);name.style.opacity=1-k;shade.style.opacity=k;}addEventListener('scroll',f,{passive:true});f();}
   try{
     small=innerWidth<861||(navigator.deviceMemory&&navigator.deviceMemory<=4);
     /* no graphics card: fewer points, a smaller picture, and the cloud stands still */

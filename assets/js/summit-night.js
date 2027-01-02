@@ -4,7 +4,16 @@
   'use strict';
   var root=document.querySelector('.sn');if(!root)return;
   var es=document.documentElement.lang==='es',base=es?'../':'',K=window.EnkGround,K2=window.EnkSky,$=function(q){return root.querySelector(q);},all=function(q){return [].slice.call(root.querySelectorAll(q));};
-  function still(){root.classList.add('sn-still');}
+  /* no 3D here: the same night in nine pictures, with their date and their names, and a line that says why */
+  function still(){
+    if(root.classList.contains('sn-still'))return;root.classList.remove('sn-real','sn-down','sn-noted');root.classList.add('sn-still');
+    var W0=all('.sn-words'),X=[40,54,52,53,52,68,76,66,60],say=document.createElement('p');say.className='sn-no3d';say.setAttribute('role','note');
+    say.textContent=es?'Tu dispositivo no admite la vista en 3D, así que aquí tienes la noche en imágenes. En otro teléfono u ordenador puedes recorrerla.':'Your device does not support the 3D view, so here is the night in pictures. On another phone or computer you can walk it.';
+    nameI.previousElementSibling.textContent=es?'¿Quién está aquí?':'Who is standing here?';W0[0].insertBefore(say,W0[0].querySelector('.sn-date-l'));
+    W0.forEach(function(w,i){w.inert=false;w.removeAttribute('style');w.classList.remove('on');var m=new Image();m.className='sn-pict';m.alt='';m.decoding='async';if(i>1)m.loading='lazy';m.width=1400;m.height=840;m.sizes='(max-width:860px) 150vw, 100vw';m.dataset.n=i;m.style.objectPosition=X[i]+'% 50%';pict(m,i);w.prepend(m);});
+    fetch(base+'data/kilimanjaro-nights.json').then(function(r){return r.json();}).then(function(d){var a=asked||route;N=d.routes.filter(function(r){return r.slug===a;})[0]||d.routes[0];route=N.slug;var hi=0;N.nights.forEach(function(n,i){if(n[1]>=N.nights[hi][1]&&n[1]>4400)hi=i;});camp=N.nights[hi];north=camp[0]!=='Barafu';told();if(north)[4,6].forEach(function(i){pict(W0[i].querySelector('.sn-pict'),i+'n');});asks();}).catch(function(){});
+  }
+  function pict(m,n){var u=base+'assets/images/night/'+n;m.srcset=u+'-s.webp 800w, '+u+'.webp 1400w';m.src=u+'.webp';}
   if(!K||!K2||!window.EnkStand){still();return;}
   var mix=K.mix,clamp=K.clamp,step=K.step,E=K.E,R=Math.PI/180,DAY=864e5,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var stage=$('.sn-stage'),track=$('.sn-track'),cv=$('.sn-ground'),stars=$('.sn-stars'),fx=$('.sn-fx'),sky=$('.sn-sky'),lid=$('.sn-lid'),words=all('.sn-words'),dateI=$('.sn-date'),out=$('.sn-moon'),hud=$('.sn-hud'),nameI=$('.sn-names');
@@ -50,13 +59,15 @@
   $('.sn-dark').addEventListener('click',function(){setDay(nextMoon(Math.max(topDay+(lit(topDay)<.05?20:1)*DAY,first),false),true);});
 
   /* ── the nine moments ── */
+  function told(){   /* what changes with the last camp: its name, the point on the rim, and what lies behind you */
+    words[0].querySelector('.sn-place').textContent=camp[0]+', '+num(camp[1])+' m';var g=words[6].querySelector('h2');g.textContent=north?"Gilman's Point":'Stella Point';if(!north)return;
+    g.nextElementSibling.textContent=es?'El suelo deja de subir. Este es el borde del cráter. Hacia el este el cielo es un poco menos negro. Todavía queda recorrer el borde.':'The ground stops climbing. This is the rim of the crater. In the east the sky is a little less black. There is still the rim to walk.';
+    words[4].querySelector('p').textContent=es?'Esa forma negra es el Mawenzi, la otra cumbre. Los frontales de abajo salieron después que tú.':'That black shape is Mawenzi, the other summit. The lamps below you started later than you did.';
+  }
   var D=0,C=0,S0=0,north=false,camp=null;   /* metres along the trail */
   function moments(){
-    var hi=0;N.nights.forEach(function(n,i){if(L.camps[i]<L.top)hi=i;});S0=L.camps[hi]*1000;D=L.top*1000-S0;camp=N.nights[hi];north=camp[0]!=='Barafu';C=D-1060;if(north)for(var g0=D*.3;g0<D;g0+=8)if(at(g0)[1]/E>5.672){C=g0;break;}   /* Gilman's Point stands at 5,685 m, Stella Point at 5,756 */
+    var hi=0;N.nights.forEach(function(n,i){if(L.camps[i]<L.top)hi=i;});S0=L.camps[hi]*1000;D=L.top*1000-S0;camp=N.nights[hi];north=camp[0]!=='Barafu';told();C=D-1060;if(north)for(var g0=D*.3;g0<D;g0+=8)if(at(g0)[1]/E>5.672){C=g0;break;}   /* Gilman's Point stands at 5,685 m, Stella Point at 5,756 */
     var go=23.75,rim=24+rises-(north?1.05:.85);function hr(d){return go+(rim-go)*clamp(d/C,0,1);}
-    words[0].querySelector('.sn-place').textContent=N.nights[hi][0]+', '+num(N.nights[hi][1])+' m';
-    var g=words[6].querySelector('h2');g.textContent=north?"Gilman's Point":'Stella Point';if(north)g.nextElementSibling.textContent=es?'El suelo deja de subir. Este es el borde del cráter. Hacia el este el cielo es un poco menos negro. Todavía queda recorrer el borde.':'The ground stops climbing. This is the rim of the crater. In the east the sky is a little less black. There is still the rim to walk.';
-    if(north)words[4].querySelector('p').textContent=es?'Esa forma negra es el Mawenzi, la otra cumbre. Los frontales de abajo salieron después que tú.':'That black shape is Mawenzi, the other summit. The lamps below you started later than you did.';
     function m(d,len,o){return Object.assign({d:d,len:len,h0:hr(d),h1:hr(d)+.12},o);}
     var w=function(d){return 76*Math.pow(air(4650+1100*clamp(d/C,0,1)),2);};
     return [m(0,5,{camp:true,h0:go-.15,h1:go,e0:.03,e1:.0}),m(.07*C,w(.07*C),{e0:-.16,e1:-.10}),m(.30*C,w(.30*C),{up:true,e0:-.06,e1:.62}),m(.52*C,w(.52*C),{e0:-.42,e1:-.20}),m(.68*C,w(.68*C)*.5,{back:true,e0:-.06,e1:-.02}),
@@ -186,17 +197,19 @@
   nameI.addEventListener('input',function(){clearTimeout(signT);signT=setTimeout(paintSign,160);asks();touched=performance.now();});
   /* the picture they take home: what is on the screen, and the note under it. It is made here and goes nowhere. */
   $('.sn-pic').addEventListener('click',function(){
-    if(!G||!G.ok)return;var b=this,c=document.createElement('canvas'),x=c.getContext('2d'),F=frame(performance.now()),li=G.draw(F),cw=cv.width,ch=cv.height,IW=1080,IH=960;c.width=1080;c.height=1350;
+    if(root.classList.contains('sn-still')){var im=new Image();im.onload=function(){card(im,560,0,840,840*960/1080);};im.src=base+'assets/images/night/8.webp';return;}
+    if(!G||!G.ok)return;var F=frame(performance.now()),li=G.draw(F),cw=cv.width,ch=cv.height,IW=1080,IH=960;
     var sw=tall?cw:Math.min(cw,ch*IW/IH),sh=sw*IH/IW,sx=tall?0:clamp(cw*.60-sw/2,0,cw-sw),sy=tall?clamp(ch*(noted?.25:.41)-sh/2,0,ch-sh):0;if(sh>ch){sh=ch;sw=sh*IW/IH;}
-    var full=document.createElement('canvas');full.width=cw;full.height=ch;var y=full.getContext('2d'),g=y.createLinearGradient(0,0,0,ch);g.addColorStop(0,rgb(li.top));g.addColorStop(.32,rgb(li.mid));g.addColorStop(.6,rgb(li.low));y.fillStyle=g;y.fillRect(0,0,cw,ch);paintSky(F,li);y.drawImage(stars,0,0,cw,ch);G.draw(F);y.drawImage(cv,0,0);
-    x.imageSmoothingQuality='high';x.fillStyle='#f4eddf';x.fillRect(0,0,1080,1350);x.drawImage(full,sx,sy,sw,sh,0,0,IW,IH);
+    var full=document.createElement('canvas');full.width=cw;full.height=ch;var y=full.getContext('2d'),g=y.createLinearGradient(0,0,0,ch);g.addColorStop(0,rgb(li.top));g.addColorStop(.32,rgb(li.mid));g.addColorStop(.6,rgb(li.low));y.fillStyle=g;y.fillRect(0,0,cw,ch);paintSky(F,li);y.drawImage(stars,0,0,cw,ch);G.draw(F);y.drawImage(cv,0,0);card(full,sx,sy,sw,sh);dirty=true;wake();});
+  function card(full,sx,sy,sw,sh){
+    var c=document.createElement('canvas'),x=c.getContext('2d'),IW=1080,IH=960;c.width=1080;c.height=1350;x.imageSmoothingQuality='high';x.fillStyle='#f4eddf';x.fillRect(0,0,1080,1350);x.drawImage(full,sx,sy,sw,sh,0,0,IW,IH);
     function fit(t,f,z,w){do{x.font=f.replace('#',z);z-=2;}while(x.measureText(t).width>w&&z>20);}
     x.fillStyle='#0f1712';x.textBaseline='alphabetic';fit('Hongera!',"400 #px Fraunces, serif",104,700);x.fillText('Hongera!',64,1078);var n=clean(nameI.value);
     fit(n||(es?'En lo más alto del Kilimanjaro':'On top of Kilimanjaro'),"400 #px Fraunces, serif",50,950);x.fillText(n||(es?'En lo más alto del Kilimanjaro':'On top of Kilimanjaro'),66,1154);
     x.font='400 36px "Instrument Sans", sans-serif';x.fillText($('.sn-when').textContent,66,1210);x.fillText(es?'Gracias por viajar con Enkiama Expeditions.':'Thank you for travelling with Enkiama Expeditions.',66,1290);
     c.toBlob(function(blob){if(!blob)return;var f=new File([blob],'kilimanjaro-enkiama.jpg',{type:'image/jpeg'});
       if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}
-      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},9000);},'image/jpeg',.92);dirty=true;wake();});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},9000);},'image/jpeg',.92);}
   /* sound, only when asked */
   var snd=null,ear=$('.sn-ear'),lastD=null,legs=0;if(!window.EnkSound||!(window.AudioContext||window.webkitAudioContext))ear.hidden=true;
   function hear(on){if(on&&!snd)snd=window.EnkSound.make();if(!snd)return;snd[on?'start':'stop']();ear.setAttribute('aria-pressed',String(on));wake();}
