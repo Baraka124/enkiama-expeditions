@@ -57,7 +57,7 @@ async function owner(room: string): Promise<{ name: string; contact: string; wor
 const spanish = (words: string) =>
   (words.match(/\b(el|la|los|las|que|para|con|una|somos|queremos|hola|viaje|en|y)\b/gi) ?? []).length >
   (words.match(/\b(the|we|and|to|with|for|our|are|is|would|hello|trip|in|of)\b/gi) ?? []).length;
-const page = (room: string, es: boolean) => `https://enkiama.com/${es ? "es/" : ""}messages.html#k=${room}`;
+const page = (room: string, es: boolean) => `https://enkiama.com/${es ? "es/" : ""}messages#k=${room}`;
 const paper = (es: boolean, p: string[], link?: [string, string]) =>
   `<!doctype html><html lang="${es ? "es" : "en"}"><body style="margin:0;background:#f4eddf"><div style="max-width:560px;margin:0 auto;padding:44px 24px;font:18px/1.6 Georgia,serif;color:#0f1712">${p.map((x) => `<p style="margin:0 0 18px">${x}</p>`).join("")}${link ? `<p style="margin:26px 0"><a href="${link[1]}" style="display:inline-block;padding:13px 22px;background:#1c3325;color:#fbf3e2;text-decoration:none">${link[0]}</a></p>` : ""}<p style="margin:30px 0 0">Enkiama Expeditions<br><a href="https://enkiama.com" style="color:#1c3325">enkiama.com</a></p></div></body></html>`;
 
@@ -81,7 +81,7 @@ async function ask(contact: string, words: string, key: string): Promise<"asked"
     if (all === 61) await send({ from: FROM, to: [TO], subject: "Many letters today: please look at the desk", text: "More than sixty letters arrived in one day. The new ones wait at the desk under Not confirmed.\n\nhttps://enkiama.com/admin.html" });
     return "waits";
   }
-  const es = spanish(words), url = `https://enkiama.com/${es ? "es/" : ""}confirm.html#k=${key}`;
+  const es = spanish(words), url = `https://enkiama.com/${es ? "es/" : ""}confirm#k=${key}`;
   const t = es
     ? { s: "Confirma tu carta a Enkiama", b: "Ver y confirmar la carta", p: ["Karibu.", "Hemos recibido una carta para Enkiama Expeditions con este correo. Si es tuya, confírmala: entonces la leemos, y te contesta una persona, casi siempre en un día.", "Si no la has escrito tú, no tienes que hacer nada."] }
     : { s: "Confirm your letter to Enkiama", b: "See and confirm the letter", p: ["Karibu.", "We have received a letter to Enkiama Expeditions with this email address. If it is yours, please confirm it: then we read it, and a person answers you, usually within a day.", "If you did not write it, there is nothing you need to do."] };
