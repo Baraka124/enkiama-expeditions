@@ -37,6 +37,8 @@
 <link rel="stylesheet" href="assets/css/header.css">
 <link rel="stylesheet" href="assets/css/talk.css">
 <link rel="stylesheet" href="assets/css/house.css">
+<link rel="stylesheet" href="assets/css/room.css">
+<link rel="stylesheet" href="assets/css/client.css">
 <link rel="stylesheet" href="assets/css/footer.css">
 <link rel="stylesheet" href="assets/css/trip.css">
 <link rel="stylesheet" href="assets/css/kili.css">
@@ -155,6 +157,7 @@
 <section class="hs-hero journey-state" id="offline" hidden><h1>We could not open it just now.</h1><p>Your link may be perfectly good. Check the connection and try again.</p><p class="jy-do"><button class="hs-btn" id="jyAgain" type="button">Try again</button></p></section>
 <div id="content" hidden>
 <section class="hs-hero hs-pic"><img id="jyPic" src="assets/images/album/lengai-plain.webp" alt="" width="1700" height="1138" decoding="async"><h1 id="jyTitle"></h1><p id="jyFor"></p><p class="jy-days" id="jyDays"></p></section>
+<nav class="jy-nav" id="jyNav" aria-label="This page" hidden></nav>
 <section class="hs-desk" id="jyLetter" hidden><div class="hs-two"><h2 data-t="letter">A letter from Baraka.</h2><div class="hs-form jy-paper"><p id="jyNote"></p><p class="jy-sign">Baraka</p></div></div></section>
 <section class="ki" id="jyClimb" data-wait hidden aria-label="Kilimanjaro">
   <div class="ki-stage">
@@ -207,9 +210,12 @@
 <p id="jyMeans" hidden></p><button type="submit" id="jySend" hidden></button><p class="sc-msg" id="jyMsg" role="alert"></p></form></div></section>
 <section class="hs-dark" id="jyYesSaid" hidden><h2 id="jySaid"></h2><p class="jy-pricefor" id="jySaidNext"></p></section>
 <section id="jyPath" hidden><h2 data-t="path">Where we are.</h2><p class="pr-count" id="jyCount"></p><ol class="hs-rows jy-path" id="jySteps"></ol></section>
+<section class="hs-sand" id="jyReady" hidden><h2 data-t="ready">Before you leave.</h2><ul class="hs-rows" id="jyReadyList"></ul></section>
 <section class="hs-dark" id="jyKnow" hidden><h2 data-t="know">Good to know.</h2><ul class="hs-rows" id="jyFacts"></ul></section>
 <section id="jyPapers" hidden><h2 data-t="papers">Your documents.</h2><ul class="hs-rows" id="jyDocs"></ul></section>
-<section class="hs-dark jy-last"><div class="hs-ask"><h2 data-t="ask">Something to ask?</h2><a class="hs-btn" id="jyAsk" href="begin.html" data-talk data-talk-topic="About our journey:">Write to Baraka</a></div><p class="jy-now" id="jyNow"></p><p class="jy-now"><button type="button" class="jy-print" id="jyPrint" data-t="print">Print it, or keep it as a PDF</button></p></section>
+<section class="rm jy-talk" id="jyTalk" data-state="wait" hidden><div class="rm-top"><h2 data-t="talk">Between us.</h2><div><p id="jyTalkSay"></p></div></div>
+<div class="rm-in"><ol id="jyTalkList" aria-live="polite"></ol><form id="jyTalkForm" novalidate><label for="jyTalkText" data-t="towrite">Write to Enkiama</label><textarea id="jyTalkText" rows="3" maxlength="4000"></textarea><p class="rm-say" id="jyTalkMsg" role="status"></p><button type="submit" class="hs-btn" data-t="send">Send</button></form></div></section>
+<section class="hs-dark jy-last"><div class="hs-ask" id="jyAskBox"><h2 data-t="ask">Something to ask?</h2><a class="hs-btn" id="jyAsk" href="begin.html" data-talk data-talk-topic="About our journey:">Write to Baraka</a></div><p class="jy-now" id="jyNow"></p><p class="jy-now"><button type="button" class="jy-print" id="jyPrint" data-t="print">Print it, or keep it as a PDF</button></p></section>
 </div></main>
 <footer class="ef">
   <div class="ef-top">

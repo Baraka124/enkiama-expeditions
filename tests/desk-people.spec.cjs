@@ -48,11 +48,11 @@ test('today says what to do, the most important first, and only what is true', a
 
 test('one person is one place, and an address nobody confirmed never joins its owner', async ({ page }) => {
   const bad = await desk(page); await page.click('.tab[data-view=people]');
-  await expect(page.locator('.pe-row strong')).toHaveText(['Tom', 'Marta', 'Not Marta']);
+  await expect(page.locator('.pe-row strong')).toHaveText(['Tom', 'Marta', 'Still thinking', 'Ana y Luis', 'Not Marta']);   // a client whose plan began without a letter is a person too
   await page.locator('.pe-row').nth(1).click(); const one = page.locator('#peOne');
   await expect(one.locator('.pe-said li')).toHaveCount(3); await expect(one).toContainText('Looking for company in June'); await expect(one).not.toContainText('Somebody used her address'); await expect(one.locator('.note-in')).toHaveValue('Likes birds');
   await one.locator('[data-pe=answered]').click(); await expect(one).toContainText('Answered'); expect(await page.evaluate(() => [window.__db.companions[0].status, window.__db.enquiries[0].status])).toEqual(['reviewing', 'replied']);
-  await one.locator('[data-pe=away]').click(); await expect(page.locator('.pe-row strong')).toHaveText(['Tom', 'Not Marta']); await page.click('[data-show=away]'); await expect(page.locator('.pe-row strong')).toHaveText(['Marta', 'Desk test']);
+  await one.locator('[data-pe=away]').click(); await expect(page.locator('.pe-row strong')).toHaveText(['Tom', 'Still thinking', 'Ana y Luis', 'Not Marta']); await page.click('[data-show=away]'); await expect(page.locator('.pe-row strong')).toHaveText(['Marta', 'Desk test', 'Already home']);
   await page.locator('.pe-row').first().click(); await one.locator('[data-pe=back2]').click(); await page.click('[data-show=open]'); await expect(page.locator('.pe-row', { hasText: 'Marta' }).first()).toBeVisible(); expect(bad).toEqual([]);
 });
 

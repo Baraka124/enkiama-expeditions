@@ -20,6 +20,7 @@ const START = {
         who: 'Baraka, o alguien del equipo de Enkiama, a cualquier hora. Tendréis el número antes de volar.',
         if: 'Avisadnos cuanto antes. Para entonces ya habremos pagado alojamientos, guías y permisos en vuestro nombre, y sus condiciones deciden cuánto devuelven. Lo que ellos devuelvan, os lo devolvemos.' }
 };
+const READY = { en: 'Your plan is ready. Read it slowly, and tell me here what you would change.', es: 'Vuestro plan está listo. Leedlo sin prisa, y contadme aquí qué cambiaríais.' };
 const iso = d => d.toISOString().slice(0, 10);
 const plus = (day, n) => { const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
 
@@ -78,7 +79,7 @@ export function missing(p) {
   return m;
 }
 
-export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
+export function planDesk({ sb, esc, toast, write, audit, when, onChange, letterOf = () => null, tell = null }) {
   const box = document.getElementById('planDesk'), list = document.getElementById('planList');
   let camps = null;
   const nightsOf = async lang => { camps ||= {}; return camps[lang] ||= await fetch('data/kilimanjaro-nights' + (lang === 'es' ? '.es' : '') + '.json').then(r => { if (!r.ok) throw new Error('camps'); return r.json(); }); };
@@ -89,20 +90,24 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
   const $ = id => document.getElementById(id);
   const sum = (n, c) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: c, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
-  async function start({ name, contact, enquiry_id, lang }) {
-    const { data, error } = await sb.from('bookings').insert({ traveller_name: name || 'New journey', contact: contact || null, enquiry_id: enquiry_id || null, lang: lang || 'en' }).select('*');
+  /* the beds and the meals of every plan already written, kept by place: nobody types the same lodge twice */
+  let slept = null;
+  async function memory() { if (slept) return; slept = {}; const { data } = await sb.from('proposals').select('days').order('created_at', { ascending: false }); for (const p of data || []) for (const d of p.days || []) { const m = slept[d.place] ||= { sleep: [], meals: [] }; for (const k of ['sleep', 'meals']) if (d[k] && !m[k].includes(d[k]) && m[k].length < 12) m[k].push(d[k]); } }
+  async function start({ name, contact, enquiry_id, lang, drawn }) {
+    const { data, error } = await sb.from('bookings').insert({ traveller_name: name || 'New journey', contact: contact || null, enquiry_id: enquiry_id || null, lang: drawn?.lang || lang || 'en', ...(drawn ? { journey_title: drawn.title } : {}) }).select('*');
     if (error || !data?.length) { toast('Not saved: ' + (error ? error.message : 'no permission')); return; }
-    audit('plan started', 'bookings', data[0].id, name); await onChange(); open(data[0].id);
+    audit('plan started', 'bookings', data[0].id, name); await onChange(); open(data[0].id, drawn);
   }
-  async function open(id) {
-    await flush();
+  async function open(id, drawn) {
+    await flush(); stops = [];
     const { data: bs, error } = await sb.from('bookings').select('*').eq('id', id);
     if (error || !bs?.length) { toast('Could not open it' + (error ? ': ' + error.message : '')); return; }
     const { data: ps, error: e2 } = await sb.from('proposals').select('*').eq('booking_id', id).order('version', { ascending: false });
     if (e2) { toast('Could not open it: ' + e2.message); return; }
     B = bs[0]; sent = ps.find(p => p.state === 'sent' || p.state === 'accepted') || null; D = ps.find(p => p.state === 'draft') || null;
-    if (!D && !sent) { D = await draft(); if (!D) return; const s = START[B.lang]; Object.assign(D, { included: s.yes, not_included: s.no, who_answers: s.who, guide: 'Sadick', if_plans_change: s.if }); dirty = true; }
+    if (!D && !sent) { D = await draft(); if (!D) return; const s = START[B.lang]; Object.assign(D, { included: s.yes, not_included: s.no, who_answers: s.who, guide: 'Sadick', if_plans_change: s.if }); if (drawn) { stops = drawn.stops.filter(([k]) => P[k]).map(x => [...x]); D.days = draftDays(stops, B.lang); } dirty = true; }
     const { data: rs } = await sb.from('proposal_replies').select('*').order('created_at', { ascending: false });
+    await memory().catch(() => {});
     const mine = new Map(ps.map(p => [p.id, p.version]));
     paint((rs || []).filter(r => mine.has(r.proposal_id)).map(r => ({ ...r, version: mine.get(r.proposal_id) }))); if (dirty) later();
     nightsOf('en').then(() => { if (D && !box.hidden) mountain(); }).catch(() => {}); list.hidden = true; box.hidden = false; box.scrollIntoView({ block: 'start' });
@@ -117,11 +122,16 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
     box.innerHTML = `<p><button class="pd-back" data-pd="close">All journeys</button></p>
 <h2 class="pd-h">${esc(B.traveller_name)}</h2>
 ${sent ? `<div class="pd-state"><p><strong>${sent.state === 'accepted' ? `${esc(sent.answered_name)} said yes to version ${sent.version}, ${when(sent.answered_at)}.` : B.booked ? `Their page is open, version ${sent.version}.` : `Version ${sent.version} is with the client, held until ${esc(sent.valid_until)}.`}</strong></p>
-<div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div><div id="pdMoney"></div></div>` : ''}
+<div class="log-row"><input class="log-in" value="${esc(link(B))}" readonly aria-label="Private link"><button class="act" data-pd="copy">Copy link</button>${sendTo()}</div>${tell && /@/.test(B.contact || '') ? `<div class="field-mb pd-tell"><label class="lbl" for="pdTell">Or write to them on their page. They get an email from Enkiama with the link.</label><textarea class="in log-in" id="pdTell" rows="3" maxlength="4000">${esc(READY[B.lang])}</textarea><p><button class="act go" data-pd="tell">Send it</button></p></div>` : ''}<div id="pdMoney"></div></div>` : ''}
 ${replies.length ? `<div class="pd-replies"><h3>What they answered</h3>${replies.map(r => `<div><p><strong>${esc(r.name)}</strong> ${r.kind === 'yes' ? 'said yes' : 'asks for a change'}, version ${r.version}, ${when(r.created_at)}</p>${r.message ? `<p class="pd-words">${esc(r.message)}</p>` : ''}</div>`).join('')}</div>` : ''}
-${D ? form(places) : `<p><button class="act go" data-pd="version">Change it: write version ${sent.version + 1}</button></p><p class="view-sub">They keep seeing version ${sent.version} until you send the new one.</p>`}`;
-    if (D) { days(); people(); ready(); }
+${said()}${D ? form(places) : `<p><button class="act go" data-pd="version">Change it: write version ${sent.version + 1}</button></p><p class="view-sub">They keep seeing version ${sent.version} until you send the new one.</p>`}`;
+    if (D) { route(); days(); people(); ready(); }
     money();
+  }
+  /* their own words, in view while you write */
+  function said() {
+    const l = letterOf(B); if (!l) return ''; const d = l.drawn;
+    return `<details class="pd-said"${D ? ' open' : ''}><summary>What they wrote${l.at ? ', ' + when(l.at) : ''}</summary><p class="pd-words">${esc(l.text)}</p>${d ? `<p>They drew ${d.days} days: ${d.stops.map(([k, n]) => `${esc(P[k]?.en || k)} ${n}`).join(', ')}.${d.asked ? ` They also asked about ${esc(d.asked)}.` : ''} <a href="${esc((d.lang === 'es' ? 'es/' : '') + d.link)}" target="_blank" rel="noopener">See it as they saw it</a></p>` : ''}</details>`;
   }
   /* what has arrived: written on the journey, never on the plan they said yes to */
   function money() {
@@ -152,7 +162,7 @@ ${area('pdNote', 'Your letter to them', D.note, 5)}
 <div class="form-row"><div><label class="lbl" for="pdRoute">Start from</label><select class="in" id="pdRoute"><option value="">Your own route</option>${Object.keys(ROUTES).map(r => `<option>${r}</option>`).join('')}</select></div><div><label class="lbl" for="pdPlace">Add a place</label><select class="in" id="pdPlace">${places}</select></div><div class="pd-add"><button class="act" data-pd="place">Add</button></div></div>
 <ol class="pd-route" id="pdStops"></ol>
 <p><button class="act go" data-pd="write">Write the days</button> <span class="view-sub">First words only. You change them below.</span></p>
-<h3>Day by day</h3><datalist id="pdBeds"></datalist><div id="pdDays"></div>
+<h3>Day by day</h3><div id="pdBeds" hidden></div><div id="pdDays"></div>
 <p><button class="act" data-pd="day">Add a day</button></p>
 <h3>Who looks after them</h3>
 <div class="form-row pd-half">${area('pdGuide', 'Their guide', D.guide, 2)}${area('pdWho', 'Who answers, day and night', D.who_answers, 2)}</div>
@@ -204,12 +214,12 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
     $('pdDays').innerHTML = D.days.map((d, i) => `<fieldset class="pd-day" data-day="${i}"><legend>Day ${i + 1}${B.depart_date ? `, ${new Date(plus(B.depart_date, i) + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}` : ''}</legend>
 <div class="form-row"><div><label class="lbl" for="d${i}place">Place</label><select class="in" id="d${i}place" data-k="place">${opts(d.place)}</select></div><div class="pd-wide"><label class="lbl" for="d${i}title">Title</label><input class="in" id="d${i}title" data-k="title" value="${esc(d.title)}"></div></div>
 <label class="lbl" for="d${i}words">What happens</label><textarea class="in" id="d${i}words" data-k="words" rows="2">${esc(d.words)}</textarea>
-<div class="form-row pd-tight">${i < D.days.length - 1 ? `<div><label class="lbl" for="d${i}sleep">They sleep at</label><input class="in" id="d${i}sleep" data-k="sleep" list="pdBeds" value="${esc(d.sleep)}"></div>` : '<div></div>'}<div><label class="lbl" for="d${i}meals">Meals</label><input class="in" id="d${i}meals" data-k="meals" value="${esc(d.meals)}" placeholder="breakfast, lunch, dinner"></div><label class="pd-check"><input type="checkbox" data-k="fly"${d.fly ? ' checked' : ''}> They fly here</label></div>
+<div class="form-row pd-tight">${i < D.days.length - 1 ? `<div><label class="lbl" for="d${i}sleep">They sleep at</label><input class="in" id="d${i}sleep" data-k="sleep" list="pdBed-${esc(d.place)}" value="${esc(d.sleep)}"></div>` : '<div></div>'}<div><label class="lbl" for="d${i}meals">Meals</label><input class="in" id="d${i}meals" data-k="meals" list="pdMeal-${esc(d.place)}" value="${esc(d.meals)}" placeholder="breakfast, lunch, dinner"></div><label class="pd-check"><input type="checkbox" data-k="fly"${d.fly ? ' checked' : ''}> They fly here</label></div>
 <details class="pd-more"${d.part || d.mark ? ' open' : ''}><summary>A new part of the journey, or a day to mark</summary><div class="form-row"><div><label class="lbl" for="d${i}part">A new part begins here</label><input class="in" id="d${i}part" data-k="part" maxlength="120" value="${esc(d.part || '')}" placeholder="The mountain"></div><div><label class="lbl" for="d${i}pw">A line about it</label><input class="in" id="d${i}pw" data-k="part_words" maxlength="400" value="${esc(d.part_words || '')}"></div><div><label class="lbl" for="d${i}mark">What this day is</label><input class="in" id="d${i}mark" data-k="mark" maxlength="120" value="${esc(d.mark || '')}" placeholder="Ana’s birthday"></div></div></details>
 <div class="log-row"><button class="act" data-move="-1"${i ? '' : ' disabled'} aria-label="Move day ${i + 1} up">Up</button><button class="act" data-move="1"${i < D.days.length - 1 ? '' : ' disabled'} aria-label="Move day ${i + 1} down">Down</button>${i && D.days[i - 1].sleep && !d.sleep && i < D.days.length - 1 ? '<button class="act" data-move="same">Same bed as the night before</button>' : ''}<button class="act no" data-move="0">Remove</button></div></fieldset>`).join('') || '<p class="view-sub">No days yet. Choose a route above and write the days.</p>';
     beds(); mountain();
   }
-  const beds = () => { $('pdBeds').innerHTML = [...new Set(D.days.map(d => d.sleep).filter(Boolean))].map(s => `<option value="${esc(s)}">`).join(''); };
+  const beds = () => { const opt = L => [...new Set(L.filter(Boolean))].map(s => `<option value="${esc(s)}">`).join(''); $('pdBeds').innerHTML = [...new Set(D.days.map(d => d.place))].map(k => `<datalist id="pdBed-${esc(k)}">${opt([...D.days.filter(d => d.place === k).map(d => d.sleep), ...(slept?.[k]?.sleep || [])])}</datalist><datalist id="pdMeal-${esc(k)}">${opt([...D.days.map(d => d.meals), ...(slept?.[k]?.meals || [])])}</datalist>`).join(''); };
   const lines = id => $(id).value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 40), num = id => $(id).value.trim() === '' ? null : +$(id).value;
   function read() {
     Object.assign(B, { traveller_name: $('pdName').value.trim() || B.traveller_name, party_note: $('pdParty').value.trim() || null, contact: $('pdContact').value.trim() || null, journey_title: $('pdTitle').value.trim() || null, depart_date: $('pdDepart').value || null, lang: $('pdLang').value });
@@ -247,7 +257,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
     const t = e.target;
     if (t.id === 'pdRoute' && t.value) { stops = ROUTES[t.value].split(', ').map(s => { const [k, n] = s.split(' '); return [k, +n]; }); route(); }
     if (t.id === 'pdClimb') { const c = window.EnkiamaClimb(D.days); for (let i = c.from; i < c.from + c.n; i++) D.days[i].route = t.value; mountain(); later(); }
-    if (t.dataset.k === 'place') mountain();
+    if (t.dataset.k === 'place') { const i = t.closest('[data-day]').dataset.day; $(`d${i}sleep`)?.setAttribute('list', 'pdBed-' + t.value); $(`d${i}meals`).setAttribute('list', 'pdMeal-' + t.value); beds(); mountain(); }
     if (t.dataset.k === 'sleep') beds(); if (t.id === 'pdDepart') days();
     if (t.id === 'pdLang') { const o = START[t.value === 'es' ? 'en' : 'es'], n = START[t.value]; [['pdWho', 'who'], ['pdIf', 'if']].forEach(([id, k]) => { if ($(id).value === o[k]) $(id).value = n[k]; }); [['pdYes', 'yes'], ['pdNo', 'no']].forEach(([id, k]) => { if ($(id).value === o[k].join('\n')) $(id).value = n[k].join('\n'); }); later(); }
   });
@@ -264,6 +274,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
     switch (t.dataset.pd) {
       case 'person': (D.people ||= []).push({ name: '', from: 1, to: D.days.length || 1, lines: [], pay: [NaN, NaN, NaN], notes: [] }); people(); $(`m${D.people.length - 1}name`).focus(); return later();
       case 'paid': { const n = +$('pmSum').value, who = $('pmWho').value, on = $('pmOn').value; if (!(n > 0) || !on) { toast('Write the amount and the day'); return; } if (await pay([...(B.payments || []), { who, amount: cents(n), on }])) { audit('payment received: ' + who + ', ' + n, 'bookings', B.id); toast('Written down'); } return; }
+      case 'tell': { const w = $('pdTell').value.trim(); if (w.length < 2) { toast('Write something first'); return; } t.disabled = true; if (await tell(B, w)) { t.closest('.pd-tell').innerHTML = '<p>Sent. They get an email with the link of their page.</p>'; } else t.disabled = false; return; }
       case 'close': return close();
       case 'place': stops.push([$('pdPlace').value, 1]); return route();
       case 'write': if (!stops.length) { toast('Choose a route or add a place first'); return; }
@@ -283,7 +294,7 @@ ${area('pdIf', 'If plans change', D.if_plans_change, 4)}
         if (!await flush()) return; if (gaps().length) return;
         if (!confirm(B.booked && !sent ? 'Open the page? From now on, whoever has the link can read it. We send nobody anything: you give them the link.' : `Send version ${D.version}? After this it cannot be edited, only replaced by a new version.${sent ? ` It takes the place of version ${sent.version}${sent.state === 'accepted' ? ', to which they had said yes' : ''}.` : ''}`)) return;
         t.disabled = true; const { error } = await sb.rpc('send_proposal', { p_id: D.id }); if (error) { t.disabled = false; toast('Not sent: ' + error.message); return; }
-        audit('plan sent, version ' + D.version, 'bookings', B.id); D = null; toast('Ready. Now give them the link.'); await onChange(); return open(B.id);
+        audit('plan sent, version ' + D.version, 'bookings', B.id); D = null; toast(tell && /@/.test(B.contact || '') ? 'Ready. Now tell them.' : 'Ready. Now give them the link.'); await onChange(); return open(B.id);
       }
     }
   });

@@ -15954,3 +15954,37 @@ Keep this picture
 = Guardar esta imagen
 How we prepare you
 = Cómo os preparamos
+
+# prepare.html: the walks at home
+Back to your journey
+= Volver a vuestro viaje
+
+Your walks.
+= Vuestras caminatas.
+
+The mountain is walked at home first. Write down your walks, and see how much of each day you have already done.
+= La montaña se camina primero en casa. Apuntad vuestras caminatas y ved cuánto de cada día tenéis ya hecho.
+
+Whose walks
+= De quién son las caminatas
+
+Hours walked
+= Horas caminadas
+
+Metres uphill
+= Metros de subida
+
+Where, if you like
+= Dónde, si queréis
+
+Write it down
+= Apuntarla
+
+This diary stays on this device, and nothing is sent to us. Hills prepare your legs, not your body for altitude. If something hurts or worries you, stop and ask a doctor.
+= Este diario se queda en este dispositivo, y no nos llega nada. Las cuestas preparan las piernas, no el cuerpo para la altitud. Si algo os duele o os preocupa, parad y preguntad a un médico.
+
+Keep a copy
+= Guardar una copia
+
+Open a copy on this device
+= Abrir una copia en este dispositivo

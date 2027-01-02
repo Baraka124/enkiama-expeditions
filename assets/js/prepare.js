@@ -50,6 +50,8 @@
     box.forEach(function(b){var li=b.closest('li'),t=start-li.dataset.weeks*7*DAY,p=li.querySelector('.pp-by');b.checked=done.indexOf(b.value)>=0;
       if(left<0)p.textContent='';else if(t<=today){p.textContent=b.value==='rest'&&left>0?T('This week'):T('Now');p.classList.add('now');}else p.textContent=b.value==='hill'?T('From {d}',{d:said(t)}):b.value==='rest'?T('The last week, from {d}',{d:said(t)}):T('Before {d}',{d:said(t)});
       b.addEventListener('change',function(){try{localStorage.setItem(key,JSON.stringify(box.filter(function(q){return q.checked;}).map(function(q){return q.value;})));}catch(e){}count();});});count();
+    try{var j=sessionStorage.getItem('enkiama.journey');if(j&&/^\/journey(\.html)?\?k=[a-f0-9]{32}$/.test(j)){$('ppHomeA').href=j;$('ppHome').hidden=false;}}catch(e){}
+    fetch(base+'data/kilimanjaro-days.json').then(function(q){if(!q.ok)throw q;return q.json();}).then(function(q){window.EnkDiary({days:q.routes[c.route],nights:r.nights,names:c.names,start:start,today:today,key:key,T:T,num:num,said:said,es:es});}).catch(function(e){if(window.console)console.warn('diary',e);});
     $('ppAsk').setAttribute('data-talk-topic',T('We are {n}, and we are preparing for Kilimanjaro: {r}, reaching the top on {d}. ',{n:c.names,r:r.name,d:said(c.top,{year:'numeric'})}));
   }
   $('ppPrint').addEventListener('click',function(){var f=document.querySelector('footer');document.body.classList.add('pp-paper');if(f)f.style.setProperty('display','none','important');print();setTimeout(function(){document.body.classList.remove('pp-paper');if(f)f.style.removeProperty('display');},600);});

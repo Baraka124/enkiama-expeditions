@@ -52,7 +52,25 @@ async function owner(room: string): Promise<{ name: string; contact: string; wor
     const [o] = r.ok ? await r.json() : [];
     if (o) return { name: o.name ?? "", contact: o.contact ?? "", words: o[w] ?? "" };
   }
-  return null;
+  const [b] = await journeys(`token=eq.${room}`);
+  return b ? { name: b.traveller_name ?? "", contact: b.contact ?? "", words: "" } : null;
+}
+// a journey whose page is open to its travellers
+async function journeys(which: string): Promise<{ token: string; lang: string; traveller_name: string; contact: string }[]> {
+  const r = await fetch(`${DB}/rest/v1/bookings?select=token,lang,traveller_name,contact,proposals!inner(state)&proposals.state=in.(sent,accepted)&status=neq.archived&${which}&order=created_at.desc&limit=1`, { headers: { apikey: DB_KEY!, Authorization: `Bearer ${DB_KEY}` } });
+  return r.ok ? await r.json() : [];
+}
+// one link for one person: once their journey has a page, the conversation is there
+async function place(room: string, words: string): Promise<{ es: boolean; url: string }> {
+  let [b] = await journeys(`token=eq.${room}`);
+  if (!b) {
+    const r = await fetch(`${DB}/rest/v1/enquiries?select=id&room=eq.${room}&limit=1`, { headers: { apikey: DB_KEY!, Authorization: `Bearer ${DB_KEY}` } });
+    const [e] = r.ok ? await r.json() : [];
+    if (e) [b] = await journeys(`enquiry_id=eq.${e.id}`);
+  }
+  if (b) return { es: b.lang === "es", url: `https://enkiama.com/journey?k=${b.token}` };
+  const es = spanish(words);
+  return { es, url: page(room, es) };
 }
 const spanish = (words: string) =>
   (words.match(/\b(el|la|los|las|que|para|con|una|somos|queremos|hola|viaje|en|y)\b/gi) ?? []).length >
@@ -65,10 +83,10 @@ const paper = (es: boolean, p: string[], link?: [string, string]) =>
 async function answered(room: string) {
   const o = await owner(room);
   if (!o || !EMAIL.test(o.contact)) return { ok: false, reason: "no address" };
-  const es = spanish(o.words), p = es
+  const { es, url } = await place(room, o.words), p = es
     ? ["Karibu.", "Enkiama te ha contestado. La respuesta está en tu página privada.", "Guarda este enlace para ti: quien lo tenga puede leer la conversación."]
     : ["Karibu.", "Enkiama has answered you. The answer is on your private page.", "Keep this link for yourself: anyone who has it can read the conversation."];
-  const res = await send({ from: TRAVELLERS, to: [o.contact], reply_to: TO, subject: es ? "Tienes una respuesta de Enkiama" : "You have an answer from Enkiama", text: p.join("\n\n") + "\n\n" + page(room, es) + "\n\nEnkiama Expeditions", html: paper(es, p, [es ? "Abrir tu página" : "Open your page", page(room, es)]) });
+  const res = await send({ from: TRAVELLERS, to: [o.contact], reply_to: TO, subject: es ? "Tienes una respuesta de Enkiama" : "You have an answer from Enkiama", text: p.join("\n\n") + "\n\n" + url + "\n\nEnkiama Expeditions", html: paper(es, p, [es ? "Abrir tu página" : "Open your page", url]) });
   return { ok: res.ok, sent: res.ok, status: res.status, detail: res.ok ? undefined : (await res.text()).slice(0, 200) };
 }
 

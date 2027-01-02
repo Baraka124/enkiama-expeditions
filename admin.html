@@ -197,13 +197,15 @@
 
 <script src="assets/js/plan-places.js"></script>
 <script src="assets/js/trip-map.js"></script>
+<script src="assets/js/trip-engine.js"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { planDesk } from './assets/js/plan-desk.js';
 import { posters } from './assets/js/posters.js';
 import { moneyDesk } from './assets/js/money.js';
-import { peopleDesk } from './assets/js/desk-people.js';
+import { peopleDesk, real } from './assets/js/desk-people.js';
 import { toDo, ahead, prepareLink } from './assets/js/desk-today.js';
+import { drawn } from './assets/js/desk-drawn.js';
 
 const SUPABASE_URL = 'https://trhwjbavwiiqujcsjppo.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyaHdqYmF2d2lpcXVqY3NqcHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4NzcyMDgsImV4cCI6MjEwMDQ1MzIwOH0.mUudEPwBTBR8paCM2Zd0NH5eX61YJ10DP6k9SXejwPQ';
@@ -389,7 +391,10 @@ function jFill(d){
   $('jSave').textContent=jEditing?'Save changes':'Save journey'; $('jCancel').hidden=!jEditing;
 }
 
-const plans = planDesk({ sb, esc, toast, write, audit, when, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
+/* the letter a plan answers, and the journey drawn with it */
+const letterOf = b => { const d = ENQ.find(x=>x.id===b.enquiry_id); return d ? { text:d.message, at:d.created_at, drawn:drawn([d.composed_journey,d.message].filter(Boolean).join('\n')) } : null; };
+const tell = async (b, body) => { const room = ENQ.find(x=>x.id===b.enquiry_id && real(x))?.room || b.token; if(!await write(sb.from('messages').insert({ room, author:'enkiama', body }))) return false; audit('told them on their page','bookings',b.id,b.traveller_name); toast('Sent'); await loadPeople(); folk.paint(); renderToday(); return true; };
+const plans = planDesk({ sb, esc, toast, write, audit, when, letterOf, tell, onChange: async()=>{ await loadBookings(); folk.paint(); renderToday(); } });
 async function loadBookings(){
   const el = $('bkList');
   const [b,p,r] = await Promise.all([
@@ -448,9 +453,9 @@ document.addEventListener('click', async e => {
   }
   if(b.dataset.plan){ if(!$('v-bookings').classList.contains('on')) showView('bookings'); plans.open(b.dataset.plan); }
   if(b.dataset.planfor){
-    const p=folk.ofLetter(b.dataset.planfor), first=p.letters.find(l=>l.t==='enquiries'), d=(first||p.letters[0]).d; showView('bookings');
+    const p=folk.ofLetter(b.dataset.planfor), first=p.letters.find(l=>l.t==='enquiries'), d=(first||p.letters[0]).d, D=drawn([d.composed_journey,d.message].filter(Boolean).join('\n')); showView('bookings');
     if(p.plan) plans.open(p.plan.id);
-    else plans.start({ name:p.name, contact:p.contact, enquiry_id:first?d.id:null, lang:/\b(que|para|una|somos|queremos|hola|viaje|nos|gracias)\b/i.test(d.message||d.journey||d.words||'')?'es':'en' });
+    else plans.start({ name:p.name, contact:p.contact, enquiry_id:first?d.id:null, drawn:D, lang:/\b(que|para|una|somos|queremos|hola|viaje|nos|gracias)\b/i.test(d.message||d.journey||d.words||'')?'es':'en' });
   }
   if(b.dataset.planread){
     const ids=PROP.filter(x=>x.booking_id===b.dataset.planread).map(x=>x.id);
