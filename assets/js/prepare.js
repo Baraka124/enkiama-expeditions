@@ -13,7 +13,7 @@
   function high(r){var h=0;r.nights.forEach(function(n,i){if(n[1]>=r.nights[h][1]&&n[1]>4400)h=i;});return h;}               /* the last bed before the top */
   function read(){var a=location.hash.slice(1).split('/'),n='';try{n=decodeURIComponent(a[2]||'');}catch(e){}return {route:a[0],top:day(a[1]),names:clean(n)};}
   function tail(c){return '#'+c.route+'/'+iso(c.top)+'/'+encodeURIComponent(c.names).replace(/[!'()*~]/g,function(x){return '%'+x.charCodeAt(0).toString(16).toUpperCase();});}
-  function link(c){return new URL('prepare.html',location.href).href.split('#')[0]+tail(c);}
+  function link(c){return (window.EnkAddress||String)(new URL('prepare.html',location.href).href.split('#')[0])+tail(c);}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 
   function dry(t){for(;;t+=DAY){var m=new Date(t).getUTCMonth()+1;if(m<=2||m>=6&&m<=9)return t;}}                                /* outside the rains */

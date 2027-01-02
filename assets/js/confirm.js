@@ -18,7 +18,7 @@
     call('confirm_letter',{p_key:key,p_mine:mine}).then(function(d){say.textContent='';if(!mine)return state(d&&d.deleted?'deleted':'none');show(d);})
       .catch(function(){say.textContent=T('That did not work. Please try again.');buttons.forEach(function(x){x.disabled=false;});});
   });});
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="confirm.html"]');if(a&&key&&a.href.indexOf('#')<0)a.href+='#k='+key;},true);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="confirm"]');if(a&&key&&a.href.indexOf('#')<0)a.href+='#k='+key;},true);
   if(!key){state('none');return;}
   (function start(){if(!window.Enkiama)return setTimeout(start,120);call('read_letter',{p_key:key}).then(show).catch(function(){state('off');});})();
 })();

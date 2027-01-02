@@ -11,7 +11,7 @@
   function route(s){return N.routes.filter(function(r){return r.slug===s;})[0];}
   function high(r){var h=0;r.nights.forEach(function(n,i){if(n[1]>=r.nights[h][1]&&n[1]>4400)h=i;});return h;}               /* the last bed before the top */
   function read(){var a=location.hash.slice(1).split('/'),n='';try{n=decodeURIComponent(a[2]||'');}catch(e){}return {route:a[0],top:day(a[1]),names:clean(n)};}
-  function link(c){return new URL('climb.html',location.href).href.split('#')[0]+'#'+c.route+'/'+iso(c.top)+'/'+encodeURIComponent(c.names).replace(/[!'()*~]/g,function(x){return '%'+x.charCodeAt(0).toString(16).toUpperCase();});}
+  function link(c){return (window.EnkAddress||String)(new URL('climb.html',location.href).href.split('#')[0])+'#'+c.route+'/'+iso(c.top)+'/'+encodeURIComponent(c.names).replace(/[!'()*~]/g,function(x){return '%'+x.charCodeAt(0).toString(16).toUpperCase();});}
   function script(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=base+'assets/js/'+u+'.js';s.async=false;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
   function good(t){var m=new Date(t).getUTCMonth()+1;return m<=2||(m>=6&&m<=9);}
   function moon(){var t=Math.floor(Date.now()/DAY)*DAY+60*DAY,e=t+400*DAY;for(;t<e;t+=DAY)if(good(t)&&EnkSky.moon(new Date(t-36e5)).lit>.985)return t;return e;}

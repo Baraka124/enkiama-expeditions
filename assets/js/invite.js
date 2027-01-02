@@ -37,7 +37,7 @@
   var E=form.elements,note=document.querySelector('.iv-note'),see=document.querySelector('.iv-see'),y=new Date().getFullYear()+(new Date().getMonth()>8?1:0),i;
   for(i=0;i<3;i++)E.year.append(new Option(y+i,y+i));
   function read(){var k=0;[].forEach.call(E.what,function(c){if(c.checked)k|=1<<c.value;});return tidy([1,E.group.value||E.group.placeholder,E.by.value,E.when.value,E.year.value,E.long.value,k||1,E.n.value,E.m.value,E.words.value]);}
-  function link(d){return new URL('invite.html',location.href).href.split('#')[0]+'#'+pack(d);}
+  function link(d){return (window.EnkAddress||String)(new URL('invite.html',location.href).href.split('#')[0])+'#'+pack(d);}
   function show(){var d=read();paint(d,false);see.href=link(d);note.textContent='';}
   function ready(){if(clean(E.group.value,44))return true;note.textContent=T('Give the group a name first. It goes in the headline.');E.group.focus();return false;}
   form.addEventListener('input',show);form.addEventListener('change',show);form.addEventListener('submit',function(e){e.preventDefault();});

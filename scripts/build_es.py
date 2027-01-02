@@ -46,7 +46,7 @@ def catalogue():
 
 
 def url(page, es=False):
-    return SITE + ("es/" if es else "") + ("" if page == "index" else page + ".html")
+    return SITE + ("es/" if es else "") + ("" if page == "index" else page)
 
 
 def alternates(page):

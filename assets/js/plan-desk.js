@@ -83,7 +83,7 @@ export function planDesk({ sb, esc, toast, write, audit, when, onChange }) {
   let camps = null;
   const nightsOf = async lang => { camps ||= {}; return camps[lang] ||= await fetch('data/kilimanjaro-nights' + (lang === 'es' ? '.es' : '') + '.json').then(r => { if (!r.ok) throw new Error('camps'); return r.json(); }); };
   let B = null, D = null, sent = null, timer = null, saving = Promise.resolve(true), dirty = false;
-  const link = b => location.origin + '/journey.html?k=' + b.token;
+  const link = b => location.origin + (location.hostname === 'enkiama.com' ? '/journey?k=' : '/journey.html?k=') + b.token;
   const f = (id, label, v, more = '') => `<div><label class="lbl" for="${id}">${label}</label><input class="in" id="${id}" value="${esc(v ?? '')}" ${more}></div>`;
   const area = (id, label, v, rows = 3) => `<div class="field-mb"><label class="lbl" for="${id}">${label}</label><textarea class="in" id="${id}" rows="${rows}">${esc(v ?? '')}</textarea></div>`;
   const $ = id => document.getElementById(id);

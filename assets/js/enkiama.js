@@ -115,7 +115,7 @@
     var w = window.innerWidth;
     var device = w < 700 ? 'mobile' : (w < 1100 ? 'tablet' : 'desktop');
 
-    var path = location.pathname.replace(/\/index\.html$/, '/') || '/';
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/^(.*\/[\w-]+)$/, '$1.html') || '/';   /* counted under the name it has always had */
 
     /* record each path at most once per browser session — a real visitor
        moving between pages still counts; accidental re-fires and casual

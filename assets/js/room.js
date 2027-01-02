@@ -19,7 +19,7 @@
   }
   function load(){return call('read_room',{p_key:key}).then(draw).catch(function(){if(seen<0)state('off');});}
   /* the other language opens the same page */
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="messages.html"]');if(a&&key&&a.href.indexOf('#')<0)a.href+='#k='+key;},true);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="messages"]');if(a&&key&&a.href.indexOf('#')<0)a.href+='#k='+key;},true);
   if(!key){state('none');return;}
   document.querySelector('.rm-copy').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(location.href).then(function(){b.textContent=T('Copied');});});
   form.addEventListener('submit',function(e){

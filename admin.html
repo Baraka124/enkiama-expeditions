@@ -912,7 +912,7 @@ async function loadJourneys(){
       <div class="card-extra">${[d.travellers!=null&&d.travellers+' travelling', d.places!=null&&d.places+' free', d.starts_on&&'from '+d.starts_on, d.nights&&d.nights+' nights', (d.languages||[]).join(', '), d.program==='summer'?'':d.consent_at?'agreed '+when(d.consent_at):'agreement not recorded'].filter(Boolean).map(esc).join(' · ')}</div>
       <div class="card-acts">
         <button class="act" data-jedit="${d.id}">Edit</button>
-        ${d.status==='open'?`<button class="act" data-bkcopy="${esc(location.origin+'/companions.html#journey-'+(d.slug||d.id))}">Copy its link</button>`:''}
+        ${d.status==='open'?`<button class="act" data-bkcopy="${esc(location.origin+(location.hostname==='enkiama.com'?'/companions':'/companions.html')+'#journey-'+(d.slug||d.id))}">Copy its link</button>`:''}
         ${d.status!=='open'?`<button class="act go" data-j="${d.id}" data-to="open">Publish</button>`:''}
         ${d.status==='open'?`<button class="act no" data-j="${d.id}" data-to="closed">Close</button>`:''}
         <button class="act no" data-jdel="${d.id}">Delete</button>
